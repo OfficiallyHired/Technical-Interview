@@ -1,0 +1,21 @@
+Junior Machine Learning Engineer
+
+About the role
+A first ML role for someone with a solid engineering foundation who wants to grow
+into modelling work. You will be paired with a senior engineer and are not expected
+to own production systems on day one.
+
+Requirements
+- Solid Python engineering skills are essential.
+- You must be comfortable writing SQL against a relational database.
+- Familiarity with classical machine learning (regression, tree ensembles) is
+  required.
+- A degree in computer science, or equivalent practical experience.
+
+Nice to have
+- Exposure to deep learning frameworks such as PyTorch or TensorFlow is a plus.
+- Experience with pandas and data cleaning would be a bonus.
+- Any experience with dashboards or reporting tools is welcome.
+
+What we offer
+Structured mentoring, a learning budget, and flexible hours.

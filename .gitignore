@@ -220,3 +220,6 @@ __marimo__/
 # AI Markdown
 CLAUDE.md
 GEMINI.md
+
+# logs
+*.log

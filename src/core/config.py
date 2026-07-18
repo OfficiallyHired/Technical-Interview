@@ -1,0 +1,177 @@
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Self
+
+from pydantic import Field, SecretStr, field_validator, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=_REPO_ROOT / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    # -- Provider -----------------------------------------------------------
+    gemini_api_key: SecretStr = Field(
+        description="Gemini API key. Read from GEMINI_API_KEY.",
+    )
+    llm_provider: str = Field(
+        default="google_genai",
+        description="LangChain provider id. Only 'google_genai' is implemented; "
+        "'ollama' is the planned local option.",
+    )
+    llm_model: str = Field(
+        default="gemini-3.1-flash-lite",
+        description="Chat model used for all three structured calls. Verified against "
+        "the live API: 'gemini-2.5-flash' now 404s for new keys, and 'gemini-2.0-flash' "
+        "is quota-exhausted on the free tier. 'gemini-3.5-flash' and "
+        "'gemini-flash-latest' are stronger but were returning 503 (high demand) -- "
+        "worth retrying via LLM_MODEL once the pipeline runs on real CVs.",
+    )
+    embedding_model: str = Field(
+        default="gemini-embedding-001",
+        description="Embedding model backing the deterministic aligner.",
+    )
+    temperature: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=2.0,
+        description="Sampling temperature. 0.0 -- these are extraction calls, not "
+        "creative ones, and we want them reproducible.",
+    )
+
+    # -- Domain (read by parsing.prompts) -----------------------------------
+    target_topics: list[str] = Field(
+        default_factory=lambda: ["machine learning", "deep learning"],
+        description="Domains the CV analyzer extracts skills for, rendered into the "
+        "CV prompt as a comma-separated list. Re-pointing the system at another "
+        "engineering domain is a config change, not a prompt rewrite. Override from "
+        "the environment with a JSON array: TARGET_TOPICS='[\"data engineering\"]'.",
+    )
+
+    @field_validator("target_topics")
+    @classmethod
+    def _topics_not_empty(cls, topics: list[str]) -> list[str]:
+        """An empty topic list would tell the model to scope skills to nothing."""
+        cleaned = [topic.strip() for topic in topics if topic.strip()]
+        if not cleaned:
+            msg = "target_topics must contain at least one non-blank topic"
+            raise ValueError(msg)
+        return cleaned
+
+    # -- Scoring knobs (read by parsing.alignment) --------------------------
+    similarity_floor: float = Field(
+        default=0.75,
+        ge=0.0,
+        lt=1.0,
+        description="Cosine below which two texts carry no signal. "
+        "gemini-embedding-001 scores ~0.73 between *any* two English strings, so raw "
+        "cosine spans roughly [0.73, 0.91] rather than [0, 1]. Similarity is rescaled "
+        "(cos - floor) / (1 - floor) before thresholding, which puts the thresholds "
+        "and the category bonus on a scale where they mean something. 0.0 disables "
+        "rescaling and is what the formula unit tests use.",
+    )
+    matched_threshold: float = Field(
+        default=0.30,
+        ge=0.0,
+        le=1.0,
+        description="Rescaled similarity at or above which a requirement is MATCHED. "
+        "Max-margin midpoint between labelled matches and adjacent skills.",
+    )
+    partial_threshold: float = Field(
+        default=0.25,
+        ge=0.0,
+        le=1.0,
+        description="Rescaled similarity at or above which a requirement is PARTIAL. "
+        "Max-margin midpoint between adjacent skills and genuine gaps.",
+    )
+    same_category_bonus: float = Field(
+        default=0.015,
+        ge=0.0,
+        le=1.0,
+        description="Additive bonus (on the rescaled scale) when a skill and a "
+        "requirement share a category. Tie-breaks toward compatible categories "
+        "without hard-filtering cross-category matches. Deliberately smaller than the "
+        "gap between the worst labelled miss and partial_threshold (~0.019), so it can "
+        "only order near-ties -- never promote a row across a class boundary alone.",
+    )
+    must_have_multiplier: float = Field(
+        default=2.0,
+        ge=1.0,
+        description="Weight multiplier applied to must-have requirements when scoring.",
+    )
+    duration_partial_ratio: float = Field(
+        default=0.7,
+        ge=0.0,
+        le=1.0,
+        description="Fraction of a demanded tenure that still counts as PARTIAL. "
+        "3 years against a 5-year requirement is 0.6 -- short, but close enough to be "
+        "worth an interview rather than an automatic no.",
+    )
+    short_text_min_chars: int = Field(
+        default=600,
+        ge=0,
+        description="Extracted CV text shorter than this is flagged suspicious "
+        "(likely a scanned PDF) and triggers the multimodal fallback.",
+    )
+
+    # -- Match verification (read by parsing.verification) -------------------
+    enable_match_verification: bool = Field(
+        default=True,
+        description="Ask the LLM to re-check borderline MATCHED rows and demote the "
+        "ones whose evidence does not actually satisfy the requirement. This is the "
+        "only place an LLM may influence a status, and it may only ever demote. "
+        "False makes the whole pipeline deterministic and removes one LLM call per "
+        "verified row -- which is what the test suite runs with.",
+    )
+    verification_band_ceiling: float = Field(
+        default=0.55,
+        ge=0.0,
+        le=1.0,
+        description="Only MATCHED rows *below* this rescaled similarity are "
+        "verified; stronger matches are trusted and skipped to save a call. Measured "
+        "true matches span 0.32-0.63, so 0.55 exempts only the clearest few -- "
+        "expect roughly one extra LLM call per matched row. 0.0 disables the pass "
+        "as surely as enable_match_verification=False.",
+    )
+
+    # -- Retry knobs (read by core.llm) -------------------------------------
+    max_retries: int = Field(
+        default=3,
+        ge=1,
+        description="Total gateway attempts per structured call, including the first.",
+    )
+    retry_base_delay: float = Field(
+        default=1.0,
+        ge=0.0,
+        description="Base seconds for exponential backoff: delay = base * 2**(n-1).",
+    )
+
+    @model_validator(mode="after")
+    def _thresholds_ordered(self) -> Self:
+        """A partial band above the matched band would make PARTIAL unreachable."""
+        if self.partial_threshold > self.matched_threshold:
+            msg = (
+                f"partial_threshold ({self.partial_threshold}) must be <= "
+                f"matched_threshold ({self.matched_threshold})"
+            )
+            raise ValueError(msg)
+        return self
+
+    # -- Max Number Of Topics to Focus On -------------------------------------
+    max_focus_topics: int = Field(
+        default=10,
+        ge=2,
+        description="The Max Number Of Interview Topics To Focus On",
+    )
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    return Settings()  # type: ignore[call-arg]

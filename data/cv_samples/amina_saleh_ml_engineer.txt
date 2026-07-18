@@ -1,0 +1,39 @@
+Amina Saleh
+Machine Learning Engineer
+Damascus, Syria | amina.saleh@example.com | github.com/example-amina
+
+SUMMARY
+Machine learning engineer with 3 years building and deploying deep learning models
+for natural language processing. Comfortable owning a model from data collection
+through to production serving.
+
+EXPERIENCE
+
+ML Engineer, Acme AI (2022 - 2025)
+- Trained transformer models in PyTorch for customer-support intent classification.
+- Fine-tuned BERT on 400k in-house support tickets, reaching F1 0.91 in production.
+- Served models behind a FastAPI service handling 2M documents per day.
+- Containerised training and serving with Docker; owned the deployment runbook.
+- Cut inference latency 40% by distilling the classifier into a smaller student model.
+
+Data Science Intern, Beta Analytics (2021 - 2022)
+- Built churn prediction models with scikit-learn and gradient boosting.
+- Wrote analytical SQL over a Postgres warehouse to assemble training sets.
+
+PROJECTS
+
+Recommender system (personal)
+Built a collaborative filtering engine from scratch in NumPy, including the
+matrix factorisation and evaluation harness. Wrote up the derivation in a blog post.
+
+Arabic NER tagger (university thesis)
+Fine-tuned a multilingual transformer for named entity recognition in Arabic.
+Published the dataset and evaluation scripts.
+
+SKILLS
+Python, PyTorch, Hugging Face Transformers, scikit-learn, NumPy, pandas, SQL,
+Docker, FastAPI, Git, TensorFlow, Kubernetes
+
+EDUCATION
+BSc Computer Science, University of Damascus, 2021
+Coursework: machine learning, statistics, distributed systems

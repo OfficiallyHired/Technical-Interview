@@ -1,0 +1,31 @@
+Omar Haddad
+Junior Data Analyst
+Aleppo, Syria | omar.haddad@example.com
+
+SUMMARY
+Recent computer science graduate working as a data analyst. Strong SQL and reporting
+background, currently learning machine learning through online courses.
+
+EXPERIENCE
+
+Data Analyst, Delta Retail (2024 - present)
+- Built weekly sales dashboards in Power BI for the commercial team.
+- Wrote SQL queries against a MySQL warehouse to answer ad-hoc business questions.
+- Automated a monthly reporting pipeline with Python and pandas, saving two days
+  of manual work per month.
+
+Intern, Delta Retail (2023 - 2024)
+- Cleaned and validated product catalogue data with Excel and pandas.
+
+PROJECTS
+
+Sales forecasting notebook (coursework)
+Used scikit-learn linear regression to forecast weekly sales from historical data.
+Evaluated with RMSE against a naive baseline.
+
+SKILLS
+SQL, Python, pandas, Excel, Power BI, Git, machine learning, deep learning
+
+EDUCATION
+BSc Computer Science, University of Aleppo, 2023
+Relevant coursework: databases, statistics, introduction to machine learning

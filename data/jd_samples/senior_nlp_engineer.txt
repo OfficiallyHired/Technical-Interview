@@ -1,0 +1,26 @@
+Senior NLP Engineer
+
+About the role
+We are looking for a senior engineer to own our natural language understanding stack,
+from model training through to production serving. You will work with a small team of
+engineers and researchers and be responsible for what ships.
+
+Requirements
+- Strong experience training deep neural networks in PyTorch is required.
+- You must have production experience deploying NLP models at scale.
+- Solid Python engineering skills are essential.
+- Minimum 5 years of professional machine learning experience.
+- Experience fine-tuning large language models on domain-specific data.
+
+Nice to have
+- Experience with Kubernetes is a plus.
+- Familiarity with Rust would be a bonus.
+- Experience mentoring junior engineers is desirable.
+- Publications at an ML venue are a plus.
+
+What we offer
+Competitive salary, remote-friendly working, an annual learning budget, and 25 days
+of holiday. We are an equal opportunity employer and welcome applicants from all
+backgrounds.
+
+To apply, send your CV and a short note to careers@example.com.

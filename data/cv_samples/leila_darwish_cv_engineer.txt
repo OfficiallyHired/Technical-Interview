@@ -1,0 +1,40 @@
+Leila Darwish
+Computer Vision Engineer
+Beirut, Lebanon | leila.darwish@example.com | github.com/example-leila
+
+SUMMARY
+Computer vision engineer with 6 years building perception systems for industrial
+inspection and autonomous robotics. Comfortable owning a model from data collection
+through to deployment on edge hardware.
+
+EXPERIENCE
+
+Senior Computer Vision Engineer, Optikos Robotics (2021 - 2025)
+- Trained convolutional and vision-transformer models in PyTorch for defect
+  segmentation on production lines.
+- Built a real-time object detection pipeline processing 60 camera streams per second.
+- Cut inference latency 55% by quantising and pruning the detector for Jetson devices.
+- Containerised training and serving with Docker; owned the edge deployment runbook.
+- Designed the annotation and active-learning loop that cut labelling cost by a third.
+
+Computer Vision Engineer, Cedar Imaging (2019 - 2021)
+- Developed image registration and stitching for medical microscopy scans.
+- Wrote analytical SQL over a Postgres warehouse to assemble training sets.
+
+PROJECTS
+
+Multi-view stereo reconstruction (personal)
+Built a structure-from-motion pipeline from scratch in NumPy and OpenCV, including
+bundle adjustment and the evaluation harness. Wrote up the derivation in a blog post.
+
+Drone survey dataset (university thesis)
+Trained a semantic segmentation model for aerial crop imagery. Published the dataset
+and evaluation scripts.
+
+SKILLS
+Python, PyTorch, OpenCV, NumPy, pandas, SQL, Docker, TensorRT, Git, CUDA,
+scikit-image, Kubernetes
+
+EDUCATION
+MSc Computer Engineering, American University of Beirut, 2019
+Coursework: computer vision, optimisation, embedded systems
