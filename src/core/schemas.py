@@ -128,12 +128,11 @@ class SkillEvidence(_Schema):
     @model_validator(mode="after")
     def _enforce_evidence_consistency(self) -> Self:
         if self.claimed_only or self.depth == SkillDepth.MENTIONED:
-            self.evidence_snippet = ""
-            
+            object.__setattr__(self, "evidence_snippet", "")
         if not self.evidence_snippet and not self.claimed_only:
-            self.claimed_only = True
-            
+            object.__setattr__(self, "claimed_only", True)
         return self
+
     name: str = Field(
         min_length=1,
         description=(
