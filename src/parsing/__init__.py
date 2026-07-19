@@ -1,5 +1,11 @@
 from .alignment.alignment import (ScoreTable ,compute_score_table)
+from .alignment.graph_alignment import (
+    GraphAlignment,
+    compute_graph_alignment,
+    compute_graph_score_table,
+)
 from .alignment.narrative import build_alignment, explain
+from .alignment.scoring import coverage, overall_score
 from .alignment.seniority import (
     is_under_levelled,
     seniority_note,
@@ -22,6 +28,11 @@ __all__ = [
     "derive_interview_focus_topics",
     # Alignment
     "compute_score_table",
+    "GraphAlignment",
+    "compute_graph_alignment",
+    "compute_graph_score_table",
+    "coverage",
+    "overall_score",
     "build_alignment",
     "explain",
     "is_under_levelled",

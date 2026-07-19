@@ -2,10 +2,12 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from core.schemas import MatchStatus
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -155,6 +157,23 @@ class Settings(BaseSettings):
         "true matches span 0.32-0.63, so 0.55 exempts only the clearest few -- "
         "expect roughly one extra LLM call per matched row. 0.0 disables the pass "
         "as surely as enable_match_verification=False.",
+    )
+
+    # -- Alignment engine selection (read by parsing.pipeline) ---------------
+    alignment_engine: Literal["embedding", "graph"] = Field(
+        default="embedding",
+        description="Which scorer decides requirement statuses. 'embedding' is the "
+        "original cosine scorer plus its LLM verification pass; 'graph' is the "
+        "deterministic ontology engine. Both are live during the migration so their "
+        "outputs can be diffed on real inputs before the default flips; this flag and "
+        "the embedding engine are deleted once it has.",
+    )
+    unresolved_status_ceiling: MatchStatus = Field(
+        default=MatchStatus.PARTIAL,
+        description="Best status the text fallback may award a requirement the "
+        "ontology does not recognise. PARTIAL means an unknown term costs an "
+        "interview question rather than a fabricated match; GAP is the strict setting, "
+        "which scores unknown terms as missing outright.",
     )
 
     # -- Skill ontology + resolver (read by knowledge.*) ---------------------

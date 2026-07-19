@@ -20,6 +20,7 @@ from parsing import (
     analyze_cv,
     analyze_jd,
     build_alignment,
+    compute_graph_score_table,
     compute_score_table,
     explain,
     seniority_note,
@@ -49,8 +50,20 @@ def build_candidate_profile(
     cv_analysis: CVAnalysis = analyze_cv(document.extracted_text, settings, chat_model)
     jd_requirements: JDRequirements = analyze_jd(jd_text, settings, chat_model)
 
-    table: ScoreTable = compute_score_table(cv_analysis, jd_requirements, embeddings, settings)
-    table = verify_table(table, settings, chat_model)
+    # Both engines are live during the migration so their tables can be diffed on real
+    # inputs before the default flips. The graph engine needs no verification pass --
+    # that pass exists to catch the cosine scorer's semantic overreach, and the graph
+    # cannot overreach: a status it cannot justify by a path is a GAP.
+    table: ScoreTable
+    if settings.alignment_engine == "graph":
+        table = compute_graph_score_table(
+            cv_analysis, jd_requirements, embeddings, settings
+        )
+    else:
+        table = compute_score_table(
+            cv_analysis, jd_requirements, embeddings, settings
+        )
+        table = verify_table(table, settings, chat_model)
     note: str | None = seniority_note(cv_analysis.seniority_signal, jd_requirements.seniority_level)
     alignment: AlignmentAnalysis = build_alignment(table, explain(table, settings, chat_model, note))
 

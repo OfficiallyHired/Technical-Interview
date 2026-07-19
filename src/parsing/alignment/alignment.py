@@ -26,16 +26,11 @@ from parsing.alignment.requirement_types import (
     required_years,
     requirement_kind,
 )
+from parsing.alignment.scoring import coverage, overall_score
 
 from logs.logger import get_logger
 
 logger = get_logger("alignment")
-
-_CREDIT: dict[MatchStatus, float] = {
-    MatchStatus.MATCHED: 1.0,
-    MatchStatus.PARTIAL: 0.5,
-    MatchStatus.GAP: 0.0,
-}
 
 _RANK: dict[MatchStatus, int] = {
     MatchStatus.GAP: 0,
@@ -329,28 +324,6 @@ def similarity_matrix(
     return np.clip(rescaled + same_category * bonus, 0.0, 1.0)
 
 
-def overall_score(matches: list[RequirementMatch], settings: Settings) -> float:
-    total_weight = 0.0
-    earned = 0.0
-    for match in matches:
-        weight = _effective_weight(match.requirement, settings)
-        total_weight += weight
-        earned += weight * _CREDIT[match.status]
-
-    if total_weight == 0.0:
-        return 0.0
-    return 100.0 * earned / total_weight
-
-
-def coverage(matches: list[RequirementMatch], *, must_have: bool) -> float:
-    relevant = [m for m in matches if m.requirement.must_have is must_have]
-    if not relevant:
-        return 1.0
-    matched = sum(1 for m in relevant if m.status is MatchStatus.MATCHED)
-    return matched / len(relevant)
-
-
-def _effective_weight(requirement: JDRequirement, settings: Settings) -> float:
-    if requirement.must_have:
-        return requirement.weight * settings.must_have_multiplier
-    return requirement.weight
+# overall_score / coverage / _effective_weight now live in parsing.alignment.scoring and
+# are re-exported above, so the graph engine can share them without importing this
+# module (which is deleted once the migration completes).

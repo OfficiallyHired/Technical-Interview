@@ -20,7 +20,8 @@ from core import (
 
 
 from logs.logger import get_logger
-from parsing.alignment.alignment import ScoreTable, coverage, overall_score
+from parsing.alignment.alignment import ScoreTable
+from parsing.alignment.scoring import coverage, overall_score
 
 logger = get_logger("verification")
 
