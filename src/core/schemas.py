@@ -62,6 +62,39 @@ class MatchStatus(str, Enum):
     GAP = "gap"
 
 
+class MatchEvidenceKind(str, Enum):
+    """Why a requirement got the status it got.
+
+    The graph knows precisely how a requirement was satisfied, and throwing that away
+    is what forced the old pipeline to ask an LLM to re-check its own arithmetic. These
+    are ordered strongest to weakest:
+
+    EXPLICIT        the candidate listed this exact skill
+    SPECIALIZATION  they listed something more specific (Pandas satisfies data analysis)
+    PREREQ_IMPLIED  the skill is a prerequisite of something they listed (PyTorch =>
+                    Python). True, but it says nothing about depth
+    BROADER_IMPLIED reached over a mixed chain -- a weaker claim than either pure case
+    GENERALIZATION  they hold a parent concept but not the specific skill. Never
+                    sufficient: "machine learning" does not satisfy "reinforcement
+                    learning"
+    ASSOCIATED      an adjacent skill only (Docker against a Kubernetes requirement)
+    DURATION        a tenure requirement, scored by years ratio and never by the graph
+    TEXT_FALLBACK   the ontology did not recognise the term; a capped lexical path
+                    decided it
+    NONE            no relationship of any kind
+    """
+
+    EXPLICIT = "explicit"
+    SPECIALIZATION = "specialization"
+    PREREQ_IMPLIED = "prereq_implied"
+    BROADER_IMPLIED = "broader_implied"
+    GENERALIZATION = "generalization"
+    ASSOCIATED = "associated"
+    DURATION = "duration"
+    TEXT_FALLBACK = "text_fallback"
+    NONE = "none"
+
+
 class ResolutionMethod(str, Enum):
     """How a free-text skill name was mapped onto an ontology node.
 

@@ -7,6 +7,14 @@ edge-direction convention the whole engine rests on.
 """
 
 from .graph import ImplicationPath, NodeId, SkillGraph
+from .inference import (
+    HeldSkill,
+    HeldSkills,
+    RequirementVerdict,
+    SkillClaim,
+    build_held_skills,
+    classify_requirement,
+)
 from .loader import (
     MAX_IMPLICATION_CLOSURE,
     OntologyError,
@@ -30,6 +38,13 @@ __all__ = [
     "ImplicationPath",
     "NodeId",
     "SkillGraph",
+    # Inference
+    "HeldSkill",
+    "HeldSkills",
+    "RequirementVerdict",
+    "SkillClaim",
+    "build_held_skills",
+    "classify_requirement",
     # Loading
     "MAX_IMPLICATION_CLOSURE",
     "OntologyError",

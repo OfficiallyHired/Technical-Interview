@@ -199,6 +199,37 @@ class Settings(BaseSettings):
         "same_category_bonus and points the right way: category agreement gates "
         "acceptance rather than handing out free score.",
     )
+    inference_max_hops: int = Field(
+        default=3,
+        ge=1,
+        description="How far implication is followed from an explicitly held skill. "
+        "Bounds the closure alongside the loader's hard cap; long chains carry little "
+        "signal and mostly inflate breadth.",
+    )
+    inference_matched_max_hops: int = Field(
+        default=1,
+        ge=0,
+        description="Beyond this many hops an inferred skill can only reach PARTIAL. "
+        "A deliberate hedge: 'fine-tuned BERT' => NLP => ML is a sound chain, but a "
+        "candidate whose only ML is one fine-tuning script should not come out MATCHED "
+        "on 'strong ML fundamentals'.",
+    )
+    inference_hop_decay: float = Field(
+        default=0.8,
+        gt=0.0,
+        le=1.0,
+        description="Per-hop confidence multiplier for inferred skills. Affects "
+        "reporting and topic ordering only -- status comes from graph position and "
+        "hop count, never from a confidence threshold.",
+    )
+    must_have_requires_explicit: bool = Field(
+        default=True,
+        description="Forbid PREREQ_IMPLIED evidence from reaching MATCHED on a "
+        "must-have. PyTorch entails Python, but says nothing about whether the "
+        "candidate writes decent Python -- and must-haves are exactly what an "
+        "interview should probe. Deliberately does NOT apply to SPECIALIZATION: "
+        "holding Pandas really does satisfy a data-analysis must-have.",
+    )
     node_embedding_cache_dir: Path = Field(
         default=_REPO_ROOT / "src" / "knowledge" / "data" / "embeddings",
         description="Where the precomputed node vector cache (.npz) is written. Not "
