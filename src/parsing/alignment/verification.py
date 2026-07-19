@@ -56,7 +56,7 @@ def _needs_verification(match: RequirementMatch, settings: Settings) -> bool:
     return (
         match.status in _VERIFIABLE
         and match.matched_evidence is not None
-        and match.similarity < settings.verification_band_ceiling
+        and match.confidence < settings.verification_band_ceiling
     )
 
 
@@ -97,14 +97,15 @@ def _verify_relevance(
     logger.info(
         "relevance dropped %r (similarity %.2f, evidence %r): %s",
         match.requirement.text,
-        match.similarity,
+        match.confidence,
         evidence.name,
         reason,
     )
     dropped = RequirementMatch(
         requirement=match.requirement,
         matched_evidence=None,
-        similarity=match.similarity,
+        confidence=match.confidence,
+        provenance=match.provenance.model_copy(update={"note": reason}),
         status=MatchStatus.GAP,
     )
     return dropped, reason
@@ -151,14 +152,15 @@ def _verify_match(
     logger.info(
         "verification demoted %r (similarity %.2f, evidence %r): %s",
         match.requirement.text,
-        match.similarity,
+        match.confidence,
         evidence.name,
         reason,
     )
     demoted = RequirementMatch(
         requirement=match.requirement,
         matched_evidence=evidence,
-        similarity=match.similarity,
+        confidence=match.confidence,
+        provenance=match.provenance.model_copy(update={"note": reason}),
         status=MatchStatus.PARTIAL,
     )
     return demoted, reason

@@ -23,9 +23,16 @@ logger = get_logger("narrative")
 
 
 def _metric(match: RequirementMatch) -> str:
+    """How this row was decided, in words the model can actually use.
+
+    The old form fed the LLM `similarity=0.42`, which is meaningless to it and which
+    the prompt then had to spend paragraphs telling it not to reinterpret. A traversal
+    path is self-explanatory: "matched via pytorch -> python (prereq_implied, 1 hop)"
+    says what happened and needs no calibration to read.
+    """
     if requirement_kind(match.requirement.text) is RequirementKind.DURATION:
-        return f"years_ratio={match.similarity:.2f}"
-    return f"similarity={match.similarity:.2f}"
+        return f"years_ratio={match.confidence:.2f}"
+    return f"evidence={match.provenance.explanation}"
 
 
 def _best_match(match: RequirementMatch) -> str:
@@ -56,11 +63,14 @@ def render_score_table(
             f"{_metric(match)} best_match={_best_match(match)}\n"
             f"   requirement: {match.requirement.text}"
         )
-        reason = reasons.get(match.requirement.text)
-        if reason:
+        # Two sources, one slot. The legacy engine records its LLM review verdict in a
+        # side map; the graph engine writes its reason onto provenance. Both answer the
+        # same question, and the prompt should not have to know which engine ran.
+        reason = reasons.get(match.requirement.text) or match.provenance.note
+        if reason and match.status is not MatchStatus.MATCHED:
             block += (
-                f"\n   downgraded from matched by review, because: {reason}\n"
-                f"   -> this is the reason it is partial. Use it. Do not invent another."
+                f"\n   why not a full match: {reason}\n"
+                f"   -> this is the reason for the status. Use it. Do not invent another."
             )
         lines.append(block)
     return "\n".join(lines)
@@ -97,7 +107,18 @@ def explain(
     )
 
 
-def build_alignment(table: ScoreTable, prose: NarrativeResponse) -> AlignmentAnalysis:
+def build_alignment(
+    table: ScoreTable,
+    prose: NarrativeResponse,
+    seniority_note: str | None = None,
+    ontology_coverage: float = 0.0,
+) -> AlignmentAnalysis:
+    """Assemble the final analysis. Pure merge -- it computes nothing.
+
+    `seniority_note` and `ontology_coverage` were previously computed and then dropped
+    at this boundary: the note only ever reached the narrative prompt, and coverage had
+    nowhere to go. Both are now part of the response.
+    """
     return AlignmentAnalysis(
         matches=table.matches,
         overall_score=table.overall_score,
@@ -106,6 +127,8 @@ def build_alignment(table: ScoreTable, prose: NarrativeResponse) -> AlignmentAna
         strengths=prose.strengths,
         gaps=prose.gaps,
         recommendations=prose.recommendations,
+        seniority_note=seniority_note,
+        ontology_coverage=ontology_coverage,
     )
 
 

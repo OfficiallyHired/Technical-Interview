@@ -8,11 +8,20 @@ from typing import Self
 
 @dataclass(frozen=True)
 class ScoreTable:
+    """Internal carrier between scoring and narrative. Not part of the API contract.
+
+    `verification_reasons` belongs to the legacy embedding engine's LLM guardrail and
+    is retired together with it; the graph engine puts its reasoning on
+    `RequirementMatch.provenance`, where consumers can actually see it.
+    """
+
     matches: list[RequirementMatch]
     overall_score: float
     must_have_coverage: float
     nice_to_have_coverage: float
     verification_reasons: Mapping[str, str] = field(default_factory=dict)
+    unresolved_requirements: tuple[str, ...] = ()
+    unresolved_cv_skills: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -375,21 +384,90 @@ class NarrativeResponse(BaseModel):
     )
 
 
+class MatchProvenance(_Schema):
+    """Why a requirement got the status it got, in reconstructible detail.
+
+    The graph knows precisely how a requirement was satisfied. Discarding that is what
+    forced the old pipeline to ask an LLM to re-check its own arithmetic; keeping it
+    means any row can be verified by hand against the ontology, and the narrative can
+    be told "matched via PyTorch -> Python (prereq, 1 hop)" instead of "0.42".
+    """
+
+    kind: MatchEvidenceKind = Field(
+        default=MatchEvidenceKind.NONE,
+        description="The relationship that decided this row.",
+    )
+    requirement_node: str | None = Field(
+        default=None,
+        description="Ontology node the requirement resolved to, or null if unresolved.",
+    )
+    evidence_node: str | None = Field(
+        default=None,
+        description="Ontology node from the candidate's profile that satisfied it.",
+    )
+    path: list[str] = Field(
+        default_factory=list,
+        description="Node ids from the evidence to the requirement, inclusive of both. "
+        "Readable straight off the ontology, which is the point.",
+    )
+    hops: int = Field(
+        default=0,
+        ge=0,
+        description="Edges traversed. 0 means the skill was listed outright.",
+    )
+    resolution_method: ResolutionMethod = Field(
+        default=ResolutionMethod.UNRESOLVED,
+        description="How the requirement text was mapped onto a node. LEXICAL is exact; "
+        "EMBEDDING means cosine was consulted and could be wrong.",
+    )
+    resolution_score: float | None = Field(
+        default=None,
+        description="Cosine achieved, when resolution_method is EMBEDDING.",
+    )
+    note: str = Field(
+        default="",
+        description="Free-text elaboration, e.g. why a fallback row was decided as it was.",
+    )
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def explanation(self) -> str:
+        """One line a human can check against the ontology."""
+        if self.evidence_node is None:
+            return "no related skill in the candidate's profile"
+        chain = " -> ".join(self.path) if self.path else self.evidence_node
+        return f"{chain} ({self.kind.value}, {self.hops} hop(s))"
+
+
 class RequirementMatch(_Schema):
     requirement: JDRequirement = Field(
         description="The JD requirement being evaluated.",
     )
     matched_evidence: SkillEvidence | None = Field(
         default=None,
-        description="Best-matching CV skill, or null when nothing meaningful matched (a gap).",
+        description="The listed CV skill behind this row, when one can be named. Null "
+        "for gaps, and also when the evidence came from a project technology or an "
+        "inference chain rather than a listed skill -- naming nothing beats naming "
+        "something misleading.",
     )
-    similarity: float = Field(
+    confidence: float = Field(
         ge=0.0,
         le=1.0,
-        description="Cosine similarity (0..1) between the requirement and the matched evidence.",
+        description=(
+            "How much weight the evidence carries, 0..1. Its MEANING depends on "
+            "provenance.kind, which is why that field is not optional: EXPLICIT is "
+            "depth-derived, inferred kinds decay per hop, DURATION is a years ratio, "
+            "TEXT_FALLBACK is a raw cosine. Read the kind before reading the number. "
+            "Status is never derived from this value -- it comes from graph position."
+        ),
+    )
+    provenance: MatchProvenance = Field(
+        default_factory=MatchProvenance,
+        description="The reasoning behind `status`, auditable against the ontology.",
     )
     status: MatchStatus = Field(
-        description="Classification derived from similarity thresholds: matched, partial, or gap.",
+        description="matched, partial, or gap -- decided by graph position, not by a "
+        "similarity threshold.",
     )
 
 
@@ -429,6 +507,76 @@ class AlignmentAnalysis(_Schema):
         default_factory=list,
         description="Concrete suggestions for where the interview should focus.",
     )
+    seniority_note: str | None = Field(
+        default=None,
+        description="Deterministic remark when the candidate's level differs from the "
+        "one the role asks for. Computed from the two seniority signals, never guessed.",
+    )
+    ontology_coverage: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "Fraction of requirements the skill graph recognised. The honesty metric: "
+            "when this is low the graph is not doing the work, the capped text "
+            "fallback is, and nothing else in the response would reveal that. 0.0 for "
+            "the legacy embedding engine, which never consults the ontology."
+        ),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Interview focus topics -- the handoff to Phase 2 retrieval
+# ---------------------------------------------------------------------------
+
+
+class TopicSource(str, Enum):
+    """Why a topic is worth interview time.
+
+    Phase 2 retrieves differently per source: a partial match wants a probing question
+    about depth, an unevidenced claim wants a verification question, a gap wants to
+    establish whether the skill is genuinely absent.
+    """
+
+    PARTIAL_REQ = "partial_requirement"
+    GAP_REQ = "gap_requirement"
+    CLAIMED_ONLY = "claimed_only"
+    SENIORITY = "seniority"
+    DOMAIN_FOCUS = "domain_focus"
+
+
+class InterviewTopic(_Schema):
+    """One prioritised subject for Phase 2 to retrieve questions about.
+
+    Replaces the bare string the previous contract used. The derivation always knew
+    *why* a topic was chosen and how urgent it was; emitting a string threw that away
+    and left Phase 2 to re-derive intent from loose text.
+    """
+
+    topic: str = Field(
+        min_length=1,
+        description="Retrieval query text. Kept a plain string: this is the contract "
+        "with Phase 2's vector search, which indexes questions by subject.",
+    )
+    node_id: str | None = Field(
+        default=None,
+        description="Ontology anchor, when the topic came from a resolved requirement. "
+        "Lets Phase 2 retrieve by node rather than by string matching.",
+    )
+    source: TopicSource = Field(
+        description="What put this topic on the list.",
+    )
+    priority: float = Field(
+        ge=0.0,
+        le=1.0,
+        description="Deterministic ranking score. Computed from the source, whether "
+        "the requirement is a must-have, its JD weight, and how foundational the node "
+        "is in the graph. Never model-assigned.",
+    )
+    rationale: str = Field(
+        default="",
+        description="One line explaining why this is worth asking about.",
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -438,8 +586,13 @@ class AlignmentAnalysis(_Schema):
 
 class CandidateProfile(_Schema):
     schema_version: str = Field(
-        default="1.0",
-        description="Contract version, so downstream phases can detect breaking changes.",
+        default="2.0",
+        description=(
+            "Contract version, so downstream phases can detect breaking changes. "
+            "2.0 replaced RequirementMatch.similarity with confidence + provenance, "
+            "made interview_focus_topics structured, and added seniority_note and "
+            "ontology_coverage to the alignment."
+        ),
     )
     cv_analysis: CVAnalysis = Field(
         description="Full structured analysis of the CV.",
@@ -450,11 +603,14 @@ class CandidateProfile(_Schema):
     alignment: AlignmentAnalysis = Field(
         description="Deterministic CV<->JD alignment plus its qualitative narrative.",
     )
-    interview_focus_topics: list[str] = Field(
+    interview_focus_topics: list[InterviewTopic] = Field(
         default_factory=list,
         description=(
-            "Topics Phase 2 should retrieve questions for, prioritized: claimed-but-"
-            "undemonstrated skills and partial matches first, then core role themes."
+            "Topics Phase 2 should retrieve questions for, highest priority first. "
+            "Ranking is deterministic -- partial matches outrank gaps because they are "
+            "where an interview buys the most information, then unevidenced claims, "
+            "then seniority and role themes. Each carries its source and, where the "
+            "requirement resolved, its ontology node id."
         ),
     )
 

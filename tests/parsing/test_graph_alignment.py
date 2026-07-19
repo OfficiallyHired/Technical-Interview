@@ -16,6 +16,7 @@ from core import (
     MatchEvidenceKind,
     MatchStatus,
     Project,
+    ResolutionMethod,
     Settings,
     SkillCategory,
     SkillDepth,
@@ -379,3 +380,85 @@ def test_engine_is_deterministic_across_runs(
         (m.requirement.topic, m.status) for m in second.table.matches
     ]
     assert first.table.overall_score == second.table.overall_score
+
+
+# ---------------------------------------------------------------------------
+# Schema v2: provenance travels to the boundary
+# ---------------------------------------------------------------------------
+
+
+def test_every_row_carries_auditable_provenance(
+    tiny_graph: SkillGraph, graph_settings: Settings
+) -> None:
+    """The property that replaces the LLM verification pass.
+
+    Every status must be reconstructible by hand from the ontology. A row whose
+    provenance says nothing is a row nobody can check.
+    """
+    cv = _cv(skills=[_skill("PyTorch"), _skill("Docker", SkillCategory.TOOL)])
+    jd = _jd(
+        _requirement("Python", "Python", SkillCategory.LANGUAGE),
+        _requirement("Kubernetes", "Kubernetes", SkillCategory.TOOL),
+        _requirement("MySQL", "MySQL", SkillCategory.TOOL),
+        _requirement("5+ years", "experience", SkillCategory.CONCEPT),
+        _requirement("Laravel", "Laravel"),
+    )
+    result = _align(tiny_graph, graph_settings, cv, jd)
+
+    for match in result.table.matches:
+        assert match.provenance.kind is not None
+        assert match.provenance.explanation
+
+
+def test_inferred_row_records_the_traversal(
+    tiny_graph: SkillGraph, graph_settings: Settings
+) -> None:
+    jd = _jd(_requirement("Python", "Python", SkillCategory.LANGUAGE))
+    result = _align(tiny_graph, graph_settings, _cv(skills=[_skill("PyTorch")]), jd)
+
+    provenance = result.table.matches[0].provenance
+    assert provenance.kind is MatchEvidenceKind.PREREQ_IMPLIED
+    assert provenance.requirement_node == "python"
+    assert provenance.evidence_node == "pytorch"
+    assert provenance.path == ["pytorch", "python"]
+    assert provenance.hops == 1
+    assert provenance.resolution_method is ResolutionMethod.LEXICAL
+    assert provenance.explanation == "pytorch -> python (prereq_implied, 1 hop(s))"
+
+
+def test_fallback_row_is_labelled_as_such(
+    tiny_graph: SkillGraph, graph_settings: Settings
+) -> None:
+    """A degraded row must announce itself, or it reads like a graph decision."""
+    cv = _cv(professional_summary="Shipped Laravel services.", skills=[_skill("Laravel")])
+    result = _align(tiny_graph, graph_settings, cv, _jd(_requirement("Laravel", "Laravel")))
+
+    provenance = result.table.matches[0].provenance
+    assert provenance.kind is MatchEvidenceKind.TEXT_FALLBACK
+    assert provenance.resolution_method is ResolutionMethod.UNRESOLVED
+    assert provenance.requirement_node is None
+    assert "does not recognise" in provenance.note
+
+
+def test_duration_row_is_labelled_as_tenure(
+    tiny_graph: SkillGraph, graph_settings: Settings
+) -> None:
+    """`confidence` is a years ratio here, not a similarity. The kind says so."""
+    jd = _jd(_requirement("5+ years of experience", "experience", SkillCategory.CONCEPT))
+    result = _align(tiny_graph, graph_settings, _cv(years_of_experience=4.0), jd)
+
+    match = result.table.matches[0]
+    assert match.provenance.kind is MatchEvidenceKind.DURATION
+    assert match.confidence == pytest.approx(0.8)
+    assert match.status is MatchStatus.PARTIAL
+
+
+def test_unresolved_terms_reach_the_score_table(
+    tiny_graph: SkillGraph, graph_settings: Settings
+) -> None:
+    cv = _cv(skills=[_skill("PyTorch"), _skill("Laravel")])
+    jd = _jd(_requirement("Symfony", "Symfony"), _requirement("PyTorch", "PyTorch"))
+    result = _align(tiny_graph, graph_settings, cv, jd)
+
+    assert result.table.unresolved_requirements == ("Symfony",)
+    assert "Laravel" in result.table.unresolved_cv_skills

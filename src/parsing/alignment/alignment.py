@@ -8,6 +8,9 @@ import numpy as np
 from core import (
     CVAnalysis,
     EmbeddingBackend,
+    MatchEvidenceKind,
+    MatchProvenance,
+    ResolutionMethod,
     Settings,
     JDRequirement,
     JDRequirements,
@@ -31,6 +34,22 @@ from parsing.alignment.scoring import coverage, overall_score
 from logs.logger import get_logger
 
 logger = get_logger("alignment")
+
+def _legacy_provenance(similarity: float) -> MatchProvenance:
+    """Provenance for the pre-graph engine.
+
+    It decides by cosine over free text, so there is no node, no path and nothing to
+    audit -- which is precisely the deficiency the graph engine exists to fix. Labelling
+    every row TEXT_FALLBACK is the honest description, and it makes the two engines
+    trivially distinguishable in a diff of their outputs.
+    """
+    return MatchProvenance(
+        kind=MatchEvidenceKind.TEXT_FALLBACK,
+        resolution_method=ResolutionMethod.UNRESOLVED,
+        resolution_score=similarity,
+        note="legacy embedding engine: status from a cosine threshold, no graph path",
+    )
+
 
 _RANK: dict[MatchStatus, int] = {
     MatchStatus.GAP: 0,
@@ -77,7 +96,12 @@ def compute_score_table(
         if not skills:
             logger.warning("CV produced no skills; every skill requirement is a gap")
         scored = iter(
-            RequirementMatch(requirement=r, similarity=0.0, status=MatchStatus.GAP)
+            RequirementMatch(
+                requirement=r,
+                confidence=0.0,
+                provenance=_legacy_provenance(0.0),
+                status=MatchStatus.GAP,
+            )
             for r in skill_requirements
         )
 
@@ -165,7 +189,8 @@ def _match_requirements(
                 RequirementMatch(
                     requirement=requirement,
                     matched_evidence=None,
-                    similarity=similarity,
+                    confidence=similarity,
+                    provenance=_legacy_provenance(similarity),
                     status=MatchStatus.GAP,
                 )
             )
@@ -181,7 +206,8 @@ def _match_requirements(
                     RequirementMatch(
                         requirement=requirement,
                         matched_evidence=None,
-                        similarity=corroborating_similarity,
+                        confidence=corroborating_similarity,
+                        provenance=_legacy_provenance(corroborating_similarity),
                         status=corroborating_status,
                     )
                 )
@@ -191,7 +217,8 @@ def _match_requirements(
             RequirementMatch(
                 requirement=requirement,
                 matched_evidence=best_skill if status is not MatchStatus.GAP else None,
-                similarity=similarity,
+                confidence=similarity,
+                provenance=_legacy_provenance(similarity),
                 status=status,
             )
         )
@@ -238,7 +265,10 @@ def _score_duration(
     needed = required_years(requirement.text)
     if needed is None or needed <= 0:  # not a duration row, or "0 years"
         return RequirementMatch(
-            requirement=requirement, similarity=1.0, status=MatchStatus.MATCHED
+            requirement=requirement,
+            confidence=1.0,
+            provenance=_legacy_provenance(1.0),
+            status=MatchStatus.MATCHED,
         )
 
     if cv_years is None:
@@ -247,7 +277,10 @@ def _score_duration(
             requirement.text,
         )
         return RequirementMatch(
-            requirement=requirement, similarity=0.0, status=MatchStatus.GAP
+            requirement=requirement,
+            confidence=0.0,
+            provenance=_legacy_provenance(0.0),
+            status=MatchStatus.GAP,
         )
 
     ratio = cv_years / needed
@@ -264,9 +297,11 @@ def _score_duration(
         cv_years,
         status.value,
     )
+    ratio_confidence = min(ratio, 1.0)
     return RequirementMatch(
         requirement=requirement,
-        similarity=min(ratio, 1.0),
+        confidence=ratio_confidence,
+        provenance=_legacy_provenance(ratio_confidence),
         status=status,
     )
 

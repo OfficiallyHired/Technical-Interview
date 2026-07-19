@@ -37,8 +37,10 @@ from core import (
     JDRequirement,
     JDRequirements,
     MatchEvidenceKind,
+    MatchProvenance,
     MatchStatus,
     RequirementMatch,
+    ResolutionMethod,
     ScoreTable,
     Settings,
     SkillCategory,
@@ -68,11 +70,12 @@ logger = get_logger("alignment")
 
 @dataclass(frozen=True)
 class GraphAlignment:
-    """A ScoreTable plus the reasoning the current schema cannot yet carry.
+    """A ScoreTable plus the raw verdicts behind it.
 
-    `RequirementMatch` gains `provenance` in the schema commit; until then the verdicts
-    ride alongside rather than being discarded, so the narrative and topic stages can
-    start consuming them without waiting for the API break.
+    Per-row reasoning now travels on `RequirementMatch.provenance`, so consumers do not
+    need this object. It is kept because `RequirementVerdict` carries the traversal in
+    its native form, which is more convenient for the topic and narrative stages than
+    re-reading it back off the schema.
     """
 
     table: ScoreTable
@@ -151,15 +154,27 @@ def _score_duration(
     requirement: JDRequirement, cv_years: float | None, settings: Settings
 ) -> RequirementMatch:
     """Tenure requirements never touch the graph -- years are already a number."""
+    tenure = MatchProvenance(
+        kind=MatchEvidenceKind.DURATION,
+        resolution_method=ResolutionMethod.LEXICAL,
+        note="scored from stated years of experience, not from the skill graph",
+    )
+
     needed = required_years(requirement.text)
     if needed is None or needed <= 0:
         return RequirementMatch(
-            requirement=requirement, similarity=1.0, status=MatchStatus.MATCHED
+            requirement=requirement,
+            confidence=1.0,
+            provenance=tenure,
+            status=MatchStatus.MATCHED,
         )
 
     if cv_years is None:
         return RequirementMatch(
-            requirement=requirement, similarity=0.0, status=MatchStatus.GAP
+            requirement=requirement,
+            confidence=0.0,
+            provenance=tenure,
+            status=MatchStatus.GAP,
         )
 
     ratio = cv_years / needed
@@ -171,7 +186,10 @@ def _score_duration(
         status = MatchStatus.GAP
 
     return RequirementMatch(
-        requirement=requirement, similarity=min(ratio, 1.0), status=status
+        requirement=requirement,
+        confidence=min(ratio, 1.0),
+        provenance=tenure,
+        status=status,
     )
 
 
@@ -240,7 +258,16 @@ def compute_graph_alignment(
             matches[position] = RequirementMatch(
                 requirement=requirement,
                 matched_evidence=None,
-                similarity=confidence,
+                confidence=confidence,
+                provenance=MatchProvenance(
+                    kind=kind,
+                    resolution_method=ResolutionMethod.UNRESOLVED,
+                    resolution_score=resolution.score,
+                    note=(
+                        "the ontology does not recognise this term; decided by "
+                        "whole-word presence in the CV and capped below MATCHED"
+                    ),
+                ),
                 status=status,
             )
             continue
@@ -260,7 +287,16 @@ def compute_graph_alignment(
                 if verdict.status is not MatchStatus.GAP
                 else None
             ),
-            similarity=verdict.confidence,
+            confidence=verdict.confidence,
+            provenance=MatchProvenance(
+                kind=verdict.kind,
+                requirement_node=resolution.node_id,
+                evidence_node=verdict.evidence_node,
+                path=list(verdict.path),
+                hops=verdict.hops,
+                resolution_method=resolution.method,
+                resolution_score=resolution.score,
+            ),
             status=verdict.status,
         )
 
@@ -273,7 +309,7 @@ def compute_graph_alignment(
             verdicts[requirement.text] = RequirementVerdict(
                 status=row.status,
                 kind=MatchEvidenceKind.DURATION,
-                confidence=row.similarity,
+                confidence=row.confidence,
             )
 
     ordered = [row for row in matches if row is not None]
@@ -286,6 +322,8 @@ def compute_graph_alignment(
         overall_score=overall_score(ordered, settings),
         must_have_coverage=coverage(ordered, must_have=True),
         nice_to_have_coverage=coverage(ordered, must_have=False),
+        unresolved_requirements=tuple(unresolved_requirements),
+        unresolved_cv_skills=tuple(resolved_cv.unresolved),
     )
 
     result = GraphAlignment(
