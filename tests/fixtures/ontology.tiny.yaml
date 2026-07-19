@@ -1,0 +1,214 @@
+# Minimal ontology for unit tests. Deliberately shaped to exercise every rule in
+# loader.py and to encode the three failures that motivated the graph engine:
+#
+#   docker <- mysql       must stay a GAP        (unrelated; no path, no association)
+#   kubernetes <- docker  must be PARTIAL        (co_occurs, one hop, never MATCHED)
+#   python <- pytorch     must be MATCHED        (prereq, 1 hop, path [pytorch, python])
+#
+# It also carries `c` and `c++` so the resolver's variant guard is testable: stripping
+# non-alphanumerics from "C++" yields "c", which would collide with the C node if the
+# minimum-length rule in normalization.py were ever removed.
+version: 1
+pack: tiny
+
+nodes:
+  - id: python
+    label: Python
+    category: language
+    aliases: [python3, cpython, py]
+    definition: "General-purpose programming language dominant in data and ML work."
+
+  - id: c
+    label: C
+    category: language
+    aliases: [ansi c]
+    definition: "Low-level systems programming language."
+
+  - id: cpp
+    label: C++
+    category: language
+    aliases: [cpp, cplusplus]
+    definition: "Systems programming language with object-oriented and generic features."
+
+  - id: sql
+    label: SQL
+    category: language
+    aliases: [structured query language]
+    definition: "Declarative language for querying relational databases."
+
+  - id: linear_algebra
+    label: Linear Algebra
+    category: concept
+    aliases: [matrix algebra, vector algebra]
+    definition: "Mathematics of vectors, matrices and linear transformations."
+
+  - id: statistics
+    label: Statistics
+    category: concept
+    aliases: [statistical analysis, stats]
+    definition: "Mathematics of estimation, inference and uncertainty from data."
+
+  - id: data_analysis
+    label: Data Analysis
+    category: domain
+    aliases: [data analytics, exploratory data analysis, eda]
+    definition: "Inspecting and summarising datasets to answer questions about them."
+
+  - id: machine_learning
+    label: Machine Learning
+    category: domain
+    aliases: [ml, statistical learning]
+    definition: "Building models that learn patterns from data rather than explicit rules."
+
+  - id: deep_learning
+    label: Deep Learning
+    category: domain
+    aliases: [dl, neural networks, deep neural networks]
+    definition: "Machine learning with multi-layer neural networks trained by gradient descent."
+
+  - id: nlp
+    label: Natural Language Processing
+    category: domain
+    aliases: [nlp, computational linguistics, text mining]
+    definition: "Machine learning applied to human language text and speech."
+
+  - id: numpy
+    label: NumPy
+    category: framework
+    aliases: [np]
+    definition: "Python library for n-dimensional arrays and vectorised numerical computing."
+
+  - id: pandas
+    label: pandas
+    category: framework
+    aliases: [pd]
+    definition: "Python library for tabular data manipulation with labelled DataFrames."
+
+  - id: scikit_learn
+    label: scikit-learn
+    category: framework
+    aliases: [sklearn, sci-kit learn]
+    definition: "Python library of classical machine learning algorithms and utilities."
+
+  - id: pytorch
+    label: PyTorch
+    category: framework
+    aliases: [torch, py-torch, pytorch lightning]
+    definition: "Deep learning framework with dynamic computation graphs and autograd."
+
+  - id: transformers
+    label: Hugging Face Transformers
+    category: framework
+    aliases: [huggingface transformers, hf transformers]
+    definition: "Library of pretrained transformer models for language and vision tasks."
+
+  - id: docker
+    label: Docker
+    category: tool
+    aliases: [containerisation, containerization]
+    definition: "Tool for packaging applications and dependencies into portable containers."
+
+  - id: kubernetes
+    label: Kubernetes
+    category: tool
+    aliases: [k8s]
+    definition: "Orchestrator that schedules and scales containerised workloads across a cluster."
+
+  - id: mysql
+    label: MySQL
+    category: tool
+    aliases: [my sql]
+    definition: "Open-source relational database management system."
+
+  - id: git
+    label: Git
+    category: tool
+    aliases: [version control]
+    definition: "Distributed version control system for tracking source code history."
+
+  - id: mlflow
+    label: MLflow
+    category: tool
+    aliases: [ml flow]
+    definition: "Platform for tracking machine learning experiments, models and runs."
+
+edges:
+  # -- prerequisites: A cannot be practised without B ------------------------
+  - from: numpy
+    to: python
+    kind: prereq
+    note: "NumPy is a Python library; using it entails writing Python."
+  - from: pandas
+    to: python
+    kind: prereq
+    note: "pandas is a Python library; using it entails writing Python."
+  - from: scikit_learn
+    to: python
+    kind: prereq
+    note: "scikit-learn is a Python library; using it entails writing Python."
+  - from: pytorch
+    to: python
+    kind: prereq
+    note: "PyTorch's primary interface is Python; using it entails writing Python."
+  - from: pandas
+    to: numpy
+    kind: prereq
+    note: "pandas is built on NumPy arrays and exposes them directly."
+  - from: transformers
+    to: pytorch
+    kind: prereq
+    note: "Transformers models are defined and trained through a PyTorch backend."
+  - from: machine_learning
+    to: statistics
+    kind: prereq
+    note: "Model fitting, validation and error estimation are applied statistics."
+  - from: deep_learning
+    to: linear_algebra
+    kind: prereq
+    note: "Forward and backward passes are matrix operations; the maths is prerequisite."
+  - from: mysql
+    to: sql
+    kind: prereq
+    note: "Querying MySQL means writing SQL."
+
+  # -- subsumption: A is a kind of B ----------------------------------------
+  - from: numpy
+    to: data_analysis
+    kind: broader
+    note: "Numerical array work is a form of data analysis."
+  - from: pandas
+    to: data_analysis
+    kind: broader
+    note: "DataFrame manipulation is the standard practice of tabular data analysis."
+  - from: scikit_learn
+    to: machine_learning
+    kind: broader
+    note: "scikit-learn is an implementation of classical machine learning methods."
+  - from: pytorch
+    to: deep_learning
+    kind: broader
+    note: "PyTorch is a deep learning framework; using it is doing deep learning."
+  - from: transformers
+    to: nlp
+    kind: broader
+    note: "The library exists to apply transformer models to language tasks."
+  - from: deep_learning
+    to: machine_learning
+    kind: broader
+    note: "Deep learning is the subfield of machine learning using neural networks."
+  - from: nlp
+    to: machine_learning
+    kind: broader
+    note: "Modern NLP is machine learning applied to a language domain."
+
+  # -- association: adjacent, one hop, never closed over ---------------------
+  - from: kubernetes
+    to: docker
+    kind: co_occurs
+    note: "Kubernetes orchestrates containers; the two are routinely used together."
+  - from: mlflow
+    to: machine_learning
+    kind: enhances
+  - from: docker
+    to: mlflow
+    kind: co_occurs
