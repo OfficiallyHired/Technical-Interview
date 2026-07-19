@@ -1,0 +1,570 @@
+# Foundations shared by every ML/DL role: languages, mathematics, software
+# engineering, data stores, infrastructure and data tooling.
+#
+# Split from the mldl pack because these nodes are stable -- Python and linear algebra
+# do not churn -- while the ML pack tracks a field that moves every few months. The
+# mldl pack depends on ids defined here (python, statistics, linear_algebra, ...), so
+# the two are always loaded together; validating mldl alone reports dangling edges.
+#
+# EDGE DIRECTION: specific/dependent -> general/prerequisite.
+#   `pandas --prereq--> python`  reads "pandas requires Python".
+version: 1
+pack: core
+
+nodes:
+  # -- Mathematics ---------------------------------------------------------
+  - id: mathematics
+    label: Mathematics
+    category: concept
+    aliases: [maths, math]
+    definition: "Formal study of quantity, structure and change underpinning quantitative work."
+
+  - id: linear_algebra
+    label: Linear Algebra
+    category: concept
+    aliases: [matrix algebra, vector algebra, matrices]
+    definition: "Mathematics of vectors, matrices and the linear transformations between them."
+
+  - id: calculus
+    label: Calculus
+    category: concept
+    aliases: [differential calculus, derivatives, multivariate calculus]
+    definition: "Mathematics of continuous change, derivatives and integrals."
+
+  - id: probability
+    label: Probability
+    category: concept
+    aliases: [probability theory, stochastics]
+    definition: "Mathematics of uncertainty and the behaviour of random variables."
+
+  - id: statistics
+    label: Statistics
+    category: concept
+    aliases: [statistical analysis, stats, statistical inference]
+    definition: "Estimating quantities and testing claims about populations from sample data."
+
+  - id: optimization
+    label: Optimization
+    category: concept
+    aliases: [mathematical optimisation, convex optimization, numerical optimisation]
+    definition: "Finding inputs that minimise or maximise an objective function subject to constraints."
+
+  - id: information_theory
+    label: Information Theory
+    category: concept
+    aliases: [entropy, shannon entropy]
+    definition: "Quantifying information, uncertainty and the limits of compression and transmission."
+
+  # -- Programming languages ------------------------------------------------
+  - id: python
+    label: Python
+    category: language
+    aliases: [python3, cpython, py]
+    definition: "High-level programming language that dominates data science and machine learning work."
+
+  - id: sql
+    label: SQL
+    category: language
+    aliases: [structured query language]
+    definition: "Declarative language for querying and manipulating data in relational databases."
+
+  - id: cpp
+    label: C++
+    category: language
+    aliases: [cpp, cplusplus]
+    definition: "Compiled systems language used where inference latency or hardware control matters."
+
+  - id: c_language
+    label: C
+    category: language
+    aliases: [ansi c]
+    definition: "Low-level compiled language underlying most numerical and systems libraries."
+
+  - id: rust
+    label: Rust
+    category: language
+    aliases: [rustlang]
+    definition: "Compiled systems language emphasising memory safety without garbage collection."
+
+  - id: java
+    label: Java
+    category: language
+    aliases: [jvm]
+    definition: "Object-oriented language common in large-scale enterprise data platforms."
+
+  - id: scala
+    label: Scala
+    category: language
+    aliases: []
+    definition: "JVM language widely used for distributed data processing pipelines."
+
+  - id: r_language
+    label: R
+    category: language
+    aliases: [rstats, r lang]
+    definition: "Language and environment purpose-built for statistical computing and graphics."
+
+  - id: bash
+    label: Bash
+    category: language
+    aliases: [shell scripting, shell script, zsh]
+    definition: "Unix shell language used to automate build, training and deployment tasks."
+
+  # -- Software engineering -------------------------------------------------
+  - id: software_engineering
+    label: Software Engineering
+    category: concept
+    aliases: [software development, programming practice]
+    definition: "Disciplined construction of maintainable, tested and reviewable software systems."
+
+  - id: version_control
+    label: Version Control
+    category: concept
+    aliases: [source control, revision control]
+    definition: "Tracking and reconciling changes to source code over time and across authors."
+
+  - id: git
+    label: Git
+    category: tool
+    aliases: [github, gitlab]
+    definition: "Distributed version control system that records project history as a commit graph."
+
+  - id: software_testing
+    label: Software Testing
+    category: concept
+    aliases: [unit testing, pytest, test automation, integration testing]
+    definition: "Verifying software behaviour automatically to catch regressions before release."
+
+  - id: api_design
+    label: API Design
+    category: concept
+    aliases: [api development, interface design]
+    definition: "Designing the contracts through which software components exchange data."
+
+  - id: rest_api
+    label: REST API
+    category: concept
+    aliases: [restful api, http api, web api]
+    definition: "Resource-oriented HTTP interface style used to expose services over a network."
+
+  - id: fastapi
+    label: FastAPI
+    category: framework
+    aliases: []
+    definition: "Python web framework for building typed HTTP services, common for model serving."
+
+  - id: linux
+    label: Linux
+    category: tool
+    aliases: [unix, ubuntu]
+    definition: "Operating system family on which most training and serving infrastructure runs."
+
+  # -- Data stores ----------------------------------------------------------
+  - id: relational_database
+    label: Relational Database
+    category: concept
+    aliases: [rdbms, relational data, sql database]
+    definition: "Data store organising records into tables linked by keys and queried with SQL."
+
+  - id: postgresql
+    label: PostgreSQL
+    category: tool
+    aliases: [postgres]
+    definition: "Open-source relational database known for extensibility and strict correctness."
+
+  - id: mysql
+    label: MySQL
+    category: tool
+    aliases: [mariadb]
+    definition: "Widely deployed open-source relational database management system."
+
+  - id: sqlite
+    label: SQLite
+    category: tool
+    aliases: []
+    definition: "Embedded relational database that stores an entire database in a single file."
+
+  - id: nosql_database
+    label: NoSQL Database
+    category: concept
+    aliases: [nosql, non-relational database, document database]
+    definition: "Data store trading relational guarantees for flexible schemas or horizontal scale."
+
+  - id: mongodb
+    label: MongoDB
+    category: tool
+    aliases: [mongo]
+    definition: "Document-oriented database storing schema-flexible JSON-like records."
+
+  - id: redis
+    label: Redis
+    category: tool
+    aliases: []
+    definition: "In-memory key-value store used for caching and low-latency feature lookup."
+
+  - id: vector_database
+    label: Vector Database
+    category: tool
+    aliases: [vector store, faiss, pinecone, chroma, embedding database]
+    definition: "Store that indexes high-dimensional embeddings for approximate nearest-neighbour search."
+
+  - id: data_warehouse
+    label: Data Warehouse
+    category: concept
+    aliases: [bigquery, snowflake, redshift, analytical database]
+    definition: "Central analytical store consolidating data from many systems for reporting and modelling."
+
+  # -- Infrastructure -------------------------------------------------------
+  - id: docker
+    label: Docker
+    category: tool
+    aliases: [containerisation, containerization, containerised, containerized, containers,
+      oci container]
+    definition: "Tool that packages an application and its dependencies into a portable container image."
+
+  - id: kubernetes
+    label: Kubernetes
+    category: tool
+    aliases: [k8s]
+    definition: "Orchestrator that schedules, scales and heals containerised workloads across a cluster."
+
+  - id: ci_cd
+    label: CI/CD
+    category: concept
+    aliases: [continuous integration, continuous delivery, continuous deployment, build pipeline]
+    definition: "Automated build, test and release pipeline triggered by changes to a repository."
+
+  - id: github_actions
+    label: GitHub Actions
+    category: tool
+    aliases: [gitlab ci, jenkins]
+    definition: "Hosted automation service that runs build and deployment workflows on repository events."
+
+  - id: cloud_platform
+    label: Cloud Platform
+    category: concept
+    aliases: [cloud computing, public cloud]
+    definition: "On-demand remote compute, storage and managed services billed by usage."
+
+  - id: aws
+    label: AWS
+    category: tool
+    aliases: [amazon web services, sagemaker, ec2, s3]
+    definition: "Amazon's cloud platform, including managed training and model hosting services."
+
+  - id: gcp
+    label: Google Cloud Platform
+    category: tool
+    aliases: [gcp, google cloud, vertex ai]
+    definition: "Google's cloud platform, including managed ML training and serving products."
+
+  - id: azure
+    label: Microsoft Azure
+    category: tool
+    aliases: [azure, azure ml]
+    definition: "Microsoft's cloud platform, including managed machine learning workspaces."
+
+  - id: terraform
+    label: Terraform
+    category: tool
+    aliases: [infrastructure as code, iac]
+    definition: "Tool that declares and provisions cloud infrastructure from version-controlled files."
+
+  - id: gpu_computing
+    label: GPU Computing
+    category: concept
+    aliases: [gpu, gpu acceleration, accelerated computing, hardware acceleration]
+    definition: "Running massively parallel numerical workloads on graphics processors."
+
+  - id: cuda
+    label: CUDA
+    category: tool
+    aliases: [nvidia cuda, cudnn]
+    definition: "NVIDIA's platform for programming GPUs directly for general-purpose computation."
+
+  # -- Data engineering and analysis ---------------------------------------
+  - id: data_engineering
+    label: Data Engineering
+    category: domain
+    aliases: [data infrastructure]
+    definition: "Building the systems that move, store and prepare data for analytical use."
+
+  - id: etl
+    label: ETL
+    category: concept
+    aliases: [extract transform load, elt, data ingestion]
+    definition: "Extracting data from sources, reshaping it and loading it into an analytical store."
+
+  - id: data_pipeline
+    label: Data Pipeline
+    category: concept
+    aliases: [batch pipeline, workflow orchestration]
+    definition: "Scheduled series of dependent data-processing steps run as one managed unit."
+
+  - id: apache_spark
+    label: Apache Spark
+    category: framework
+    aliases: [spark, pyspark]
+    definition: "Distributed engine for processing datasets too large for a single machine."
+
+  - id: apache_airflow
+    label: Apache Airflow
+    category: tool
+    aliases: [airflow, dagster, prefect]
+    definition: "Scheduler that defines data workflows as dependency graphs and runs them on a timetable."
+
+  - id: apache_kafka
+    label: Apache Kafka
+    category: tool
+    aliases: [kafka, event streaming]
+    definition: "Distributed log for publishing and subscribing to high-throughput event streams."
+
+  - id: data_analysis
+    label: Data Analysis
+    category: domain
+    aliases: [data analytics, exploratory data analysis, eda]
+    definition: "Inspecting, summarising and interrogating datasets to answer questions about them."
+
+  - id: data_visualization
+    label: Data Visualization
+    category: concept
+    aliases: [data visualisation, charting, plotting]
+    definition: "Encoding data graphically so patterns and comparisons become directly readable."
+
+  - id: matplotlib
+    label: Matplotlib
+    category: framework
+    aliases: [pyplot]
+    definition: "Foundational Python plotting library producing publication-quality static figures."
+
+  - id: seaborn
+    label: Seaborn
+    category: framework
+    aliases: []
+    definition: "Statistical plotting library layered on Matplotlib with dataset-aware defaults."
+
+  - id: plotly
+    label: Plotly
+    category: framework
+    aliases: [bokeh]
+    definition: "Library producing interactive browser-based charts and dashboards."
+
+  - id: business_intelligence
+    label: Business Intelligence
+    category: domain
+    aliases: [bi, reporting, dashboarding, dashboards, dashboard]
+    definition: "Turning operational data into dashboards and reports that inform business decisions."
+
+  - id: power_bi
+    label: Power BI
+    category: tool
+    aliases: [powerbi]
+    definition: "Microsoft's dashboarding tool for building interactive business reports."
+
+  - id: tableau
+    label: Tableau
+    category: tool
+    aliases: [looker]
+    definition: "Visual analytics platform for building interactive dashboards over business data."
+
+  - id: excel
+    label: Excel
+    category: tool
+    aliases: [spreadsheets, google sheets, microsoft excel]
+    definition: "Spreadsheet application used for ad-hoc data manipulation and reporting."
+
+edges:
+  # -- Mathematics ---------------------------------------------------------
+  - from: linear_algebra
+    to: mathematics
+    kind: broader
+    note: "Linear algebra is a branch of mathematics."
+  - from: calculus
+    to: mathematics
+    kind: broader
+    note: "Calculus is a branch of mathematics."
+  - from: probability
+    to: mathematics
+    kind: broader
+    note: "Probability theory is a branch of mathematics."
+  - from: statistics
+    to: probability
+    kind: prereq
+    note: "Statistical inference is built on probability; estimators are random variables."
+  - from: optimization
+    to: calculus
+    kind: prereq
+    note: "Gradient-based optimisation requires derivatives, which is calculus."
+  - from: information_theory
+    to: probability
+    kind: prereq
+    note: "Entropy and mutual information are defined over probability distributions."
+
+  # -- Software engineering -------------------------------------------------
+  - from: version_control
+    to: software_engineering
+    kind: broader
+    note: "Version control is one of the core practices of software engineering."
+  - from: git
+    to: version_control
+    kind: broader
+    note: "Git is a version control system; using it is doing version control."
+  - from: software_testing
+    to: software_engineering
+    kind: broader
+    note: "Automated testing is a core software engineering practice."
+  - from: api_design
+    to: software_engineering
+    kind: broader
+    note: "Designing service interfaces is a software engineering activity."
+  - from: rest_api
+    to: api_design
+    kind: broader
+    note: "REST is one style of API design."
+  - from: fastapi
+    to: rest_api
+    kind: broader
+    note: "FastAPI exists to build REST-style HTTP services."
+  - from: fastapi
+    to: python
+    kind: prereq
+    note: "FastAPI is a Python framework; using it entails writing Python."
+
+  # -- Data stores ----------------------------------------------------------
+  - from: relational_database
+    to: sql
+    kind: prereq
+    note: "Working with a relational database means writing SQL against it."
+  - from: postgresql
+    to: relational_database
+    kind: broader
+    note: "PostgreSQL is a relational database."
+  - from: mysql
+    to: relational_database
+    kind: broader
+    note: "MySQL is a relational database."
+  - from: sqlite
+    to: relational_database
+    kind: broader
+    note: "SQLite is a relational database, embedded rather than served."
+  - from: mongodb
+    to: nosql_database
+    kind: broader
+    note: "MongoDB is a document-oriented NoSQL database."
+  - from: redis
+    to: nosql_database
+    kind: broader
+    note: "Redis is a key-value NoSQL store."
+  - from: data_warehouse
+    to: sql
+    kind: prereq
+    note: "Analytical warehouses are queried with SQL."
+  - from: vector_database
+    to: nosql_database
+    kind: broader
+    note: "A vector store is a non-relational database specialised for embedding search."
+
+  # -- Infrastructure -------------------------------------------------------
+  - from: kubernetes
+    to: docker
+    kind: co_occurs
+    note: "Kubernetes orchestrates containers; in practice the two are used together."
+  - from: github_actions
+    to: ci_cd
+    kind: broader
+    note: "GitHub Actions is a CI/CD system; using it is doing CI/CD."
+  - from: aws
+    to: cloud_platform
+    kind: broader
+    note: "AWS is a public cloud platform."
+  - from: gcp
+    to: cloud_platform
+    kind: broader
+    note: "Google Cloud is a public cloud platform."
+  - from: azure
+    to: cloud_platform
+    kind: broader
+    note: "Azure is a public cloud platform."
+  - from: terraform
+    to: cloud_platform
+    kind: enhances
+  - from: cuda
+    to: gpu_computing
+    kind: broader
+    note: "CUDA is the dominant means of doing general-purpose GPU computation."
+  - from: docker
+    to: linux
+    kind: prereq
+    note: "Containers are a Linux kernel feature; using Docker means operating Linux userspaces."
+  - from: ci_cd
+    to: version_control
+    kind: prereq
+    note: "CI/CD pipelines are triggered by changes in a version control system."
+
+  # -- Data engineering -----------------------------------------------------
+  - from: etl
+    to: data_engineering
+    kind: broader
+    note: "ETL is the central activity of data engineering."
+  - from: data_pipeline
+    to: data_engineering
+    kind: broader
+    note: "Building pipelines is data engineering work."
+  - from: apache_spark
+    to: data_engineering
+    kind: broader
+    note: "Spark is a data engineering engine for large-scale processing."
+  - from: apache_airflow
+    to: data_pipeline
+    kind: broader
+    note: "Airflow exists to define and schedule data pipelines."
+  - from: apache_kafka
+    to: data_engineering
+    kind: broader
+    note: "Kafka is streaming data infrastructure."
+  - from: apache_spark
+    to: scala
+    kind: co_occurs
+  - from: etl
+    to: sql
+    kind: enhances
+
+  # -- Analysis and visualisation ------------------------------------------
+  - from: data_visualization
+    to: data_analysis
+    kind: broader
+    note: "Charting data to understand it is part of analysing it."
+  - from: matplotlib
+    to: data_visualization
+    kind: broader
+    note: "Matplotlib is a plotting library; using it is producing data visualisations."
+  - from: matplotlib
+    to: python
+    kind: prereq
+    note: "Matplotlib is a Python library; using it entails writing Python."
+  - from: seaborn
+    to: matplotlib
+    kind: prereq
+    note: "Seaborn is built on Matplotlib and returns Matplotlib objects."
+  - from: plotly
+    to: data_visualization
+    kind: broader
+    note: "Plotly is a charting library; using it is producing data visualisations."
+  - from: power_bi
+    to: business_intelligence
+    kind: broader
+    note: "Power BI is a business intelligence tool."
+  - from: tableau
+    to: business_intelligence
+    kind: broader
+    note: "Tableau is a business intelligence tool."
+  - from: business_intelligence
+    to: data_analysis
+    kind: broader
+    note: "Business intelligence is data analysis directed at commercial decisions."
+  - from: excel
+    to: data_analysis
+    kind: enhances
+  - from: data_analysis
+    to: statistics
+    kind: enhances

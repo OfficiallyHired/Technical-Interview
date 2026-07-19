@@ -1,0 +1,1455 @@
+# Machine learning and deep learning: methods, architectures, frameworks, the NLP and
+# computer vision sub-domains, and MLOps.
+#
+# Depends on ids from the core pack (python, statistics, linear_algebra, calculus,
+# optimization, computer infrastructure). The two packs are always loaded together;
+# validating this file alone reports dangling edge endpoints, which is expected.
+#
+# EDGE DIRECTION: specific/dependent -> general/prerequisite.
+#   `pytorch --broader--> deep_learning`  reads "PyTorch is a deep learning framework".
+#   `pytorch --prereq--> python`          reads "PyTorch requires Python".
+#
+# Authoring note: keep hierarchies shallow. The loader caps the transitive implication
+# closure at 15 nodes, and that cap exists because one careless edge to a near-universal
+# root inflates every candidate's score with nothing in the logs to show for it.
+version: 1
+pack: mldl
+
+nodes:
+  # -- Field ----------------------------------------------------------------
+  - id: machine_learning
+    label: Machine Learning
+    category: domain
+    aliases: [ml, statistical learning, predictive modelling, predictive modeling]
+    definition: "Building systems that learn patterns from data instead of following explicit rules."
+
+  - id: supervised_learning
+    label: Supervised Learning
+    category: concept
+    aliases: [supervised model]
+    definition: "Learning a mapping from inputs to known target labels provided in the training data."
+
+  - id: unsupervised_learning
+    label: Unsupervised Learning
+    category: concept
+    aliases: [unsupervised model]
+    definition: "Finding structure in data without labelled targets to learn from."
+
+  - id: reinforcement_learning
+    label: Reinforcement Learning
+    category: concept
+    aliases: [rl, policy learning]
+    definition: "Learning to act by trial and error against a reward signal from an environment."
+
+  - id: deep_learning
+    label: Deep Learning
+    category: domain
+    aliases: [dl]
+    definition: "Machine learning using multi-layer neural networks trained end to end by gradient descent."
+
+  - id: neural_network
+    label: Neural Network
+    category: concept
+    aliases: [neural net, nn, artificial neural network, deep neural network]
+    definition: "Model composed of layers of weighted connections trained to approximate a function."
+
+  # -- Classical methods ----------------------------------------------------
+  - id: linear_regression
+    label: Linear Regression
+    category: concept
+    aliases: [ordinary least squares, ols, regression, regression analysis]
+    definition: "Fitting a linear relationship between predictors and a continuous outcome."
+
+  - id: logistic_regression
+    label: Logistic Regression
+    category: concept
+    aliases: []
+    definition: "Linear model that predicts class membership probabilities via a logistic link."
+
+  - id: decision_tree
+    label: Decision Tree
+    category: concept
+    aliases: [cart, tree model]
+    definition: "Model that predicts by recursively splitting the feature space on threshold rules."
+
+  - id: random_forest
+    label: Random Forest
+    category: concept
+    aliases: [bagging, bootstrap aggregating]
+    definition: "Ensemble that averages many decorrelated decision trees to reduce variance."
+
+  - id: gradient_boosting
+    label: Gradient Boosting
+    category: concept
+    aliases: [boosting, tree ensembles, gradient boosted trees, gbm]
+    definition: "Ensemble that fits trees sequentially, each correcting the previous model's residuals."
+
+  - id: xgboost
+    label: XGBoost
+    category: framework
+    aliases: []
+    definition: "Optimised gradient boosting library widely used for tabular prediction problems."
+
+  - id: lightgbm
+    label: LightGBM
+    category: framework
+    aliases: [catboost]
+    definition: "Histogram-based gradient boosting library built for speed on large tabular data."
+
+  - id: support_vector_machine
+    label: Support Vector Machine
+    category: concept
+    aliases: [svm, support vector classifier]
+    definition: "Classifier that separates classes by the maximum-margin hyperplane, optionally kernelised."
+
+  - id: k_nearest_neighbours
+    label: k-Nearest Neighbours
+    category: concept
+    aliases: [knn, k nearest neighbors, nearest neighbour search]
+    definition: "Predicting from the labels of the closest training examples in feature space."
+
+  - id: naive_bayes
+    label: Naive Bayes
+    category: concept
+    aliases: []
+    definition: "Probabilistic classifier applying Bayes' rule under a feature-independence assumption."
+
+  - id: clustering
+    label: Clustering
+    category: concept
+    aliases: [cluster analysis]
+    definition: "Grouping unlabelled records so that members of a group resemble each other."
+
+  - id: k_means
+    label: k-Means
+    category: concept
+    aliases: [kmeans, k means clustering]
+    definition: "Clustering by iteratively assigning points to the nearest of k centroids."
+
+  - id: dbscan
+    label: DBSCAN
+    category: concept
+    aliases: [density-based clustering, hdbscan]
+    definition: "Density-based clustering that finds arbitrarily shaped groups and marks outliers."
+
+  - id: dimensionality_reduction
+    label: Dimensionality Reduction
+    category: concept
+    aliases: [feature reduction, manifold learning]
+    definition: "Projecting high-dimensional data into fewer dimensions while preserving structure."
+
+  - id: principal_component_analysis
+    label: Principal Component Analysis
+    category: concept
+    aliases: [pca]
+    definition: "Projecting data onto the orthogonal directions that capture the most variance."
+
+  - id: anomaly_detection
+    label: Anomaly Detection
+    category: concept
+    aliases: [outlier detection, novelty detection]
+    definition: "Identifying records that deviate materially from normal patterns in the data."
+
+  - id: time_series_forecasting
+    label: Time Series Forecasting
+    category: domain
+    aliases: [time series analysis, forecasting, arima]
+    definition: "Predicting future values of a sequence from its own history and related signals."
+
+  - id: recommender_system
+    label: Recommender System
+    category: domain
+    aliases: [recommendation engine, recsys, recommender engine]
+    definition: "System that ranks items for a user according to predicted preference."
+
+  - id: collaborative_filtering
+    label: Collaborative Filtering
+    category: concept
+    aliases: []
+    definition: "Recommending items by exploiting rating patterns shared across similar users."
+
+  - id: matrix_factorization
+    label: Matrix Factorization
+    category: concept
+    aliases: [matrix factorisation, svd, singular value decomposition]
+    definition: "Decomposing an interaction matrix into low-rank latent factors."
+
+  # -- Training mechanics ---------------------------------------------------
+  - id: backpropagation
+    label: Backpropagation
+    category: concept
+    aliases: [backprop, automatic differentiation, autograd]
+    definition: "Computing loss gradients through a network by applying the chain rule backwards."
+
+  - id: gradient_descent
+    label: Gradient Descent
+    category: concept
+    aliases: [sgd, stochastic gradient descent]
+    definition: "Iteratively stepping parameters against the gradient to reduce a loss."
+
+  - id: adam_optimizer
+    label: Adam Optimizer
+    category: concept
+    aliases: [adam, adamw, rmsprop]
+    definition: "Adaptive gradient method that rescales updates using running moment estimates."
+
+  - id: loss_function
+    label: Loss Function
+    category: concept
+    aliases: [objective function, cost function, cross-entropy loss]
+    definition: "Scalar measure of prediction error that training seeks to minimise."
+
+  - id: regularization
+    label: Regularization
+    category: concept
+    aliases: [regularisation, weight decay, l1 regularization, l2 regularization]
+    definition: "Constraining model capacity to improve generalisation beyond the training set."
+
+  - id: dropout
+    label: Dropout
+    category: concept
+    aliases: []
+    definition: "Randomly deactivating units during training so the network cannot rely on any one path."
+
+  - id: batch_normalization
+    label: Batch Normalization
+    category: concept
+    aliases: [batchnorm, batch normalisation, layer normalization]
+    definition: "Normalising intermediate activations to stabilise and accelerate training."
+
+  - id: activation_function
+    label: Activation Function
+    category: concept
+    aliases: [relu, sigmoid, softmax, gelu]
+    definition: "Non-linear function applied to layer outputs so networks can model non-linear relationships."
+
+  - id: hyperparameter_tuning
+    label: Hyperparameter Tuning
+    category: concept
+    aliases: [hyperparameter optimization, grid search, bayesian optimization, optuna]
+    definition: "Searching over training configuration choices that are not learned from data."
+
+  - id: transfer_learning
+    label: Transfer Learning
+    category: concept
+    aliases: [pretraining, pre-training]
+    definition: "Reusing representations learned on one task as the starting point for another."
+
+  - id: fine_tuning
+    label: Fine-Tuning
+    category: concept
+    aliases: [finetuning, fine tune, fine-tuned, finetuned]
+    definition: "Continuing training of a pretrained model on task-specific data."
+
+  - id: distributed_training
+    label: Distributed Training
+    category: concept
+    aliases: [multi-gpu training, data parallelism, model parallelism, deepspeed]
+    definition: "Splitting a training run across several devices or machines to fit or accelerate it."
+
+  # -- Architectures --------------------------------------------------------
+  - id: convolutional_neural_network
+    label: Convolutional Neural Network
+    category: concept
+    aliases: [cnn, convnet, resnet, convolutional, convolutional network]
+    definition: "Network using learned convolution filters to exploit spatial locality in grid data."
+
+  - id: recurrent_neural_network
+    label: Recurrent Neural Network
+    category: concept
+    aliases: [rnn]
+    definition: "Network that carries hidden state across a sequence to model temporal dependencies."
+
+  - id: lstm
+    label: LSTM
+    category: concept
+    aliases: [long short-term memory, gru, gated recurrent unit]
+    definition: "Gated recurrent architecture designed to retain information across long sequences."
+
+  - id: attention_mechanism
+    label: Attention Mechanism
+    category: concept
+    aliases: [attention, self-attention, cross-attention]
+    definition: "Layer that weights each input position by learned relevance to the current query."
+
+  - id: transformer_architecture
+    label: Transformer
+    category: concept
+    aliases: [transformer architecture, transformer model, encoder-decoder]
+    definition: "Sequence architecture built from stacked self-attention and feed-forward blocks."
+
+  - id: autoencoder
+    label: Autoencoder
+    category: concept
+    aliases: [variational autoencoder, vae]
+    definition: "Network trained to reconstruct its input through a compressed latent representation."
+
+  - id: generative_adversarial_network
+    label: Generative Adversarial Network
+    category: concept
+    aliases: [gan]
+    definition: "Pair of networks trained against each other so one learns to generate realistic samples."
+
+  - id: diffusion_model
+    label: Diffusion Model
+    category: concept
+    aliases: [stable diffusion, denoising diffusion]
+    definition: "Generative model that learns to invert a gradual noising process to synthesise data."
+
+  - id: graph_neural_network
+    label: Graph Neural Network
+    category: concept
+    aliases: [gnn, graph convolution]
+    definition: "Network that propagates information along the edges of a graph to embed its nodes."
+
+  # -- Scientific Python and frameworks ------------------------------------
+  - id: numpy
+    label: NumPy
+    category: framework
+    aliases: [np, ndarray]
+    definition: "Python library providing n-dimensional arrays and vectorised numerical operations."
+
+  - id: scipy
+    label: SciPy
+    category: framework
+    aliases: []
+    definition: "Python library of scientific routines for optimisation, signal processing and statistics."
+
+  - id: pandas
+    label: pandas
+    category: framework
+    aliases: [pd, dataframe, dataframes]
+    definition: "Python library for manipulating labelled tabular data through DataFrame objects."
+
+  - id: scikit_learn
+    label: scikit-learn
+    category: framework
+    aliases: [sklearn, sci-kit learn]
+    definition: "Python library implementing classical machine learning algorithms behind a uniform API."
+
+  - id: pytorch
+    label: PyTorch
+    category: framework
+    aliases: [torch, py-torch, libtorch]
+    definition: "Deep learning framework with dynamic computation graphs and tensor autograd."
+
+  - id: pytorch_lightning
+    label: PyTorch Lightning
+    category: framework
+    aliases: [lightning]
+    definition: "Training-loop abstraction over PyTorch that standardises boilerplate and scaling."
+
+  - id: tensorflow
+    label: TensorFlow
+    category: framework
+    aliases: [tf]
+    definition: "Google's deep learning framework built around graph execution and deployment tooling."
+
+  - id: keras
+    label: Keras
+    category: framework
+    aliases: []
+    definition: "High-level neural network API providing concise model definition over TensorFlow."
+
+  - id: jax
+    label: JAX
+    category: framework
+    aliases: [flax]
+    definition: "Numerical library offering composable function transforms and XLA-compiled autograd."
+
+  - id: huggingface_transformers
+    label: Hugging Face Transformers
+    category: framework
+    aliases: [huggingface, hugging face, transformers library, hf transformers]
+    definition: "Library distributing pretrained transformer models behind a common training interface."
+
+  - id: onnx
+    label: ONNX
+    category: tool
+    aliases: [open neural network exchange]
+    definition: "Interchange format for exporting trained models between frameworks and runtimes."
+
+  # -- Natural language processing -----------------------------------------
+  - id: nlp
+    label: Natural Language Processing
+    category: domain
+    aliases: [nlp, computational linguistics, natural language understanding, text mining]
+    definition: "Applying machine learning to human language in text or speech form."
+
+  - id: tokenization
+    label: Tokenization
+    category: concept
+    aliases: [tokenisation, subword tokenization, byte pair encoding, bpe]
+    definition: "Splitting raw text into the discrete units a language model consumes."
+
+  - id: word_embeddings
+    label: Word Embeddings
+    category: concept
+    aliases: [word vectors, text embeddings, sentence embeddings]
+    definition: "Dense vector representations of text placing related meanings near each other."
+
+  - id: word2vec
+    label: Word2Vec
+    category: concept
+    aliases: [glove, fasttext]
+    definition: "Method that learns word vectors by predicting words from their surrounding context."
+
+  - id: bert
+    label: BERT
+    category: framework
+    aliases: [roberta, distilbert, encoder model]
+    definition: "Bidirectionally pretrained transformer encoder fine-tuned for language understanding tasks."
+
+  - id: large_language_model
+    label: Large Language Model
+    category: concept
+    aliases: [llm, foundation model, large language models]
+    definition: "Transformer trained on broad corpora at scale to generate and reason over text."
+
+  - id: gpt
+    label: GPT
+    category: framework
+    aliases: [chatgpt, llama, mistral, claude, decoder model]
+    definition: "Autoregressive transformer decoder family that generates text one token at a time."
+
+  - id: llm_fine_tuning
+    label: LLM Fine-Tuning
+    category: concept
+    aliases: [lora, qlora, peft, instruction tuning, rlhf]
+    definition: "Adapting a pretrained large language model to a domain or instruction-following style."
+
+  - id: prompt_engineering
+    label: Prompt Engineering
+    category: concept
+    aliases: [prompting, few-shot prompting, chain of thought]
+    definition: "Structuring model inputs to elicit reliable behaviour without changing weights."
+
+  - id: retrieval_augmented_generation
+    label: Retrieval-Augmented Generation
+    category: concept
+    aliases: [rag, retrieval augmented generation]
+    definition: "Grounding a language model's output in documents fetched at query time."
+
+  - id: named_entity_recognition
+    label: Named Entity Recognition
+    category: concept
+    aliases: [ner, entity extraction, entity recognition]
+    definition: "Locating and typing mentions of people, places and organisations in text."
+
+  - id: text_classification
+    label: Text Classification
+    category: concept
+    aliases: [document classification, intent classification, topic classification]
+    definition: "Assigning documents or utterances to predefined categories."
+
+  - id: sentiment_analysis
+    label: Sentiment Analysis
+    category: concept
+    aliases: [opinion mining]
+    definition: "Classifying the attitude or polarity expressed in a piece of text."
+
+  - id: machine_translation
+    label: Machine Translation
+    category: concept
+    aliases: [neural machine translation, nmt]
+    definition: "Automatically converting text from one natural language into another."
+
+  - id: question_answering
+    label: Question Answering
+    category: concept
+    aliases: [qa system, reading comprehension]
+    definition: "Returning a direct answer to a natural language question, optionally from a source text."
+
+  - id: text_summarization
+    label: Text Summarization
+    category: concept
+    aliases: [summarisation, abstractive summarization]
+    definition: "Producing a shorter text that preserves the key content of a longer one."
+
+  - id: speech_recognition
+    label: Speech Recognition
+    category: domain
+    aliases: [asr, automatic speech recognition, speech to text, whisper]
+    definition: "Transcribing spoken audio into written text."
+
+  # -- Computer vision ------------------------------------------------------
+  - id: computer_vision
+    label: Computer Vision
+    category: domain
+    aliases: [cv, image processing, visual perception]
+    definition: "Applying machine learning to extract meaning from images and video."
+
+  - id: image_classification
+    label: Image Classification
+    category: concept
+    aliases: [image recognition]
+    definition: "Assigning a whole image to one of a set of categories."
+
+  - id: object_detection
+    label: Object Detection
+    category: concept
+    aliases: [bounding box detection, object localization]
+    definition: "Locating and classifying each object instance in an image with a bounding box."
+
+  - id: yolo
+    label: YOLO
+    category: framework
+    aliases: [ultralytics, faster r-cnn, ssd detector]
+    definition: "Single-stage real-time object detection architecture and its reference implementations."
+
+  - id: semantic_segmentation
+    label: Semantic Segmentation
+    category: concept
+    aliases: [image segmentation, segmentation, pixel classification, unet]
+    definition: "Assigning a class label to every pixel of an image."
+
+  - id: instance_segmentation
+    label: Instance Segmentation
+    category: concept
+    aliases: [mask r-cnn, panoptic segmentation]
+    definition: "Segmenting an image while distinguishing separate instances of the same class."
+
+  - id: image_generation
+    label: Image Generation
+    category: concept
+    aliases: [text-to-image, image synthesis]
+    definition: "Synthesising new images, often conditioned on a text prompt or reference."
+
+  - id: opencv
+    label: OpenCV
+    category: framework
+    aliases: [cv2]
+    definition: "Library of classical computer vision primitives for image and video processing."
+
+  - id: scikit_image
+    label: scikit-image
+    category: framework
+    aliases: [skimage, pillow, pil]
+    definition: "Python library of image processing routines built on NumPy arrays."
+
+  - id: vision_transformer
+    label: Vision Transformer
+    category: concept
+    aliases: [vit, swin transformer]
+    definition: "Transformer applied to image patches as an alternative to convolutional backbones."
+
+  - id: optical_flow
+    label: Optical Flow
+    category: concept
+    aliases: [motion estimation, object tracking]
+    definition: "Estimating per-pixel motion between consecutive video frames."
+
+  - id: structure_from_motion
+    label: Structure from Motion
+    category: concept
+    aliases: [sfm, multi-view stereo, bundle adjustment, 3d reconstruction]
+    definition: "Recovering three-dimensional scene geometry from a set of two-dimensional views."
+
+  - id: image_registration
+    label: Image Registration
+    category: concept
+    aliases: [image alignment, image stitching]
+    definition: "Aligning two or more images of the same scene into a common coordinate frame."
+
+  - id: pose_estimation
+    label: Pose Estimation
+    category: concept
+    aliases: [keypoint detection, landmark detection]
+    definition: "Locating the articulated keypoints of a body or object in an image."
+
+  - id: optical_character_recognition
+    label: Optical Character Recognition
+    category: concept
+    aliases: [ocr, text detection, tesseract]
+    definition: "Extracting machine-readable text from images of printed or handwritten material."
+
+  # -- MLOps ----------------------------------------------------------------
+  - id: mlops
+    label: MLOps
+    category: domain
+    aliases: [ml engineering, machine learning operations, ml infrastructure]
+    definition: "Engineering practice of shipping, operating and maintaining models in production."
+
+  - id: model_deployment
+    label: Model Deployment
+    category: concept
+    aliases: [productionisation, model release]
+    definition: "Making a trained model available to consumers as a running service or artifact."
+
+  - id: model_serving
+    label: Model Serving
+    category: concept
+    aliases: [inference service, inference endpoint, triton, torchserve]
+    definition: "Running a deployed model behind an interface that answers prediction requests."
+
+  - id: model_monitoring
+    label: Model Monitoring
+    category: concept
+    aliases: [drift detection, data drift, model observability]
+    definition: "Watching a live model's inputs and outputs for degradation after deployment."
+
+  - id: experiment_tracking
+    label: Experiment Tracking
+    category: concept
+    aliases: [run tracking, experiment management]
+    definition: "Recording training configurations, metrics and artifacts so runs can be compared."
+
+  - id: mlflow
+    label: MLflow
+    category: tool
+    aliases: [ml flow]
+    definition: "Platform for tracking training runs and packaging models for deployment."
+
+  - id: weights_and_biases
+    label: Weights & Biases
+    category: tool
+    aliases: [wandb, weights and biases, neptune ai, tensorboard]
+    definition: "Hosted service for logging, visualising and comparing training runs."
+
+  - id: feature_store
+    label: Feature Store
+    category: concept
+    aliases: [feast]
+    definition: "System serving consistent engineered features to both training and inference."
+
+  - id: model_registry
+    label: Model Registry
+    category: concept
+    aliases: [model catalog]
+    definition: "Catalogue of trained model versions with their lineage and promotion state."
+
+  - id: model_versioning
+    label: Model Versioning
+    category: concept
+    aliases: [data versioning, dvc]
+    definition: "Tracking successive versions of models and their training data over time."
+
+  - id: ab_testing
+    label: A/B Testing
+    category: concept
+    aliases: [ab test, split testing, online experimentation]
+    definition: "Comparing variants on live traffic to measure causal effect on a metric."
+
+  # -- Efficiency -----------------------------------------------------------
+  - id: model_optimization
+    label: Model Optimization
+    category: concept
+    aliases: [inference optimization, model compression, latency optimization]
+    definition: "Reducing a trained model's size or latency while preserving acceptable accuracy."
+
+  - id: quantization
+    label: Quantization
+    category: concept
+    aliases: [quantisation, quantising, quantizing, int8 quantization, gguf]
+    definition: "Representing weights and activations at lower numeric precision to shrink and speed a model."
+
+  - id: pruning
+    label: Pruning
+    category: concept
+    aliases: [network pruning, sparsification]
+    definition: "Removing redundant weights or structures from a trained network."
+
+  - id: knowledge_distillation
+    label: Knowledge Distillation
+    category: concept
+    aliases: [distillation, distilling, student model, teacher model]
+    definition: "Training a small student network to reproduce a larger teacher's behaviour."
+
+  - id: mixed_precision
+    label: Mixed Precision Training
+    category: concept
+    aliases: [fp16, bf16, amp training]
+    definition: "Training with reduced-precision arithmetic to cut memory use and increase throughput."
+
+  - id: tensorrt
+    label: TensorRT
+    category: tool
+    aliases: [tensor rt, openvino]
+    definition: "NVIDIA runtime that compiles and optimises trained networks for low-latency inference."
+
+  - id: edge_deployment
+    label: Edge Deployment
+    category: concept
+    aliases: [edge inference, on-device inference, jetson, embedded inference]
+    definition: "Running inference on constrained hardware near the data rather than in a datacentre."
+
+  # -- Evaluation -----------------------------------------------------------
+  - id: model_evaluation
+    label: Model Evaluation
+    category: concept
+    aliases: [model validation, offline evaluation, benchmarking]
+    definition: "Measuring how well a trained model performs on data it did not learn from."
+
+  - id: cross_validation
+    label: Cross-Validation
+    category: concept
+    aliases: [k-fold, kfold cross validation]
+    definition: "Estimating generalisation by repeatedly holding out different folds of the data."
+
+  - id: precision_recall
+    label: Precision and Recall
+    category: concept
+    aliases: [precision, recall, sensitivity]
+    definition: "Paired metrics trading off false positives against false negatives."
+
+  - id: f1_score
+    label: F1 Score
+    category: concept
+    aliases: [f1, f-measure, f score]
+    definition: "Harmonic mean of precision and recall, summarising both in one number."
+
+  - id: roc_auc
+    label: ROC AUC
+    category: concept
+    aliases: [auc, roc curve, area under curve]
+    definition: "Threshold-independent measure of ranking quality for a binary classifier."
+
+  - id: confusion_matrix
+    label: Confusion Matrix
+    category: concept
+    aliases: [error matrix]
+    definition: "Table of predicted against actual classes exposing which errors a classifier makes."
+
+  - id: overfitting
+    label: Overfitting
+    category: concept
+    aliases: [underfitting, generalisation gap, generalization]
+    definition: "Fitting training noise so closely that performance on unseen data degrades."
+
+  - id: bias_variance_tradeoff
+    label: Bias-Variance Tradeoff
+    category: concept
+    aliases: [bias variance]
+    definition: "Tension between systematic error and sensitivity to the particular training sample."
+
+  # -- Data preparation -----------------------------------------------------
+  - id: data_preprocessing
+    label: Data Preprocessing
+    category: concept
+    aliases: [data preparation, data wrangling, feature scaling]
+    definition: "Transforming raw records into the shape and scale a model can consume."
+
+  - id: feature_engineering
+    label: Feature Engineering
+    category: concept
+    aliases: [feature extraction, feature selection]
+    definition: "Constructing input variables that expose the signal a model needs to learn."
+
+  - id: data_cleaning
+    label: Data Cleaning
+    category: concept
+    aliases: [data quality, data validation, missing data imputation]
+    definition: "Correcting or removing erroneous, duplicated and missing records before modelling."
+
+  - id: data_labeling
+    label: Data Labeling
+    category: concept
+    aliases: [data labelling, annotation, data annotation]
+    definition: "Producing the ground-truth targets that supervised training requires."
+
+  - id: active_learning
+    label: Active Learning
+    category: concept
+    aliases: [human in the loop labelling]
+    definition: "Choosing which unlabelled examples to annotate next to maximise learning per label."
+
+  - id: data_augmentation
+    label: Data Augmentation
+    category: concept
+    aliases: [synthetic data generation, augmentation]
+    definition: "Expanding a training set with label-preserving transformations of existing examples."
+
+  - id: imbalanced_data
+    label: Imbalanced Data
+    category: concept
+    aliases: [class imbalance, resampling, smote]
+    definition: "Handling datasets where one class vastly outnumbers the others."
+
+  # -- Responsible ML -------------------------------------------------------
+  - id: model_interpretability
+    label: Model Interpretability
+    category: concept
+    aliases: [explainability, explainable ai, xai, feature importance]
+    definition: "Explaining why a model produced a particular prediction in human-understandable terms."
+
+  - id: shap
+    label: SHAP
+    category: tool
+    aliases: [shapley values, lime]
+    definition: "Method attributing a prediction to its input features using Shapley value theory."
+
+  - id: responsible_ai
+    label: Responsible AI
+    category: domain
+    aliases: [ai ethics, trustworthy ai, ai safety]
+    definition: "Practice of building models that are fair, accountable and safe to deploy."
+
+  - id: model_fairness
+    label: Model Fairness
+    category: concept
+    aliases: [algorithmic bias, bias mitigation, fairness]
+    definition: "Measuring and reducing disparate model performance across protected groups."
+
+edges:
+  # -- Field spine ----------------------------------------------------------
+  - from: machine_learning
+    to: statistics
+    kind: prereq
+    note: "Model fitting, validation and error estimation are applied statistics."
+  - from: supervised_learning
+    to: machine_learning
+    kind: broader
+    note: "Supervised learning is one of the principal branches of machine learning."
+  - from: unsupervised_learning
+    to: machine_learning
+    kind: broader
+    note: "Unsupervised learning is one of the principal branches of machine learning."
+  - from: reinforcement_learning
+    to: machine_learning
+    kind: broader
+    note: "Reinforcement learning is one of the principal branches of machine learning."
+  - from: deep_learning
+    to: machine_learning
+    kind: broader
+    note: "Deep learning is the subfield of machine learning using neural networks."
+  - from: deep_learning
+    to: linear_algebra
+    kind: prereq
+    note: "Forward and backward passes are matrix operations; the linear algebra is prerequisite."
+  - from: neural_network
+    to: deep_learning
+    kind: broader
+    note: "Working with neural networks is what deep learning consists of."
+
+  # -- Classical methods ----------------------------------------------------
+  - from: linear_regression
+    to: supervised_learning
+    kind: broader
+    note: "Linear regression is a supervised method: it learns from labelled targets."
+  - from: logistic_regression
+    to: supervised_learning
+    kind: broader
+    note: "Logistic regression is a supervised classification method."
+  - from: decision_tree
+    to: supervised_learning
+    kind: broader
+    note: "Decision trees are trained on labelled data to predict a target."
+  - from: random_forest
+    to: decision_tree
+    kind: broader
+    note: "A random forest is an ensemble of decision trees."
+  - from: gradient_boosting
+    to: decision_tree
+    kind: broader
+    note: "Gradient boosting builds an additive ensemble of decision trees."
+  - from: xgboost
+    to: gradient_boosting
+    kind: broader
+    note: "XGBoost is an implementation of gradient boosting."
+  - from: lightgbm
+    to: gradient_boosting
+    kind: broader
+    note: "LightGBM is an implementation of gradient boosting."
+  - from: support_vector_machine
+    to: supervised_learning
+    kind: broader
+    note: "SVMs are trained on labelled data to separate classes."
+  - from: k_nearest_neighbours
+    to: supervised_learning
+    kind: broader
+    note: "kNN predicts a label from labelled neighbours, making it a supervised method."
+  - from: naive_bayes
+    to: supervised_learning
+    kind: broader
+    note: "Naive Bayes is a supervised probabilistic classifier."
+  - from: clustering
+    to: unsupervised_learning
+    kind: broader
+    note: "Clustering finds structure without labels, which is unsupervised learning."
+  - from: k_means
+    to: clustering
+    kind: broader
+    note: "k-Means is a clustering algorithm."
+  - from: dbscan
+    to: clustering
+    kind: broader
+    note: "DBSCAN is a clustering algorithm."
+  - from: dimensionality_reduction
+    to: unsupervised_learning
+    kind: broader
+    note: "Dimensionality reduction learns structure without labelled targets."
+  - from: principal_component_analysis
+    to: dimensionality_reduction
+    kind: broader
+    note: "PCA is the canonical linear dimensionality reduction method."
+  - from: principal_component_analysis
+    to: linear_algebra
+    kind: prereq
+    note: "PCA is an eigendecomposition of the covariance matrix."
+  - from: anomaly_detection
+    to: machine_learning
+    kind: broader
+    note: "Anomaly detection is a machine learning task."
+  - from: time_series_forecasting
+    to: machine_learning
+    kind: broader
+    note: "Forecasting learns predictive structure from historical data."
+  - from: recommender_system
+    to: machine_learning
+    kind: broader
+    note: "Recommenders predict preference from data, making them a machine learning application."
+  - from: collaborative_filtering
+    to: recommender_system
+    kind: broader
+    note: "Collaborative filtering is the classic recommender approach."
+  - from: matrix_factorization
+    to: linear_algebra
+    kind: prereq
+    note: "Matrix factorisation is a linear algebra decomposition."
+  - from: matrix_factorization
+    to: collaborative_filtering
+    kind: enhances
+  - from: naive_bayes
+    to: probability
+    kind: prereq
+    note: "Naive Bayes is a direct application of Bayes' rule."
+
+  # -- Training mechanics ---------------------------------------------------
+  - from: backpropagation
+    to: deep_learning
+    kind: broader
+    note: "Backpropagation is how deep networks are trained; it is intrinsic to the field."
+  - from: backpropagation
+    to: calculus
+    kind: prereq
+    note: "Backpropagation is the chain rule applied over a computation graph."
+  - from: gradient_descent
+    to: optimization
+    kind: broader
+    note: "Gradient descent is an optimisation algorithm."
+  - from: adam_optimizer
+    to: gradient_descent
+    kind: broader
+    note: "Adam is a variant of stochastic gradient descent with adaptive step sizes."
+  - from: loss_function
+    to: machine_learning
+    kind: broader
+    note: "Defining an objective to minimise is fundamental to machine learning."
+  - from: regularization
+    to: machine_learning
+    kind: broader
+    note: "Regularisation is a core machine learning technique for controlling capacity."
+  - from: dropout
+    to: regularization
+    kind: broader
+    note: "Dropout is a regularisation technique specific to neural networks."
+  - from: batch_normalization
+    to: deep_learning
+    kind: broader
+    note: "Batch normalisation is a deep network training technique."
+  - from: activation_function
+    to: neural_network
+    kind: broader
+    note: "Activation functions are components of neural networks."
+  - from: hyperparameter_tuning
+    to: machine_learning
+    kind: broader
+    note: "Tuning training configuration is part of building any machine learning model."
+  - from: transfer_learning
+    to: deep_learning
+    kind: broader
+    note: "Transfer learning is the dominant practice for applying deep networks."
+  - from: fine_tuning
+    to: transfer_learning
+    kind: broader
+    note: "Fine-tuning is the most common form of transfer learning."
+  - from: distributed_training
+    to: deep_learning
+    kind: broader
+    note: "Distributed training is a deep learning engineering practice."
+  - from: distributed_training
+    to: gpu_computing
+    kind: prereq
+    note: "Multi-device training presupposes accelerator hardware."
+
+  # -- Architectures --------------------------------------------------------
+  - from: convolutional_neural_network
+    to: neural_network
+    kind: broader
+    note: "A CNN is a neural network using convolutional layers."
+  - from: recurrent_neural_network
+    to: neural_network
+    kind: broader
+    note: "An RNN is a neural network with recurrent connections."
+  - from: lstm
+    to: recurrent_neural_network
+    kind: broader
+    note: "LSTM is a gated recurrent architecture."
+  - from: attention_mechanism
+    to: neural_network
+    kind: broader
+    note: "Attention is a neural network layer type."
+  - from: transformer_architecture
+    to: neural_network
+    kind: broader
+    note: "A transformer is a neural network architecture."
+  - from: transformer_architecture
+    to: attention_mechanism
+    kind: prereq
+    note: "The transformer is built from stacked self-attention; the mechanism is prerequisite."
+  - from: autoencoder
+    to: neural_network
+    kind: broader
+    note: "An autoencoder is a neural network trained to reconstruct its input."
+  - from: generative_adversarial_network
+    to: neural_network
+    kind: broader
+    note: "A GAN is a pair of neural networks trained adversarially."
+  - from: diffusion_model
+    to: neural_network
+    kind: broader
+    note: "Diffusion models are neural networks trained to denoise."
+  - from: graph_neural_network
+    to: neural_network
+    kind: broader
+    note: "A GNN is a neural network operating over graph structure."
+
+  # -- Frameworks -----------------------------------------------------------
+  - from: numpy
+    to: python
+    kind: prereq
+    note: "NumPy is a Python library; using it entails writing Python."
+  - from: scipy
+    to: numpy
+    kind: prereq
+    note: "SciPy is built on NumPy arrays and returns them."
+  - from: pandas
+    to: numpy
+    kind: prereq
+    note: "pandas is built on NumPy and exposes its arrays directly."
+  - from: pandas
+    to: data_analysis
+    kind: broader
+    note: "DataFrame manipulation is the standard practice of tabular data analysis."
+  - from: scikit_learn
+    to: python
+    kind: prereq
+    note: "scikit-learn is a Python library; using it entails writing Python."
+  - from: scikit_learn
+    to: machine_learning
+    kind: broader
+    note: "scikit-learn is an implementation of classical machine learning methods."
+  - from: pytorch
+    to: python
+    kind: prereq
+    note: "PyTorch's primary interface is Python; using it entails writing Python."
+  - from: pytorch
+    to: deep_learning
+    kind: broader
+    note: "PyTorch is a deep learning framework; using it is doing deep learning."
+  - from: pytorch_lightning
+    to: pytorch
+    kind: prereq
+    note: "Lightning is a wrapper over PyTorch and cannot be used without it."
+  - from: tensorflow
+    to: python
+    kind: prereq
+    note: "TensorFlow's primary interface is Python; using it entails writing Python."
+  - from: tensorflow
+    to: deep_learning
+    kind: broader
+    note: "TensorFlow is a deep learning framework; using it is doing deep learning."
+  - from: keras
+    to: tensorflow
+    kind: prereq
+    note: "Keras is the high-level API of TensorFlow."
+  - from: jax
+    to: python
+    kind: prereq
+    note: "JAX is a Python library; using it entails writing Python."
+  - from: jax
+    to: deep_learning
+    kind: broader
+    note: "JAX is used to build and train neural networks."
+  - from: huggingface_transformers
+    to: pytorch
+    kind: prereq
+    note: "Transformers models are defined and trained through a PyTorch backend by default."
+  - from: huggingface_transformers
+    to: nlp
+    kind: broader
+    note: "The library exists to apply transformer models to language tasks."
+  - from: onnx
+    to: model_deployment
+    kind: enhances
+  - from: scikit_learn
+    to: pandas
+    kind: co_occurs
+
+  # -- NLP ------------------------------------------------------------------
+  - from: nlp
+    to: machine_learning
+    kind: broader
+    note: "Modern NLP is machine learning applied to a language domain."
+  - from: tokenization
+    to: nlp
+    kind: broader
+    note: "Tokenisation is the first step of every NLP pipeline."
+  - from: word_embeddings
+    to: nlp
+    kind: broader
+    note: "Embedding text into vectors is a core NLP technique."
+  - from: word2vec
+    to: word_embeddings
+    kind: broader
+    note: "Word2Vec is a method for learning word embeddings."
+  - from: bert
+    to: transformer_architecture
+    kind: broader
+    note: "BERT is a transformer encoder."
+  - from: bert
+    to: nlp
+    kind: broader
+    note: "BERT is a language model; using it is doing NLP."
+  - from: large_language_model
+    to: nlp
+    kind: broader
+    note: "Large language models are language models; working with them is NLP."
+  - from: large_language_model
+    to: transformer_architecture
+    kind: prereq
+    note: "Every current large language model is a transformer."
+  - from: gpt
+    to: large_language_model
+    kind: broader
+    note: "GPT-family models are large language models."
+  - from: llm_fine_tuning
+    to: large_language_model
+    kind: broader
+    note: "Fine-tuning an LLM is a form of large language model work."
+  - from: prompt_engineering
+    to: large_language_model
+    kind: broader
+    note: "Prompt engineering is a practice specific to large language models."
+  - from: retrieval_augmented_generation
+    to: large_language_model
+    kind: broader
+    note: "RAG is an architecture for grounding large language models."
+  - from: retrieval_augmented_generation
+    to: vector_database
+    kind: co_occurs
+  - from: retrieval_augmented_generation
+    to: word_embeddings
+    kind: prereq
+    note: "Retrieval is performed over embedded documents."
+  - from: named_entity_recognition
+    to: nlp
+    kind: broader
+    note: "NER is a standard NLP task."
+  - from: text_classification
+    to: nlp
+    kind: broader
+    note: "Text classification is a standard NLP task."
+  - from: sentiment_analysis
+    to: text_classification
+    kind: broader
+    note: "Sentiment analysis is text classification over polarity labels."
+  - from: machine_translation
+    to: nlp
+    kind: broader
+    note: "Translation is a standard NLP task."
+  - from: question_answering
+    to: nlp
+    kind: broader
+    note: "Question answering is a standard NLP task."
+  - from: text_summarization
+    to: nlp
+    kind: broader
+    note: "Summarisation is a standard NLP task."
+  - from: speech_recognition
+    to: deep_learning
+    kind: broader
+    note: "Modern speech recognition is built on deep neural networks."
+  - from: speech_recognition
+    to: nlp
+    kind: co_occurs
+  - from: llm_fine_tuning
+    to: fine_tuning
+    kind: co_occurs
+  - from: tokenization
+    to: large_language_model
+    kind: co_occurs
+
+  # -- Computer vision ------------------------------------------------------
+  - from: computer_vision
+    to: machine_learning
+    kind: broader
+    note: "Computer vision is machine learning applied to image and video data."
+  - from: image_classification
+    to: computer_vision
+    kind: broader
+    note: "Image classification is a core computer vision task."
+  - from: object_detection
+    to: computer_vision
+    kind: broader
+    note: "Object detection is a core computer vision task."
+  - from: yolo
+    to: object_detection
+    kind: broader
+    note: "YOLO is an object detection architecture."
+  - from: semantic_segmentation
+    to: computer_vision
+    kind: broader
+    note: "Segmentation is a core computer vision task."
+  - from: instance_segmentation
+    to: semantic_segmentation
+    kind: broader
+    note: "Instance segmentation extends semantic segmentation with instance identity."
+  - from: image_generation
+    to: computer_vision
+    kind: broader
+    note: "Image synthesis is a computer vision task."
+  - from: image_generation
+    to: diffusion_model
+    kind: co_occurs
+  - from: opencv
+    to: computer_vision
+    kind: broader
+    note: "OpenCV is a computer vision library; using it is doing computer vision."
+  - from: opencv
+    to: python
+    kind: prereq
+    note: "OpenCV is used from Python in practically all ML work."
+  - from: scikit_image
+    to: computer_vision
+    kind: broader
+    note: "scikit-image provides image processing routines for vision work."
+  - from: scikit_image
+    to: numpy
+    kind: prereq
+    note: "scikit-image operates directly on NumPy arrays."
+  - from: vision_transformer
+    to: transformer_architecture
+    kind: broader
+    note: "A vision transformer is a transformer applied to image patches."
+  - from: vision_transformer
+    to: computer_vision
+    kind: broader
+    note: "Vision transformers are used for computer vision tasks."
+  - from: optical_flow
+    to: computer_vision
+    kind: broader
+    note: "Optical flow estimation is a computer vision technique."
+  - from: structure_from_motion
+    to: computer_vision
+    kind: broader
+    note: "Structure from motion is a geometric computer vision technique."
+  - from: image_registration
+    to: computer_vision
+    kind: broader
+    note: "Image registration is a computer vision technique."
+  - from: pose_estimation
+    to: computer_vision
+    kind: broader
+    note: "Pose estimation is a computer vision task."
+  - from: optical_character_recognition
+    to: computer_vision
+    kind: broader
+    note: "OCR reads text from images, which is a computer vision task."
+  - from: convolutional_neural_network
+    to: computer_vision
+    kind: co_occurs
+  - from: structure_from_motion
+    to: linear_algebra
+    kind: prereq
+    note: "Reconstruction is solved through projective geometry and matrix decompositions."
+
+  # -- MLOps ----------------------------------------------------------------
+  - from: mlops
+    to: machine_learning
+    kind: broader
+    note: "MLOps is the operational discipline of machine learning."
+  - from: mlops
+    to: ci_cd
+    kind: enhances
+  - from: model_deployment
+    to: mlops
+    kind: broader
+    note: "Deploying models is the central MLOps activity."
+  - from: model_serving
+    to: model_deployment
+    kind: broader
+    note: "Serving is the runtime half of deployment."
+  - from: model_monitoring
+    to: mlops
+    kind: broader
+    note: "Monitoring live models is an MLOps responsibility."
+  - from: experiment_tracking
+    to: mlops
+    kind: broader
+    note: "Tracking runs is part of operating a machine learning practice."
+  - from: mlflow
+    to: experiment_tracking
+    kind: broader
+    note: "MLflow is an experiment tracking platform."
+  - from: weights_and_biases
+    to: experiment_tracking
+    kind: broader
+    note: "Weights & Biases is an experiment tracking service."
+  - from: feature_store
+    to: mlops
+    kind: broader
+    note: "A feature store is MLOps infrastructure."
+  - from: model_registry
+    to: mlops
+    kind: broader
+    note: "A model registry is MLOps infrastructure."
+  - from: model_versioning
+    to: mlops
+    kind: broader
+    note: "Versioning models and data is an MLOps practice."
+  - from: ab_testing
+    to: statistics
+    kind: prereq
+    note: "Reading an A/B test correctly requires statistical inference."
+  - from: model_serving
+    to: docker
+    kind: co_occurs
+  - from: mlops
+    to: docker
+    kind: co_occurs
+  # Containerisation is the standard vehicle for shipping a model, so a candidate who
+  # has containerised training and serving has a partial claim on deployment -- worth
+  # an interview question, never a match on its own. Soft edge, one hop, capped at
+  # PARTIAL by construction.
+  - from: model_deployment
+    to: docker
+    kind: co_occurs
+
+  # -- Efficiency -----------------------------------------------------------
+  - from: model_optimization
+    to: deep_learning
+    kind: broader
+    note: "Inference optimisation is a deep learning engineering concern."
+  - from: quantization
+    to: model_optimization
+    kind: broader
+    note: "Quantisation is a model compression technique."
+  - from: pruning
+    to: model_optimization
+    kind: broader
+    note: "Pruning is a model compression technique."
+  - from: knowledge_distillation
+    to: model_optimization
+    kind: broader
+    note: "Distillation compresses a model into a smaller one."
+  - from: mixed_precision
+    to: model_optimization
+    kind: broader
+    note: "Mixed precision reduces the compute and memory cost of a model."
+  - from: tensorrt
+    to: model_optimization
+    kind: broader
+    note: "TensorRT exists to optimise trained networks for inference."
+  - from: tensorrt
+    to: cuda
+    kind: prereq
+    note: "TensorRT targets NVIDIA GPUs through the CUDA stack."
+  - from: edge_deployment
+    to: model_deployment
+    kind: broader
+    note: "Edge deployment is deployment onto constrained hardware."
+  - from: edge_deployment
+    to: quantization
+    kind: co_occurs
+
+  # -- Evaluation -----------------------------------------------------------
+  - from: model_evaluation
+    to: machine_learning
+    kind: broader
+    note: "Evaluating a model is an intrinsic part of building one."
+  - from: cross_validation
+    to: model_evaluation
+    kind: broader
+    note: "Cross-validation is an evaluation protocol."
+  - from: precision_recall
+    to: model_evaluation
+    kind: broader
+    note: "Precision and recall are evaluation metrics."
+  - from: f1_score
+    to: precision_recall
+    kind: broader
+    note: "F1 is the harmonic mean of precision and recall."
+  - from: roc_auc
+    to: model_evaluation
+    kind: broader
+    note: "ROC AUC is an evaluation metric."
+  - from: confusion_matrix
+    to: model_evaluation
+    kind: broader
+    note: "The confusion matrix is a basic evaluation artifact."
+  - from: overfitting
+    to: model_evaluation
+    kind: broader
+    note: "Overfitting is diagnosed through held-out evaluation."
+  - from: bias_variance_tradeoff
+    to: model_evaluation
+    kind: broader
+    note: "The bias-variance decomposition explains generalisation error."
+  - from: overfitting
+    to: regularization
+    kind: co_occurs
+
+  # -- Data preparation -----------------------------------------------------
+  - from: data_preprocessing
+    to: machine_learning
+    kind: broader
+    note: "Preparing data for a model is part of building the model."
+  - from: feature_engineering
+    to: data_preprocessing
+    kind: broader
+    note: "Feature engineering is the modelling-facing half of preprocessing."
+  - from: data_cleaning
+    to: data_preprocessing
+    kind: broader
+    note: "Cleaning is the first stage of preprocessing."
+  - from: data_labeling
+    to: supervised_learning
+    kind: prereq
+    note: "Supervised training cannot begin without labelled targets."
+  - from: active_learning
+    to: data_labeling
+    kind: broader
+    note: "Active learning is a strategy for prioritising labelling effort."
+  - from: data_augmentation
+    to: data_preprocessing
+    kind: broader
+    note: "Augmentation is a preprocessing step that expands the training set."
+  - from: imbalanced_data
+    to: data_preprocessing
+    kind: broader
+    note: "Handling class imbalance is a data preparation concern."
+  - from: data_cleaning
+    to: pandas
+    kind: co_occurs
+
+  # -- Responsible ML -------------------------------------------------------
+  - from: model_interpretability
+    to: machine_learning
+    kind: broader
+    note: "Explaining model behaviour is part of machine learning practice."
+  - from: shap
+    to: model_interpretability
+    kind: broader
+    note: "SHAP is an interpretability method."
+  - from: responsible_ai
+    to: machine_learning
+    kind: broader
+    note: "Responsible AI is a practice within machine learning."
+  - from: model_fairness
+    to: responsible_ai
+    kind: broader
+    note: "Fairness is a core concern of responsible AI."
+  - from: model_fairness
+    to: model_evaluation
+    kind: enhances
