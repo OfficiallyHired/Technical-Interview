@@ -157,6 +157,55 @@ class Settings(BaseSettings):
         "as surely as enable_match_verification=False.",
     )
 
+    # -- Skill ontology + resolver (read by knowledge.*) ---------------------
+    ontology_packs: list[str] = Field(
+        default_factory=lambda: ["core", "mldl"],
+        description="Ontology packs to load from src/knowledge/data/, merged into one "
+        "graph. Should move in lockstep with target_topics: an ML/DL graph gives ~0% "
+        "coverage on a backend JD, which silently routes every requirement to the "
+        "degraded text-fallback path.",
+    )
+    enable_embedding_resolution: bool = Field(
+        default=True,
+        description="Allow the resolver to fall back to cosine when no alias matches. "
+        "False makes skill resolution -- and therefore the whole alignment stage -- "
+        "100% deterministic with zero embedding calls, at the cost of missing surface "
+        "forms the ontology has no alias for.",
+    )
+    resolver_accept_threshold: float = Field(
+        default=0.62,
+        ge=0.0,
+        le=1.0,
+        description="Raw cosine a node must reach before the embedding fallback will "
+        "claim it. Property of the embedding model, not a preference -- recalibrate "
+        "with scripts/calibrate_resolver.py whenever embedding_model changes.",
+    )
+    resolver_margin: float = Field(
+        default=0.04,
+        ge=0.0,
+        le=1.0,
+        description="Required gap between the best and second-best node before the "
+        "embedding fallback accepts. This is the primary anti-false-positive guard: "
+        "an absolute threshold alone says little when every pair of English strings "
+        "scores ~0.7+, whereas the margin asks whether the embedder actually "
+        "discriminated. If it did not, refuse and let the term go unresolved.",
+    )
+    resolver_cross_category_penalty: float = Field(
+        default=0.05,
+        ge=0.0,
+        le=1.0,
+        description="Added to the required threshold when the best node's category "
+        "disagrees with the category the caller expected. Replaces the old "
+        "same_category_bonus and points the right way: category agreement gates "
+        "acceptance rather than handing out free score.",
+    )
+    node_embedding_cache_dir: Path = Field(
+        default=_REPO_ROOT / "src" / "knowledge" / "data" / "embeddings",
+        description="Where the precomputed node vector cache (.npz) is written. Not "
+        "committed: the filename carries the embedding model and a hash of the "
+        "ontology, so a stale cache is regenerated rather than silently misused.",
+    )
+
     # -- Retry knobs (read by core.llm) -------------------------------------
     max_retries: int = Field(
         default=3,

@@ -62,6 +62,21 @@ class MatchStatus(str, Enum):
     GAP = "gap"
 
 
+class ResolutionMethod(str, Enum):
+    """How a free-text skill name was mapped onto an ontology node.
+
+    Part of the API contract rather than an internal detail: it is the honest answer
+    to "why does this row say what it says". LEXICAL is exact and deterministic;
+    EMBEDDING means cosine was consulted and could be wrong; UNRESOLVED means the
+    ontology has never heard of the term and a degraded path handled it.
+    """
+
+    LEXICAL = "lexical"
+    LEXICAL_SUBSTRING = "lexical_substring"
+    EMBEDDING = "embedding"
+    UNRESOLVED = "unresolved"
+
+
 # ---------------------------------------------------------------------------
 # Base config -- one place to tune validation behaviour for every model.
 # ---------------------------------------------------------------------------

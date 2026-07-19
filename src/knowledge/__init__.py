@@ -14,8 +14,16 @@ from .loader import (
     load_ontology,
     load_ontology_files,
 )
+from .node_embeddings import (
+    NodeEmbeddingError,
+    build_node_vectors,
+    cache_path,
+    embedding_text,
+    fingerprint,
+)
 from .normalization import normalize, variants
 from .ontology_schema import EdgeKind, OntologyEdge, OntologyNode, OntologyPack
+from .resolver import Resolution, Resolver
 
 __all__ = [
     # Graph
@@ -28,6 +36,15 @@ __all__ = [
     "build_graph",
     "load_ontology",
     "load_ontology_files",
+    # Resolution
+    "Resolution",
+    "Resolver",
+    # Node vectors
+    "NodeEmbeddingError",
+    "build_node_vectors",
+    "cache_path",
+    "embedding_text",
+    "fingerprint",
     # Normalization (shared with the resolver)
     "normalize",
     "variants",
