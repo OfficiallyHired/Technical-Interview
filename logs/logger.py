@@ -18,6 +18,14 @@ def get_logger(name: str = "app", filename: str | None = None):
     logger.setLevel(logging.INFO)
     logger.propagate = False
 
+    # `logging` keeps its own global registry, so under uvicorn --reload this module
+    # is re-imported with an empty _loggers while getLogger() hands back the same
+    # Logger that already has a handler. Without this guard each reload attaches
+    # another one and every record is written once per reload.
+    if logger.handlers:
+        _loggers[name] = logger
+        return logger
+
     file_handler = RotatingFileHandler(
         str(LOG_DIR / (filename or f"{name}.log")),
         maxBytes=1000000,

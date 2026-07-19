@@ -32,14 +32,21 @@ class UnsupportedCapabilityError(LLMGatewayError):
     """The active provider cannot serve the request (e.g. no vision support)."""
 
 
-_SUPPORTED_PROVIDERS: frozenset[str] = frozenset({"google_genai"})
-_VISION_PROVIDERS: frozenset[str] = frozenset({"google_genai"})
+_SUPPORTED_PROVIDERS: frozenset[str] = frozenset({"google_genai", "openai"})
+_VISION_PROVIDERS: frozenset[str] = frozenset({"google_genai", "openai"})
 
 
 def _provider_kwargs(settings: Settings) -> dict[str, Any]:
     if settings.llm_provider == "google_genai":
         return {
             "api_key": settings.gemini_api_key,
+            "temperature": settings.temperature,
+            "max_retries": 0,
+        }
+    if settings.llm_provider == "openai":
+        return {
+            "base_url": settings.llm_base_url,
+            "api_key": "local",
             "temperature": settings.temperature,
             "max_retries": 0,
         }

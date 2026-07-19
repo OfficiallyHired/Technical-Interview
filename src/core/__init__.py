@@ -1,6 +1,11 @@
 from .config import Settings, get_settings
 
-from .embeddings import EmbeddingBackend, GoogleEmbeddings
+from .embeddings import (
+    EmbeddingBackend,
+    GoogleEmbeddings,
+    OpenAILocalEmbeddings,
+    build_embeddings,
+)
 
 from .llm import ChatModel, LLMGatewayError, build_chat_model, structured_completion
 
@@ -33,8 +38,10 @@ from .prompts import (
     TRANSCRIPTION_SYSTEM_PROMPT,
     TRANSCRIPTION_USER_INSTRUCTION,
     MATCH_VERIFICATION_SYSTEM_PROMPT,
+    RELEVANCE_SYSTEM_PROMPT,
     render_cv_analysis_prompt,
     render_match_verification_prompt,
+    render_relevance_prompt,
 )
 
 __all__ = [
@@ -44,6 +51,8 @@ __all__ = [
     # Embeddings
     "EmbeddingBackend",
     "GoogleEmbeddings",
+    "OpenAILocalEmbeddings",
+    "build_embeddings",
     # LLM
     "ChatModel",
     "LLMGatewayError",
@@ -78,4 +87,6 @@ __all__ = [
     "Verdict",
     "render_match_verification_prompt",
     "MATCH_VERIFICATION_SYSTEM_PROMPT",
+    "RELEVANCE_SYSTEM_PROMPT",
+    "render_relevance_prompt",
 ]

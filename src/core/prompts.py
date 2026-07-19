@@ -288,6 +288,45 @@ def render_match_verification_prompt(
         f"Requirement: {requirement}\nCV evidence: {skill_name} -- {evidence_snippet}"
     )
 
+
+RELEVANCE_SYSTEM_PROMPT = """\
+You are checking one already-computed PARTIAL match between a job requirement and the
+CV evidence behind it. A similarity model decided these two are close. Similarity
+cannot tell "adjacent to" apart from "unrelated but worded alike", and that distinction
+is the only thing you are here to judge.
+
+The response schema defines every field and its allowed values; follow it exactly.
+
+YOUR ONLY QUESTION
+Is this evidence about the same subject as the requirement, even partially?
+- relevant=true  -> yes. The evidence is the thing asked for, a neighbouring
+  technology, a smaller case of it, or a component of it.
+- relevant=false -> no. The evidence is about a different subject entirely and tells
+  an interviewer nothing about this requirement.
+
+You can only confirm the row or drop it. Nothing you say can make it score higher.
+
+SHARING A CATEGORY IS NOT RELEVANCE
+MySQL is a database and Docker is a container runtime. Both are tools, and that is
+their only connection -- answer false. PostgreSQL against a MySQL requirement IS
+relevant: same subject, different product.
+
+ANSWER TRUE FOR
+- A neighbouring technology in the same problem space: Docker against a Kubernetes
+  requirement, Redis caching against a queueing requirement.
+- Evidence thinner than the ask. Being weak evidence is what "partial" already means;
+  it is not a reason to drop the row.
+- Anything where the two readings are arguable. When in doubt, answer true.
+"""
+
+
+def render_relevance_prompt(
+    requirement: str, skill_name: str, evidence_snippet: str
+) -> str:
+    return (
+        f"Requirement: {requirement}\nCV evidence: {skill_name} -- {evidence_snippet}"
+    )
+
 NARRATIVE_SYSTEM_PROMPT = """\
 You are explaining a scoring table that has ALREADY been computed. Your job is to
 make it readable, not to re-decide it.

@@ -1,0 +1,31 @@
+Senior Laravel Engineer
+
+About the role
+We are looking for a senior backend engineer to own our Laravel application, from
+schema design through to production deployment. You will work with a small product
+team, set the standard for code quality, and be responsible for what ships.
+
+Requirements
+- Strong experience building and maintaining web applications with Laravel is
+  required.
+- You must have production experience designing and versioning RESTful APIs.
+- Solid PHP engineering skills are essential.
+- Minimum 5 years of professional backend development experience.
+- Experience with relational database design and query optimisation in MySQL or
+  PostgreSQL.
+- You must be comfortable writing automated tests with PHPUnit or Pest.
+
+Nice to have
+- Experience with queues and background job processing using Redis or Horizon is a
+  plus.
+- Familiarity with Docker would be a bonus.
+- Exposure to Vue.js or Livewire on the front end is welcome.
+- Experience mentoring junior engineers is desirable.
+- Contributions to open-source PHP packages are a plus.
+
+What we offer
+Competitive salary, remote-friendly working, an annual learning budget, and 25 days
+of holiday. We are an equal opportunity employer and welcome applicants from all
+backgrounds.
+
+To apply, send your CV and a short note to careers@example.com.

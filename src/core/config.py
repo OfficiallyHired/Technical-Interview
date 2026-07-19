@@ -18,25 +18,41 @@ class Settings(BaseSettings):
     )
 
     # -- Provider -----------------------------------------------------------
-    gemini_api_key: SecretStr = Field(
-        description="Gemini API key. Read from GEMINI_API_KEY.",
+    gemini_api_key: SecretStr | None = Field(
+        default=None,
+        description="Gemini API key, read from GEMINI_API_KEY. Optional: required only "
+        "when llm_provider or embedding_provider is 'google_genai'. The default stack "
+        "is fully local, so it is unset by default.",
     )
     llm_provider: str = Field(
-        default="google_genai",
-        description="LangChain provider id. Only 'google_genai' is implemented; "
-        "'ollama' is the planned local option.",
+        default="openai",
+        description="LangChain provider id. 'openai' routes to a local "
+        "OpenAI-compatible server (llama.cpp) at llm_base_url; 'google_genai' uses the "
+        "hosted Gemini API.",
     )
     llm_model: str = Field(
-        default="gemini-3.1-flash-lite",
-        description="Chat model used for all three structured calls. Verified against "
-        "the live API: 'gemini-2.5-flash' now 404s for new keys, and 'gemini-2.0-flash' "
-        "is quota-exhausted on the free tier. 'gemini-3.5-flash' and "
-        "'gemini-flash-latest' are stronger but were returning 503 (high demand) -- "
-        "worth retrying via LLM_MODEL once the pipeline runs on real CVs.",
+        default="gemma-4-12B-agentic",
+        description="Chat model used for all three structured calls. For the 'openai' "
+        "provider this is the model id the local server advertises.",
+    )
+    llm_base_url: str = Field(
+        default="http://127.0.0.1:8080/v1",
+        description="Base URL of the OpenAI-compatible chat server. Used only when "
+        "llm_provider is 'openai'.",
+    )
+    embedding_provider: str = Field(
+        default="openai",
+        description="Provider backing the aligner's embeddings: 'openai' for a local "
+        "OpenAI-compatible server at embedding_base_url, 'google_genai' for Gemini.",
     )
     embedding_model: str = Field(
-        default="gemini-embedding-001",
+        default="nomic-embed-text-v1.5",
         description="Embedding model backing the deterministic aligner.",
+    )
+    embedding_base_url: str = Field(
+        default="http://127.0.0.1:8081/v1",
+        description="Base URL of the OpenAI-compatible embedding server. Used only "
+        "when embedding_provider is 'openai'.",
     )
     temperature: float = Field(
         default=0.0,
@@ -48,7 +64,7 @@ class Settings(BaseSettings):
 
     # -- Domain (read by parsing.prompts) -----------------------------------
     target_topics: list[str] = Field(
-        default_factory=lambda: ["machine learning", "deep learning"],
+        default_factory=lambda: ["backend developement" , "laravel framework" , "API design" , "relational database"], # ["machine learning", "deep learning"],
         description="Domains the CV analyzer extracts skills for, rendered into the "
         "CV prompt as a comma-separated list. Re-pointing the system at another "
         "engineering domain is a config change, not a prompt rewrite. Override from "

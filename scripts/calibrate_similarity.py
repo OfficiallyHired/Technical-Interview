@@ -1,3 +1,11 @@
+"""Derive the alignment scoring knobs from labelled requirement/skill pairs.
+
+Embeds each labelled pair with the configured embedding backend, then reports the
+similarity_floor, matched_threshold, partial_threshold and same_category_bonus that
+best separate the labelled classes. Re-run this whenever embedding_model changes --
+all four knobs are properties of the embedding model, not chosen values.
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -7,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from core.config import get_settings
-from core.embeddings import GoogleEmbeddings
+from core.embeddings import build_embeddings
 from core.schemas import MatchStatus
 
 # (expected status, requirement text, "Skill: evidence" text)
@@ -104,6 +112,20 @@ LABELLED_PAIRS: list[tuple[MatchStatus, str, str]] = [
         MatchStatus.GAP,
         "Experience with iOS development in Swift",
         "Python: Built a data pipeline processing 2M documents per day in Python",
+    ),
+    # Two same-category pairs the aligner got wrong on a real Laravel profile. Both
+    # name a technology the CV never mentions, and both clear partial_threshold on
+    # cosine alone -- the category they share is the only thing they have in common.
+    (
+        MatchStatus.GAP,
+        "Familiarity with Docker",
+        "MySQL: tool",
+    ),
+    (
+        MatchStatus.GAP,
+        "Solid PHP engineering skills",
+        "SQL: developed robust database schema balancing normalization and targeted "
+        "denormalization for performance.",
     ),
     # -- Corroborating evidence: projects and education ----------------------
     # These are longer, sentence-shaped strings rather than "Skill: quote", so they
@@ -209,7 +231,7 @@ def classify(value: float, matched: float, partial: float) -> MatchStatus:
 def measure(
     pairs: list[tuple[MatchStatus, str, str]],
 ) -> list[tuple[MatchStatus, float, str, str]]:
-    backend = GoogleEmbeddings(get_settings())
+    backend = build_embeddings(get_settings())
     texts = sorted({t for _, a, b in pairs for t in (a, b)})
     vectors = backend.embed_texts(texts)
     index = {t: i for i, t in enumerate(texts)}
@@ -237,7 +259,7 @@ def max_margin_threshold(below: list[float], above: list[float]) -> float:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0]) # type: ignore
+    parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     parser.add_argument(
         "--pairs",
         type=Path,

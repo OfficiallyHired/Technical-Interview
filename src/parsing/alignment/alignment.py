@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 import numpy as np
 
 
@@ -12,6 +14,7 @@ from core import (
     MatchStatus,
     Project,
     RequirementMatch,
+    SkillCategory,
     SkillDepth,
     SkillEvidence,
     ScoreTable,
@@ -39,6 +42,14 @@ _RANK: dict[MatchStatus, int] = {
     MatchStatus.PARTIAL: 1,
     MatchStatus.MATCHED: 2,
 }
+
+# Categories whose `topic` is the proper name of one concrete technology, so its
+# absence from the CV is decidable by reading rather than by cosine. `concept` and
+# `domain` topics ("relational database", "backend development") are paraphrasable
+# and must not be guarded this way.
+_NAMED_CATEGORIES: frozenset[SkillCategory] = frozenset(
+    {SkillCategory.FRAMEWORK, SkillCategory.TOOL, SkillCategory.LANGUAGE}
+)
 
 
 
@@ -137,6 +148,7 @@ def _match_requirements(
         settings.similarity_floor,
     )
 
+    corpus = _cv_corpus(cv_analysis)
     best_skill_indices = skill_scores.argmax(axis=1)
     matches: list[RequirementMatch] = []
     for row, (requirement, best_index) in enumerate(
@@ -144,6 +156,26 @@ def _match_requirements(
     ):
         similarity = float(skill_scores[row, best_index])
         best_skill = skills[best_index]
+
+        if _names_absent_technology(requirement, corpus):
+            logger.info(
+                "requirement %r names %r, absent from the CV; gap "
+                "(best skill was %r at %.3f)",
+                requirement.text,
+                requirement.topic,
+                best_skill.name,
+                similarity,
+            )
+            matches.append(
+                RequirementMatch(
+                    requirement=requirement,
+                    matched_evidence=None,
+                    similarity=similarity,
+                    status=MatchStatus.GAP,
+                )
+            )
+            continue
+
         status = classify_against_skill(similarity, best_skill, settings)
 
         if corroborating:
@@ -174,6 +206,35 @@ def _match_requirements(
 def _skill_embedding_text(skill: SkillEvidence) -> str:
     context = skill.evidence_snippet or skill.category.value
     return f"{skill.name}: {context}"
+
+
+def _cv_corpus(cv_analysis: CVAnalysis) -> str:
+    parts: list[str] = [cv_analysis.professional_summary]
+    for skill in cv_analysis.skills:
+        parts += [skill.name, skill.evidence_snippet]
+    for project in cv_analysis.projects:
+        parts += [project.name, project.description, *project.technologies]
+        parts += [part for part in (project.role, project.outcomes) if part]
+    parts += cv_analysis.education_highlights
+    parts += cv_analysis.probing_points
+    return " ".join(parts)
+
+
+def _names_absent_technology(requirement: JDRequirement, corpus: str) -> bool:
+    """True when the requirement names one concrete technology the CV never mentions.
+
+    Cosine cannot separate "adjacent technology" from "unrelated technology that
+    happens to share a category" -- measured against the labelled set, Docker<-MySQL
+    (a gap) outscores Kubernetes<-Docker (a genuine partial), so the two classes
+    overlap and no threshold splits them. Presence of the name is decidable, so
+    decide it here instead of asking the embedder.
+    """
+    if requirement.category not in _NAMED_CATEGORIES:
+        return False
+    topic = requirement.topic.strip()
+    if not topic:
+        return False
+    return re.search(rf"\b{re.escape(topic)}\b", corpus, re.IGNORECASE) is None
 
 
 def _score_duration(
