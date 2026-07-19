@@ -66,11 +66,19 @@ class Settings(BaseSettings):
 
     # -- Domain (read by parsing.prompts) -----------------------------------
     target_topics: list[str] = Field(
-        default_factory=lambda: ["backend developement" , "laravel framework" , "API design" , "relational database"], # ["machine learning", "deep learning"],
+        default_factory=lambda: [
+            "machine learning",
+            "deep learning",
+            "natural language processing",
+            "computer vision",
+            "MLOps",
+        ],
         description="Domains the CV analyzer extracts skills for, rendered into the "
-        "CV prompt as a comma-separated list. Re-pointing the system at another "
-        "engineering domain is a config change, not a prompt rewrite. Override from "
-        "the environment with a JSON array: TARGET_TOPICS='[\"data engineering\"]'.",
+        "CV prompt as a comma-separated list. Must stay in step with ontology_packs: "
+        "the analyzer and the skill graph have to agree on what counts as in-domain, "
+        "or the analyzer extracts skills the graph cannot resolve and every row falls "
+        "through to the capped text fallback. Override from the environment with a "
+        "JSON array: TARGET_TOPICS='[\"data engineering\"]'.",
     )
 
     @field_validator("target_topics")
