@@ -46,14 +46,13 @@ def _reconcile_years(analysis: CVAnalysis, cv_text: str) -> CVAnalysis:
         return analysis
     if abs(stated - analysis.years_of_experience) < _YEARS_TOLERANCE:
         return analysis
-
     if stated != analysis.years_of_experience:
         logger.warning(
             "years_of_experience: model said %.1f, CV states %.1f; using the stated figure",
             analysis.years_of_experience,
             stated,
         )
-    return analysis # .model_copy(update={"years_of_experience": stated})
+    return analysis
 
 
 def _flag_suspect_claims(analysis: CVAnalysis, cv_text: str) -> list[str]:
@@ -64,7 +63,6 @@ def _flag_suspect_claims(analysis: CVAnalysis, cv_text: str) -> list[str]:
         pattern = re.compile(rf"(?<!\w){re.escape(skill.name)}(?!\w)", re.IGNORECASE)
         if len(pattern.findall(cv_text)) > 1:
             flagged.append(skill.name)
-
     if flagged:
         logger.warning(
             "claimed_only skills that appear in the CV body (evidence search may have "

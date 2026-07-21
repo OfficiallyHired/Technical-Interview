@@ -1,35 +1,25 @@
 from __future__ import annotations
 
-from collections.abc import Mapping
-
-from parsing.alignment.alignment import ScoreTable
-from parsing.alignment.requirement_types import RequirementKind, requirement_kind
-
 from core import (
+    NARRATIVE_SYSTEM_PROMPT,
+    NARRATIVE_USER_PREFIX,
+    AlignmentAnalysis,
+    ChatModel,
+    MatchStatus,
+    NarrativeResponse,
+    RequirementMatch,
+    ScoreTable,
     Settings,
     get_settings,
     structured_completion,
-    ChatModel,
-    AlignmentAnalysis,
-    MatchStatus,
-    RequirementMatch,
-    NarrativeResponse,
-    NARRATIVE_SYSTEM_PROMPT,
-    NARRATIVE_USER_PREFIX,
 )
-
 from logs.logger import get_logger
+from parsing.alignment.requirement_types import RequirementKind, requirement_kind
+
 logger = get_logger("narrative")
 
 
 def _metric(match: RequirementMatch) -> str:
-    """How this row was decided, in words the model can actually use.
-
-    The old form fed the LLM `similarity=0.42`, which is meaningless to it and which
-    the prompt then had to spend paragraphs telling it not to reinterpret. A traversal
-    path is self-explanatory: "matched via pytorch -> python (prereq_implied, 1 hop)"
-    says what happened and needs no calibration to read.
-    """
     if requirement_kind(match.requirement.text) is RequirementKind.DURATION:
         return f"years_ratio={match.confidence:.2f}"
     return f"evidence={match.provenance.explanation}"
@@ -46,15 +36,10 @@ def _best_match(match: RequirementMatch) -> str:
         return "the years of experience stated in the CV"
     if match.status is MatchStatus.GAP:
         return "none"
-    # Not a skill and not a gap: only the corroborating pool can have answered it.
     return "a project or education entry (not a listed skill)"
 
 
-def render_score_table(
-    matches: list[RequirementMatch],
-    verification_reasons: Mapping[str, str] | None = None,
-) -> str:
-    reasons = verification_reasons or {}
+def render_score_table(matches: list[RequirementMatch]) -> str:
     lines: list[str] = []
     for index, match in enumerate(matches, start=1):
         kind = "must-have" if match.requirement.must_have else "nice-to-have"
@@ -63,13 +48,9 @@ def render_score_table(
             f"{_metric(match)} best_match={_best_match(match)}\n"
             f"   requirement: {match.requirement.text}"
         )
-        # Two sources, one slot. The legacy engine records its LLM review verdict in a
-        # side map; the graph engine writes its reason onto provenance. Both answer the
-        # same question, and the prompt should not have to know which engine ran.
-        reason = reasons.get(match.requirement.text) or match.provenance.note
-        if reason and match.status is not MatchStatus.MATCHED:
+        if match.provenance.note and match.status is not MatchStatus.MATCHED:
             block += (
-                f"\n   why not a full match: {reason}\n"
+                f"\n   why not a full match: {match.provenance.note}\n"
                 f"   -> this is the reason for the status. Use it. Do not invent another."
             )
         lines.append(block)
@@ -83,19 +64,15 @@ def explain(
     seniority_note: str | None = None,
 ) -> NarrativeResponse:
     settings = settings or get_settings()
-
     if not table.matches:
-        # Nothing to explain, and no way to explain it honestly. Skip the call.
         logger.warning("empty score table; skipping the narrative call")
         return NarrativeResponse()
-
     logger.info(
-        "explaining score table: rows=%d demoted=%d seniority_note=%s",
+        "explaining score table: rows=%d seniority_note=%s",
         len(table.matches),
-        len(table.verification_reasons),
         seniority_note is not None,
     )
-    rendered = render_score_table(table.matches, table.verification_reasons)
+    rendered = render_score_table(table.matches)
     context = f"{seniority_note}\n\n" if seniority_note else ""
     return structured_completion(
         system=NARRATIVE_SYSTEM_PROMPT,
@@ -113,12 +90,6 @@ def build_alignment(
     seniority_note: str | None = None,
     ontology_coverage: float = 0.0,
 ) -> AlignmentAnalysis:
-    """Assemble the final analysis. Pure merge -- it computes nothing.
-
-    `seniority_note` and `ontology_coverage` were previously computed and then dropped
-    at this boundary: the note only ever reached the narrative prompt, and coverage had
-    nowhere to go. Both are now part of the response.
-    """
     return AlignmentAnalysis(
         matches=table.matches,
         overall_score=table.overall_score,
@@ -132,9 +103,4 @@ def build_alignment(
     )
 
 
-__all__ = [
-    "NarrativeResponse",
-    "build_alignment",
-    "explain",
-    "render_score_table",
-]
+__all__ = ["build_alignment", "explain", "render_score_table"]

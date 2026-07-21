@@ -1,22 +1,7 @@
-# Machine learning and deep learning: methods, architectures, frameworks, the NLP and
-# computer vision sub-domains, and MLOps.
-#
-# Depends on ids from the core pack (python, statistics, linear_algebra, calculus,
-# optimization, computer infrastructure). The two packs are always loaded together;
-# validating this file alone reports dangling edge endpoints, which is expected.
-#
-# EDGE DIRECTION: specific/dependent -> general/prerequisite.
-#   `pytorch --broader--> deep_learning`  reads "PyTorch is a deep learning framework".
-#   `pytorch --prereq--> python`          reads "PyTorch requires Python".
-#
-# Authoring note: keep hierarchies shallow. The loader caps the transitive implication
-# closure at 15 nodes, and that cap exists because one careless edge to a near-universal
-# root inflates every candidate's score with nothing in the logs to show for it.
 version: 1
 pack: mldl
 
 nodes:
-  # -- Field ----------------------------------------------------------------
   - id: machine_learning
     label: Machine Learning
     category: domain
@@ -53,7 +38,6 @@ nodes:
     aliases: [neural net, nn, artificial neural network, deep neural network]
     definition: "Model composed of layers of weighted connections trained to approximate a function."
 
-  # -- Classical methods ----------------------------------------------------
   - id: linear_regression
     label: Linear Regression
     category: concept
@@ -174,7 +158,6 @@ nodes:
     aliases: [matrix factorisation, svd, singular value decomposition]
     definition: "Decomposing an interaction matrix into low-rank latent factors."
 
-  # -- Training mechanics ---------------------------------------------------
   - id: backpropagation
     label: Backpropagation
     category: concept
@@ -247,7 +230,6 @@ nodes:
     aliases: [multi-gpu training, data parallelism, model parallelism, deepspeed]
     definition: "Splitting a training run across several devices or machines to fit or accelerate it."
 
-  # -- Architectures --------------------------------------------------------
   - id: convolutional_neural_network
     label: Convolutional Neural Network
     category: concept
@@ -302,7 +284,6 @@ nodes:
     aliases: [gnn, graph convolution]
     definition: "Network that propagates information along the edges of a graph to embed its nodes."
 
-  # -- Scientific Python and frameworks ------------------------------------
   - id: numpy
     label: NumPy
     category: framework
@@ -369,7 +350,6 @@ nodes:
     aliases: [open neural network exchange]
     definition: "Interchange format for exporting trained models between frameworks and runtimes."
 
-  # -- Natural language processing -----------------------------------------
   - id: nlp
     label: Natural Language Processing
     category: domain
@@ -472,7 +452,6 @@ nodes:
     aliases: [asr, automatic speech recognition, speech to text, whisper]
     definition: "Transcribing spoken audio into written text."
 
-  # -- Computer vision ------------------------------------------------------
   - id: computer_vision
     label: Computer Vision
     category: domain
@@ -563,7 +542,6 @@ nodes:
     aliases: [ocr, text detection, tesseract]
     definition: "Extracting machine-readable text from images of printed or handwritten material."
 
-  # -- MLOps ----------------------------------------------------------------
   - id: mlops
     label: MLOps
     category: domain
@@ -630,7 +608,6 @@ nodes:
     aliases: [ab test, split testing, online experimentation]
     definition: "Comparing variants on live traffic to measure causal effect on a metric."
 
-  # -- Efficiency -----------------------------------------------------------
   - id: model_optimization
     label: Model Optimization
     category: concept
@@ -673,7 +650,6 @@ nodes:
     aliases: [edge inference, on-device inference, jetson, embedded inference]
     definition: "Running inference on constrained hardware near the data rather than in a datacentre."
 
-  # -- Evaluation -----------------------------------------------------------
   - id: model_evaluation
     label: Model Evaluation
     category: concept
@@ -722,7 +698,6 @@ nodes:
     aliases: [bias variance]
     definition: "Tension between systematic error and sensitivity to the particular training sample."
 
-  # -- Data preparation -----------------------------------------------------
   - id: data_preprocessing
     label: Data Preprocessing
     category: concept
@@ -765,7 +740,6 @@ nodes:
     aliases: [class imbalance, resampling, smote]
     definition: "Handling datasets where one class vastly outnumbers the others."
 
-  # -- Responsible ML -------------------------------------------------------
   - id: model_interpretability
     label: Model Interpretability
     category: concept
@@ -791,7 +765,6 @@ nodes:
     definition: "Measuring and reducing disparate model performance across protected groups."
 
 edges:
-  # -- Field spine ----------------------------------------------------------
   - from: machine_learning
     to: statistics
     kind: prereq
@@ -821,7 +794,6 @@ edges:
     kind: broader
     note: "Working with neural networks is what deep learning consists of."
 
-  # -- Classical methods ----------------------------------------------------
   - from: linear_regression
     to: supervised_learning
     kind: broader
@@ -914,7 +886,6 @@ edges:
     kind: prereq
     note: "Naive Bayes is a direct application of Bayes' rule."
 
-  # -- Training mechanics ---------------------------------------------------
   - from: backpropagation
     to: deep_learning
     kind: broader
@@ -972,7 +943,6 @@ edges:
     kind: prereq
     note: "Multi-device training presupposes accelerator hardware."
 
-  # -- Architectures --------------------------------------------------------
   - from: convolutional_neural_network
     to: neural_network
     kind: broader
@@ -1014,7 +984,6 @@ edges:
     kind: broader
     note: "A GNN is a neural network operating over graph structure."
 
-  # -- Frameworks -----------------------------------------------------------
   - from: numpy
     to: python
     kind: prereq
@@ -1086,7 +1055,6 @@ edges:
     to: pandas
     kind: co_occurs
 
-  # -- NLP ------------------------------------------------------------------
   - from: nlp
     to: machine_learning
     kind: broader
@@ -1180,7 +1148,6 @@ edges:
     to: large_language_model
     kind: co_occurs
 
-  # -- Computer vision ------------------------------------------------------
   - from: computer_vision
     to: machine_learning
     kind: broader
@@ -1264,7 +1231,6 @@ edges:
     kind: prereq
     note: "Reconstruction is solved through projective geometry and matrix decompositions."
 
-  # -- MLOps ----------------------------------------------------------------
   - from: mlops
     to: machine_learning
     kind: broader
@@ -1318,15 +1284,10 @@ edges:
   - from: mlops
     to: docker
     kind: co_occurs
-  # Containerisation is the standard vehicle for shipping a model, so a candidate who
-  # has containerised training and serving has a partial claim on deployment -- worth
-  # an interview question, never a match on its own. Soft edge, one hop, capped at
-  # PARTIAL by construction.
   - from: model_deployment
     to: docker
     kind: co_occurs
 
-  # -- Efficiency -----------------------------------------------------------
   - from: model_optimization
     to: deep_learning
     kind: broader
@@ -1363,7 +1324,6 @@ edges:
     to: quantization
     kind: co_occurs
 
-  # -- Evaluation -----------------------------------------------------------
   - from: model_evaluation
     to: machine_learning
     kind: broader
@@ -1400,7 +1360,6 @@ edges:
     to: regularization
     kind: co_occurs
 
-  # -- Data preparation -----------------------------------------------------
   - from: data_preprocessing
     to: machine_learning
     kind: broader
@@ -1433,7 +1392,6 @@ edges:
     to: pandas
     kind: co_occurs
 
-  # -- Responsible ML -------------------------------------------------------
   - from: model_interpretability
     to: machine_learning
     kind: broader

@@ -1,62 +1,15 @@
-"""On-disk format of a curated skill ontology pack.
-
-This module owns the YAML contract and nothing else: field shape, per-record
-validation, and the vocabulary of edge kinds. Whole-graph invariants (acyclicity,
-alias uniqueness, closure caps) belong to `loader.py`, which is the only place that
-can see every pack at once.
-
-The models here are deliberately *not* exported through `core` -- the API contract
-must not learn the ontology's internal vocabulary.
-"""
-
 from __future__ import annotations
 
-import re
-from enum import Enum
 from typing import Self
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import ConfigDict, Field, field_validator, model_validator
 
-from core import SkillCategory
-
-# Node ids are slugs, referenced by edges and by MatchProvenance in API responses.
-# They are permanent: renaming one silently invalidates every golden test and every
-# stored profile that quoted it.
-NODE_ID_PATTERN = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
+from core.schemas.base import OntologyModel
+from core.schemas.constants import NODE_ID_PATTERN
+from core.schemas.enums import EdgeKind, SkillCategory
 
 
-class EdgeKind(str, Enum):
-    """How an edge may be traversed.
-
-    PREREQ and BROADER are *hard* implications: closed over transitively, because
-    "PyTorch requires Python" and "PyTorch is a kind of deep learning framework" both
-    chain soundly. ENHANCES and CO_OCCURS are *soft*: traversed exactly one hop and
-    never closed over. Association is not transitive -- closing over it would connect
-    everything to everything within two hops and quietly inflate every score.
-    """
-
-    PREREQ = "prereq"
-    BROADER = "broader"
-    ENHANCES = "enhances"
-    CO_OCCURS = "co_occurs"
-
-    @property
-    def is_hard(self) -> bool:
-        return self in _HARD_KINDS
-
-
-_HARD_KINDS: frozenset[EdgeKind] = frozenset({EdgeKind.PREREQ, EdgeKind.BROADER})
-
-
-class _OntologyModel(BaseModel):
-    model_config = ConfigDict(
-        str_strip_whitespace=True,
-        extra="forbid",  # a typo'd key in the YAML is an authoring bug, not a comment
-        frozen=True,
-    )
-
-
-class OntologyNode(_OntologyModel):
+class OntologyNode(OntologyModel):
     id: str = Field(
         description="Stable slug, never renamed. Referenced by edges and by "
         "MatchProvenance in API responses."
@@ -75,7 +28,6 @@ class OntologyNode(_OntologyModel):
         "resolver's fallback path, so it must describe the skill rather than "
         "restate the label.",
     )
-    tags: list[str] = Field(default_factory=list)
 
     @field_validator("id")
     @classmethod
@@ -98,14 +50,13 @@ class OntologyNode(_OntologyModel):
         return cleaned
 
 
-class OntologyEdge(_OntologyModel):
-    """A directed relationship, always pointing specific/dependent -> general.
-
-    `pytorch --prereq--> python` reads "PyTorch requires Python". That direction is
-    chosen because it is the one that reads correctly in YAML at authoring time, which
-    is where the human errors happen. See `graph.py` for what it implies downstream.
-    """
-
+class OntologyEdge(OntologyModel):
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+        extra="forbid",
+        frozen=True,
+        populate_by_name=True,
+    )
     from_id: str = Field(alias="from")
     to_id: str = Field(alias="to")
     kind: EdgeKind
@@ -114,13 +65,6 @@ class OntologyEdge(_OntologyModel):
         description="One sentence justifying the edge. Mandatory on hard edges -- it "
         "is the review artifact, not documentation. An edge whose author cannot "
         "justify it in one sentence is an edge that should not exist.",
-    )
-
-    model_config = ConfigDict(
-        str_strip_whitespace=True,
-        extra="forbid",
-        frozen=True,
-        populate_by_name=True,
     )
 
     @model_validator(mode="after")
@@ -138,19 +82,11 @@ class OntologyEdge(_OntologyModel):
         return self
 
 
-class OntologyPack(_OntologyModel):
-    """One YAML file. Packs are merged by the loader into a single SkillGraph."""
-
+class OntologyPack(OntologyModel):
     version: int = Field(ge=1)
     pack: str = Field(min_length=1, description="Pack name, e.g. 'core' or 'mldl'.")
     nodes: list[OntologyNode] = Field(default_factory=list)
     edges: list[OntologyEdge] = Field(default_factory=list)
 
 
-__all__ = [
-    "NODE_ID_PATTERN",
-    "EdgeKind",
-    "OntologyEdge",
-    "OntologyNode",
-    "OntologyPack",
-]
+__all__ = ["OntologyEdge", "OntologyNode", "OntologyPack"]

@@ -1,11 +1,3 @@
-"""Curated skill ontology and deterministic inference over it.
-
-The public surface is deliberately small. Callers get a `SkillGraph` and ask it
-domain questions (`implied_by`, `specializations_of`, `associates_of`); they never
-touch networkx, and they never see the on-disk pack models. See `graph.py` for the
-edge-direction convention the whole engine rests on.
-"""
-
 from .graph import ImplicationPath, NodeId, SkillGraph
 from .inference import (
     HeldSkill,
@@ -30,42 +22,30 @@ from .node_embeddings import (
     fingerprint,
 )
 from .normalization import normalize, variants
-from .ontology_schema import EdgeKind, OntologyEdge, OntologyNode, OntologyPack
 from .resolver import Resolution, Resolver
 
 __all__ = [
-    # Graph
-    "ImplicationPath",
-    "NodeId",
-    "SkillGraph",
-    # Inference
+    "MAX_IMPLICATION_CLOSURE",
     "HeldSkill",
     "HeldSkills",
-    "RequirementVerdict",
-    "SkillClaim",
-    "build_held_skills",
-    "classify_requirement",
-    # Loading
-    "MAX_IMPLICATION_CLOSURE",
+    "ImplicationPath",
+    "NodeEmbeddingError",
+    "NodeId",
     "OntologyError",
-    "build_graph",
-    "load_ontology",
-    "load_ontology_files",
-    # Resolution
+    "RequirementVerdict",
     "Resolution",
     "Resolver",
-    # Node vectors
-    "NodeEmbeddingError",
+    "SkillClaim",
+    "SkillGraph",
+    "build_graph",
+    "build_held_skills",
     "build_node_vectors",
     "cache_path",
+    "classify_requirement",
     "embedding_text",
     "fingerprint",
-    # Normalization (shared with the resolver)
+    "load_ontology",
+    "load_ontology_files",
     "normalize",
     "variants",
-    # On-disk format -- exported for the authoring script and tests, not for scoring
-    "EdgeKind",
-    "OntologyEdge",
-    "OntologyNode",
-    "OntologyPack",
 ]

@@ -1,15 +1,3 @@
-"""Weighted scoring over a table of requirement matches.
-
-Lifted verbatim out of `alignment.py` so the embedding engine and the graph engine can
-share it during the migration. The arithmetic was never the problem -- what a MATCHED
-row is worth, and how must-haves are weighted, is unaffected by how the status was
-decided -- so it is moved rather than rewritten.
-
-Deliberately a step function (1.0 / 0.5 / 0.0) rather than a continuous score scaled by
-confidence: a continuous score is harder to explain, drifts under small ontology edits,
-and would make every golden test brittle against changes that alter no status.
-"""
-
 from __future__ import annotations
 
 from core import JDRequirement, MatchStatus, RequirementMatch, Settings
@@ -28,7 +16,6 @@ def overall_score(matches: list[RequirementMatch], settings: Settings) -> float:
         weight = _effective_weight(match.requirement, settings)
         total_weight += weight
         earned += weight * _CREDIT[match.status]
-
     if total_weight == 0.0:
         return 0.0
     return 100.0 * earned / total_weight

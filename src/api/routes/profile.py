@@ -45,7 +45,6 @@ async def build_profile(
             status_code=415,
             detail=f"Unsupported file type {suffix or 'unknown'!r}; expected .pdf or .docx.",
         )
-
     settings = _settings_from_overrides(
         {
             "llm_provider": llm_provider,
@@ -56,12 +55,10 @@ async def build_profile(
             "embedding_base_url": embedding_base_url,
         }
     )
-
     contents = await cv_file.read()
     with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as handle:
         handle.write(contents)
         cv_path = Path(handle.name)
-
     try:
         chat_model = build_chat_model(settings)
         embeddings = build_embeddings(settings)

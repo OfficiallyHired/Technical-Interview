@@ -1,14 +1,3 @@
-"""Validate a skill ontology and print its shape.
-
-Every check this runs is a hard error inside `knowledge.loader`; this script just
-gives them a CLI so they can run in CI and during authoring, where the stats matter
-as much as the pass/fail. The same checks run in the test suite against the shipped
-ontology, so a bad edge cannot reach main by skipping this script.
-
-    uv run python scripts/validate_ontology.py
-    uv run python scripts/validate_ontology.py --file tests/fixtures/ontology.tiny.yaml
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -22,11 +11,9 @@ def _report(graph: SkillGraph) -> None:
     by_category: dict[str, int] = defaultdict(int)
     for node_id in graph.node_ids:
         by_category[graph.node(node_id).category.value] += 1
-
     by_kind: dict[str, int] = defaultdict(int)
     for edge in graph.edges:
         by_kind[edge.kind.value] += 1
-
     print(f"OK: {len(graph)} nodes, {len(graph.edges)} edges")
     print("  nodes by category")
     for category, count in sorted(by_category.items()):
@@ -34,9 +21,6 @@ def _report(graph: SkillGraph) -> None:
     print("  edges by kind")
     for kind, count in sorted(by_kind.items()):
         print(f"    {kind:<12} {count:>4}")
-
-    # The closure width is the number to watch while authoring: it creeps up one
-    # careless edge at a time, and the hard cap only fires once it is already wrong.
     widest = sorted(
         ((len(graph.implied_by(n)), n) for n in graph.node_ids), reverse=True
     )[:5]
@@ -60,7 +44,6 @@ def main() -> int:
         help="validate explicit YAML paths instead of named packs",
     )
     args = parser.parse_args()
-
     try:
         graph = (
             load_ontology_files(tuple(args.file))
@@ -70,7 +53,6 @@ def main() -> int:
     except OntologyError as exc:
         print(f"FAIL: {exc}")
         return 1
-
     _report(graph)
     return 0
 

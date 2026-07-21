@@ -1,0 +1,180 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from pydantic import Field, computed_field
+
+from core.schemas.base import LLMResponse, Schema
+from core.schemas.cv import SkillEvidence
+from core.schemas.enums import MatchEvidenceKind, MatchStatus, ResolutionMethod
+from core.schemas.jd import JDRequirement
+
+
+class NarrativeResponse(LLMResponse):
+    strengths: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Where the candidate strongly meets the role, in plain language, drawn "
+            "from matched rows only. Name the requirement and the matching skill. "
+            "One item per strength."
+        ),
+    )
+    gaps: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Where the candidate falls short, drawn from gap rows first and then "
+            "partial rows. Lead with must-have gaps. One item per gap."
+        ),
+    )
+    recommendations: list[str] = Field(
+        default_factory=list,
+        description=(
+            "What the interview should probe and why the table warrants it. Concrete "
+            "topics, not advice to the candidate. One item per recommendation."
+        ),
+    )
+
+
+class MatchProvenance(Schema):
+    kind: MatchEvidenceKind = Field(
+        default=MatchEvidenceKind.NONE,
+        description="The relationship that decided this row.",
+    )
+    requirement_node: str | None = Field(
+        default=None,
+        description="Ontology node the requirement resolved to, or null if unresolved.",
+    )
+    evidence_node: str | None = Field(
+        default=None,
+        description="Ontology node from the candidate's profile that satisfied it.",
+    )
+    path: list[str] = Field(
+        default_factory=list,
+        description="Node ids from the evidence to the requirement, inclusive of both.",
+    )
+    hops: int = Field(
+        default=0,
+        ge=0,
+        description="Edges traversed. 0 means the skill was listed outright.",
+    )
+    resolution_method: ResolutionMethod = Field(
+        default=ResolutionMethod.UNRESOLVED,
+        description="How the requirement text was mapped onto a node.",
+    )
+    resolution_score: float | None = Field(
+        default=None,
+        description="Cosine achieved, when resolution_method is EMBEDDING.",
+    )
+    note: str = Field(
+        default="",
+        description="Free-text elaboration, e.g. why a fallback row was decided as it was.",
+    )
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def explanation(self) -> str:
+        if self.evidence_node is None:
+            return "no related skill in the candidate's profile"
+        chain = " -> ".join(self.path) if self.path else self.evidence_node
+        return f"{chain} ({self.kind.value}, {self.hops} hop(s))"
+
+
+class RequirementMatch(Schema):
+    requirement: JDRequirement = Field(
+        description="The JD requirement being evaluated.",
+    )
+    matched_evidence: SkillEvidence | None = Field(
+        default=None,
+        description="The listed CV skill behind this row, when one can be named. Null "
+        "for gaps, and also when the evidence came from a project technology or an "
+        "inference chain rather than a listed skill.",
+    )
+    confidence: float = Field(
+        ge=0.0,
+        le=1.0,
+        description=(
+            "How much weight the evidence carries, 0..1. Its meaning depends on "
+            "provenance.kind: EXPLICIT is depth-derived, inferred kinds decay per hop, "
+            "DURATION is a years ratio, TEXT_FALLBACK is a raw cosine. Status is never "
+            "derived from this value -- it comes from graph position."
+        ),
+    )
+    provenance: MatchProvenance = Field(
+        default_factory=MatchProvenance,
+        description="The reasoning behind `status`, auditable against the ontology.",
+    )
+    status: MatchStatus = Field(
+        description="matched, partial, or gap -- decided by graph position, not by a "
+        "similarity threshold.",
+    )
+
+
+class AlignmentAnalysis(Schema):
+    matches: list[RequirementMatch] = Field(
+        default_factory=list,
+        description="Per-requirement match rows underpinning the score.",
+    )
+    overall_score: float = Field(
+        ge=0.0,
+        le=100.0,
+        description=(
+            "Weighted alignment score 0..100, computed deterministically (must-haves "
+            "weighted above nice-to-haves). Do not invent this value."
+        ),
+    )
+    must_have_coverage: float = Field(
+        ge=0.0,
+        le=1.0,
+        description="Fraction (0..1) of must-have requirements classified as matched.",
+    )
+    nice_to_have_coverage: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=1.0,
+        description="Fraction (0..1) of nice-to-have requirements classified as matched.",
+    )
+    strengths: list[str] = Field(
+        default_factory=list,
+        description="Where the candidate strongly meets the role, in plain language.",
+    )
+    gaps: list[str] = Field(
+        default_factory=list,
+        description="Where the candidate falls short of the role's requirements.",
+    )
+    recommendations: list[str] = Field(
+        default_factory=list,
+        description="Concrete suggestions for where the interview should focus.",
+    )
+    seniority_note: str | None = Field(
+        default=None,
+        description="Deterministic remark when the candidate's level differs from the "
+        "one the role asks for. Computed from the two seniority signals, never guessed.",
+    )
+    ontology_coverage: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "Fraction of requirements the skill graph recognised. When this is low the "
+            "graph is not doing the work, the capped text fallback is."
+        ),
+    )
+
+
+@dataclass(frozen=True)
+class ScoreTable:
+    matches: list[RequirementMatch]
+    overall_score: float
+    must_have_coverage: float
+    nice_to_have_coverage: float
+    unresolved_requirements: tuple[str, ...] = ()
+    unresolved_cv_skills: tuple[str, ...] = ()
+
+
+__all__ = [
+    "AlignmentAnalysis",
+    "MatchProvenance",
+    "NarrativeResponse",
+    "RequirementMatch",
+    "ScoreTable",
+]

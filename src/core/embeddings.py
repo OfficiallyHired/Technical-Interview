@@ -14,7 +14,7 @@ logger = get_logger("embeddings")
 
 
 class EmbeddingError(RuntimeError):
-    """The embedding provider could not be reached, or failed every attempt."""
+    pass
 
 
 @runtime_checkable
@@ -44,15 +44,12 @@ class _CachingEmbeddings:
     def embed_texts(self, texts: list[str]) -> np.ndarray:
         if not texts:
             return np.zeros((0, 0), dtype=np.float64)
-
         keys = [_cache_key(t) for t in texts]
-
         pending: dict[str, str] = {
             key: text
             for key, text in zip(keys, texts, strict=True)
             if key not in self._cache
         }
-
         if pending:
             logger.info(
                 "embedding model=%s texts=%d uncached=%d",
@@ -64,16 +61,14 @@ class _CachingEmbeddings:
             normalized = l2_normalize(np.asarray(vectors, dtype=np.float64))
             for key, row in zip(pending, normalized, strict=True):
                 self._cache[key] = row
-
         return np.vstack([self._cache[key] for key in keys])
 
     def _embed_with_retry(self, texts: list[str]) -> list[list[float]]:
         last_error: BaseException | None = None
-
         for attempt in range(1, self._settings.max_retries + 1):
             try:
                 return self._client.embed_documents(texts)
-            except Exception as exc:  # noqa: BLE001 -- provider errors are not a stable type
+            except Exception as exc:
                 last_error = exc
                 logger.warning(
                     "embedding attempt %d/%d failed: %s",
@@ -83,7 +78,6 @@ class _CachingEmbeddings:
                 )
                 if attempt < self._settings.max_retries:
                     time.sleep(self._settings.retry_base_delay * (2 ** (attempt - 1)))
-
         msg = (
             f"Embedding {len(texts)} texts with {self._settings.embedding_model!r} "
             f"failed after {self._settings.max_retries} attempts. Last error: "
@@ -123,14 +117,7 @@ def _build_openai_client(settings: Settings) -> _DocumentEmbedder:
     return OpenAIEmbeddings(
         model=settings.embedding_model,
         base_url=settings.embedding_base_url,
-        # llama.cpp ignores the key, but the OpenAI client rejects an empty string
-        # as missing credentials, so this has to be a non-empty placeholder.
         api_key="local",  # type: ignore[arg-type]
-        # Without this, OpenAIEmbeddings tokenizes with tiktoken (cl100k_base) and
-        # sends token IDs instead of text. Against a non-OpenAI server that is the
-        # wrong vocabulary -- Qwen3 has 151669 tokens -- and the embeddings come back
-        # silently meaningless. False sends the raw strings and lets the server
-        # tokenize with its own vocab.
         check_embedding_ctx_length=False,
     )
 

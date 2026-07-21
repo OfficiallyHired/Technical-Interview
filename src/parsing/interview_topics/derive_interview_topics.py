@@ -1,19 +1,3 @@
-"""Choose and rank what the interview should probe. Deterministic throughout.
-
-Interview time is the scarce resource, so this stage decides where to spend it. The
-ordering is arithmetic over facts the alignment already established -- status, whether
-the requirement is a must-have, its JD weight, and how foundational the node is in the
-skill graph. No model is asked to rank anything.
-
-WHY PARTIAL OUTRANKS GAP
-------------------------
-A gap is close to known: the candidate shows no sign of the skill, and an interview
-question mostly confirms that. A partial is genuinely ambiguous -- they have adjacent
-or inferred evidence and the truth could go either way -- so a question there buys the
-most information per minute. An unevidenced claim ranks next: it is a specific,
-checkable assertion the candidate made, and verifying it is cheap.
-"""
-
 from __future__ import annotations
 
 import re
@@ -36,7 +20,6 @@ _INTERVIEWABLE_CLAIMED_CATEGORIES = frozenset(
     {SkillCategory.FRAMEWORK, SkillCategory.CONCEPT, SkillCategory.DOMAIN}
 )
 
-# Base score per source, before weighting. See the module docstring for the ordering.
 _SOURCE_BASE: dict[TopicSource, float] = {
     TopicSource.PARTIAL_REQ: 0.85,
     TopicSource.GAP_REQ: 0.70,
@@ -45,11 +28,8 @@ _SOURCE_BASE: dict[TopicSource, float] = {
     TopicSource.DOMAIN_FOCUS: 0.25,
 }
 
-# A nice-to-have still matters, but never as much as a must-have of the same kind.
 _NICE_TO_HAVE_FACTOR = 0.7
 
-# How much a node's position in the graph can lift it. Small on purpose: centrality
-# breaks ties between comparable topics, it does not reorder classes.
 _CENTRALITY_WEIGHT = 0.15
 
 
@@ -62,7 +42,6 @@ def derive_interview_focus_topics(
     is_under_levelled: bool = False,
 ) -> list[InterviewTopic]:
     candidates: list[InterviewTopic] = []
-
     for match in matches:
         if match.status is MatchStatus.MATCHED:
             continue
@@ -82,9 +61,11 @@ def derive_interview_focus_topics(
                 rationale=_requirement_rationale(match, source),
             )
         )
-
     if is_under_levelled:
-        for text in ("system design and architecture", "technical leadership and mentoring"):
+        for text in (
+            "system design and architecture",
+            "technical leadership and mentoring",
+        ):
             candidates.append(
                 _topic(
                     text=text,
@@ -96,7 +77,6 @@ def derive_interview_focus_topics(
                     rationale="the candidate appears under-levelled for the role",
                 )
             )
-
     for skill in cv_analysis.skills:
         if not skill.claimed_only:
             continue
@@ -115,7 +95,6 @@ def derive_interview_focus_topics(
                 rationale="listed on the CV with no supporting evidence",
             )
         )
-
     for text in jd_requirements.domain_focus:
         candidates.append(
             _topic(
@@ -128,7 +107,6 @@ def derive_interview_focus_topics(
                 rationale="a core theme of the role",
             )
         )
-
     return _rank_and_dedupe(candidates, settings)
 
 
@@ -145,12 +123,9 @@ def _topic(
     priority = _SOURCE_BASE[source]
     if not must_have:
         priority *= _NICE_TO_HAVE_FACTOR
-    # A JD weight of 1.0 leaves the base untouched; a low weight discounts it without
-    # collapsing it, since even a lightly weighted must-have is still a must-have.
     priority *= 0.6 + 0.4 * weight
     if graph is not None and node_id is not None and node_id in graph:
         priority += _CENTRALITY_WEIGHT * graph.centrality(node_id)
-
     return InterviewTopic(
         topic=text.strip(),
         node_id=node_id,
@@ -163,10 +138,7 @@ def _topic(
 def _rank_and_dedupe(
     candidates: list[InterviewTopic], settings: Settings
 ) -> list[InterviewTopic]:
-    """Highest priority first, then alphabetical so the order never depends on input
-    ordering. Near-duplicates are dropped, keeping whichever ranked higher."""
     ordered = sorted(candidates, key=lambda topic: (-topic.priority, topic.topic))
-
     kept: list[InterviewTopic] = []
     for candidate in ordered:
         if not candidate.topic:
@@ -192,7 +164,6 @@ def _requirement_topic(requirement: JDRequirement) -> str:
 
 
 def _requirement_rationale(match: RequirementMatch, source: TopicSource) -> str:
-    """Reuse the provenance explanation -- it is already the honest reason."""
     if source is TopicSource.PARTIAL_REQ:
         return f"partial match: {match.provenance.explanation}"
     return "no evidence of this requirement in the CV"

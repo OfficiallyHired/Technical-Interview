@@ -24,11 +24,11 @@ logger = get_logger("extractors")
 
 
 class ExtractionError(RuntimeError):
-    """A source file exists but its text could not be recovered."""
+    pass
 
 
 class UnsupportedFileTypeError(ExtractionError):
-    """The file's suffix is not one this system can read."""
+    pass
 
 
 _SUFFIX_TO_FILE_TYPE: dict[str, FileType] = {
@@ -41,7 +41,6 @@ _PDF_MIME_TYPE = "application/pdf"
 
 class _TranscribedCV(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="ignore")
-
     text: str = Field(
         description=(
             "The complete CV text, transcribed verbatim from the document, "
@@ -53,25 +52,21 @@ class _TranscribedCV(BaseModel):
 def extract(path: Path, settings: Settings | None = None) -> ExtractedDocument:
     settings = settings or get_settings()
     path = Path(path)
-
     if not path.is_file():
         msg = f"No such CV file: {path}"
         raise FileNotFoundError(msg)
-
     file_type = _SUFFIX_TO_FILE_TYPE.get(path.suffix.lower())
     if file_type is None:
         supported = ", ".join(sorted(_SUFFIX_TO_FILE_TYPE))
         found = path.suffix.lower() or "no suffix"
         msg = f"Cannot extract {path.name!r}: {found} is not supported. Supported: {supported}."
         raise UnsupportedFileTypeError(msg)
-
     if file_type is FileType.PDF:
         text, page_count = _extract_pdf(path)
         method = ExtractionMethod.PYMUPDF
     else:
         text, page_count = _extract_docx(path), None
         method = ExtractionMethod.DOCX
-
     return _build_document(path, file_type, method, text, page_count, settings)
 
 
@@ -82,11 +77,9 @@ def transcribe_pdf(
 ) -> ExtractedDocument:
     settings = settings or get_settings()
     path = Path(path)
-
     if not path.is_file():
         msg = f"No such CV file: {path}"
         raise FileNotFoundError(msg)
-
     if path.suffix.lower() != ".pdf":
         msg = f"Multimodal fallback only handles PDFs, got {path.suffix.lower()!r}."
         raise UnsupportedFileTypeError(msg)
@@ -96,10 +89,8 @@ def transcribe_pdf(
         raise ExtractionError(
             f"File exceeds maximum allowed pages for scanned CVs ({page_count} > 5)."
         )
-
     pdf_bytes = path.read_bytes()
     logger.info("multimodal fallback: file=%s bytes=%d", path.name, len(pdf_bytes))
-
     response = structured_completion(
         system=TRANSCRIPTION_SYSTEM_PROMPT,
         user_content=[
@@ -116,7 +107,6 @@ def transcribe_pdf(
         settings=settings,
         chat_model=chat_model,
     )
-
     return _build_document(
         path,
         FileType.PDF,
@@ -145,7 +135,7 @@ def _extract_pdf(path: Path) -> tuple[str, int | None]:
     except Exception as exc:
         msg = f"Could not read PDF {path.name!r}: {exc}"
         raise ExtractionError(msg) from exc
-    return "\n".join(pages), page_count  # type: ignore
+    return "\n".join(pages), page_count
 
 
 def _extract_docx(path: Path) -> str:
@@ -154,21 +144,16 @@ def _extract_docx(path: Path) -> str:
     except Exception as exc:
         msg = f"Could not read DOCX {path.name!r}: {exc}"
         raise ExtractionError(msg) from exc
-
     blocks: list[str] = [p.text for p in document.paragraphs]
-
     for table in document.tables:
         for row in table.rows:
             row_texts: list[str] = []
             for cell in row.cells:
                 cell_text = cell.text.strip()
-                # تجنب تكرار الخلايا المدمجة (Merged Cells)
                 if cell_text and (not row_texts or row_texts[-1] != cell_text):
                     row_texts.append(cell_text)
-
             if row_texts:
                 blocks.append(" | ".join(row_texts))
-
     return "\n".join(block.strip() for block in blocks if block.strip())
 
 
@@ -182,7 +167,6 @@ def _build_document(
 ) -> ExtractedDocument:
     stripped = text.strip()
     is_short = len(stripped) < settings.short_text_min_chars
-
     if is_short:
         logger.info(
             "extraction is suspiciously short: file=%s method=%s chars=%d threshold=%d",
@@ -191,7 +175,6 @@ def _build_document(
             len(stripped),
             settings.short_text_min_chars,
         )
-
     return ExtractedDocument(
         source_filename=path.name,
         file_type=file_type,
@@ -206,7 +189,6 @@ def extract_with_fallback(
     cv_path: Path, settings: Settings, chat_model: ChatModel
 ) -> ExtractedDocument:
     document = extract(cv_path, settings)
-
     if document.is_suspiciously_short and document.file_type is FileType.PDF:
         logger.info(
             "text layer looks empty (chars=%d); escalating to multimodal transcription",

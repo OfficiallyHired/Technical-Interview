@@ -13,7 +13,6 @@ from core import (
 )
 from logs.logger import get_logger
 
-
 logger = get_logger("cv_analyzer")
 
 
@@ -22,19 +21,15 @@ def analyze_cv(
     settings: Settings | None = None,
     chat_model: ChatModel | None = None,
 ) -> CVAnalysis:
-
     settings = settings or get_settings()
-
     if not cv_text.strip():
         msg = "Cannot analyze an empty CV: extraction produced no text."
         raise ValueError(msg)
-
     logger.info(
         "analyzing CV: chars=%d topics=%s",
         len(cv_text),
         ", ".join(settings.target_topics),
     )
-
     analysis = structured_completion(
         system=render_cv_analysis_prompt(settings.target_topics),
         user_content=f"{CV_ANALYSIS_USER_PREFIX}\n\n{cv_text}",

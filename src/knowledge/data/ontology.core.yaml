@@ -1,18 +1,7 @@
-# Foundations shared by every ML/DL role: languages, mathematics, software
-# engineering, data stores, infrastructure and data tooling.
-#
-# Split from the mldl pack because these nodes are stable -- Python and linear algebra
-# do not churn -- while the ML pack tracks a field that moves every few months. The
-# mldl pack depends on ids defined here (python, statistics, linear_algebra, ...), so
-# the two are always loaded together; validating mldl alone reports dangling edges.
-#
-# EDGE DIRECTION: specific/dependent -> general/prerequisite.
-#   `pandas --prereq--> python`  reads "pandas requires Python".
 version: 1
 pack: core
 
 nodes:
-  # -- Mathematics ---------------------------------------------------------
   - id: mathematics
     label: Mathematics
     category: concept
@@ -55,7 +44,6 @@ nodes:
     aliases: [entropy, shannon entropy]
     definition: "Quantifying information, uncertainty and the limits of compression and transmission."
 
-  # -- Programming languages ------------------------------------------------
   - id: python
     label: Python
     category: language
@@ -110,7 +98,6 @@ nodes:
     aliases: [shell scripting, shell script, zsh]
     definition: "Unix shell language used to automate build, training and deployment tasks."
 
-  # -- Software engineering -------------------------------------------------
   - id: software_engineering
     label: Software Engineering
     category: concept
@@ -159,7 +146,6 @@ nodes:
     aliases: [unix, ubuntu]
     definition: "Operating system family on which most training and serving infrastructure runs."
 
-  # -- Data stores ----------------------------------------------------------
   - id: relational_database
     label: Relational Database
     category: concept
@@ -214,7 +200,6 @@ nodes:
     aliases: [bigquery, snowflake, redshift, analytical database]
     definition: "Central analytical store consolidating data from many systems for reporting and modelling."
 
-  # -- Infrastructure -------------------------------------------------------
   - id: docker
     label: Docker
     category: tool
@@ -282,7 +267,6 @@ nodes:
     aliases: [nvidia cuda, cudnn]
     definition: "NVIDIA's platform for programming GPUs directly for general-purpose computation."
 
-  # -- Data engineering and analysis ---------------------------------------
   - id: data_engineering
     label: Data Engineering
     category: domain
@@ -374,7 +358,6 @@ nodes:
     definition: "Spreadsheet application used for ad-hoc data manipulation and reporting."
 
 edges:
-  # -- Mathematics ---------------------------------------------------------
   - from: linear_algebra
     to: mathematics
     kind: broader
@@ -400,7 +383,6 @@ edges:
     kind: prereq
     note: "Entropy and mutual information are defined over probability distributions."
 
-  # -- Software engineering -------------------------------------------------
   - from: version_control
     to: software_engineering
     kind: broader
@@ -430,7 +412,6 @@ edges:
     kind: prereq
     note: "FastAPI is a Python framework; using it entails writing Python."
 
-  # -- Data stores ----------------------------------------------------------
   - from: relational_database
     to: sql
     kind: prereq
@@ -464,7 +445,6 @@ edges:
     kind: broader
     note: "A vector store is a non-relational database specialised for embedding search."
 
-  # -- Infrastructure -------------------------------------------------------
   - from: kubernetes
     to: docker
     kind: co_occurs
@@ -501,7 +481,6 @@ edges:
     kind: prereq
     note: "CI/CD pipelines are triggered by changes in a version control system."
 
-  # -- Data engineering -----------------------------------------------------
   - from: etl
     to: data_engineering
     kind: broader
@@ -529,7 +508,6 @@ edges:
     to: sql
     kind: enhances
 
-  # -- Analysis and visualisation ------------------------------------------
   - from: data_visualization
     to: data_analysis
     kind: broader

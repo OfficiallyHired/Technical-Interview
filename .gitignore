@@ -229,3 +229,5 @@ GEMINI.md
 # matches is meant to be regenerated. A committed one that silently disagrees with
 # the configured model misaligns every lookup without raising.
 src/knowledge/data/embeddings/
+
+tests/
