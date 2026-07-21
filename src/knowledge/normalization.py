@@ -1,18 +1,18 @@
 from __future__ import annotations
 
-import re
 import unicodedata
 
-_SEPARATORS = re.compile(r"[-_/.]+")
-_NON_ALNUM = re.compile(r"[^a-z0-9]+")
-_WHITESPACE = re.compile(r"\s+")
-
-_MIN_STRIPPED_LENGTH = 4
+from core.schemas.constants import (
+    MIN_STRIPPED_LENGTH,
+    NON_ALNUM_PATTERN,
+    SEPARATORS_PATTERN,
+    WHITESPACE_PATTERN,
+)
 
 
 def normalize(surface: str) -> str:
     folded = unicodedata.normalize("NFKC", surface).casefold().strip()
-    return _WHITESPACE.sub(" ", folded)
+    return WHITESPACE_PATTERN.sub(" ", folded)
 
 
 def variants(surface: str) -> tuple[str, ...]:
@@ -20,11 +20,11 @@ def variants(surface: str) -> tuple[str, ...]:
     if not base:
         return ()
     found = [base]
-    separated = _WHITESPACE.sub(" ", _SEPARATORS.sub(" ", base)).strip()
+    separated = WHITESPACE_PATTERN.sub(" ", SEPARATORS_PATTERN.sub(" ", base)).strip()
     if separated and separated not in found:
         found.append(separated)
-    stripped = _NON_ALNUM.sub("", base)
-    if len(stripped) >= _MIN_STRIPPED_LENGTH and stripped not in found:
+    stripped = NON_ALNUM_PATTERN.sub("", base)
+    if len(stripped) >= MIN_STRIPPED_LENGTH and stripped not in found:
         found.append(stripped)
     return tuple(found)
 

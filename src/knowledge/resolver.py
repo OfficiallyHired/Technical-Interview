@@ -5,6 +5,11 @@ from functools import cached_property
 
 import numpy as np
 
+from core.schemas.constants import (
+    FRAMING_PATTERN,
+    MIN_CONTAINMENT_LENGTH,
+    TRAILING_PATTERN,
+)
 from core import (
     NodeId,
     Resolution,
@@ -21,27 +26,9 @@ from logs.logger import get_logger
 
 logger = get_logger("ontology")
 
-_FRAMING = re.compile(
-    r"""^(?:
-        (?:strong|solid|deep|proven|extensive|excellent|good|hands[\s-]?on|practical)\s+
-      | (?:experience|expertise|proficiency|familiarity|knowledge|background|skills?)\s+
-        (?:with|in|of|using)?\s*
-      | (?:working|hands[\s-]?on)\s+(?:with|knowledge\s+of)\s+
-      | (?:demonstrated|understanding\s+of|ability\s+to\s+use)\s+
-      | \d+\+?\s*(?:years?|yrs?)\s*(?:of\s+)?(?:experience\s+)?(?:with|in|using)?\s*
-    )+""",
-    re.IGNORECASE | re.VERBOSE,
-)
-_TRAILING = re.compile(
-    r"\s+(?:experience|skills?|expertise|knowledge|proficiency|frameworks?|libraries)$",
-    re.IGNORECASE,
-)
-
-_MIN_CONTAINMENT_LENGTH = 4
-
 
 def _strip_framing(surface: str) -> str:
-    return _TRAILING.sub("", _FRAMING.sub("", surface)).strip(" .,;:-")
+    return TRAILING_PATTERN.sub("", FRAMING_PATTERN.sub("", surface)).strip(" .,;:-")
 
 
 def _finalize(
@@ -83,7 +70,7 @@ class Resolver:
         terms = [
             (variant, node_id)
             for variant, node_id in self._index.items()
-            if len(variant) >= _MIN_CONTAINMENT_LENGTH
+            if len(variant) >= MIN_CONTAINMENT_LENGTH
         ]
         terms.sort(key=lambda pair: len(pair[0]), reverse=True)
         return tuple(terms)

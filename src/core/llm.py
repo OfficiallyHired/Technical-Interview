@@ -9,6 +9,7 @@ from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from pydantic import BaseModel
 
 from core import Settings, get_settings
+from core.schemas.constants import SUPPORTED_PROVIDERS, VISION_PROVIDERS
 from logs.logger import get_logger
 
 logger = get_logger("llm")
@@ -32,10 +33,6 @@ class UnsupportedCapabilityError(LLMGatewayError):
     pass
 
 
-_SUPPORTED_PROVIDERS: frozenset[str] = frozenset({"google_genai", "openai"})
-_VISION_PROVIDERS: frozenset[str] = frozenset({"google_genai", "openai"})
-
-
 def _provider_kwargs(settings: Settings) -> dict[str, Any]:
     if settings.llm_provider == "google_genai":
         return {
@@ -56,11 +53,11 @@ def _provider_kwargs(settings: Settings) -> dict[str, Any]:
 def build_chat_model(settings: Settings | None = None) -> BaseChatModel:
     settings = settings or get_settings()
     provider = settings.llm_provider
-    if provider not in _SUPPORTED_PROVIDERS:
+    if provider not in SUPPORTED_PROVIDERS:
         msg = (
             f"llm_provider={provider!r} is not implemented. Supported: "
-            f"{sorted(_SUPPORTED_PROVIDERS)}. To add one, install its LangChain "
-            f"package and extend _SUPPORTED_PROVIDERS and _provider_kwargs in "
+            f"{sorted(SUPPORTED_PROVIDERS)}. To add one, install its LangChain "
+            f"package and extend SUPPORTED_PROVIDERS and _provider_kwargs in "
             f"{__name__}."
         )
         raise UnsupportedProviderError(msg)
@@ -93,7 +90,7 @@ def structured_completion(
     chat_model: BaseChatModel | None = None,
 ) -> T:
     settings = settings or get_settings()
-    if _is_multimodal(user_content) and settings.llm_provider not in _VISION_PROVIDERS:
+    if _is_multimodal(user_content) and settings.llm_provider not in VISION_PROVIDERS:
         msg = (
             f"Provider {settings.llm_provider!r} has no vision support, but "
             f"{call_name!r} passed multimodal content. Use a vision-capable "

@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-import re
 from enum import Enum
+
+from core.schemas.constants import REQUIREMENT_YEARS_PATTERN
 
 
 class RequirementKind(str, Enum):
@@ -9,14 +10,8 @@ class RequirementKind(str, Enum):
     DURATION = "duration"
 
 
-_YEARS = re.compile(
-    r"(\d+(?:\.\d+)?)\s*(?:\+|–|-\s*\d+(?:\.\d+)?)?\s*year(?:s)?\b",
-    re.IGNORECASE,
-)
-
-
 def required_years(text: str) -> float | None:
-    match = _YEARS.search(text)
+    match = REQUIREMENT_YEARS_PATTERN.search(text)
     if match is None:
         return None
     return float(match.group(1))

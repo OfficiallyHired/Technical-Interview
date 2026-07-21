@@ -1,12 +1,7 @@
 from __future__ import annotations
 
+from core.schemas.constants import STATUS_CREDIT
 from core import JDRequirement, MatchStatus, RequirementMatch, Settings
-
-_CREDIT: dict[MatchStatus, float] = {
-    MatchStatus.MATCHED: 1.0,
-    MatchStatus.PARTIAL: 0.5,
-    MatchStatus.GAP: 0.0,
-}
 
 
 def overall_score(matches: list[RequirementMatch], settings: Settings) -> float:
@@ -15,7 +10,7 @@ def overall_score(matches: list[RequirementMatch], settings: Settings) -> float:
     for match in matches:
         weight = _effective_weight(match.requirement, settings)
         total_weight += weight
-        earned += weight * _CREDIT[match.status]
+        earned += weight * STATUS_CREDIT[match.status]
     if total_weight == 0.0:
         return 0.0
     return 100.0 * earned / total_weight
@@ -35,4 +30,4 @@ def _effective_weight(requirement: JDRequirement, settings: Settings) -> float:
     return requirement.weight
 
 
-__all__ = ["_CREDIT", "_effective_weight", "coverage", "overall_score"]
+__all__ = ["STATUS_CREDIT", "_effective_weight", "coverage", "overall_score"]

@@ -18,6 +18,7 @@ from core import (
     ExtractionMethod,
     FileType,
 )
+from core.schemas.constants import PDF_MIME_TYPE, SUFFIX_TO_FILE_TYPE
 from logs.logger import get_logger
 
 logger = get_logger("extractors")
@@ -29,14 +30,6 @@ class ExtractionError(RuntimeError):
 
 class UnsupportedFileTypeError(ExtractionError):
     pass
-
-
-_SUFFIX_TO_FILE_TYPE: dict[str, FileType] = {
-    ".pdf": FileType.PDF,
-    ".docx": FileType.DOCX,
-}
-
-_PDF_MIME_TYPE = "application/pdf"
 
 
 class _TranscribedCV(BaseModel):
@@ -55,9 +48,9 @@ def extract(path: Path, settings: Settings | None = None) -> ExtractedDocument:
     if not path.is_file():
         msg = f"No such CV file: {path}"
         raise FileNotFoundError(msg)
-    file_type = _SUFFIX_TO_FILE_TYPE.get(path.suffix.lower())
+    file_type = SUFFIX_TO_FILE_TYPE.get(path.suffix.lower())
     if file_type is None:
-        supported = ", ".join(sorted(_SUFFIX_TO_FILE_TYPE))
+        supported = ", ".join(sorted(SUFFIX_TO_FILE_TYPE))
         found = path.suffix.lower() or "no suffix"
         msg = f"Cannot extract {path.name!r}: {found} is not supported. Supported: {supported}."
         raise UnsupportedFileTypeError(msg)
@@ -98,7 +91,7 @@ def transcribe_pdf(
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": f"data:{_PDF_MIME_TYPE};base64,{base64.b64encode(pdf_bytes).decode('ascii')}"
+                    "url": f"data:{PDF_MIME_TYPE};base64,{base64.b64encode(pdf_bytes).decode('ascii')}"
                 },
             },
         ],

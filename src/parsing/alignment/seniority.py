@@ -1,22 +1,13 @@
 from __future__ import annotations
 
 from core.schemas import SeniorityLevel
-
-_RANK: dict[SeniorityLevel, int] = {
-    SeniorityLevel.INTERN: 0,
-    SeniorityLevel.JUNIOR: 1,
-    SeniorityLevel.MID: 2,
-    SeniorityLevel.SENIOR: 3,
-    SeniorityLevel.STAFF: 4,
-    SeniorityLevel.LEAD: 4,
-    SeniorityLevel.PRINCIPAL: 5,
-}
+from core.schemas.constants import SENIORITY_RANK
 
 
 def _levels_below(candidate: SeniorityLevel | None, role: SeniorityLevel | None) -> int:
     if candidate is None or role is None:
         return 0
-    return max(_RANK[role] - _RANK[candidate], 0)
+    return max(SENIORITY_RANK[role] - SENIORITY_RANK[candidate], 0)
 
 
 def is_under_levelled(

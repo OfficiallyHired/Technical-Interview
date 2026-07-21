@@ -16,11 +16,10 @@ from core import (
 )
 from parsing import ExtractionError
 from parsing.CV.extractors import UnsupportedFileTypeError
+from core.schemas.constants import ALLOWED_UPLOAD_SUFFIXES
 from parsing.pipeline import build_candidate_profile
 
 router = APIRouter(prefix="/api/v1/profile", tags=["profile"])
-
-_ALLOWED_SUFFIXES: frozenset[str] = frozenset({".pdf", ".docx"})
 
 
 def _settings_from_overrides(overrides: dict[str, str | None]) -> Settings:
@@ -40,7 +39,7 @@ async def build_profile(
     embedding_base_url: Annotated[str | None, Form()] = "http://127.0.0.1:8081/v1",
 ) -> CandidateProfile:
     suffix = Path(cv_file.filename or "").suffix.lower()
-    if suffix not in _ALLOWED_SUFFIXES:
+    if suffix not in ALLOWED_UPLOAD_SUFFIXES:
         raise HTTPException(
             status_code=415,
             detail=f"Unsupported file type {suffix or 'unknown'!r}; expected .pdf or .docx.",

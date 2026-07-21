@@ -7,11 +7,10 @@ from core.config import Settings, get_settings
 from core.llm import ChatModel, structured_completion
 from core.prompts import JD_ANALYSIS_SYSTEM_PROMPT, JD_ANALYSIS_USER_PREFIX
 from core.schemas import JDRequirements
+from core.schemas.constants import JD_CACHE_MAX_ENTRIES
 from logs.logger import get_logger
 
 logger = get_logger("jd_analyzer")
-
-_CACHE_MAX_ENTRIES = 32
 
 _cache: OrderedDict[str, JDRequirements] = OrderedDict()
 
@@ -50,6 +49,6 @@ def analyze_jd(
         chat_model=chat_model,
     )
     _cache[key] = requirements
-    if len(_cache) > _CACHE_MAX_ENTRIES:
+    if len(_cache) > JD_CACHE_MAX_ENTRIES:
         _cache.popitem(last=False)
     return requirements.model_copy(deep=True)

@@ -10,27 +10,16 @@ from core import (
     MatchStatus,
     RequirementMatch,
     Settings,
-    SkillCategory,
     SkillEvidence,
     TopicSource,
 )
-from knowledge import SkillGraph
-
-_INTERVIEWABLE_CLAIMED_CATEGORIES = frozenset(
-    {SkillCategory.FRAMEWORK, SkillCategory.CONCEPT, SkillCategory.DOMAIN}
+from core.schemas.constants import (
+    CENTRALITY_WEIGHT,
+    INTERVIEWABLE_CLAIMED_CATEGORIES,
+    NICE_TO_HAVE_FACTOR,
+    TOPIC_SOURCE_BASE,
 )
-
-_SOURCE_BASE: dict[TopicSource, float] = {
-    TopicSource.PARTIAL_REQ: 0.85,
-    TopicSource.GAP_REQ: 0.70,
-    TopicSource.CLAIMED_ONLY: 0.60,
-    TopicSource.SENIORITY: 0.45,
-    TopicSource.DOMAIN_FOCUS: 0.25,
-}
-
-_NICE_TO_HAVE_FACTOR = 0.7
-
-_CENTRALITY_WEIGHT = 0.15
+from knowledge import SkillGraph
 
 
 def derive_interview_focus_topics(
@@ -80,7 +69,7 @@ def derive_interview_focus_topics(
     for skill in cv_analysis.skills:
         if not skill.claimed_only:
             continue
-        if skill.category not in _INTERVIEWABLE_CLAIMED_CATEGORIES:
+        if skill.category not in INTERVIEWABLE_CLAIMED_CATEGORIES:
             continue
         if not _claim_is_role_relevant(skill, jd_requirements.requirements):
             continue
@@ -120,12 +109,12 @@ def _topic(
     graph: SkillGraph | None,
     rationale: str,
 ) -> InterviewTopic:
-    priority = _SOURCE_BASE[source]
+    priority = TOPIC_SOURCE_BASE[source]
     if not must_have:
-        priority *= _NICE_TO_HAVE_FACTOR
+        priority *= NICE_TO_HAVE_FACTOR
     priority *= 0.6 + 0.4 * weight
     if graph is not None and node_id is not None and node_id in graph:
-        priority += _CENTRALITY_WEIGHT * graph.centrality(node_id)
+        priority += CENTRALITY_WEIGHT * graph.centrality(node_id)
     return InterviewTopic(
         topic=text.strip(),
         node_id=node_id,

@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 
+from core.schemas.constants import (
+    CLAIMED_ONLY_CONFIDENCE,
+    DEPTH_CONFIDENCE,
+)
 from core import (
     HeldSkill,
     HeldSkills,
@@ -11,7 +15,6 @@ from core import (
     RequirementVerdict,
     Settings,
     SkillClaim,
-    SkillDepth,
     get_settings,
 )
 from knowledge.graph import SkillGraph
@@ -19,18 +22,11 @@ from logs.logger import get_logger
 
 logger = get_logger("ontology")
 
-_DEPTH_CONFIDENCE: dict[SkillDepth, float] = {
-    SkillDepth.EXPERT_SIGNAL: 1.0,
-    SkillDepth.HANDS_ON: 0.9,
-    SkillDepth.MENTIONED: 0.6,
-}
-_CLAIMED_ONLY_CONFIDENCE = 0.6
-
 
 def _confidence(claim: SkillClaim) -> float:
     if claim.claimed_only:
-        return _CLAIMED_ONLY_CONFIDENCE
-    return _DEPTH_CONFIDENCE.get(claim.depth, _CLAIMED_ONLY_CONFIDENCE)
+        return CLAIMED_ONLY_CONFIDENCE
+    return DEPTH_CONFIDENCE.get(claim.depth, CLAIMED_ONLY_CONFIDENCE)
 
 
 def build_held_skills(

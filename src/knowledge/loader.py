@@ -9,14 +9,14 @@ import yaml
 
 from knowledge.graph import SkillGraph
 from knowledge.normalization import variants
+from core.schemas.constants import (
+    MAX_IMPLICATION_CLOSURE,
+    ONTOLOGY_DATA_DIR,
+)
 from core import EdgeKind, NodeId, OntologyEdge, OntologyNode, OntologyPack
 from logs.logger import get_logger
 
 logger = get_logger("ontology")
-
-_DATA_DIR = Path(__file__).resolve().parent / "data"
-
-MAX_IMPLICATION_CLOSURE = 15
 
 
 class OntologyError(Exception):
@@ -24,7 +24,7 @@ class OntologyError(Exception):
 
 
 def _pack_path(pack: str) -> Path:
-    return _DATA_DIR / f"ontology.{pack}.yaml"
+    return ONTOLOGY_DATA_DIR / f"ontology.{pack}.yaml"
 
 
 def _read_pack(path: Path) -> OntologyPack:

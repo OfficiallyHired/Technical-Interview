@@ -7,13 +7,12 @@ from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from core.schemas import MatchStatus
-
-_REPO_ROOT = Path(__file__).resolve().parents[2]
+from core.schemas.constants import REPO_ROOT
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=_REPO_ROOT / ".env",
+        env_file=REPO_ROOT / ".env",
         env_file_encoding="utf-8",
         extra="ignore",
     )
@@ -122,7 +121,7 @@ class Settings(BaseSettings):
         "disagrees with the category the caller expected.",
     )
     node_embedding_cache_dir: Path = Field(
-        default=_REPO_ROOT / "src" / "knowledge" / "data" / "embeddings",
+        default=REPO_ROOT / "src" / "knowledge" / "data" / "embeddings",
         description="Where the precomputed node vector cache (.npz) is written. Not "
         "committed: the filename carries the embedding model and a hash of the "
         "ontology, so a stale cache is regenerated rather than silently misused.",

@@ -1,18 +1,16 @@
 from __future__ import annotations
 
 import hashlib
-import re
 from pathlib import Path
 
 import numpy as np
 
+from core.schemas.constants import UNSAFE_IN_FILENAME_PATTERN
 from core import EmbeddingBackend, Settings, get_settings
 from knowledge.graph import SkillGraph
 from logs.logger import get_logger
 
 logger = get_logger("ontology")
-
-_UNSAFE_IN_FILENAME = re.compile(r"[^A-Za-z0-9._-]+")
 
 
 class NodeEmbeddingError(Exception):
@@ -35,7 +33,9 @@ def fingerprint(graph: SkillGraph) -> str:
 
 
 def cache_path(graph: SkillGraph, settings: Settings) -> Path:
-    model_slug = _UNSAFE_IN_FILENAME.sub("-", settings.embedding_model).strip("-")
+    model_slug = UNSAFE_IN_FILENAME_PATTERN.sub("-", settings.embedding_model).strip(
+        "-"
+    )
     return (
         settings.node_embedding_cache_dir
         / f"nodes.{model_slug}.{fingerprint(graph)[:12]}.npz"
