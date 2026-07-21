@@ -1,30 +1,11 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
 from functools import cached_property
 from typing import Mapping
 
 import networkx as nx
 
-from core import EdgeKind, OntologyEdge, OntologyNode
-
-NodeId = str
-
-
-@dataclass(frozen=True, slots=True)
-class ImplicationPath:
-    target: NodeId
-    hops: int
-    path: tuple[NodeId, ...]
-    kinds: tuple[EdgeKind, ...]
-
-    @property
-    def dominant_kind(self) -> EdgeKind:
-        return (
-            EdgeKind.PREREQ
-            if all(kind is EdgeKind.PREREQ for kind in self.kinds)
-            else EdgeKind.BROADER
-        )
+from core import EdgeKind, ImplicationPath, NodeId, OntologyEdge, OntologyNode
 
 
 class SkillGraph:
@@ -124,4 +105,4 @@ class SkillGraph:
         return self._reach_counts[node_id] / (len(self._nodes) - 1)
 
 
-__all__ = ["ImplicationPath", "NodeId", "SkillGraph"]
+__all__ = ["SkillGraph"]

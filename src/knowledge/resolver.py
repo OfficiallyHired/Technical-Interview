@@ -1,19 +1,20 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
 from functools import cached_property
 
 import numpy as np
 
 from core import (
+    NodeId,
+    Resolution,
     EmbeddingBackend,
     ResolutionMethod,
     Settings,
     SkillCategory,
     get_settings,
 )
-from knowledge.graph import NodeId, SkillGraph
+from knowledge.graph import SkillGraph
 from knowledge.node_embeddings import build_node_vectors
 from knowledge.normalization import normalize, variants
 from logs.logger import get_logger
@@ -37,19 +38,6 @@ _TRAILING = re.compile(
 )
 
 _MIN_CONTAINMENT_LENGTH = 4
-
-
-@dataclass(frozen=True, slots=True)
-class Resolution:
-    surface: str
-    node_id: NodeId | None
-    method: ResolutionMethod
-    score: float | None = None
-    runner_up: NodeId | None = None
-
-    @property
-    def resolved(self) -> bool:
-        return self.node_id is not None
 
 
 def _strip_framing(surface: str) -> str:
@@ -228,4 +216,4 @@ class Resolver:
         return _finalize(results, requests)
 
 
-__all__ = ["Resolution", "Resolver"]
+__all__ = ["Resolver"]

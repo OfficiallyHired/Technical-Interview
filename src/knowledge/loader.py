@@ -7,9 +7,9 @@ from pathlib import Path
 import networkx as nx
 import yaml
 
-from knowledge.graph import NodeId, SkillGraph
+from knowledge.graph import SkillGraph
 from knowledge.normalization import variants
-from core import EdgeKind, OntologyEdge, OntologyNode, OntologyPack
+from core import EdgeKind, NodeId, OntologyEdge, OntologyNode, OntologyPack
 from logs.logger import get_logger
 
 logger = get_logger("ontology")

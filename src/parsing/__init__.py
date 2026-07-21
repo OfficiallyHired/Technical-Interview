@@ -1,4 +1,4 @@
-from .alignment.graph_alignment import GraphAlignment, compute_graph_alignment
+from .alignment.graph_alignment import compute_graph_alignment
 from .alignment.narrative import build_alignment, explain
 from .alignment.requirement_types import (
     RequirementKind,
@@ -14,7 +14,6 @@ from .JD.jd_analyzer import analyze_jd
 
 __all__ = [
     "ExtractionError",
-    "GraphAlignment",
     "RequirementKind",
     "analyze_cv",
     "analyze_jd",

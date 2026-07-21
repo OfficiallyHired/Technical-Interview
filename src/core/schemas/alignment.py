@@ -1,12 +1,14 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Mapping
 
 from pydantic import Field, computed_field
 
 from core.schemas.base import LLMResponse, Schema
 from core.schemas.cv import SkillEvidence
 from core.schemas.enums import MatchEvidenceKind, MatchStatus, ResolutionMethod
+from core.schemas.inference import RequirementVerdict
 from core.schemas.jd import JDRequirement
 
 
@@ -171,8 +173,24 @@ class ScoreTable:
     unresolved_cv_skills: tuple[str, ...] = ()
 
 
+@dataclass(frozen=True)
+class GraphAlignment:
+    table: ScoreTable
+    verdicts: Mapping[str, RequirementVerdict] = field(default_factory=dict)
+    unresolved_requirements: tuple[str, ...] = ()
+    unresolved_cv_skills: tuple[str, ...] = ()
+
+    @property
+    def ontology_coverage(self) -> float:
+        total = len(self.table.matches)
+        if total == 0:
+            return 1.0
+        return (total - len(self.unresolved_requirements)) / total
+
+
 __all__ = [
     "AlignmentAnalysis",
+    "GraphAlignment",
     "MatchProvenance",
     "NarrativeResponse",
     "RequirementMatch",

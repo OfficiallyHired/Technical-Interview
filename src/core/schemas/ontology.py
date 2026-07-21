@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Self
 
 from pydantic import ConfigDict, Field, field_validator, model_validator
@@ -7,6 +8,24 @@ from pydantic import ConfigDict, Field, field_validator, model_validator
 from core.schemas.base import OntologyModel
 from core.schemas.constants import NODE_ID_PATTERN
 from core.schemas.enums import EdgeKind, SkillCategory
+
+NodeId = str
+
+
+@dataclass(frozen=True, slots=True)
+class ImplicationPath:
+    target: NodeId
+    hops: int
+    path: tuple[NodeId, ...]
+    kinds: tuple[EdgeKind, ...]
+
+    @property
+    def dominant_kind(self) -> EdgeKind:
+        return (
+            EdgeKind.PREREQ
+            if all(kind is EdgeKind.PREREQ for kind in self.kinds)
+            else EdgeKind.BROADER
+        )
 
 
 class OntologyNode(OntologyModel):
@@ -89,4 +108,10 @@ class OntologyPack(OntologyModel):
     edges: list[OntologyEdge] = Field(default_factory=list)
 
 
-__all__ = ["OntologyEdge", "OntologyNode", "OntologyPack"]
+__all__ = [
+    "ImplicationPath",
+    "NodeId",
+    "OntologyEdge",
+    "OntologyNode",
+    "OntologyPack",
+]

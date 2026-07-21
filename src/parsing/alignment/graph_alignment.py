@@ -1,11 +1,13 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Mapping
 
 from core import (
     CVAnalysis,
     EmbeddingBackend,
+    GraphAlignment,
+    RequirementVerdict,
     JDRequirement,
     JDRequirements,
     MatchEvidenceKind,
@@ -14,15 +16,14 @@ from core import (
     RequirementMatch,
     ResolutionMethod,
     ScoreTable,
+    SkillClaim,
     Settings,
     SkillCategory,
     SkillEvidence,
     get_settings,
 )
 from knowledge import (
-    RequirementVerdict,
     Resolver,
-    SkillClaim,
     SkillGraph,
     build_held_skills,
     classify_requirement,
@@ -38,21 +39,6 @@ from parsing.alignment.requirement_types import (
 from parsing.alignment.scoring import coverage, overall_score
 
 logger = get_logger("alignment")
-
-
-@dataclass(frozen=True)
-class GraphAlignment:
-    table: ScoreTable
-    verdicts: Mapping[str, RequirementVerdict] = field(default_factory=dict)
-    unresolved_requirements: tuple[str, ...] = ()
-    unresolved_cv_skills: tuple[str, ...] = ()
-
-    @property
-    def ontology_coverage(self) -> float:
-        total = len(self.table.matches)
-        if total == 0:
-            return 1.0
-        return (total - len(self.unresolved_requirements)) / total
 
 
 @dataclass(frozen=True)
@@ -279,4 +265,4 @@ def compute_graph_alignment(
     return result
 
 
-__all__ = ["GraphAlignment", "compute_graph_alignment"]
+__all__ = ["compute_graph_alignment"]

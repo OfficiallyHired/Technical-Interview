@@ -1,12 +1,5 @@
-from .graph import ImplicationPath, NodeId, SkillGraph
-from .inference import (
-    HeldSkill,
-    HeldSkills,
-    RequirementVerdict,
-    SkillClaim,
-    build_held_skills,
-    classify_requirement,
-)
+from .graph import SkillGraph
+from .inference import build_held_skills, classify_requirement
 from .loader import (
     MAX_IMPLICATION_CLOSURE,
     OntologyError,
@@ -22,20 +15,13 @@ from .node_embeddings import (
     fingerprint,
 )
 from .normalization import normalize, variants
-from .resolver import Resolution, Resolver
+from .resolver import Resolver
 
 __all__ = [
     "MAX_IMPLICATION_CLOSURE",
-    "HeldSkill",
-    "HeldSkills",
-    "ImplicationPath",
     "NodeEmbeddingError",
-    "NodeId",
     "OntologyError",
-    "RequirementVerdict",
-    "Resolution",
     "Resolver",
-    "SkillClaim",
     "SkillGraph",
     "build_graph",
     "build_held_skills",

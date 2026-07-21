@@ -1,5 +1,6 @@
 from .alignment import (
     AlignmentAnalysis,
+    GraphAlignment,
     MatchProvenance,
     NarrativeResponse,
     RequirementMatch,
@@ -22,11 +23,32 @@ from .enums import (
     SkillDepth,
     TopicSource,
 )
+from .inference import (
+    HeldSkill,
+    HeldSkills,
+    RequirementVerdict,
+    Resolution,
+    SkillClaim,
+)
 from .interview import CandidateProfile, InterviewTopic
 from .jd import JDRequirement, JDRequirements
-from .ontology import OntologyEdge, OntologyNode, OntologyPack
+from .ontology import (
+    ImplicationPath,
+    NodeId,
+    OntologyEdge,
+    OntologyNode,
+    OntologyPack,
+)
 
 __all__ = [
+    "SkillClaim",
+    "Resolution",
+    "RequirementVerdict",
+    "NodeId",
+    "ImplicationPath",
+    "HeldSkills",
+    "HeldSkill",
+    "GraphAlignment",
     "HARD_EDGE_KINDS",
     "NODE_ID_PATTERN",
     "SCHEMA_VERSION",
