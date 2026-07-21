@@ -14,6 +14,7 @@ from core import (
     NodeId,
     Resolution,
     EmbeddingBackend,
+    EmbeddingError,
     ResolutionMethod,
     Settings,
     SkillCategory,
@@ -187,14 +188,28 @@ class Resolver:
                     surface, None, ResolutionMethod.UNRESOLVED
                 )
             return _finalize(results, requests)
-        self._node_vectors()
-        queries = [
-            f"{requests[position][0]} {requests[position][2]}".strip()
-            for position in needs_embedding
-        ]
-        query_vectors = np.asarray(
-            self._embeddings.embed_texts(queries), dtype=np.float64
-        )
+        try:
+            self._node_vectors()
+            queries = [
+                f"{requests[position][0]} {requests[position][2]}".strip()
+                for position in needs_embedding
+            ]
+            query_vectors = np.asarray(
+                self._embeddings.embed_texts(queries), dtype=np.float64
+            )
+        except EmbeddingError as exc:
+            logger.warning(
+                "embedding backend unavailable (%s); resolving lexically only. "
+                "%d surface(s) stay unresolved and take the capped text fallback",
+                exc,
+                len(needs_embedding),
+            )
+            for position in needs_embedding:
+                results[position] = Resolution(
+                    requests[position][0], None, ResolutionMethod.UNRESOLVED
+                )
+            return _finalize(results, requests)
+
         for offset, position in enumerate(needs_embedding):
             surface, category_hint, _context = requests[position]
             results[position] = self._resolve_by_embedding(

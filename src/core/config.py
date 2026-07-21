@@ -23,34 +23,50 @@ class Settings(BaseSettings):
         "fully local, so it is unset by default.",
     )
     llm_provider: str = Field(
-        default="openai",
+        default="google_genai",
         description="LangChain provider id. 'openai' routes to a local "
         "OpenAI-compatible server (llama.cpp) at llm_base_url; 'google_genai' uses the "
         "hosted Gemini API.",
     )
     llm_model: str = Field(
-        default="gemma-4-12B-agentic",
+        default="gemini-3.1-flash-lite",
         description="Chat model used for every structured call. For the 'openai' "
         "provider this is the model id the local server advertises.",
     )
     llm_base_url: str = Field(
-        default="http://127.0.0.1:8080/v1",
+        default="",
         description="Base URL of the OpenAI-compatible chat server. Used only when "
         "llm_provider is 'openai'.",
     )
     embedding_provider: str = Field(
-        default="openai",
+        default="google_genai",
         description="Provider backing the resolver's embeddings: 'openai' for a local "
         "OpenAI-compatible server at embedding_base_url, 'google_genai' for Gemini.",
     )
     embedding_model: str = Field(
-        default="nomic-embed-text-v1.5",
+        default="gemini-embedding-001",
         description="Embedding model backing the resolver's fallback path.",
     )
     embedding_base_url: str = Field(
-        default="http://127.0.0.1:8081/v1",
+        default="",
         description="Base URL of the OpenAI-compatible embedding server. Used only "
         "when embedding_provider is 'openai'.",
+    )
+    embedding_batch_size: int = Field(
+        default=100,
+        ge=1,
+        description="Texts per embedding request. Hosted free tiers meter per content, "
+        "not per call: Gemini's free tier allows 100 embed_content requests a minute, "
+        "so a 186-node ontology exceeds it in one shot. Each batch that succeeds is "
+        "cached before the next is attempted, so a quota failure never discards work "
+        "already paid for.",
+    )
+    embedding_batch_pause: float = Field(
+        default=0.0,
+        ge=0.0,
+        description="Seconds to wait between embedding batches. 0 for a local server. "
+        "Set to 60 against a per-minute quota so consecutive batches land in separate "
+        "windows.",
     )
     temperature: float = Field(
         default=0.0,

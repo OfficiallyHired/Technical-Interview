@@ -31,12 +31,18 @@ def _settings_from_overrides(overrides: dict[str, str | None]) -> Settings:
 async def build_profile(
     cv_file: Annotated[UploadFile, File()],
     jd_text: Annotated[str, Form()],
-    llm_provider: Annotated[str | None, Form()] = "openai",
-    llm_model: Annotated[str | None, Form()] = "gemma4-v2-Q4_K_M.gguf",
-    llm_base_url: Annotated[str | None, Form()] = "http://127.0.0.1:8080/v1",
-    embedding_provider: Annotated[str | None, Form()] = "openai",
-    embedding_model: Annotated[str | None, Form()] = "Qwen3-Embedding-0.6B-Q8_0.gguf",
-    embedding_base_url: Annotated[str | None, Form()] = "http://127.0.0.1:8081/v1",
+    llm_provider: Annotated[str | None, Form()] = "google_genai",
+    llm_model: Annotated[
+        str | None, Form()
+    ] = "gemini-3.1-flash-lite",  # "gemma4-v2-Q4_K_M.gguf",
+    llm_base_url: Annotated[str | None, Form()] = "",  # "http://127.0.0.1:8080/v1",
+    embedding_provider: Annotated[str | None, Form()] = "google_genai",
+    embedding_model: Annotated[
+        str | None, Form()
+    ] = "gemini-embedding-001",  # "Qwen3-Embedding-0.6B-Q8_0.gguf",
+    embedding_base_url: Annotated[
+        str | None, Form()
+    ] = "",  # "http://127.0.0.1:8081/v1",
 ) -> CandidateProfile:
     suffix = Path(cv_file.filename or "").suffix.lower()
     if suffix not in ALLOWED_UPLOAD_SUFFIXES:

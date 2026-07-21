@@ -57,11 +57,24 @@ class _CachingEmbeddings:
                 len(texts),
                 len(pending),
             )
-            vectors = self._embed_with_retry(list(pending.values()))
-            normalized = l2_normalize(np.asarray(vectors, dtype=np.float64))
-            for key, row in zip(pending, normalized, strict=True):
-                self._cache[key] = row
+            self._embed_pending(pending)
         return np.vstack([self._cache[key] for key in keys])
+
+    def _embed_pending(self, pending: dict[str, str]) -> None:
+        size = max(self._settings.embedding_batch_size, 1)
+        items = list(pending.items())
+        for start in range(0, len(items), size):
+            chunk = items[start : start + size]
+            vectors = self._embed_with_retry([text for _key, text in chunk])
+            normalized = l2_normalize(np.asarray(vectors, dtype=np.float64))
+            for (key, _text), row in zip(chunk, normalized, strict=True):
+                self._cache[key] = row
+            if start + size < len(items) and self._settings.embedding_batch_pause > 0:
+                logger.info(
+                    "pausing %.1fs before the next embedding batch",
+                    self._settings.embedding_batch_pause,
+                )
+                time.sleep(self._settings.embedding_batch_pause)
 
     def _embed_with_retry(self, texts: list[str]) -> list[list[float]]:
         last_error: BaseException | None = None

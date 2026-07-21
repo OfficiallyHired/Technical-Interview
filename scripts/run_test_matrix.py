@@ -6,7 +6,14 @@ import sys
 import time
 from pathlib import Path
 
-from core import CandidateProfile, LLMGatewayError, build_chat_model, build_embeddings, get_settings
+from core import (
+    CandidateProfile,
+    EmbeddingError,
+    LLMGatewayError,
+    build_chat_model,
+    build_embeddings,
+    get_settings,
+)
 from knowledge import load_ontology
 from parsing.CV.extractors import ExtractionError
 from parsing.pipeline import build_candidate_profile
@@ -114,8 +121,15 @@ def main() -> int:
             pair = f"{cv_key}_cv__{jd_key}_jd"
             print(f"-> {pair} ...", flush=True)
             try:
-                results[pair] = run_pair(cv_key, jd_key, settings, chat_model, embeddings)
-            except (ExtractionError, LLMGatewayError, ValueError) as exc:
+                results[pair] = run_pair(
+                    cv_key, jd_key, settings, chat_model, embeddings
+                )
+            except (
+                EmbeddingError,
+                ExtractionError,
+                LLMGatewayError,
+                ValueError,
+            ) as exc:
                 failures += 1
                 results[pair] = {"error": f"{type(exc).__name__}: {exc}"}
                 print(f"   FAILED: {exc}")
@@ -142,7 +156,9 @@ def main() -> int:
             cells.append(
                 "ERROR".rjust(16)
                 if "error" in row
-                else f"{row['overall_score']:.0f} / {row['ontology_coverage']:.0%}".rjust(16)
+                else f"{row['overall_score']:.0f} / {row['ontology_coverage']:.0%}".rjust(
+                    16
+                )
             )
         cells_text = "".join(cells)
         print(f"{cv_key + ' CV':<12}{cells_text}")
