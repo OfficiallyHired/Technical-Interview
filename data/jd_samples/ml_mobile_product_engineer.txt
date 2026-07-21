@@ -1,0 +1,31 @@
+Machine Learning Product Engineer (Mobile)
+
+About the role
+You will sit between our mobile team and our modelling team, taking models from a
+notebook to something that runs on a phone. Roughly half the job is model work and
+half is shipping the app that carries it.
+
+Requirements
+- Solid Python engineering skills are essential.
+- Experience training models with PyTorch or TensorFlow is required.
+- You must have shipped a production mobile application, in Flutter or React Native.
+- Strong Kotlin or Swift for the native modules.
+- Experience converting trained models for on-device inference with Core ML or
+  TensorFlow Lite.
+- Familiarity with quantization for constrained hardware.
+- Comfortable with Git and a code review workflow.
+- Experience with model evaluation, reporting precision and recall.
+- Minimum 4 years of professional software experience.
+
+Nice to have
+- Experience with computer vision models on camera streams.
+- Exposure to transfer learning and data augmentation.
+- Familiarity with feature engineering for tabular data.
+- Familiarity with Firebase or another backend-as-a-service.
+- Experience with Fastlane, Gradle or Xcode build pipelines.
+- Knowledge of GraphQL and Apollo for the client data layer.
+- Any experience with Unity or ARKit is welcome.
+- Understanding of accessibility standards on iOS and Android.
+
+What we offer
+Hybrid working, a device budget, and a genuine say in the product roadmap.

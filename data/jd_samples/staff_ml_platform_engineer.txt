@@ -1,0 +1,31 @@
+Staff Machine Learning Platform Engineer
+
+About the role
+We are hiring a staff engineer to own the training and serving platform behind our
+production models. You will set the standard for how models are built, evaluated,
+shipped and monitored, and you will be accountable for what runs in production.
+
+Requirements
+- Strong experience training deep neural networks in PyTorch is essential.
+- Solid Python engineering skills are required.
+- You must be comfortable writing SQL against a relational database.
+- Production experience with model deployment and model serving at scale.
+- Hands-on experience with Docker and Kubernetes for containerised workloads.
+- Demonstrated experience with distributed training across multiple GPUs.
+- Experience with model evaluation: cross-validation, precision and recall, ROC AUC.
+- Minimum 6 years of professional machine learning experience.
+- Working knowledge of experiment tracking with MLflow or Weights & Biases.
+- Strong grounding in linear algebra, statistics and optimization.
+
+Nice to have
+- Experience fine-tuning large language models is a plus.
+- Familiarity with retrieval-augmented generation and vector databases.
+- Experience with quantization, pruning or knowledge distillation for inference.
+- Exposure to feature engineering and data preprocessing at scale.
+- Experience with model monitoring and data drift detection.
+- Familiarity with Apache Spark or Apache Airflow for data pipelines.
+- Knowledge of model interpretability techniques such as SHAP.
+
+What we offer
+Competitive salary, remote-friendly working, an annual conference budget, and real
+ownership of the platform roadmap.

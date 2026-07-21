@@ -1,0 +1,51 @@
+Tarek Mansour
+Mobile Engineer moving into Applied ML
+Cairo, Egypt | tarek.mansour@example.com | github.com/example-tarek
+
+SUMMARY
+Mobile engineer with 5 years shipping consumer apps, now moving into applied machine
+learning. Comfortable training and shipping small on-device models, still learning the
+production side of the ML stack.
+
+EXPERIENCE
+
+Senior Mobile Engineer, Nile Apps (2022 - 2025)
+- Shipped a Flutter application to 2M installs, with a Kotlin Android module and a
+  Swift iOS module for the camera pipeline.
+- Integrated an on-device image classification model, converting a trained
+  convolutional neural network to Core ML and TensorFlow Lite.
+- Built the offline sync layer against Firebase Realtime Database and Realm, with
+  conflict resolution handled in Dart.
+- Ran the release train through Fastlane and App Center, managing TestFlight builds
+  and Play Console staged rollouts.
+- Instrumented analytics with Amplitude and crash reporting with Sentry.
+
+Mobile Developer, Delta Interactive (2020 - 2022)
+- Built two casual games in Unity with C#, including the in-app purchase flow and
+  AdMob mediation.
+- Implemented a React Native prototype for the companion app, with Redux state
+  management and GraphQL against an Apollo gateway.
+- Wrote the accessibility layer for VoiceOver and TalkBack.
+
+PROJECTS
+
+Plant disease classifier (personal)
+Fine-tuned a small convolutional network in PyTorch on a public leaf dataset,
+applying data augmentation and transfer learning. Evaluated with precision and
+recall on a held-out split, then quantized the model for on-device inference.
+
+Arabic keyboard predictor (personal)
+Trained a small language model with Hugging Face Transformers for next-word
+prediction, using tokenization tuned for Arabic morphology. Never deployed.
+
+SKILLS
+Flutter, Dart, Kotlin, Swift, SwiftUI, Jetpack Compose, React Native, Redux,
+GraphQL, Firebase, Realm, Unity, C#, Fastlane, Gradle, Xcode, Android Studio,
+CocoaPods, Core ML, TensorFlow Lite, Amplitude, Sentry, Figma,
+Python, PyTorch, Hugging Face Transformers, NumPy, pandas, scikit-learn, Git,
+Docker, SQL, machine learning, deep learning, computer vision, transfer learning,
+data augmentation, quantization, tokenization
+
+EDUCATION
+BSc Computer Science, Cairo University, 2020
+Relevant coursework: mobile computing, databases, introduction to machine learning

@@ -1,0 +1,64 @@
+Rania Khoury
+Senior Machine Learning Engineer
+Amman, Jordan | rania.khoury@example.com | github.com/example-rania
+
+SUMMARY
+Senior machine learning engineer with 7 years building and operating deep learning
+systems in production. Owns models end to end, from data preparation and feature
+engineering through distributed training, evaluation and low-latency serving.
+
+EXPERIENCE
+
+Senior Machine Learning Engineer, Levant AI (2021 - 2025)
+- Trained transformer models in PyTorch for document understanding, using mixed
+  precision training and distributed training across eight GPUs.
+- Fine-tuned large language models with LoRA on domain-specific corpora, raising
+  F1 score from 0.78 to 0.91 against the held-out benchmark.
+- Built a retrieval-augmented generation service backed by a vector database,
+  serving 4M queries per day behind FastAPI.
+- Cut inference latency 45% through quantization, pruning and knowledge
+  distillation, exporting the student model to ONNX and TensorRT.
+- Containerised training and serving with Docker, orchestrated on Kubernetes, and
+  tracked every run in MLflow with a model registry for promotion.
+- Instrumented model monitoring for data drift and set up A/B testing on live
+  traffic to validate each release.
+
+Machine Learning Engineer, Petra Data Systems (2018 - 2021)
+- Built gradient boosting and random forest models with scikit-learn and XGBoost
+  for churn prediction on tabular data.
+- Designed the feature engineering and data cleaning pipeline in pandas and NumPy,
+  handling imbalanced data with resampling.
+- Wrote analytical SQL against a PostgreSQL warehouse and scheduled the ETL with
+  Apache Airflow.
+- Ran hyperparameter tuning and cross-validation, reporting precision and recall,
+  ROC AUC and a confusion matrix for every candidate model.
+
+PROJECTS
+
+Semantic search over technical documentation (personal)
+Built word embeddings and a nearest neighbour index from scratch in NumPy, then
+compared it against a BERT bi-encoder. Wrote up the linear algebra derivation.
+
+Image defect classifier (client work)
+Trained a convolutional neural network in TensorFlow with Keras for semantic
+segmentation of surface defects, applying data augmentation and dropout with batch
+normalization to control overfitting. Deployed to edge devices with CUDA.
+
+SKILLS
+Python, SQL, PyTorch, TensorFlow, Keras, scikit-learn, NumPy, pandas, XGBoost
+Hugging Face Transformers, BERT, large language models, RAG, prompt engineering
+OpenCV, Docker, Kubernetes, MLflow, Weights & Biases, Git, ONNX, TensorRT, CUDA
+Apache Airflow, Apache Spark, FastAPI, PostgreSQL, AWS, vector database
+linear algebra, statistics, probability, optimization, information theory
+deep learning, machine learning, natural language processing, computer vision
+MLOps, model deployment, model serving, model monitoring, model evaluation
+transfer learning, fine-tuning, backpropagation, gradient descent, regularization
+attention mechanism, transformer, tokenization, word embeddings
+named entity recognition, text classification, semantic segmentation
+convolutional neural network, quantization, pruning, knowledge distillation
+cross-validation, hyperparameter tuning, feature engineering, data augmentation
+model interpretability, SHAP, A/B testing, experiment tracking
+
+EDUCATION
+MSc Artificial Intelligence, University of Jordan, 2018
+Coursework: machine learning, deep learning, optimization, information theory
