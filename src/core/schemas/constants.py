@@ -25,6 +25,11 @@ NON_ALNUM_PATTERN = re.compile(r"[^a-z0-9]+")
 WHITESPACE_PATTERN = re.compile(r"\s+")
 MIN_STRIPPED_LENGTH = 4
 
+MIN_INFLECTION_LENGTH = 4
+SIBILANT_ENDINGS = ("s", "x", "z", "ch", "sh")
+NO_SINGULAR_ENDINGS = ("ss", "us", "is")
+VOWELS = "aeiou"
+
 FRAMING_PATTERN = re.compile(
     r"""^(?:
         (?:strong|solid|deep|proven|extensive|excellent|good|hands[\s-]?on|practical)\s+
@@ -41,6 +46,53 @@ TRAILING_PATTERN = re.compile(
     re.IGNORECASE,
 )
 MIN_CONTAINMENT_LENGTH = 4
+
+FRAMING_WORDS = frozenset(
+    {
+        "a",
+        "ability",
+        "an",
+        "and",
+        "background",
+        "deep",
+        "demonstrated",
+        "excellent",
+        "experience",
+        "expertise",
+        "extensive",
+        "familiarity",
+        "for",
+        "framework",
+        "frameworks",
+        "good",
+        "hands",
+        "in",
+        "knowledge",
+        "libraries",
+        "library",
+        "of",
+        "on",
+        "or",
+        "practical",
+        "proficiency",
+        "proven",
+        "skill",
+        "skills",
+        "solid",
+        "strong",
+        "the",
+        "to",
+        "understanding",
+        "use",
+        "using",
+        "with",
+        "working",
+        "year",
+        "years",
+        "yr",
+        "yrs",
+    }
+)
 
 UNSAFE_IN_FILENAME_PATTERN = re.compile(r"[^A-Za-z0-9._-]+")
 
@@ -123,11 +175,16 @@ __all__ = [
     "CV_YEARS_PATTERN",
     "DEPTH_CONFIDENCE",
     "FRAMING_PATTERN",
+    "FRAMING_WORDS",
     "INTERVIEWABLE_CLAIMED_CATEGORIES",
     "JD_CACHE_MAX_ENTRIES",
     "MAX_IMPLICATION_CLOSURE",
     "MIN_CONTAINMENT_LENGTH",
+    "MIN_INFLECTION_LENGTH",
     "MIN_STRIPPED_LENGTH",
+    "NO_SINGULAR_ENDINGS",
+    "SIBILANT_ENDINGS",
+    "VOWELS",
     "NICE_TO_HAVE_FACTOR",
     "NODE_ID_PATTERN",
     "NON_ALNUM_PATTERN",

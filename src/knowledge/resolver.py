@@ -7,7 +7,9 @@ import numpy as np
 
 from core.schemas.constants import (
     FRAMING_PATTERN,
+    FRAMING_WORDS,
     MIN_CONTAINMENT_LENGTH,
+    NON_ALNUM_PATTERN,
     TRAILING_PATTERN,
 )
 from core import (
@@ -22,7 +24,7 @@ from core import (
 )
 from knowledge.graph import SkillGraph
 from knowledge.node_embeddings import build_node_vectors
-from knowledge.normalization import normalize, variants
+from knowledge.normalization import normalize, query_variants, variants
 from logs.logger import get_logger
 
 logger = get_logger("ontology")
@@ -30,6 +32,14 @@ logger = get_logger("ontology")
 
 def _strip_framing(surface: str) -> str:
     return TRAILING_PATTERN.sub("", FRAMING_PATTERN.sub("", surface)).strip(" .,;:-")
+
+
+def _residual_is_framing(haystack: str, match: re.Match[str]) -> bool:
+    residual = f"{haystack[: match.start()]} {haystack[match.end() :]}"
+    return all(
+        word in FRAMING_WORDS or word.isdigit()
+        for word in NON_ALNUM_PATTERN.sub(" ", residual).split()
+    )
 
 
 def _finalize(
@@ -77,7 +87,7 @@ class Resolver:
         return tuple(terms)
 
     def _lookup(self, surface: str) -> NodeId | None:
-        for variant in variants(surface):
+        for variant in query_variants(surface):
             found = self._index.get(variant)
             if found is not None:
                 return found
@@ -86,7 +96,8 @@ class Resolver:
     def _lookup_contained(self, surface: str) -> NodeId | None:
         haystack = normalize(surface)
         for term, node_id in self._containment_terms:
-            if re.search(rf"(?<!\w){re.escape(term)}(?!\w)", haystack):
+            match = re.search(rf"(?<!\w){re.escape(term)}(?!\w)", haystack)
+            if match is not None and _residual_is_framing(haystack, match):
                 return node_id
         return None
 

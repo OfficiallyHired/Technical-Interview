@@ -629,7 +629,7 @@ nodes:
   - id: knowledge_distillation
     label: Knowledge Distillation
     category: concept
-    aliases: [distillation, distilling, student model, teacher model]
+    aliases: [distillation, distilling, model distillation, student model, teacher model]
     definition: "Training a small student network to reproduce a larger teacher's behaviour."
 
   - id: mixed_precision
@@ -649,6 +649,24 @@ nodes:
     category: concept
     aliases: [edge inference, on-device inference, jetson, embedded inference]
     definition: "Running inference on constrained hardware near the data rather than in a datacentre."
+
+  - id: tensorflow_lite
+    label: TensorFlow Lite
+    category: framework
+    aliases: [tflite, tf lite, litert]
+    definition: "TensorFlow runtime for on-device inference, fed by models converted from a trained graph."
+
+  - id: core_ml
+    label: Core ML
+    category: framework
+    aliases: [coreml, mlmodel, core ml tools, coremltools]
+    definition: "Apple framework running converted models on-device across iOS and macOS."
+
+  - id: onnx_runtime
+    label: ONNX Runtime
+    category: tool
+    aliases: [onnxruntime, ort]
+    definition: "Cross-platform engine that executes models serialised in the ONNX exchange format."
 
   - id: model_evaluation
     label: Model Evaluation
@@ -1323,6 +1341,26 @@ edges:
   - from: edge_deployment
     to: quantization
     kind: co_occurs
+  - from: tensorflow_lite
+    to: tensorflow
+    kind: prereq
+    note: "A .tflite model is produced by converting a trained TensorFlow graph, so the converter path runs through TensorFlow."
+  - from: tensorflow_lite
+    to: edge_deployment
+    kind: broader
+    note: "TensorFlow Lite is one way of doing on-device deployment."
+  - from: core_ml
+    to: edge_deployment
+    kind: broader
+    note: "Core ML is Apple's on-device deployment target."
+  - from: onnx_runtime
+    to: onnx
+    kind: prereq
+    note: "ONNX Runtime executes ONNX graphs; using it entails producing one."
+  - from: onnx_runtime
+    to: model_serving
+    kind: broader
+    note: "ONNX Runtime is an inference engine, which is what serving a model means in practice."
 
   - from: model_evaluation
     to: machine_learning

@@ -14,7 +14,7 @@ from .node_embeddings import (
     embedding_text,
     fingerprint,
 )
-from .normalization import normalize, variants
+from .normalization import normalize, query_variants, variants
 from .resolver import Resolver
 
 __all__ = [
@@ -33,5 +33,6 @@ __all__ = [
     "load_ontology",
     "load_ontology_files",
     "normalize",
+    "query_variants",
     "variants",
 ]
