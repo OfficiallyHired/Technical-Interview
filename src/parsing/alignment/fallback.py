@@ -15,8 +15,8 @@ from logs.logger import get_logger
 logger = get_logger("alignment")
 
 
-def cv_corpus(cv_analysis: CVAnalysis) -> str:
-    parts: list[str] = [cv_analysis.professional_summary]
+def cv_corpus(cv_analysis: CVAnalysis, cv_text: str = "") -> str:
+    parts: list[str] = [cv_text, cv_analysis.professional_summary]
     for skill in cv_analysis.skills:
         parts += [skill.name, skill.evidence_snippet]
     for project in cv_analysis.projects:

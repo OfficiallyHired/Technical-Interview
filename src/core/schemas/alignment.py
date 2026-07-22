@@ -8,7 +8,7 @@ from pydantic import Field, computed_field
 from core.schemas.base import LLMResponse, Schema
 from core.schemas.cv import SkillEvidence
 from core.schemas.enums import MatchEvidenceKind, MatchStatus, ResolutionMethod
-from core.schemas.inference import RequirementVerdict
+from core.schemas.inference import RequirementVerdict, explain_evidence
 from core.schemas.jd import JDRequirement
 
 
@@ -75,10 +75,9 @@ class MatchProvenance(Schema):
     @computed_field  # type: ignore[prop-decorator]
     @property
     def explanation(self) -> str:
-        if self.evidence_node is None:
-            return "no related skill in the candidate's profile"
-        chain = " -> ".join(self.path) if self.path else self.evidence_node
-        return f"{chain} ({self.kind.value}, {self.hops} hop(s))"
+        return explain_evidence(
+            self.kind, self.evidence_node, self.path, self.hops, self.note
+        )
 
 
 class RequirementMatch(Schema):
@@ -116,13 +115,22 @@ class AlignmentAnalysis(Schema):
         default_factory=list,
         description="Per-requirement match rows underpinning the score.",
     )
-    overall_score: float = Field(
+    overall_score: float | None = Field(
+        default=None,
         ge=0.0,
         le=100.0,
         description=(
             "Weighted alignment score 0..100, computed deterministically (must-haves "
-            "weighted above nice-to-haves). Do not invent this value."
+            "weighted above nice-to-haves). Do not invent this value. Null when the "
+            "role fell below min_ontology_coverage: a score of 0 would read as "
+            "'assessed and unqualified' when the truth is 'outside what this system "
+            "can assess'. Read scope_note before reporting the absence."
         ),
+    )
+    scope_note: str | None = Field(
+        default=None,
+        description="Set when the role is outside the graph's domain and no score is "
+        "reported. Null means the score stands on its own.",
     )
     must_have_coverage: float = Field(
         ge=0.0,

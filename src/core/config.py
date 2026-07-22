@@ -180,6 +180,16 @@ class Settings(BaseSettings):
         "must-have. PyTorch entails Python but says nothing about whether the candidate "
         "writes decent Python. Deliberately does not apply to SPECIALIZATION.",
     )
+    min_ontology_coverage: float = Field(
+        default=0.25,
+        ge=0.0,
+        le=1.0,
+        description="Fraction of a JD's requirements the graph must recognise before a "
+        "score is reported at all. Below it the alignment comes back with "
+        "overall_score=None and a scope_note. A pastry-chef JD scores 0 against every "
+        "ML CV, which reads as 'assessed and unqualified' when the honest answer is "
+        "'outside what this system can assess'. Set to 0.0 to always report a number.",
+    )
     unresolved_status_ceiling: MatchStatus = Field(
         default=MatchStatus.PARTIAL,
         description="Best status the text fallback may award a requirement the ontology "

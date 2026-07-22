@@ -47,7 +47,12 @@ def build_candidate_profile(
     jd_requirements: JDRequirements = analyze_jd(jd_text, settings, chat_model)
     graph: SkillGraph = load_ontology(tuple(settings.ontology_packs))
     result = compute_graph_alignment(
-        cv_analysis, jd_requirements, embeddings, settings, graph
+        cv_analysis,
+        jd_requirements,
+        embeddings,
+        settings,
+        graph,
+        cv_text=document.extracted_text,
     )
     note: str | None = seniority_note(
         cv_analysis.seniority_signal, jd_requirements.seniority_level
@@ -57,6 +62,7 @@ def build_candidate_profile(
         explain(result.table, settings, chat_model, note),
         seniority_note=note,
         ontology_coverage=result.ontology_coverage,
+        settings=settings,
     )
     profile = CandidateProfile(
         cv_analysis=cv_analysis,
@@ -74,9 +80,11 @@ def build_candidate_profile(
         ),
     )
     logger.info(
-        "profile built: role=%r score=%.1f focus_topics=%d ontology_coverage=%.2f",
+        "profile built: role=%r score=%s focus_topics=%d ontology_coverage=%.2f",
         jd_requirements.role_title,
-        alignment.overall_score,
+        "out of scope"
+        if alignment.overall_score is None
+        else f"{alignment.overall_score:.1f}",
         len(profile.interview_focus_topics),
         result.ontology_coverage,
     )

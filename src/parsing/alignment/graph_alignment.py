@@ -8,13 +8,13 @@ from core import (
     EmbeddingBackend,
     GraphAlignment,
     RequirementVerdict,
+    Resolution,
     JDRequirement,
     JDRequirements,
     MatchEvidenceKind,
     MatchProvenance,
     MatchStatus,
     RequirementMatch,
-    ResolutionMethod,
     ScoreTable,
     SkillClaim,
     Settings,
@@ -22,6 +22,7 @@ from core import (
     SkillEvidence,
     get_settings,
 )
+from core.schemas.constants import STATUS_CREDIT
 from knowledge import (
     Resolver,
     SkillGraph,
@@ -82,28 +83,21 @@ def _resolve_cv(cv_analysis: CVAnalysis, resolver: Resolver) -> _ResolvedCV:
     return _ResolvedCV(claims, unresolved, skill_index)
 
 
-def _score_duration(
+def _tenure(
     requirement: JDRequirement, cv_years: float | None, settings: Settings
-) -> RequirementMatch:
-    tenure = MatchProvenance(
-        kind=MatchEvidenceKind.DURATION,
-        resolution_method=ResolutionMethod.LEXICAL,
-        note="scored from stated years of experience, not from the skill graph",
-    )
+) -> tuple[MatchStatus, float, str]:
     needed = required_years(requirement.text)
     if needed is None or needed <= 0:
-        return RequirementMatch(
-            requirement=requirement,
-            confidence=1.0,
-            provenance=tenure,
-            status=MatchStatus.MATCHED,
+        return (
+            MatchStatus.GAP,
+            0.0,
+            "no year count could be read from the requirement",
         )
     if cv_years is None:
-        return RequirementMatch(
-            requirement=requirement,
-            confidence=0.0,
-            provenance=tenure,
-            status=MatchStatus.GAP,
+        return (
+            MatchStatus.GAP,
+            0.0,
+            f"the CV states no years of experience; {needed:g} required",
         )
     ratio = cv_years / needed
     if cv_years >= needed:
@@ -112,12 +106,55 @@ def _score_duration(
         status = MatchStatus.PARTIAL
     else:
         status = MatchStatus.GAP
+    note = f"{cv_years:g} years stated against {needed:g} required"
+    return status, min(ratio, 1.0), note
+
+
+def _score_duration(
+    requirement: JDRequirement,
+    cv_years: float | None,
+    settings: Settings,
+    subject: RequirementVerdict,
+    resolution: Resolution,
+) -> RequirementMatch:
+    status, confidence, note = _tenure(requirement, cv_years, settings)
+    capped = min(status, subject.status, key=STATUS_CREDIT.__getitem__)
+    if capped is not status:
+        subject_note = (
+            f"nothing in the profile evidences {requirement.topic or requirement.text}"
+            if subject.status is MatchStatus.GAP
+            else subject.explanation
+        )
+        note = f"{note}, but {subject_note}"
     return RequirementMatch(
         requirement=requirement,
-        confidence=min(ratio, 1.0),
-        provenance=tenure,
-        status=status,
+        confidence=min(confidence, subject.confidence),
+        provenance=MatchProvenance(
+            kind=MatchEvidenceKind.DURATION,
+            requirement_node=resolution.node_id,
+            evidence_node=subject.evidence_node,
+            path=list(subject.path),
+            hops=subject.hops,
+            resolution_method=resolution.method,
+            resolution_score=resolution.score,
+            note=note,
+        ),
+        status=capped,
     )
+
+
+def _why_not_matched(verdict: RequirementVerdict) -> str:
+    if verdict.status is not MatchStatus.PARTIAL:
+        return ""
+    if verdict.kind is MatchEvidenceKind.EXPLICIT:
+        return "named on the CV but no work demonstrates it"
+    if verdict.kind is MatchEvidenceKind.GENERALIZATION:
+        return "the candidate holds something broader, not this"
+    if verdict.kind is MatchEvidenceKind.ASSOCIATED:
+        return "an adjacent skill, which is worth a question rather than a match"
+    if verdict.kind is MatchEvidenceKind.PREREQ_IMPLIED:
+        return "entailed by a skill the candidate has, never demonstrated directly"
+    return ""
 
 
 def _evidence_for(
@@ -135,6 +172,7 @@ def compute_graph_alignment(
     embeddings: EmbeddingBackend | None = None,
     settings: Settings | None = None,
     graph: SkillGraph | None = None,
+    cv_text: str = "",
 ) -> GraphAlignment:
     settings = settings or get_settings()
     graph = (
@@ -155,13 +193,20 @@ def compute_graph_alignment(
         )
         if kind is RequirementKind.SKILL
     ]
+    duration_rows = [
+        (position, requirement)
+        for position, (requirement, kind) in enumerate(
+            zip(requirements, kinds, strict=True)
+        )
+        if kind is RequirementKind.DURATION
+    ]
     requirement_resolutions = resolver.resolve_many(
         [
             (requirement.topic or requirement.text, requirement.category, "")
             for _position, requirement in skill_rows
         ]
     )
-    corpus = cv_corpus(cv_analysis)
+    corpus = cv_corpus(cv_analysis, cv_text)
     matches: list[RequirementMatch | None] = [None] * len(requirements)
     verdicts: dict[str, RequirementVerdict] = {}
     unresolved_requirements: list[str] = []
@@ -180,11 +225,14 @@ def compute_graph_alignment(
                 confidence=confidence,
                 provenance=MatchProvenance(
                     kind=kind,
-                    resolution_method=ResolutionMethod.UNRESOLVED,
+                    resolution_method=resolution.method,
                     resolution_score=resolution.score,
                     note=(
-                        "the ontology does not recognise this term; decided by "
-                        "whole-word presence in the CV and capped below MATCHED"
+                        "the ontology does not recognise this term; it appears in "
+                        "the CV text, so the row is capped below MATCHED"
+                        if status is not MatchStatus.GAP
+                        else "the ontology does not recognise this term and it does "
+                        "not appear in the CV text"
                     ),
                 ),
                 status=status,
@@ -214,22 +262,46 @@ def compute_graph_alignment(
                 hops=verdict.hops,
                 resolution_method=resolution.method,
                 resolution_score=resolution.score,
+                note=_why_not_matched(verdict),
             ),
             status=verdict.status,
         )
-    for position, (requirement, row_kind) in enumerate(
-        zip(requirements, kinds, strict=True)
+    duration_resolutions = resolver.resolve_many(
+        [
+            (requirement.topic or requirement.text, requirement.category, "")
+            for _position, requirement in duration_rows
+        ]
+    )
+    for (position, requirement), resolution in zip(
+        duration_rows, duration_resolutions, strict=True
     ):
-        if row_kind is RequirementKind.DURATION:
-            row = _score_duration(
-                requirement, cv_analysis.years_of_experience, settings
+        if resolution.node_id is not None:
+            subject = classify_requirement(
+                graph,
+                held,
+                resolution.node_id,
+                must_have=requirement.must_have,
+                settings=settings,
             )
-            matches[position] = row
-            verdicts[requirement.text] = RequirementVerdict(
-                status=row.status,
-                kind=MatchEvidenceKind.DURATION,
-                confidence=row.confidence,
+        else:
+            unresolved_requirements.append(requirement.topic or requirement.text)
+            status, kind, confidence = score_unresolved(requirement, corpus, settings)
+            subject = RequirementVerdict(
+                status=status, kind=kind, confidence=confidence
             )
+        row = _score_duration(
+            requirement,
+            cv_analysis.years_of_experience,
+            settings,
+            subject,
+            resolution,
+        )
+        matches[position] = row
+        verdicts[requirement.text] = RequirementVerdict(
+            status=row.status,
+            kind=MatchEvidenceKind.DURATION,
+            confidence=row.confidence,
+        )
     ordered = [row for row in matches if row is not None]
     if len(ordered) != len(requirements):
         msg = f"produced {len(ordered)} rows for {len(requirements)} requirements"
