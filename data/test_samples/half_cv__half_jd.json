@@ -1,0 +1,1027 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Tarek Mansour is a mobile engineer with five years of experience transitioning into applied machine learning. He has practical experience integrating on-device models into mobile applications and has completed personal projects involving computer vision and NLP. He is currently focused on expanding his expertise in the production ML stack.",
+    "skills": [
+      {
+        "name": "machine learning",
+        "category": "domain",
+        "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "deep learning",
+        "category": "domain",
+        "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "computer vision",
+        "category": "domain",
+        "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Core ML",
+        "category": "framework",
+        "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "TensorFlow Lite",
+        "category": "framework",
+        "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "PyTorch",
+        "category": "framework",
+        "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "transfer learning",
+        "category": "concept",
+        "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset, applying data augmentation and transfer learning.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "data augmentation",
+        "category": "concept",
+        "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset, applying data augmentation and transfer learning.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "quantization",
+        "category": "concept",
+        "evidence_snippet": "Evaluated with precision and recall on a held-out split, then quantized the model for on-device inference.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Hugging Face Transformers",
+        "category": "framework",
+        "evidence_snippet": "Trained a small language model with Hugging Face Transformers for next-word prediction",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "tokenization",
+        "category": "concept",
+        "evidence_snippet": "Trained a small language model with Hugging Face Transformers for next-word prediction, using tokenization tuned for Arabic morphology.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Python",
+        "category": "language",
+        "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "NumPy",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "pandas",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "scikit-learn",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Docker",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "SQL",
+        "category": "language",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      }
+    ],
+    "projects": [
+      {
+        "name": "Plant disease classifier",
+        "description": "Fine-tuned a small convolutional network on a public leaf dataset for classification.",
+        "technologies": [
+          "PyTorch"
+        ],
+        "role": null,
+        "outcomes": "Evaluated with precision and recall on a held-out split, then quantized the model for on-device inference."
+      },
+      {
+        "name": "Arabic keyboard predictor",
+        "description": "Trained a small language model for next-word prediction using custom tokenization.",
+        "technologies": [
+          "Hugging Face Transformers"
+        ],
+        "role": null,
+        "outcomes": null
+      }
+    ],
+    "years_of_experience": 5.0,
+    "seniority_signal": "senior",
+    "education_highlights": [
+      "BSc Computer Science, Cairo University, 2020"
+    ],
+    "probing_points": [
+      "Production ML stack experience",
+      "NumPy and pandas usage",
+      "Docker in ML workflows",
+      "SQL application in data pipelines"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Machine Learning Product Engineer (Mobile)",
+    "seniority_level": "mid",
+    "requirements": [
+      {
+        "text": "Professional software development experience of at least 4 years",
+        "topic": "software development",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Solid Python engineering skills",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Experience training models with PyTorch",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Experience training models with TensorFlow",
+        "topic": "TensorFlow",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Shipped a production mobile application in Flutter",
+        "topic": "Flutter",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Shipped a production mobile application in React Native",
+        "topic": "React Native",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Strong Kotlin skills for native modules",
+        "topic": "Kotlin",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "Strong Swift skills for native modules",
+        "topic": "Swift",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "Experience converting models for on-device inference with Core ML",
+        "topic": "Core ML",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Experience converting models for on-device inference with TensorFlow Lite",
+        "topic": "TensorFlow Lite",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Familiarity with quantization for constrained hardware",
+        "topic": "quantization",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "Comfortable with Git and code review workflows",
+        "topic": "Git",
+        "category": "tool",
+        "must_have": true,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with model evaluation, reporting precision and recall",
+        "topic": "model evaluation",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "Experience with computer vision models on camera streams",
+        "topic": "computer vision",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to transfer learning",
+        "topic": "transfer learning",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Exposure to data augmentation",
+        "topic": "data augmentation",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Familiarity with feature engineering for tabular data",
+        "topic": "feature engineering",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Familiarity with Firebase or backend-as-a-service",
+        "topic": "Firebase",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.2
+      },
+      {
+        "text": "Experience with Fastlane, Gradle or Xcode build pipelines",
+        "topic": "build pipelines",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.2
+      },
+      {
+        "text": "Knowledge of GraphQL and Apollo for the client data layer",
+        "topic": "GraphQL",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.2
+      },
+      {
+        "text": "Experience with Unity or ARKit",
+        "topic": "ARKit",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.1
+      },
+      {
+        "text": "Understanding of accessibility standards on iOS and Android",
+        "topic": "accessibility",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.2
+      }
+    ],
+    "domain_focus": [
+      "Machine Learning",
+      "Mobile Development",
+      "On-device Inference"
+    ],
+    "summary": "This role bridges the gap between machine learning modelling and mobile application development. The successful candidate will be responsible for training models and deploying them to mobile devices using cross-platform frameworks and native modules."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Professional software development experience of at least 4 years",
+          "topic": "software development",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "duration",
+          "requirement_node": "software_engineering",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "5 years stated against 4 required, but nothing in the profile evidences software development",
+          "explanation": "5 years stated against 4 required, but nothing in the profile evidences software development"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Solid Python engineering skills",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "python",
+          "evidence_node": "python",
+          "path": [
+            "python"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "python (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Experience training models with PyTorch",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": {
+          "name": "PyTorch",
+          "category": "framework",
+          "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "pytorch",
+          "evidence_node": "pytorch",
+          "path": [
+            "pytorch"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "pytorch (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Experience training models with TensorFlow",
+          "topic": "TensorFlow",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": {
+          "name": "TensorFlow Lite",
+          "category": "framework",
+          "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.7200000000000001,
+        "provenance": {
+          "kind": "prereq_implied",
+          "requirement_node": "tensorflow",
+          "evidence_node": "tensorflow_lite",
+          "path": [
+            "tensorflow_lite",
+            "tensorflow"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "tensorflow_lite -> tensorflow (prereq_implied, 1 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Shipped a production mobile application in Flutter",
+          "topic": "Flutter",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": null,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Shipped a production mobile application in React Native",
+          "topic": "React Native",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": null,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Strong Kotlin skills for native modules",
+          "topic": "Kotlin",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": null,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Strong Swift skills for native modules",
+          "topic": "Swift",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": null,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience converting models for on-device inference with Core ML",
+          "topic": "Core ML",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Core ML",
+          "category": "framework",
+          "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "core_ml",
+          "evidence_node": "core_ml",
+          "path": [
+            "core_ml"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "core_ml (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Experience converting models for on-device inference with TensorFlow Lite",
+          "topic": "TensorFlow Lite",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "TensorFlow Lite",
+          "category": "framework",
+          "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "tensorflow_lite",
+          "evidence_node": "tensorflow_lite",
+          "path": [
+            "tensorflow_lite"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "tensorflow_lite (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with quantization for constrained hardware",
+          "topic": "quantization",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": {
+          "name": "quantization",
+          "category": "concept",
+          "evidence_snippet": "Evaluated with precision and recall on a held-out split, then quantized the model for on-device inference.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "quantization",
+          "evidence_node": "quantization",
+          "path": [
+            "quantization"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "quantization (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable with Git and code review workflows",
+          "topic": "Git",
+          "category": "tool",
+          "must_have": true,
+          "weight": 0.5
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "git",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with model evaluation, reporting precision and recall",
+          "topic": "model evaluation",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": {
+          "name": "machine learning",
+          "category": "domain",
+          "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.7200000000000001,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "model_evaluation",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning",
+            "model_evaluation"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "machine_learning -> model_evaluation (generalization, 1 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with computer vision models on camera streams",
+          "topic": "computer vision",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "computer vision",
+          "category": "domain",
+          "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "computer_vision",
+          "evidence_node": "computer_vision",
+          "path": [
+            "computer_vision"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "computer_vision (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to transfer learning",
+          "topic": "transfer learning",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": {
+          "name": "transfer learning",
+          "category": "concept",
+          "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset, applying data augmentation and transfer learning.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "transfer_learning",
+          "evidence_node": "transfer_learning",
+          "path": [
+            "transfer_learning"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "transfer_learning (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to data augmentation",
+          "topic": "data augmentation",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": {
+          "name": "data augmentation",
+          "category": "concept",
+          "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset, applying data augmentation and transfer learning.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "data_augmentation",
+          "evidence_node": "data_augmentation",
+          "path": [
+            "data_augmentation"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "data_augmentation (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with feature engineering for tabular data",
+          "topic": "feature engineering",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": {
+          "name": "machine learning",
+          "category": "domain",
+          "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.7200000000000001,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "feature_engineering",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning",
+            "feature_engineering"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "machine_learning -> feature_engineering (generalization, 1 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with Firebase or backend-as-a-service",
+          "topic": "Firebase",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": null,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with Fastlane, Gradle or Xcode build pipelines",
+          "topic": "build pipelines",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "ci_cd",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Knowledge of GraphQL and Apollo for the client data layer",
+          "topic": "GraphQL",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": null,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with Unity or ARKit",
+          "topic": "ARKit",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.1
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": null,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Understanding of accessibility standards on iOS and Android",
+          "topic": "accessibility",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": null,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      }
+    ],
+    "overall_score": 64.38053097345134,
+    "must_have_coverage": 0.38461538461538464,
+    "nice_to_have_coverage": 0.3333333333333333,
+    "strengths": [
+      "Demonstrates solid Python engineering skills through hands-on experience.",
+      "Shows practical expertise in training models using PyTorch.",
+      "Possesses hands-on experience converting models for on-device inference with Core ML and TensorFlow Lite.",
+      "Maintains familiarity with quantization techniques for constrained hardware.",
+      "Exhibits hands-on experience with computer vision models on camera streams, transfer learning, and data augmentation."
+    ],
+    "gaps": [
+      "Lacks evidence of professional software development experience, despite the candidate stating five years of tenure.",
+      "Shows no evidence of familiarity with Git or standard code review workflows.",
+      "Lacks experience with build pipelines such as Fastlane, Gradle, or Xcode.",
+      "Offers no evidence of experience with Unity or ARKit.",
+      "Provides only partial evidence for mobile development skills in Flutter, React Native, Kotlin, and Swift, as these terms are not recognized in the professional skill ontology.",
+      "Demonstrates only partial evidence for TensorFlow model training, relying on implied knowledge from TensorFlow Lite.",
+      "Shows limited evidence for model evaluation and feature engineering, which are inferred from general machine learning experience.",
+      "Lacks verified experience with backend services like Firebase, GraphQL, or mobile accessibility standards, as these are only mentioned in project or education entries."
+    ],
+    "recommendations": [
+      "Probe the candidate's professional software development history to clarify the nature of their past projects and roles, as the CV lacks specific evidence of this experience.",
+      "Assess the candidate's proficiency with Git and code review processes, as these are currently unevidenced.",
+      "Evaluate the candidate's hands-on experience with Flutter, React Native, Kotlin, and Swift to determine if their project-based exposure translates to production-level mobile development.",
+      "Discuss the candidate's specific experience with TensorFlow model training to bridge the gap between their Lite-specific knowledge and general model training requirements.",
+      "Review the candidate's approach to model evaluation and feature engineering to confirm their ability to report precision, recall, and handle tabular data effectively.",
+      "Verify the candidate's practical knowledge of mobile backend integration and accessibility standards to ensure they can support the full mobile development lifecycle."
+    ],
+    "seniority_note": null,
+    "ontology_coverage": 0.6363636363636364
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "Flutter",
+      "node_id": null,
+      "source": "partial_requirement",
+      "priority": 0.816,
+      "rationale": "partial match: the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+    },
+    {
+      "topic": "React Native",
+      "node_id": null,
+      "source": "partial_requirement",
+      "priority": 0.816,
+      "rationale": "partial match: the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+    },
+    {
+      "topic": "TensorFlow",
+      "node_id": "tensorflow",
+      "source": "partial_requirement",
+      "priority": 0.7836,
+      "rationale": "partial match: tensorflow_lite -> tensorflow (prereq_implied, 1 hop(s))"
+    },
+    {
+      "topic": "model evaluation",
+      "node_id": "model_evaluation",
+      "source": "partial_requirement",
+      "priority": 0.7536,
+      "rationale": "partial match: machine_learning -> model_evaluation (generalization, 1 hop(s))"
+    },
+    {
+      "topic": "Kotlin",
+      "node_id": null,
+      "source": "partial_requirement",
+      "priority": 0.748,
+      "rationale": "partial match: the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+    },
+    {
+      "topic": "Swift",
+      "node_id": null,
+      "source": "partial_requirement",
+      "priority": 0.748,
+      "rationale": "partial match: the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+    },
+    {
+      "topic": "software development",
+      "node_id": "software_engineering",
+      "source": "gap_requirement",
+      "priority": 0.6504,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "Git",
+      "node_id": "git",
+      "source": "gap_requirement",
+      "priority": 0.56,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "feature engineering",
+      "node_id": "feature_engineering",
+      "source": "partial_requirement",
+      "priority": 0.4284,
+      "rationale": "partial match: machine_learning -> feature_engineering (generalization, 1 hop(s))"
+    },
+    {
+      "topic": "NumPy",
+      "node_id": null,
+      "source": "claimed_only",
+      "priority": 0.42,
+      "rationale": "listed on the CV with no supporting evidence"
+    }
+  ]
+}

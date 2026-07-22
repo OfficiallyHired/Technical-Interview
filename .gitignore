@@ -231,3 +231,7 @@ GEMINI.md
 src/knowledge/data/embeddings/
 
 tests/
+
+# Per-run artifact of scripts/run_test_matrix.py, overwritten by whatever subset
+# was last run. The per-pair profile JSONs next to it are the real fixtures.
+data/test_samples/matrix_summary.json

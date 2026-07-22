@@ -1,0 +1,954 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Tarek Mansour is a mobile engineer with five years of experience transitioning into applied machine learning. He has practical experience integrating on-device models into mobile applications and has completed personal projects involving computer vision and NLP. He is currently focused on expanding his expertise in the production ML stack.",
+    "skills": [
+      {
+        "name": "machine learning",
+        "category": "domain",
+        "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "deep learning",
+        "category": "domain",
+        "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "computer vision",
+        "category": "domain",
+        "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Core ML",
+        "category": "framework",
+        "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "TensorFlow Lite",
+        "category": "framework",
+        "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "PyTorch",
+        "category": "framework",
+        "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "transfer learning",
+        "category": "concept",
+        "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset, applying data augmentation and transfer learning.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "data augmentation",
+        "category": "concept",
+        "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset, applying data augmentation and transfer learning.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "quantization",
+        "category": "concept",
+        "evidence_snippet": "Evaluated with precision and recall on a held-out split, then quantized the model for on-device inference.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Hugging Face Transformers",
+        "category": "framework",
+        "evidence_snippet": "Trained a small language model with Hugging Face Transformers for next-word prediction",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "tokenization",
+        "category": "concept",
+        "evidence_snippet": "Trained a small language model with Hugging Face Transformers for next-word prediction, using tokenization tuned for Arabic morphology.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Python",
+        "category": "language",
+        "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "NumPy",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "pandas",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "scikit-learn",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Docker",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "SQL",
+        "category": "language",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      }
+    ],
+    "projects": [
+      {
+        "name": "Plant disease classifier",
+        "description": "Fine-tuned a small convolutional network on a public leaf dataset for classification.",
+        "technologies": [
+          "PyTorch"
+        ],
+        "role": null,
+        "outcomes": "Evaluated with precision and recall on a held-out split, then quantized the model for on-device inference."
+      },
+      {
+        "name": "Arabic keyboard predictor",
+        "description": "Trained a small language model for next-word prediction using custom tokenization.",
+        "technologies": [
+          "Hugging Face Transformers"
+        ],
+        "role": null,
+        "outcomes": null
+      }
+    ],
+    "years_of_experience": 5.0,
+    "seniority_signal": "senior",
+    "education_highlights": [
+      "BSc Computer Science, Cairo University, 2020"
+    ],
+    "probing_points": [
+      "Production ML stack experience",
+      "NumPy and pandas usage",
+      "Docker in ML workflows",
+      "SQL application in data pipelines"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Staff Machine Learning Platform Engineer",
+    "seniority_level": "staff",
+    "requirements": [
+      {
+        "text": "Experience training deep neural networks in PyTorch",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Proficiency in Python programming",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Experience writing SQL against relational databases",
+        "topic": "SQL",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.6
+      },
+      {
+        "text": "Experience with model deployment and model serving in production",
+        "topic": "model serving",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Experience with Docker for containerised workloads",
+        "topic": "Docker",
+        "category": "tool",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "Experience with Kubernetes for containerised workloads",
+        "topic": "Kubernetes",
+        "category": "tool",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "Experience with distributed training across multiple GPUs",
+        "topic": "distributed training",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Experience with model evaluation techniques including cross-validation, precision, recall, and ROC AUC",
+        "topic": "model evaluation",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "Minimum 6 years of professional machine learning experience",
+        "topic": "machine learning",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Experience with experiment tracking using MLflow or Weights & Biases",
+        "topic": "experiment tracking",
+        "category": "tool",
+        "must_have": true,
+        "weight": 0.6
+      },
+      {
+        "text": "Strong grounding in linear algebra, statistics and optimization",
+        "topic": "mathematics",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience fine-tuning large language models",
+        "topic": "large language models",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Familiarity with retrieval-augmented generation and vector databases",
+        "topic": "retrieval-augmented generation",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Experience with quantization, pruning or knowledge distillation for inference",
+        "topic": "model optimization",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with feature engineering and data preprocessing at scale",
+        "topic": "feature engineering",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Experience with model monitoring and data drift detection",
+        "topic": "model monitoring",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Familiarity with Apache Spark or Apache Airflow for data pipelines",
+        "topic": "data pipelines",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Knowledge of model interpretability techniques such as SHAP",
+        "topic": "model interpretability",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.2
+      }
+    ],
+    "domain_focus": [
+      "MLOps",
+      "Deep Learning",
+      "Model Infrastructure"
+    ],
+    "summary": "This role is for a Staff Machine Learning Platform Engineer to lead the development and maintenance of production model training and serving infrastructure. The position requires deep expertise in PyTorch, distributed training, and container orchestration, alongside a strong foundation in machine learning theory and production-grade engineering practices."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Experience training deep neural networks in PyTorch",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "PyTorch",
+          "category": "framework",
+          "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "pytorch",
+          "evidence_node": "pytorch",
+          "path": [
+            "pytorch"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "pytorch (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Proficiency in Python programming",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "python",
+          "evidence_node": "python",
+          "path": [
+            "python"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "python (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Experience writing SQL against relational databases",
+          "topic": "SQL",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.6
+        },
+        "matched_evidence": {
+          "name": "SQL",
+          "category": "language",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.6,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "sql",
+          "evidence_node": "sql",
+          "path": [
+            "sql"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "sql (explicit, 0 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with model deployment and model serving in production",
+          "topic": "model serving",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "machine learning",
+          "category": "domain",
+          "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.7200000000000001,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "model_serving",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning",
+            "model_serving"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "machine_learning -> model_serving (generalization, 1 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with Docker for containerised workloads",
+          "topic": "Docker",
+          "category": "tool",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": {
+          "name": "Docker",
+          "category": "tool",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.6,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "docker",
+          "evidence_node": "docker",
+          "path": [
+            "docker"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "docker (explicit, 0 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with Kubernetes for containerised workloads",
+          "topic": "Kubernetes",
+          "category": "tool",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": {
+          "name": "Docker",
+          "category": "tool",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.48,
+        "provenance": {
+          "kind": "associated",
+          "requirement_node": "kubernetes",
+          "evidence_node": "docker",
+          "path": [
+            "docker",
+            "kubernetes"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "docker -> kubernetes (associated, 1 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with distributed training across multiple GPUs",
+          "topic": "distributed training",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": {
+          "name": "deep learning",
+          "category": "domain",
+          "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.7200000000000001,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "distributed_training",
+          "evidence_node": "deep_learning",
+          "path": [
+            "deep_learning",
+            "distributed_training"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "deep_learning -> distributed_training (generalization, 1 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with model evaluation techniques including cross-validation, precision, recall, and ROC AUC",
+          "topic": "model evaluation",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": {
+          "name": "machine learning",
+          "category": "domain",
+          "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.7200000000000001,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "model_evaluation",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning",
+            "model_evaluation"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "machine_learning -> model_evaluation (generalization, 1 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Minimum 6 years of professional machine learning experience",
+          "topic": "machine learning",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.8333333333333334,
+        "provenance": {
+          "kind": "duration",
+          "requirement_node": "machine_learning",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "5 years stated against 6 required",
+          "explanation": "5 years stated against 6 required"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with experiment tracking using MLflow or Weights & Biases",
+          "topic": "experiment tracking",
+          "category": "tool",
+          "must_have": true,
+          "weight": 0.6
+        },
+        "matched_evidence": {
+          "name": "machine learning",
+          "category": "domain",
+          "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.7200000000000001,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "experiment_tracking",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning",
+            "experiment_tracking"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "machine_learning -> experiment_tracking (generalization, 1 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Strong grounding in linear algebra, statistics and optimization",
+          "topic": "mathematics",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.5
+        },
+        "matched_evidence": {
+          "name": "deep learning",
+          "category": "domain",
+          "evidence_snippet": "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.5760000000000002,
+        "provenance": {
+          "kind": "broader_implied",
+          "requirement_node": "mathematics",
+          "evidence_node": "deep_learning",
+          "path": [
+            "deep_learning",
+            "linear_algebra",
+            "mathematics"
+          ],
+          "hops": 2,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "deep_learning -> linear_algebra -> mathematics (broader_implied, 2 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience fine-tuning large language models",
+          "topic": "large language models",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "machine learning",
+          "category": "domain",
+          "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.7200000000000001,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "large_language_model",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning",
+            "large_language_model"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "machine_learning -> large_language_model (generalization, 1 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with retrieval-augmented generation and vector databases",
+          "topic": "retrieval-augmented generation",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": {
+          "name": "machine learning",
+          "category": "domain",
+          "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.7200000000000001,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "retrieval_augmented_generation",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning",
+            "retrieval_augmented_generation"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "machine_learning -> retrieval_augmented_generation (generalization, 1 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with quantization, pruning or knowledge distillation for inference",
+          "topic": "model optimization",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "quantization",
+          "category": "concept",
+          "evidence_snippet": "Evaluated with precision and recall on a held-out split, then quantized the model for on-device inference.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.7200000000000001,
+        "provenance": {
+          "kind": "specialization",
+          "requirement_node": "model_optimization",
+          "evidence_node": "quantization",
+          "path": [
+            "quantization",
+            "model_optimization"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "quantization -> model_optimization (specialization, 1 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Experience with feature engineering and data preprocessing at scale",
+          "topic": "feature engineering",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": {
+          "name": "machine learning",
+          "category": "domain",
+          "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.7200000000000001,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "feature_engineering",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning",
+            "feature_engineering"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "machine_learning -> feature_engineering (generalization, 1 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with model monitoring and data drift detection",
+          "topic": "model monitoring",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "machine learning",
+          "category": "domain",
+          "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.7200000000000001,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "model_monitoring",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning",
+            "model_monitoring"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "machine_learning -> model_monitoring (generalization, 1 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with Apache Spark or Apache Airflow for data pipelines",
+          "topic": "data pipelines",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "data_pipeline",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Knowledge of model interpretability techniques such as SHAP",
+          "topic": "model interpretability",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": {
+          "name": "machine learning",
+          "category": "domain",
+          "evidence_snippet": "Integrated an on-device image classification model, converting a trained convolutional neural network to Core ML and TensorFlow Lite.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.7200000000000001,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "model_interpretability",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning",
+            "model_interpretability"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "machine_learning -> model_interpretability (generalization, 1 hop(s))"
+        },
+        "status": "partial"
+      }
+    ],
+    "overall_score": 60.000000000000014,
+    "must_have_coverage": 0.18181818181818182,
+    "nice_to_have_coverage": 0.14285714285714285,
+    "strengths": [
+      "Demonstrated hands-on experience training deep neural networks using PyTorch.",
+      "Proven proficiency in Python programming.",
+      "Practical experience with model optimization techniques, specifically quantization."
+    ],
+    "gaps": [
+      "Lacks experience with Apache Spark or Apache Airflow for data pipelines.",
+      "Falls short of the six-year professional machine learning experience requirement, with five years stated.",
+      "SQL and Docker skills are mentioned in the CV but lack evidence of hands-on application.",
+      "Kubernetes experience is only inferred through association with Docker rather than direct evidence.",
+      "Model deployment, distributed training, experiment tracking, and evaluation techniques are evidenced only through general machine learning experience rather than specific project examples.",
+      "Foundational knowledge in linear algebra, statistics, and optimization is implied through deep learning work rather than explicitly demonstrated."
+    ],
+    "recommendations": [
+      "Probe the candidate's depth of experience in a staff-level role, specifically focusing on their history of system design, technical leadership, and mentoring, as the CV reads as senior while the role is pitched at staff.",
+      "Discuss specific production environments where the candidate has deployed and served models to bridge the gap between general machine learning experience and concrete deployment practices.",
+      "Ask for detailed examples of SQL usage and container orchestration with Kubernetes to verify practical proficiency beyond the mere mention of these tools.",
+      "Review the candidate's approach to distributed training and experiment tracking to determine if their general machine learning background translates to the specific tools and workflows required for this role.",
+      "Evaluate the candidate's mathematical grounding by discussing how they apply linear algebra and optimization techniques to solve complex model performance issues."
+    ],
+    "seniority_note": "Seniority context: the CV reads as senior; the role is pitched at staff. This is context, not a scored row.",
+    "ontology_coverage": 1.0
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "machine learning",
+      "node_id": "machine_learning",
+      "source": "partial_requirement",
+      "priority": 0.8785,
+      "rationale": "partial match: 5 years stated against 6 required"
+    },
+    {
+      "topic": "model serving",
+      "node_id": "model_serving",
+      "source": "partial_requirement",
+      "priority": 0.8168,
+      "rationale": "partial match: machine_learning -> model_serving (generalization, 1 hop(s))"
+    },
+    {
+      "topic": "mathematics",
+      "node_id": "mathematics",
+      "source": "partial_requirement",
+      "priority": 0.7853,
+      "rationale": "partial match: deep_learning -> linear_algebra -> mathematics (broader_implied, 2 hop(s))"
+    },
+    {
+      "topic": "distributed training",
+      "node_id": "distributed_training",
+      "source": "partial_requirement",
+      "priority": 0.782,
+      "rationale": "partial match: deep_learning -> distributed_training (generalization, 1 hop(s))"
+    },
+    {
+      "topic": "model evaluation",
+      "node_id": "model_evaluation",
+      "source": "partial_requirement",
+      "priority": 0.7536,
+      "rationale": "partial match: machine_learning -> model_evaluation (generalization, 1 hop(s))"
+    },
+    {
+      "topic": "Docker",
+      "node_id": "docker",
+      "source": "partial_requirement",
+      "priority": 0.748,
+      "rationale": "partial match: docker (explicit, 0 hop(s))"
+    },
+    {
+      "topic": "Kubernetes",
+      "node_id": "kubernetes",
+      "source": "partial_requirement",
+      "priority": 0.748,
+      "rationale": "partial match: docker -> kubernetes (associated, 1 hop(s))"
+    },
+    {
+      "topic": "SQL",
+      "node_id": "sql",
+      "source": "partial_requirement",
+      "priority": 0.718,
+      "rationale": "partial match: sql (explicit, 0 hop(s))"
+    },
+    {
+      "topic": "experiment tracking",
+      "node_id": "experiment_tracking",
+      "source": "partial_requirement",
+      "priority": 0.7156,
+      "rationale": "partial match: machine_learning -> experiment_tracking (generalization, 1 hop(s))"
+    },
+    {
+      "topic": "large language models",
+      "node_id": "large_language_model",
+      "source": "partial_requirement",
+      "priority": 0.4554,
+      "rationale": "partial match: machine_learning -> large_language_model (generalization, 1 hop(s))"
+    }
+  ]
+}

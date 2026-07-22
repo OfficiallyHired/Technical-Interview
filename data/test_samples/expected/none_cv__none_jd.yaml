@@ -1,0 +1,70 @@
+pair: none_cv__none_jd
+cv: nadia_haddad_pastry_chef
+jd: executive_pastry_chef
+premise: >
+  A qualified pastry chef against a pastry-chef JD, entirely outside the declared
+  ML/DL scope. The analyzer extracts zero in-domain skills, so nothing reaches the
+  graph. What the system can still do honestly is notice that the JD terms appear
+  verbatim in the CV and cap those rows at partial: an unknown term costs an interview
+  question rather than a fabricated match. Rows stay at gap only where the JD phrase
+  genuinely does not occur.
+  This fixture is superseded by I1. Once min_ontology_coverage is wired the pair
+  should report out-of-scope and no score at all, because 13 percent ontology coverage
+  is not a basis for any number.
+
+overall_score:
+  max: 20.0
+
+requirements:
+  - topic: pastry
+    status: gap
+    why: >
+      B1 regression. A duration row, so it bypasses the graph. The CV states 11 years
+      of pastry but years_of_experience is null, the analyzer having correctly refused
+      to count out-of-domain tenure.
+  - topic: culinary management
+    status: gap
+    why: 'B1 regression: a duration row with no in-domain years to draw on'
+  - topic: viennoiserie
+    status: partial
+    why: 'appears verbatim 3 times in the CV; unknown to the ontology, so capped'
+  - topic: HACCP
+    status: partial
+    why: 'appears verbatim twice in the CV; unknown to the ontology, so capped'
+  - topic: banquet production
+    status: partial
+    why: 'appears verbatim in the CV; unknown to the ontology, so capped'
+  - topic: sugar work
+    status: partial
+    why: 'appears verbatim in the CV; unknown to the ontology, so capped'
+  - topic: allergen management
+    status: partial
+    why: 'appears verbatim in the CV; unknown to the ontology, so capped'
+  - topic: retarder-proofer
+    status: partial
+    why: 'appears verbatim in the CV; unknown to the ontology, so capped'
+  - topic: menu development
+    status: gap
+    why: the CV says seasonal dessert menu, never the phrase menu development
+  - topic: chocolate work
+    status: gap
+    why: the CV names chocolate but never the phrase chocolate work
+  - topic: food cost control
+    status: gap
+    why: the phrase does not occur in the CV
+  - topic: team leadership
+    status: gap
+    why: the phrase does not occur in the CV
+  - topic: supplier negotiation
+    status: gap
+    why: the CV names suppliers but never the phrase supplier negotiation
+  - topic: ice cream production
+    status: gap
+    why: the CV names ice cream but never the phrase ice cream production
+  - topic: plated desserts
+    status: gap
+    why: >
+      The CV says plated dessert, singular, and the requirement asks for plated
+      desserts. B2 fixes number agreement in the resolver, but mentions() in
+      fallback.py runs its own regex over raw text and is not covered by that fix.
+      Pinned at gap to record the limitation rather than hide it.

@@ -1,0 +1,80 @@
+pair: half_cv__half_jd
+cv: tarek_mansour_mobile_ml
+jd: ml_mobile_product_engineer
+premise: >
+  The pair tarek was authored for. The mobile half of this JD is deliberately outside
+  the declared ML/DL scope, so those rows are expected to reach partial through the
+  capped text fallback rather than matched. That cap is the design working, not a
+  defect: an unresolved term costs an interview question instead of a fabricated match.
+
+overall_score:
+  min: 55
+
+requirements:
+  - topic: Python
+    status: matched
+    why: 'quote: Fine-tuned a small convolutional network in PyTorch'
+  - topic: PyTorch
+    status: matched
+    why: 'quote: Fine-tuned a small convolutional network in PyTorch on a public leaf dataset'
+  - topic: TensorFlow
+    status: partial
+    why: >
+      He holds TensorFlow Lite, not TensorFlow. Once tensorflow_lite exists as its own
+      node with a prereq edge to tensorflow, this is prereq-implied at one hop, and
+      must_have_requires_explicit correctly holds it below matched.
+  - topic: Core ML
+    status: matched
+    why: 'quote: converting a trained convolutional neural network to Core ML'
+  - topic: TensorFlow Lite
+    status: matched
+    why: 'quote: converting a trained convolutional neural network to Core ML and TensorFlow Lite'
+  - topic: quantization
+    status: matched
+    why: 'quote: then quantized the model for on-device inference'
+  - topic: model evaluation
+    status: matched
+    accepted_residue: 'extraction returns the skills block in full but still misses techniques that appear only inside an achievement bullet'
+    why: 'quote: Evaluated with precision and recall on a held-out split'
+  - topic: computer vision
+    status: matched
+    why: 'quote: Integrated an on-device image classification model'
+  - topic: transfer learning
+    status: matched
+    why: 'quote: applying data augmentation and transfer learning'
+  - topic: data augmentation
+    status: matched
+    why: 'quote: applying data augmentation and transfer learning'
+  - topic: Git
+    status: partial
+    accepted_residue: 'single-token miss: 17 of the 18 in-domain skills-block entries were extracted, Git was not'
+    why: named in the bare SKILLS list only, never demonstrated in a bullet
+  - topic: Flutter
+    status: partial
+    why: >
+      quote: Shipped a Flutter application to 2M installs. Genuine production work, but
+      mobile is outside the declared scope, so the text fallback caps it at partial.
+  - topic: React Native
+    status: partial
+    why: 'quote: Implemented a React Native prototype for the companion app'
+  - topic: Kotlin
+    status: partial
+    why: 'quote: with a Kotlin Android module'
+  - topic: Swift
+    status: partial
+    why: 'quote: and a Swift iOS module for the camera pipeline'
+  - topic: Firebase
+    status: partial
+    why: 'quote: Built the offline sync layer against Firebase Realtime Database'
+  - topic: GraphQL
+    status: partial
+    why: 'quote: GraphQL against an Apollo gateway'
+  - topic: accessibility
+    status: partial
+    why: 'quote: Wrote the accessibility layer for VoiceOver and TalkBack'
+  - topic: feature engineering
+    status: gap
+    why: no feature engineering work anywhere in the CV
+  - topic: ARKit
+    status: gap
+    why: the CV has Unity but never ARKit, and the requirement topic is ARKit

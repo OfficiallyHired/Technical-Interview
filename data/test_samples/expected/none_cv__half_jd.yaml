@@ -1,0 +1,80 @@
+pair: none_cv__half_jd
+cv: nadia_haddad_pastry_chef
+jd: ml_mobile_product_engineer
+premise: >
+  The CV analyzer extracted zero in-domain skills and the document states
+  plainly that it contains nothing related to the target topics. Every row is
+  a gap and the score is zero. Note for I1: once min_ontology_coverage is
+  wired, none_cv__none_jd should stop reporting a score at all and report
+  out-of-scope instead, and this fixture changes with it.
+
+overall_score:
+  max: 0.0
+
+requirements:
+  - topic: software development
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: Python
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: PyTorch
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: TensorFlow
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: Flutter
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: React Native
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: Kotlin
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: Swift
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: Core ML
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: TensorFlow Lite
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: quantization
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: Git
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: model evaluation
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: computer vision
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: transfer learning
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: data augmentation
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: feature engineering
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: Firebase
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: build pipelines
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: GraphQL
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: ARKit
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text
+  - topic: accessibility
+    status: gap
+    why: no extracted skill and no whole-word hit in the CV text

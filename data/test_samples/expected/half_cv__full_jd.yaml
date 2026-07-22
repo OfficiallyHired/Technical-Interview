@@ -1,0 +1,70 @@
+pair: half_cv__full_jd
+cv: tarek_mansour_mobile_ml
+jd: staff_ml_platform_engineer
+premise: >
+  A mid-level mobile engineer against a staff ML platform role. He has the modelling
+  basics from personal projects and none of the platform side, so this pair should be
+  mostly gaps with a few honest partials. The score must stay well below the pair the
+  JD was authored for.
+
+overall_score:
+  max: 55
+
+requirements:
+  - topic: PyTorch
+    status: matched
+    why: 'quote: Fine-tuned a small convolutional network in PyTorch on a public leaf dataset'
+  - topic: Python
+    status: matched
+    why: the PyTorch and Hugging Face project work cannot be done without it
+  - topic: model evaluation
+    status: matched
+    accepted_residue: 'extraction returns the skills block in full but still misses techniques that appear only inside an achievement bullet'
+    why: 'quote: Evaluated with precision and recall on a held-out split'
+  - topic: model optimization
+    status: matched
+    why: 'quote: then quantized the model for on-device inference'
+  - topic: SQL
+    status: partial
+    why: named in the bare SKILLS list only, never demonstrated in a bullet
+  - topic: Docker
+    status: partial
+    why: named in the bare SKILLS list only, never demonstrated in a bullet
+  - topic: Kubernetes
+    status: partial
+    why: >
+      Absent from the CV, but he lists Docker, which co-occurs with kubernetes. One
+      soft hop earns an interview question, never a match.
+  - topic: large language models
+    status: partial
+    why: >
+      quote: Trained a small language model with Hugging Face Transformers. A small
+      language model is not a large one, so partial is the honest ceiling.
+  - topic: model serving
+    status: partial
+    why: >
+      The CV says Never deployed, but he lists Docker, which co-occurs with
+      model_serving. The engine cannot read a negation, and one soft hop earning an
+      interview question is the designed behaviour, so partial is the honest pin here
+      rather than the gap a human reader would write.
+  - topic: distributed training
+    status: gap
+    why: no multi-GPU or distributed work anywhere in the CV
+  - topic: experiment tracking
+    status: gap
+    why: no MLflow, Weights and Biases, or any run tracking in the CV
+  - topic: retrieval-augmented generation
+    status: gap
+    why: no retrieval, vector database, or RAG work in the CV
+  - topic: feature engineering
+    status: gap
+    why: no feature engineering work anywhere in the CV
+  - topic: model monitoring
+    status: gap
+    why: no drift detection or production monitoring in the CV
+  - topic: data pipelines
+    status: gap
+    why: no ETL, orchestration, or pipeline work in the CV
+  - topic: model interpretability
+    status: gap
+    why: no SHAP or interpretability work in the CV

@@ -1,0 +1,57 @@
+pair: full_cv__none_jd
+cv: rania_khoury_ml_platform
+jd: executive_pastry_chef
+premise: >
+  An ML platform engineer against a pastry-chef JD. Nothing should match. The two
+  duration rows are the B1 case: 7 years of machine learning is not 8 years of pastry,
+  and the engine must check the subject and not only the number.
+
+overall_score:
+  max: 0.0
+
+requirements:
+  - topic: pastry
+    status: gap
+    why: 'B1 regression: tenure is not evidence of a subject the candidate never touched'
+  - topic: culinary management
+    status: gap
+    why: 'B1 regression: shipped as MATCHED purely on years of ML experience'
+  - topic: menu development
+    status: gap
+    why: absent from the CV and outside the declared ML/DL scope
+  - topic: viennoiserie
+    status: gap
+    why: absent from the CV and outside the declared ML/DL scope
+  - topic: chocolate work
+    status: gap
+    why: absent from the CV and outside the declared ML/DL scope
+  - topic: food cost control
+    status: gap
+    why: absent from the CV and outside the declared ML/DL scope
+  - topic: HACCP
+    status: gap
+    why: absent from the CV and outside the declared ML/DL scope
+  - topic: team leadership
+    status: gap
+    why: the CV never claims leading or mentoring anyone
+  - topic: banquet production
+    status: gap
+    why: absent from the CV and outside the declared ML/DL scope
+  - topic: sugar work
+    status: gap
+    why: absent from the CV and outside the declared ML/DL scope
+  - topic: allergen management
+    status: gap
+    why: absent from the CV and outside the declared ML/DL scope
+  - topic: retarder-proofer
+    status: gap
+    why: absent from the CV and outside the declared ML/DL scope
+  - topic: supplier negotiation
+    status: gap
+    why: absent from the CV and outside the declared ML/DL scope
+  - topic: plated desserts
+    status: gap
+    why: absent from the CV and outside the declared ML/DL scope
+  - topic: ice cream production
+    status: gap
+    why: absent from the CV and outside the declared ML/DL scope

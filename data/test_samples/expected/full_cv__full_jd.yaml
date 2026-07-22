@@ -1,0 +1,69 @@
+pair: full_cv__full_jd
+cv: rania_khoury_ml_platform
+jd: staff_ml_platform_engineer
+premise: >
+  Authored as a complete match. Every requirement is demonstrated in an experience
+  bullet or a project, so the only non-matched row is model interpretability, which
+  appears in the bare SKILLS list and nowhere else.
+
+overall_score:
+  min: 90
+
+requirements:
+  - topic: PyTorch
+    status: matched
+    why: 'quote: Trained transformer models in PyTorch for document understanding'
+  - topic: Python
+    status: matched
+    why: 'the PyTorch, pandas and FastAPI work cannot be done without it'
+  - topic: SQL
+    status: matched
+    why: 'quote: Wrote analytical SQL against a PostgreSQL warehouse'
+  - topic: model serving
+    status: matched
+    why: 'quote: serving 4M queries per day behind FastAPI; also listed under SKILLS'
+  - topic: Docker
+    status: matched
+    why: 'quote: Containerised training and serving with Docker'
+  - topic: Kubernetes
+    status: matched
+    why: 'quote: orchestrated on Kubernetes'
+  - topic: distributed training
+    status: matched
+    accepted_residue: 'extraction returns the skills block in full but still misses techniques that appear only inside an achievement bullet'
+    why: 'quote: mixed precision training and distributed training across eight GPUs'
+  - topic: model evaluation
+    status: matched
+    why: 'quote: cross-validation, reporting precision and recall, ROC AUC'
+  - topic: machine learning
+    status: matched
+    why: '7 years stated against 6 required, and those years are machine learning years'
+  - topic: experiment tracking
+    status: matched
+    why: 'quote: tracked every run in MLflow with a model registry'
+  - topic: mathematics
+    status: matched
+    why: 'quote: Wrote up the linear algebra derivation; linear algebra also listed'
+  - topic: large language models
+    status: matched
+    why: 'quote: Fine-tuned large language models with LoRA on domain-specific corpora'
+  - topic: retrieval-augmented generation
+    status: matched
+    why: 'quote: Built a retrieval-augmented generation service backed by a vector database'
+  - topic: model optimization
+    status: matched
+    why: 'quote: Cut inference latency 45% through quantization, pruning and knowledge distillation'
+  - topic: feature engineering
+    status: matched
+    why: 'quote: Designed the feature engineering and data cleaning pipeline in pandas and NumPy'
+  - topic: model monitoring
+    status: matched
+    why: 'quote: Instrumented model monitoring for data drift'
+  - topic: data pipelines
+    status: matched
+    why: 'quote: scheduled the ETL with Apache Airflow; airflow is narrower than data_pipeline'
+  - topic: model interpretability
+    status: partial
+    why: >
+      SHAP and model interpretability appear only in the bare SKILLS list, never in a
+      bullet. Claimed but not demonstrated is capped at partial by design.

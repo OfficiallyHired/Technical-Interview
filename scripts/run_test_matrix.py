@@ -21,16 +21,32 @@ from parsing.pipeline import build_candidate_profile
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = REPO_ROOT / "data" / "test_samples"
 
-CVS = {
-    "full": REPO_ROOT / "data" / "pdfs" / "rania_khoury_ml_platform.pdf",
-    "half": REPO_ROOT / "data" / "pdfs" / "tarek_mansour_mobile_ml.pdf",
-    "none": REPO_ROOT / "data" / "pdfs" / "nadia_haddad_pastry_chef.pdf",
+PDF_DIR = REPO_ROOT / "data" / "pdfs"
+JD_DIR = REPO_ROOT / "data" / "jd_samples"
+
+# The three graded pairs keep their short keys: the expected/*.yaml fixtures are named
+# after them, so renaming these silently detaches the whole validation harness.
+GRADED_CVS = {
+    "full": PDF_DIR / "rania_khoury_ml_platform.pdf",
+    "half": PDF_DIR / "tarek_mansour_mobile_ml.pdf",
+    "none": PDF_DIR / "nadia_haddad_pastry_chef.pdf",
 }
-JDS = {
-    "full": REPO_ROOT / "data" / "jd_samples" / "staff_ml_platform_engineer.txt",
-    "half": REPO_ROOT / "data" / "jd_samples" / "ml_mobile_product_engineer.txt",
-    "none": REPO_ROOT / "data" / "jd_samples" / "executive_pastry_chef.txt",
+GRADED_JDS = {
+    "full": JD_DIR / "staff_ml_platform_engineer.txt",
+    "half": JD_DIR / "ml_mobile_product_engineer.txt",
+    "none": JD_DIR / "executive_pastry_chef.txt",
 }
+EXTRA_CVS = {
+    "amina": PDF_DIR / "amina_saleh_ml_engineer.pdf",
+    "leila": PDF_DIR / "leila_darwish_cv_engineer.pdf",
+    "omar": PDF_DIR / "omar_haddad_junior_analyst.pdf",
+}
+EXTRA_JDS = {
+    "junior": JD_DIR / "junior_ml_engineer.txt",
+    "nlp": JD_DIR / "senior_nlp_engineer.txt",
+}
+CVS = {**GRADED_CVS, **EXTRA_CVS}
+JDS = {**GRADED_JDS, **EXTRA_JDS}
 
 
 def summarise(profile: CandidateProfile, seconds: float) -> dict:
@@ -44,7 +60,12 @@ def summarise(profile: CandidateProfile, seconds: float) -> dict:
     return {
         "elapsed_seconds": round(seconds, 2),
         "role_title": profile.jd_requirements.role_title,
-        "overall_score": round(alignment.overall_score, 1),
+        "overall_score": (
+            None
+            if alignment.overall_score is None
+            else round(alignment.overall_score, 1)
+        ),
+        "scope_note": alignment.scope_note,
         "must_have_coverage": round(alignment.must_have_coverage, 3),
         "nice_to_have_coverage": round(alignment.nice_to_have_coverage, 3),
         "ontology_coverage": round(alignment.ontology_coverage, 3),
@@ -74,8 +95,15 @@ def summarise(profile: CandidateProfile, seconds: float) -> dict:
     }
 
 
-def run_pair(cv_key: str, jd_key: str, settings, chat_model, embeddings) -> dict:
-    cv_path, jd_path = CVS[cv_key], JDS[jd_key]
+def run_pair(
+    cv_key: str,
+    jd_key: str,
+    cv_path: Path,
+    jd_path: Path,
+    settings,
+    chat_model,
+    embeddings,
+) -> dict:
     started = time.perf_counter()
     profile = build_candidate_profile(
         cv_path, jd_path.read_text(encoding="utf-8"), settings, chat_model, embeddings
@@ -95,9 +123,29 @@ def main() -> int:
     )
     parser.add_argument("--cv", choices=[*CVS, "all"], default="all")
     parser.add_argument("--jd", choices=[*JDS, "all"], default="all")
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="every CV against every JD (%d pairs). Without it, 'all' means the %d "
+        "graded pairs the expected/*.yaml fixtures cover."
+        % (len(CVS) * len(JDS), len(GRADED_CVS) * len(GRADED_JDS)),
+    )
+    parser.add_argument(
+        "--cv-file",
+        type=Path,
+        help="score an arbitrary CV (.pdf or .docx) instead of the built-in samples; "
+        "results are keyed by its filename",
+    )
+    parser.add_argument(
+        "--jd-file",
+        type=Path,
+        help="score against an arbitrary JD (.txt) instead of the built-in samples",
+    )
     args = parser.parse_args()
 
-    missing = [str(p) for p in (*CVS.values(), *JDS.values()) if not p.exists()]
+    cvs = {args.cv_file.stem: args.cv_file} if args.cv_file else dict(CVS)
+    jds = {args.jd_file.stem: args.jd_file} if args.jd_file else dict(JDS)
+    missing = [str(p) for p in (*cvs.values(), *jds.values()) if not p.exists()]
     if missing:
         print("missing sample files:\n  " + "\n  ".join(missing))
         return 1
@@ -111,8 +159,26 @@ def main() -> int:
     chat_model = build_chat_model(settings)
     embeddings = build_embeddings(settings)
 
-    cv_keys = list(CVS) if args.cv == "all" else [args.cv]
-    jd_keys = list(JDS) if args.jd == "all" else [args.jd]
+    if args.cv_file:
+        cv_keys = list(cvs)
+    elif args.cv != "all":
+        cv_keys = [args.cv]
+    else:
+        cv_keys = list(cvs) if args.all else list(GRADED_CVS)
+    if args.jd_file:
+        jd_keys = list(jds)
+    elif args.jd != "all":
+        jd_keys = [args.jd]
+    else:
+        jd_keys = list(jds) if args.all else list(GRADED_JDS)
+
+    skipped = (set(cvs) - set(cv_keys), set(jds) - set(jd_keys))
+    if skipped[0] or skipped[1]:
+        print(
+            f"running {len(cv_keys)}x{len(jd_keys)} pairs; "
+            f"skipping CVs {sorted(skipped[0]) or '-'} and JDs {sorted(skipped[1]) or '-'} "
+            f"(pass --all for every pair)\n"
+        )
 
     results: dict[str, dict] = {}
     failures = 0
@@ -122,7 +188,13 @@ def main() -> int:
             print(f"-> {pair} ...", flush=True)
             try:
                 results[pair] = run_pair(
-                    cv_key, jd_key, settings, chat_model, embeddings
+                    cv_key,
+                    jd_key,
+                    cvs[cv_key],
+                    jds[jd_key],
+                    settings,
+                    chat_model,
+                    embeddings,
                 )
             except (
                 EmbeddingError,
@@ -135,8 +207,9 @@ def main() -> int:
                 print(f"   FAILED: {exc}")
                 continue
             row = results[pair]
+            score = row["overall_score"]
             print(
-                f"   score={row['overall_score']:>5.1f}"
+                f"   score={'  n/a' if score is None else f'{score:>5.1f}'}"
                 f"  must_have={row['must_have_coverage']:.0%}"
                 f"  ontology={row['ontology_coverage']:.0%}"
                 f"  rows={row['requirements']}"
@@ -153,13 +226,12 @@ def main() -> int:
         cells = []
         for jd_key in jd_keys:
             row = results[f"{cv_key}_cv__{jd_key}_jd"]
-            cells.append(
-                "ERROR".rjust(16)
-                if "error" in row
-                else f"{row['overall_score']:.0f} / {row['ontology_coverage']:.0%}".rjust(
-                    16
-                )
-            )
+            if "error" in row:
+                cells.append("ERROR".rjust(16))
+                continue
+            score = row["overall_score"]
+            shown = "out of scope" if score is None else f"{score:.0f}"
+            cells.append(f"{shown} / {row['ontology_coverage']:.0%}".rjust(16))
         cells_text = "".join(cells)
         print(f"{cv_key + ' CV':<12}{cells_text}")
     print("\ncells are overall_score / ontology_coverage")

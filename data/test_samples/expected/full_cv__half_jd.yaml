@@ -1,0 +1,78 @@
+pair: full_cv__half_jd
+cv: rania_khoury_ml_platform
+jd: ml_mobile_product_engineer
+premise: >
+  A strong ML platform engineer against a mobile-ML JD. The ML half should match
+  outright; the mobile half should be a clean set of gaps, because she has none of it
+  and the terms appear nowhere in her CV text either. This pair is the precision test:
+  a strong CV must not bleed credit into a role it does not fit.
+
+requirements:
+  - topic: Python
+    status: matched
+    why: 'quote: Designed the feature engineering and data cleaning pipeline in pandas and NumPy'
+  - topic: PyTorch
+    status: matched
+    why: 'quote: Trained transformer models in PyTorch'
+  - topic: TensorFlow
+    status: matched
+    why: 'quote: Trained a convolutional neural network in TensorFlow with Keras'
+  - topic: quantization
+    status: matched
+    why: 'quote: Cut inference latency 45% through quantization, pruning and knowledge distillation'
+  - topic: model evaluation
+    status: matched
+    why: 'quote: cross-validation, reporting precision and recall, ROC AUC'
+  - topic: computer vision
+    status: matched
+    why: 'quote: semantic segmentation of surface defects'
+  - topic: transfer learning
+    status: matched
+    why: 'fine-tuning is demonstrated and fine_tuning is narrower than transfer_learning'
+  - topic: data augmentation
+    status: matched
+    why: 'quote: applying data augmentation and dropout with batch normalization'
+  - topic: feature engineering
+    status: matched
+    why: 'quote: Designed the feature engineering and data cleaning pipeline'
+  - topic: Git
+    status: partial
+    why: named in the bare SKILLS list only, never demonstrated in a bullet
+  - topic: TensorFlow Lite
+    status: partial
+    why: >
+      She holds TensorFlow, which is an ancestor of tensorflow_lite once that node
+      exists. Holding an ancestor never satisfies the descendant, so partial is the
+      correct ceiling here and matched would be the asymmetry bug.
+  - topic: Core ML
+    status: partial
+    why: >
+      She holds model_deployment explicitly and core_ml sits under it, so one question
+      about whether she has ever shipped to Apple devices is reasonable. Pinned at gap
+      originally, before core_ml was a node; corrected on the same principle as
+      tarek/model serving -- the engine is executing the designed semantics and partial
+      means one interview question, not a fabricated match.
+  - topic: Flutter
+    status: gap
+    why: absent from the CV text and from the ontology
+  - topic: React Native
+    status: gap
+    why: absent from the CV text and from the ontology
+  - topic: Kotlin
+    status: gap
+    why: absent from the CV text and from the ontology
+  - topic: Swift
+    status: gap
+    why: absent from the CV text and from the ontology
+  - topic: Firebase
+    status: gap
+    why: absent from the CV text and from the ontology
+  - topic: GraphQL
+    status: gap
+    why: absent from the CV text and from the ontology
+  - topic: ARKit
+    status: gap
+    why: absent from the CV text and from the ontology
+  - topic: accessibility
+    status: gap
+    why: absent from the CV text and from the ontology

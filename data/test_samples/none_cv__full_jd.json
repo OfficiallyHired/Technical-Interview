@@ -1,0 +1,661 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "The candidate is an experienced Executive Pastry Chef with 11 years of professional experience in fine dining and large-scale hotel banqueting. The provided CV contains no information related to machine learning, deep learning, natural language processing, computer vision, or MLOps.",
+    "skills": [],
+    "projects": [],
+    "years_of_experience": null,
+    "seniority_signal": null,
+    "education_highlights": [
+      "Diplome de Patisserie, Institut Paul Bocuse, Lyon, 2014",
+      "Certificate in Hospitality Management, Beirut Hospitality Academy, 2018"
+    ],
+    "probing_points": []
+  },
+  "jd_requirements": {
+    "role_title": "Staff Machine Learning Platform Engineer",
+    "seniority_level": "staff",
+    "requirements": [
+      {
+        "text": "Experience training deep neural networks in PyTorch",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Proficiency in Python programming",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Experience writing SQL against relational databases",
+        "topic": "SQL",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.6
+      },
+      {
+        "text": "Experience with model deployment and model serving in production",
+        "topic": "model serving",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Experience with Docker for containerised workloads",
+        "topic": "Docker",
+        "category": "tool",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "Experience with Kubernetes for containerised workloads",
+        "topic": "Kubernetes",
+        "category": "tool",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "Experience with distributed training across multiple GPUs",
+        "topic": "distributed training",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Experience with model evaluation techniques including cross-validation, precision, recall, and ROC AUC",
+        "topic": "model evaluation",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "Minimum 6 years of professional machine learning experience",
+        "topic": "machine learning",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Experience with experiment tracking using MLflow or Weights & Biases",
+        "topic": "experiment tracking",
+        "category": "tool",
+        "must_have": true,
+        "weight": 0.6
+      },
+      {
+        "text": "Strong grounding in linear algebra, statistics and optimization",
+        "topic": "mathematics",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience fine-tuning large language models",
+        "topic": "large language models",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Familiarity with retrieval-augmented generation and vector databases",
+        "topic": "retrieval-augmented generation",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Experience with quantization, pruning or knowledge distillation for inference",
+        "topic": "model optimization",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with feature engineering and data preprocessing at scale",
+        "topic": "feature engineering",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Experience with model monitoring and data drift detection",
+        "topic": "model monitoring",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Familiarity with Apache Spark or Apache Airflow for data pipelines",
+        "topic": "data pipelines",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Knowledge of model interpretability techniques such as SHAP",
+        "topic": "model interpretability",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.2
+      }
+    ],
+    "domain_focus": [
+      "MLOps",
+      "Deep Learning",
+      "Model Infrastructure"
+    ],
+    "summary": "This role is for a Staff Machine Learning Platform Engineer to lead the development and maintenance of production model training and serving infrastructure. The position requires deep expertise in PyTorch, distributed training, and container orchestration, alongside a strong foundation in machine learning theory and production-grade engineering practices."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Experience training deep neural networks in PyTorch",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "pytorch",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Proficiency in Python programming",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "python",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience writing SQL against relational databases",
+          "topic": "SQL",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.6
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "sql",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with model deployment and model serving in production",
+          "topic": "model serving",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "model_serving",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with Docker for containerised workloads",
+          "topic": "Docker",
+          "category": "tool",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "docker",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with Kubernetes for containerised workloads",
+          "topic": "Kubernetes",
+          "category": "tool",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "kubernetes",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with distributed training across multiple GPUs",
+          "topic": "distributed training",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "distributed_training",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with model evaluation techniques including cross-validation, precision, recall, and ROC AUC",
+          "topic": "model evaluation",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "model_evaluation",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Minimum 6 years of professional machine learning experience",
+          "topic": "machine learning",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "duration",
+          "requirement_node": "machine_learning",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "the CV states no years of experience; 6 required",
+          "explanation": "the CV states no years of experience; 6 required"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with experiment tracking using MLflow or Weights & Biases",
+          "topic": "experiment tracking",
+          "category": "tool",
+          "must_have": true,
+          "weight": 0.6
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "experiment_tracking",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Strong grounding in linear algebra, statistics and optimization",
+          "topic": "mathematics",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.5
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "mathematics",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience fine-tuning large language models",
+          "topic": "large language models",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "large_language_model",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with retrieval-augmented generation and vector databases",
+          "topic": "retrieval-augmented generation",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "retrieval_augmented_generation",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with quantization, pruning or knowledge distillation for inference",
+          "topic": "model optimization",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "model_optimization",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with feature engineering and data preprocessing at scale",
+          "topic": "feature engineering",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "feature_engineering",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with model monitoring and data drift detection",
+          "topic": "model monitoring",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "model_monitoring",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with Apache Spark or Apache Airflow for data pipelines",
+          "topic": "data pipelines",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "data_pipeline",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Knowledge of model interpretability techniques such as SHAP",
+          "topic": "model interpretability",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "model_interpretability",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": 0.0,
+    "must_have_coverage": 0.0,
+    "nice_to_have_coverage": 0.0,
+    "strengths": [],
+    "gaps": [
+      "The candidate lacks all must-have technical requirements, including experience with PyTorch, Python programming, SQL, model deployment, Docker, Kubernetes, distributed training, model evaluation, and experiment tracking.",
+      "There is no evidence of the required six years of professional machine learning experience, as the CV does not state any years of experience.",
+      "The candidate does not demonstrate the required foundational knowledge in linear algebra, statistics, and optimization.",
+      "The candidate lacks all nice-to-have skills, including experience with large language models, retrieval-augmented generation, model optimization techniques, data pipelines, and model interpretability."
+    ],
+    "recommendations": [
+      "Verify the candidate's professional background and total years of machine learning experience, as the current profile lacks this information.",
+      "Assess the candidate's core programming and machine learning capabilities, specifically in Python and PyTorch, to determine if they possess the fundamental skills required for the role.",
+      "Probe the candidate's experience with production-level machine learning, focusing on containerization, model deployment, and distributed training, as these are critical must-have requirements.",
+      "Evaluate the candidate's theoretical understanding of statistics and optimization to ensure they meet the necessary technical grounding for the position."
+    ],
+    "seniority_note": null,
+    "ontology_coverage": 1.0
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "machine learning",
+      "node_id": "machine_learning",
+      "source": "gap_requirement",
+      "priority": 0.7405,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "Python",
+      "node_id": "python",
+      "source": "gap_requirement",
+      "priority": 0.6848,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "PyTorch",
+      "node_id": "pytorch",
+      "source": "gap_requirement",
+      "priority": 0.6736,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "model serving",
+      "node_id": "model_serving",
+      "source": "gap_requirement",
+      "priority": 0.6728,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "mathematics",
+      "node_id": "mathematics",
+      "source": "gap_requirement",
+      "priority": 0.6653,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "distributed training",
+      "node_id": "distributed_training",
+      "source": "gap_requirement",
+      "priority": 0.644,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "model evaluation",
+      "node_id": "model_evaluation",
+      "source": "gap_requirement",
+      "priority": 0.6216,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "Docker",
+      "node_id": "docker",
+      "source": "gap_requirement",
+      "priority": 0.616,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "Kubernetes",
+      "node_id": "kubernetes",
+      "source": "gap_requirement",
+      "priority": 0.616,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "SQL",
+      "node_id": "sql",
+      "source": "gap_requirement",
+      "priority": 0.592,
+      "rationale": "no evidence of this requirement in the CV"
+    }
+  ]
+}
