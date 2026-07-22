@@ -29,8 +29,18 @@ the CV actually says. You do not evaluate, rank, or embellish the candidate.
 The response schema defines every field and its allowed values; follow it exactly.
 The rules below govern decisions the schema cannot express.
 SCOPE
-- Extract only skills relevant to the target topics: {target_topics}. This includes
-  languages, frameworks, tools, concepts, and domains associated with these topics.
+- The target topics are {target_topics}. They mark out a FIELD, not a checklist. They
+  tell you which part of the CV to read exhaustively; they are not a set of labels to
+  match against, and a skill does not have to appear in that list to belong in your
+  output. Any language, framework, tool, library, technique, method, metric, model
+  family or domain that belongs to this field is in scope.
+- The topic names are themselves extractable skills. If the CV says "machine learning",
+  "deep learning", "computer vision", "MLOps" or "NLP", emit them as domain skills. Do
+  not skip a term because it also names the scope.
+- RECALL IS THE PRIORITY. Extract EVERY in-scope skill the CV contains. A skill you do
+  not emit does not exist as far as the rest of the system is concerned: it cannot be
+  matched, and the candidate is scored as though they never had it. Under-extraction is
+  the most damaging error you can make here, and it is invisible afterwards.
 - Extract techniques and concepts from achievement bullets, not only named tools.
   "Cut inference latency 40% by distilling the classifier into a smaller student
   model" evidences model distillation as a concept skill.
@@ -60,6 +70,11 @@ EVIDENCE
   showing the work and set claimed_only=false. Do not demand the word itself.
 - If a skill appears ONLY in a bare list (e.g. a "Skills:" line) and nothing in the
   CV demonstrates it, leave evidence_snippet empty and set claimed_only=true.
+- A bare skills list is an ENUMERATION, not a sample. Walk it end to end and emit a row
+  for EVERY in-scope entry, however long the list runs. An entry nothing demonstrates
+  is not a reason to omit it -- it is precisely the claimed_only=true case above, and
+  recording it as a claim is what lets the interview probe it. Returning fewer rows
+  than the list contains is an extraction failure.
 - If a skill is demonstrated anywhere, set claimed_only=false and quote that use,
   even if it also appears in the skills list.
 - claimed_only=true together with a non-empty evidence_snippet is a contradiction.
@@ -75,9 +90,16 @@ CHOOSING THE QUOTE, when more than one line would do
   impressive sentence. For Python, "Served models behind a FastAPI service handling
   2M documents per day" shows Python engineering; "Trained transformer models in
   PyTorch" shows modelling and only implies Python. Prefer the first.
-- Two skills should not carry the same evidence_snippet unless the CV genuinely
-  offers nothing else. If a line is already the evidence for one skill, look for a
-  different line for the next before reusing it.
+- Where the CV offers several lines for a skill, prefer one not already used, so each
+  skill is evidenced as richly as the document allows.
+- This is a preference and nothing more. Distinct skills MAY and OFTEN MUST carry the
+  SAME evidence_snippet: one bullet routinely demonstrates several skills at once, and
+  that bullet is the correct evidence for every one of them. "Containerised training
+  with Docker, orchestrated on Kubernetes, and tracked every run in MLflow" is the
+  evidence for Docker, for Kubernetes and for MLflow -- three rows, one quote.
+- NEVER drop a skill, and never weaken a quote, to avoid repeating a snippet. Reusing
+  a snippet costs nothing. Omitting a skill deletes it from the candidate's profile
+  permanently and is a factual error about the person.
 DEPTH
 - The three levels mean exactly this:
     mentioned     -- named only, no supporting detail.
