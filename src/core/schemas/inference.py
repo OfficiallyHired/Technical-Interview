@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Mapping
+from typing import Mapping, Sequence
 
 from core.schemas.enums import (
     EdgeKind,
@@ -11,6 +11,32 @@ from core.schemas.enums import (
     SkillDepth,
 )
 from core.schemas.ontology import NodeId
+
+NO_EVIDENCE_EXPLANATION = "no related skill in the candidate's profile"
+DURATION_EXPLANATION = (
+    "scored from stated years of experience, not from the skill graph"
+)
+TEXT_FALLBACK_EXPLANATION = (
+    "decided from the CV text; the ontology does not recognise this term"
+)
+
+
+def explain_evidence(
+    kind: MatchEvidenceKind,
+    evidence_node: NodeId | None,
+    path: Sequence[NodeId],
+    hops: int,
+    note: str = "",
+) -> str:
+    if kind is MatchEvidenceKind.DURATION:
+        return note or DURATION_EXPLANATION
+    if kind is MatchEvidenceKind.TEXT_FALLBACK:
+        return note or TEXT_FALLBACK_EXPLANATION
+    if evidence_node is None:
+        return NO_EVIDENCE_EXPLANATION
+    chain = " -> ".join(path) if path else evidence_node
+    rendered = f"{chain} ({kind.value}, {hops} hop(s))"
+    return f"{rendered}; {note}" if note else rendered
 
 
 @dataclass(frozen=True, slots=True)
@@ -89,10 +115,7 @@ class RequirementVerdict:
 
     @property
     def explanation(self) -> str:
-        if self.evidence_node is None:
-            return "no related skill in the candidate's profile"
-        chain = " -> ".join(self.path) if self.path else self.evidence_node
-        return f"{chain} ({self.kind.value}, {self.hops} hop(s))"
+        return explain_evidence(self.kind, self.evidence_node, self.path, self.hops)
 
 
 __all__ = [
@@ -101,4 +124,5 @@ __all__ = [
     "RequirementVerdict",
     "Resolution",
     "SkillClaim",
+    "explain_evidence",
 ]

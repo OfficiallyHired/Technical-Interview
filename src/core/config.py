@@ -7,7 +7,7 @@ from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from core.schemas import MatchStatus
-from core.schemas.constants import REPO_ROOT
+from core.schemas.constants import MAX_IMPLICATION_CLOSURE, REPO_ROOT
 
 
 class Settings(BaseSettings):
@@ -161,6 +161,18 @@ class Settings(BaseSettings):
         description="Per-hop confidence multiplier for inferred skills. Affects "
         "reporting and topic ordering only -- status comes from graph position and hop "
         "count, never from a confidence threshold.",
+    )
+    generalization_max_fanout: int = Field(
+        default=MAX_IMPLICATION_CLOSURE,
+        ge=0,
+        description="Largest descendant count an ancestor may have and still lend "
+        "PARTIAL to a requirement below it. Holding a parent with a handful of children "
+        "is a real hint about each; holding a field-level node is not. 'machine "
+        "learning' sits above 121 of 189 nodes, so without this bound writing those two "
+        "words on a CV earns a partial on two thirds of every ML requirement there is. "
+        "Shares its default with MAX_IMPLICATION_CLOSURE: that constant bounds how far "
+        "implication travels up, this bounds how far generality reaches down, and the "
+        "downward direction is the weaker inference of the two.",
     )
     must_have_requires_explicit: bool = Field(
         default=True,

@@ -90,6 +90,12 @@ def _prefer(candidate: HeldSkill, incumbent: HeldSkill) -> bool:
     )
 
 
+def _is_informative_ancestor(
+    graph: SkillGraph, node_id: NodeId, settings: Settings
+) -> bool:
+    return len(graph.specializations_of(node_id)) <= settings.generalization_max_fanout
+
+
 def classify_requirement(
     graph: SkillGraph,
     held: HeldSkills,
@@ -116,7 +122,9 @@ def classify_requirement(
     if entailed is not None:
         return _classify_entailed(entailed, must_have=must_have, settings=settings)
     for parent in graph.implied_by(requirement_node):
-        if parent in held.explicit:
+        if parent in held.explicit and _is_informative_ancestor(
+            graph, parent, settings
+        ):
             source = held.explicit[parent]
             return RequirementVerdict(
                 status=MatchStatus.PARTIAL,
