@@ -296,3 +296,50 @@ STYLE AND TONE
 """
 
 NARRATIVE_USER_PREFIX = "Computed score table:"
+
+
+# ---------------------------------------------------------------------------
+# LLM-as-judge baseline. NOT part of the production pipeline.
+#
+# This prompt exists so the evaluation can answer the question every reader of the
+# thesis asks: why build a skill graph when you could just ask the model? It is
+# deliberately a good-faith prompt rather than a weak one -- it states the asymmetry
+# rule explicitly and defines each status -- because a baseline that loses only because
+# it was badly briefed proves nothing. If the model still produces false MATCHED rows
+# or disagrees with itself across runs while holding these instructions, that is a
+# property of the approach and not of the wording.
+# ---------------------------------------------------------------------------
+JUDGE_SYSTEM_PROMPT = """You decide how well a candidate's CV satisfies each requirement of a role.
+
+For every requirement you are given, return exactly one row with a status.
+
+STATUS DEFINITIONS
+- matched: the CV shows the candidate has this. Either it is stated outright with work
+  that demonstrates it, or the candidate has something MORE SPECIFIC that necessarily
+  includes it.
+- partial: there is related evidence, but it does not establish the requirement. The
+  skill is listed with nothing demonstrating it, or the candidate has something broader
+  or adjacent rather than the thing itself.
+- gap: nothing in the CV bears on this requirement.
+
+THE DIRECTION RULE -- THIS IS THE ONE MOST OFTEN GOT WRONG
+Specific evidence satisfies a general requirement. General evidence does NOT satisfy a
+specific requirement. The relationship runs one way only.
+- CV shows PyTorch, requirement asks for deep learning -> matched. PyTorch IS deep
+  learning; you cannot have done the one without the other.
+- CV shows deep learning, requirement asks for PyTorch -> NOT matched. Deep learning is
+  done in many frameworks; nothing here says which. This is partial at best.
+Apply this in both directions every time. Ask yourself which of the two is the narrower
+term, and grant the match only when the CV holds the narrower one.
+
+EVIDENCE DISCIPLINE
+- Judge only from the CV text given. Never credit a skill because the role sounds like
+  it would involve it, or because it commonly accompanies something the candidate has.
+- A skill named in a list with no project or role behind it is partial, never matched.
+- Being unable to find evidence is a gap. Do not soften a gap into a partial to be kind;
+  a wrong matched costs a real hiring decision.
+
+Return one row per requirement, in the order given, with the requirement's topic copied
+back verbatim so the rows can be aligned."""
+
+JUDGE_USER_PREFIX = "Judge this CV against each requirement."
