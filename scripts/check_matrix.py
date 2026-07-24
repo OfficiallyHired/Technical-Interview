@@ -4,6 +4,7 @@ import argparse
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Mapping
 
 import yaml
 
@@ -22,6 +23,7 @@ CV_TEXT_DIR = REPO_ROOT / "data" / "cv_samples"
 class Expectation:
     pair: str
     cv: str
+    jd: str
     statuses: dict[str, MatchStatus]
     reasons: dict[str, str]
     residue: dict[str, str]
@@ -53,6 +55,7 @@ def load_expectation(path: Path) -> Expectation:
     return Expectation(
         pair=str(raw.get("pair") or path.stem),
         cv=str(raw.get("cv") or ""),
+        jd=str(raw.get("jd") or ""),
         statuses=statuses,
         reasons=reasons,
         residue=residue,
@@ -79,21 +82,41 @@ def replay(
     ).table
 
 
-def compare(expectation: Expectation, table: ScoreTable) -> list[Divergence]:
-    actual = {
+def statuses_of(table: ScoreTable) -> dict[str, MatchStatus]:
+    return {
         (match.requirement.topic or match.requirement.text): match.status
         for match in table.matches
     }
+
+
+def paired(
+    expectation: Expectation, statuses: Mapping[str, MatchStatus]
+) -> list[tuple[str, MatchStatus, MatchStatus | None]]:
+    """Every pinned row as (topic, expected, actual), agreements included.
+
+    `compare` wants only the disagreements; the metrics script wants all of them to
+    fill a confusion matrix. Both read the same pairing so a row cannot be counted one
+    way here and another way there. `actual` is None when the run produced no such
+    requirement.
+    """
+    return [
+        (topic, wanted, statuses.get(topic))
+        for topic, wanted in expectation.statuses.items()
+    ]
+
+
+def compare(expectation: Expectation, table: ScoreTable) -> list[Divergence]:
+    actual = statuses_of(table)
     divergences = [
         Divergence(
             topic,
             wanted.value,
-            actual[topic].value if topic in actual else "NO SUCH REQUIREMENT",
+            got.value if got is not None else "NO SUCH REQUIREMENT",
             expectation.reasons.get(topic, ""),
             expectation.residue.get(topic, ""),
         )
-        for topic, wanted in expectation.statuses.items()
-        if actual.get(topic) is not wanted
+        for topic, wanted, got in paired(expectation, actual)
+        if got is not wanted
     ]
     divergences += [
         Divergence(

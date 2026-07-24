@@ -1,0 +1,17 @@
+# Oracle CV extraction for data/cv_samples/nadia_haddad_pastry_chef.txt.
+
+cv: nadia_haddad_pastry_chef
+years_of_experience: null
+note: >
+  Empty on purpose, and identical to what the shipped analyzer returns. The document is
+  a competent pastry CV with 25 skills-block entries and 11 years of tenure, none of it
+  inside target_topics. A perfect in-domain extractor returns nothing here, so this
+  oracle asserts that returning nothing is correct rather than treating it as a miss.
+
+  years_of_experience stays null for the same reason. The field means relevant
+  professional experience, and none of the 11 years is relevant to an ML role. The
+  fixture for none_cv__none_jd already pins this as correct behaviour, not as a defect.
+  Filling in 11.0 here would hand the duration rows a tenure the candidate does not
+  have in this domain, and would make the oracle score higher by being wrong.
+
+skills: []

@@ -1,0 +1,38 @@
+# Oracle JD analysis for data/jd_samples/staff_ml_platform_engineer.txt.
+#
+# This file deliberately does NOT restate the requirement list. Reading the document
+# against the shipped analysis showed the extraction is complete: 17 bullets became 18
+# requirements, the extra one being the correct split of "Docker and Kubernetes" into
+# two rows. Transcribing 18 correct rows into an oracle would manufacture a guaranteed
+# zero delta and pass it off as a measurement.
+#
+# What an oracle CAN assert here is the ground truth the document states outright, and
+# that the harness then verifies against the stored analysis rather than assuming:
+#
+#   must_have -- the document splits "Requirements" from "Nice to have" under literal
+#     headings. Section membership is ground truth; the analyzer's judgement is not
+#     consulted. ablate.py fails loudly if a topic below is missing from the analysis
+#     or if a topic outside this list came back must_have.
+#   seniority -- stated in the title.
+#
+# weight is NOT overridden. Nothing in the document states how important PyTorch is
+# relative to SQL, so there is no ground truth to encode; a hand-authored number would
+# be a second opinion wearing an oracle's clothes. The analyzer's weights are inherited
+# unchanged, which is why this variant moves the score only through must_have.
+
+jd: staff_ml_platform_engineer
+seniority: staff
+
+# The "Requirements" section, in document order. Everything else is nice-to-have.
+must_have_topics:
+  - PyTorch
+  - Python
+  - SQL
+  - model serving
+  - Docker
+  - Kubernetes
+  - distributed training
+  - model evaluation
+  - machine learning
+  - experiment tracking
+  - mathematics

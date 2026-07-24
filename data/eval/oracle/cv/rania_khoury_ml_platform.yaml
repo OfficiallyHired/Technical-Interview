@@ -1,0 +1,132 @@
+# Oracle CV extraction: what a perfect extractor would return for this document.
+#
+# Authored by reading data/cv_samples/rania_khoury_ml_platform.txt, NOT by editing the
+# analyzer's output. Every entry below is checkable against the source: `evidence` is a
+# verbatim quote, and entries without one are present in the SKILLS enumeration and
+# nowhere else.
+#
+# Two rules, applied uniformly:
+#   demonstrated -- the term, or a named instance of it, appears in an EXPERIENCE bullet
+#     or PROJECT description. pandas and NumPy are named instances of Python; dropout
+#     and batch normalization are named instances of regularization.
+#   claimed_only -- derived, not stated: true exactly when `evidence` is absent. This
+#     mirrors the schema rule rather than restating it, so the two cannot disagree.
+#
+# depth defaults to hands_on with evidence and mentioned without it; state it only to
+# override. expert_signal is reserved for built / optimized / led / taught.
+
+cv: rania_khoury_ml_platform
+years_of_experience: 7.0
+note: >
+  The SKILLS block is a 13-line enumeration of 67 terms. All 67 appear below. The
+  remaining 22 entries appear only inside achievement bullets or project descriptions,
+  which is the region the shipped analyzer systematically misses.
+
+skills:
+  # --- SKILLS block, line 1 ---
+  - {name: Python, category: language, evidence: "Designed the feature engineering and data cleaning pipeline in pandas and NumPy"}
+  - {name: SQL, category: language, evidence: "Wrote analytical SQL against a PostgreSQL warehouse"}
+  - {name: PyTorch, category: framework, evidence: "Trained transformer models in PyTorch for document understanding"}
+  - {name: TensorFlow, category: framework, evidence: "Trained a convolutional neural network in TensorFlow with Keras"}
+  - {name: Keras, category: framework, evidence: "Trained a convolutional neural network in TensorFlow with Keras"}
+  - {name: scikit-learn, category: framework, evidence: "Built gradient boosting and random forest models with scikit-learn and XGBoost"}
+  - {name: NumPy, category: framework, evidence: "Built word embeddings and a nearest neighbour index from scratch in NumPy"}
+  - {name: pandas, category: framework, evidence: "Designed the feature engineering and data cleaning pipeline in pandas and NumPy"}
+  - {name: XGBoost, category: framework, evidence: "Built gradient boosting and random forest models with scikit-learn and XGBoost"}
+  # --- line 2 ---
+  - {name: Hugging Face Transformers, category: framework}
+  - {name: BERT, category: framework, evidence: "compared it against a BERT bi-encoder"}
+  - {name: large language models, category: domain, evidence: "Fine-tuned large language models with LoRA on domain-specific corpora"}
+  - {name: RAG, category: concept, evidence: "Built a retrieval-augmented generation service backed by a vector database"}
+  - {name: prompt engineering, category: concept}
+  # --- line 3 ---
+  - {name: OpenCV, category: framework}
+  - {name: Docker, category: tool, evidence: "Containerised training and serving with Docker"}
+  - {name: Kubernetes, category: tool, evidence: "orchestrated on Kubernetes"}
+  - {name: MLflow, category: tool, evidence: "tracked every run in MLflow with a model registry for promotion"}
+  - {name: Weights & Biases, category: tool}
+  - {name: Git, category: tool}
+  - {name: ONNX, category: tool, evidence: "exporting the student model to ONNX and TensorRT"}
+  - {name: TensorRT, category: tool, evidence: "exporting the student model to ONNX and TensorRT"}
+  - {name: CUDA, category: tool, evidence: "Deployed to edge devices with CUDA"}
+  # --- line 4 ---
+  - {name: Apache Airflow, category: tool, evidence: "scheduled the ETL with Apache Airflow"}
+  - {name: Apache Spark, category: tool}
+  - {name: FastAPI, category: framework, evidence: "serving 4M queries per day behind FastAPI"}
+  - {name: PostgreSQL, category: tool, evidence: "Wrote analytical SQL against a PostgreSQL warehouse"}
+  - {name: AWS, category: tool}
+  - {name: vector database, category: tool, evidence: "backed by a vector database"}
+  # --- line 5 ---
+  - {name: linear algebra, category: concept, evidence: "Wrote up the linear algebra derivation"}
+  - {name: statistics, category: concept}
+  - {name: probability, category: concept}
+  - {name: optimization, category: concept}
+  - {name: information theory, category: concept}
+  # --- line 6 ---
+  - {name: deep learning, category: domain, evidence: "7 years building and operating deep learning systems in production"}
+  - {name: machine learning, category: domain, evidence: "Machine Learning Engineer, Petra Data Systems (2018 - 2021)"}
+  - {name: natural language processing, category: domain, evidence: "Trained transformer models in PyTorch for document understanding"}
+  - {name: computer vision, category: domain, evidence: "convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects"}
+  # --- line 7 ---
+  - {name: MLOps, category: domain}
+  - {name: model deployment, category: concept, evidence: "Deployed to edge devices with CUDA"}
+  - {name: model serving, category: concept, evidence: "serving 4M queries per day behind FastAPI"}
+  - {name: model monitoring, category: concept, evidence: "Instrumented model monitoring for data drift"}
+  - {name: model evaluation, category: concept, evidence: "reporting precision and recall, ROC AUC and a confusion matrix for every candidate model"}
+  # --- line 8 ---
+  # Fine-tuning is a named instance of transfer learning, so the same rule that makes
+  # dropout evidence for regularization applies here. The ontology states the same
+  # relationship outright: "Fine-tuning is the most common form of transfer learning."
+  - {name: transfer learning, category: concept, evidence: "Fine-tuned large language models with LoRA on domain-specific corpora"}
+  - {name: fine-tuning, category: concept, evidence: "Fine-tuned large language models with LoRA on domain-specific corpora"}
+  - {name: backpropagation, category: concept}
+  - {name: gradient descent, category: concept}
+  - {name: regularization, category: concept, evidence: "applying data augmentation and dropout with batch normalization to control overfitting"}
+  # --- line 9 ---
+  - {name: attention mechanism, category: concept}
+  - {name: transformer, category: concept, evidence: "Trained transformer models in PyTorch for document understanding"}
+  - {name: tokenization, category: concept}
+  - {name: word embeddings, category: concept, evidence: "Built word embeddings and a nearest neighbour index from scratch in NumPy"}
+  # --- line 10 ---
+  - {name: named entity recognition, category: domain}
+  - {name: text classification, category: domain}
+  - {name: semantic segmentation, category: domain, evidence: "for semantic segmentation of surface defects"}
+  # --- line 11 ---
+  - {name: convolutional neural network, category: concept, evidence: "Trained a convolutional neural network in TensorFlow with Keras"}
+  - {name: quantization, category: concept, depth: expert_signal, evidence: "Cut inference latency 45% through quantization, pruning and knowledge distillation"}
+  - {name: pruning, category: concept, depth: expert_signal, evidence: "Cut inference latency 45% through quantization, pruning and knowledge distillation"}
+  - {name: knowledge distillation, category: concept, depth: expert_signal, evidence: "Cut inference latency 45% through quantization, pruning and knowledge distillation"}
+  # --- line 12 ---
+  - {name: cross-validation, category: concept, evidence: "Ran hyperparameter tuning and cross-validation"}
+  - {name: hyperparameter tuning, category: concept, evidence: "Ran hyperparameter tuning and cross-validation"}
+  - {name: feature engineering, category: concept, evidence: "Designed the feature engineering and data cleaning pipeline in pandas and NumPy"}
+  - {name: data augmentation, category: concept, evidence: "applying data augmentation and dropout with batch normalization"}
+  # --- line 13 ---
+  - {name: model interpretability, category: concept}
+  - {name: SHAP, category: tool}
+  - {name: A/B testing, category: concept, evidence: "set up A/B testing on live traffic to validate each release"}
+  - {name: experiment tracking, category: concept, evidence: "tracked every run in MLflow with a model registry for promotion"}
+
+  # --- present only in bullets or projects, absent from the SKILLS enumeration ---
+  - {name: distributed training, category: concept, evidence: "distributed training across eight GPUs"}
+  - {name: mixed precision training, category: concept, evidence: "using mixed precision training and distributed training across eight GPUs"}
+  - {name: LoRA, category: concept, evidence: "Fine-tuned large language models with LoRA on domain-specific corpora"}
+  - {name: model registry, category: concept, evidence: "tracked every run in MLflow with a model registry for promotion"}
+  - {name: data drift, category: concept, evidence: "Instrumented model monitoring for data drift"}
+  - {name: gradient boosting, category: concept, evidence: "Built gradient boosting and random forest models with scikit-learn and XGBoost"}
+  - {name: random forest, category: concept, evidence: "Built gradient boosting and random forest models with scikit-learn and XGBoost"}
+  - {name: data cleaning, category: concept, evidence: "Designed the feature engineering and data cleaning pipeline in pandas and NumPy"}
+  - {name: imbalanced data, category: concept, evidence: "handling imbalanced data with resampling"}
+  - {name: resampling, category: concept, evidence: "handling imbalanced data with resampling"}
+  - {name: ETL, category: concept, evidence: "scheduled the ETL with Apache Airflow"}
+  - {name: precision, category: concept, evidence: "reporting precision and recall, ROC AUC and a confusion matrix"}
+  - {name: recall, category: concept, evidence: "reporting precision and recall, ROC AUC and a confusion matrix"}
+  - {name: ROC AUC, category: concept, evidence: "reporting precision and recall, ROC AUC and a confusion matrix"}
+  - {name: confusion matrix, category: concept, evidence: "reporting precision and recall, ROC AUC and a confusion matrix"}
+  - {name: F1 score, category: concept, evidence: "raising F1 score from 0.78 to 0.91 against the held-out benchmark"}
+  - {name: dropout, category: concept, evidence: "applying data augmentation and dropout with batch normalization to control overfitting"}
+  - {name: batch normalization, category: concept, evidence: "applying data augmentation and dropout with batch normalization to control overfitting"}
+  - {name: overfitting, category: concept, evidence: "with batch normalization to control overfitting"}
+  - {name: edge deployment, category: concept, evidence: "Deployed to edge devices with CUDA"}
+  - {name: nearest neighbour search, category: concept, evidence: "Built word embeddings and a nearest neighbour index from scratch in NumPy"}
+  - {name: data preparation, category: concept, evidence: "from data preparation and feature engineering through distributed training"}

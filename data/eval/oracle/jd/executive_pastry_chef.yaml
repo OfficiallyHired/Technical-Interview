@@ -1,0 +1,23 @@
+# Oracle JD analysis for data/jd_samples/executive_pastry_chef.txt.
+# Rationale for the shape of this file is in staff_ml_platform_engineer.yaml.
+#
+# Extraction verified complete: 14 bullets became 15 requirements, the extra row being
+# the correct split of "Minimum 8 years in professional pastry kitchens, with at least
+# 3 at head or executive level" into two duration requirements.
+
+jd: executive_pastry_chef
+# seniority is deliberately absent. "Executive" is the top of a kitchen brigade, not a
+# rung on the intern..principal ladder the enum encodes; the analyzer mapped it to
+# `senior`. Neither that nor null is established by the document, so the oracle makes
+# no claim rather than inventing ground truth for a ladder this role never sat on.
+
+must_have_topics:
+  - pastry
+  - culinary management
+  - menu development
+  - viennoiserie
+  - chocolate work
+  - food cost control
+  - HACCP
+  - team leadership
+  - banquet production

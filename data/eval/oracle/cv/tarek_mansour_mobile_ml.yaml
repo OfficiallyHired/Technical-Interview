@@ -1,0 +1,45 @@
+# Oracle CV extraction for data/cv_samples/tarek_mansour_mobile_ml.txt.
+# Same two rules as rania_khoury_ml_platform.yaml: `evidence` is a verbatim quote, and
+# claimed_only is derived as "no evidence" rather than stated.
+
+cv: tarek_mansour_mobile_ml
+years_of_experience: 5.0
+note: >
+  The SKILLS block lists 39 terms, 21 of which are the mobile stack (Flutter, Dart,
+  Kotlin, Swift, SwiftUI, Jetpack Compose, React Native, Redux, GraphQL, Firebase,
+  Realm, Unity, C#, Fastlane, Gradle, Xcode, Android Studio, CocoaPods, Amplitude,
+  Sentry, Figma). Those are deliberately absent: target_topics scopes extraction to
+  ML/DL, so omitting them is correct behaviour and an oracle that included them would
+  be measuring a different system. The 18 in-domain entries are all present below,
+  plus 8 that appear only in bullets or project descriptions.
+
+skills:
+  # --- in-domain entries from the SKILLS block ---
+  - {name: Python, category: language, evidence: "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset"}
+  - {name: PyTorch, category: framework, evidence: "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset"}
+  - {name: Hugging Face Transformers, category: framework, evidence: "Trained a small language model with Hugging Face Transformers for next-word prediction"}
+  - {name: NumPy, category: framework}
+  - {name: pandas, category: framework}
+  - {name: scikit-learn, category: framework}
+  - {name: Git, category: tool}
+  - {name: Docker, category: tool}
+  - {name: SQL, category: language}
+  - {name: Core ML, category: framework, evidence: "converting a trained convolutional neural network to Core ML and TensorFlow Lite"}
+  - {name: TensorFlow Lite, category: framework, evidence: "converting a trained convolutional neural network to Core ML and TensorFlow Lite"}
+  - {name: machine learning, category: domain, evidence: "Mobile engineer with 5 years shipping consumer apps, now moving into applied machine learning"}
+  - {name: deep learning, category: domain, evidence: "converting a trained convolutional neural network to Core ML and TensorFlow Lite"}
+  - {name: computer vision, category: domain, evidence: "Integrated an on-device image classification model"}
+  - {name: transfer learning, category: concept, evidence: "applying data augmentation and transfer learning"}
+  - {name: data augmentation, category: concept, evidence: "applying data augmentation and transfer learning"}
+  - {name: quantization, category: concept, evidence: "then quantized the model for on-device inference"}
+  - {name: tokenization, category: concept, evidence: "using tokenization tuned for Arabic morphology"}
+
+  # --- present only in bullets or projects ---
+  - {name: convolutional neural network, category: concept, evidence: "converting a trained convolutional neural network to Core ML and TensorFlow Lite"}
+  - {name: fine-tuning, category: concept, evidence: "Fine-tuned a small convolutional network in PyTorch on a public leaf dataset"}
+  - {name: model evaluation, category: concept, evidence: "Evaluated with precision and recall on a held-out split"}
+  - {name: precision, category: concept, evidence: "Evaluated with precision and recall on a held-out split"}
+  - {name: recall, category: concept, evidence: "Evaluated with precision and recall on a held-out split"}
+  - {name: language model, category: domain, evidence: "Trained a small language model with Hugging Face Transformers for next-word prediction"}
+  - {name: image classification, category: domain, evidence: "Integrated an on-device image classification model"}
+  - {name: edge deployment, category: concept, evidence: "then quantized the model for on-device inference"}

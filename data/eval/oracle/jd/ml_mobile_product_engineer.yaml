@@ -1,0 +1,29 @@
+# Oracle JD analysis for data/jd_samples/ml_mobile_product_engineer.txt.
+# Rationale for the shape of this file is in staff_ml_platform_engineer.yaml.
+#
+# Extraction verified complete: 17 bullets became 22 requirements, the five extra rows
+# being correct splits of "PyTorch or TensorFlow", "Flutter or React Native", "Kotlin
+# or Swift", "Core ML or TensorFlow Lite", and the years bullet into its own duration
+# row.
+
+jd: ml_mobile_product_engineer
+# seniority is deliberately absent rather than null. The title carries no rung, and the
+# only signal is "Minimum 4 years of professional software experience" -- from which the
+# analyzer read `mid`. That is a defensible reading of the document, not a stated fact,
+# so there is no ground truth here for an oracle to assert. Asserting null would be
+# grading the analyzer against my opinion and calling the result a measurement.
+
+must_have_topics:
+  - software development
+  - Python
+  - PyTorch
+  - TensorFlow
+  - Flutter
+  - React Native
+  - Kotlin
+  - Swift
+  - Core ML
+  - TensorFlow Lite
+  - quantization
+  - Git
+  - model evaluation
