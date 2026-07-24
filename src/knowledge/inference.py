@@ -57,8 +57,6 @@ def build_held_skills(
             source.node_id, max_hops=settings.inference_max_hops
         )
         for node_id, reach in reached.items():
-            if node_id in explicit:
-                continue
             confidence = source.confidence * (settings.inference_hop_decay**reach.hops)
             candidate = HeldSkill(
                 node_id=node_id,
@@ -69,9 +67,22 @@ def build_held_skills(
                 path=reach.path,
                 kinds=reach.kinds,
             )
+            # A node listed outright normally stops here: the direct claim is the
+            # evidence. But a bare listing (claimed_only) must not shadow a demonstrated
+            # descendant that entails it -- holding fine-tuning demonstrates transfer
+            # learning far more than merely naming it does, and letting the weak listing
+            # win would mean adding a true skill to a CV lowers the verdict. Keep the
+            # inferred path only when it is strictly stronger than the explicit claim;
+            # the losing explicit entry is dropped below so the node is classified from
+            # its real evidence rather than from both.
+            held_explicit = explicit.get(node_id)
+            if held_explicit is not None and not _prefer(candidate, held_explicit):
+                continue
             incumbent = inferred.get(node_id)
             if incumbent is None or _prefer(candidate, incumbent):
                 inferred[node_id] = candidate
+    for node_id in inferred:
+        explicit.pop(node_id, None)
     logger.info("held skills: explicit=%d inferred=%d", len(explicit), len(inferred))
     return HeldSkills(explicit=explicit, inferred=inferred)
 
