@@ -357,6 +357,162 @@ nodes:
     aliases: [spreadsheets, google sheets, microsoft excel]
     definition: "Spreadsheet application used for ad-hoc data manipulation and reporting."
 
+  - id: julia
+    label: Julia
+    category: language
+    aliases: [julialang]
+    definition: "Compiled scientific language aimed at numerical work without a C extension layer."
+
+  - id: matlab
+    label: MATLAB
+    category: language
+    aliases: [octave, simulink]
+    definition: "Numerical computing environment common in signal processing and academic modelling."
+
+  - id: go_language
+    label: Go
+    category: language
+    aliases: [golang, go lang]
+    definition: "Compiled language with first-class concurrency, common in ML platform and infrastructure code."
+
+  - id: jupyter
+    label: Jupyter
+    category: tool
+    aliases: [jupyter notebook, jupyterlab, ipython, notebooks]
+    definition: "Notebook environment where exploratory analysis and model prototyping are written and shared."
+
+  - id: hypothesis_testing
+    label: Hypothesis Testing
+    category: concept
+    aliases: [significance testing, statistical significance, p-value, t-test, chi-squared test]
+    definition: "Deciding whether data provide evidence against a null hypothesis at a stated error rate."
+
+  - id: experimental_design
+    label: Experimental Design
+    category: concept
+    aliases: [design of experiments, doe, randomised controlled trial]
+    definition: "Planning how treatments are assigned so the resulting comparison supports a causal claim."
+
+  - id: causal_inference
+    label: Causal Inference
+    category: concept
+    aliases: [causal analysis, treatment effect, propensity score, instrumental variables]
+    definition: "Estimating the effect of an intervention rather than a correlation observed in the data."
+
+  - id: bayesian_inference
+    label: Bayesian Inference
+    category: concept
+    aliases: [bayesian statistics, bayesian methods, posterior inference, prior distribution]
+    definition: "Updating a prior belief into a posterior distribution using observed evidence."
+
+  - id: mcmc
+    label: Markov Chain Monte Carlo
+    category: concept
+    aliases: [mcmc, gibbs sampling, metropolis hastings, hamiltonian monte carlo]
+    definition: "Sampling from an intractable posterior by simulating a Markov chain that converges to it."
+
+  - id: hierarchical_modeling
+    label: Hierarchical Modeling
+    category: concept
+    aliases: [multilevel model, mixed effects model, random effects model, partial pooling]
+    definition: "Modelling grouped data with parameters that themselves vary across the groups."
+
+  - id: probabilistic_programming
+    label: Probabilistic Programming
+    category: framework
+    aliases: [pymc, pymc3, stan language, numpyro, jags]
+    definition: "Declaring a generative model in code and letting the runtime perform the inference."
+
+  - id: monte_carlo_simulation
+    label: Monte Carlo Simulation
+    category: concept
+    aliases: [monte carlo method, simulation study]
+    definition: "Estimating a quantity by repeated random sampling from a modelled process."
+
+  - id: survival_analysis
+    label: Survival Analysis
+    category: concept
+    aliases: [time to event analysis, kaplan meier, cox proportional hazards]
+    definition: "Modelling the time until an event occurs, accounting for observations still censored."
+
+  - id: cohort_analysis
+    label: Cohort Analysis
+    category: concept
+    aliases: [retention analysis, funnel analysis]
+    definition: "Tracking a metric over groups defined by when they entered, to separate age from calendar effects."
+
+  - id: distributed_computing
+    label: Distributed Computing
+    category: concept
+    aliases: [parallel computing, cluster computing, distributed systems]
+    definition: "Splitting a computation across many machines that coordinate over a network."
+
+  - id: hadoop
+    label: Apache Hadoop
+    category: framework
+    aliases: [hadoop, hdfs, mapreduce, yarn]
+    definition: "Batch processing stack pairing a distributed filesystem with a map-reduce execution model."
+
+  - id: hive
+    label: Apache Hive
+    category: tool
+    aliases: [hive, hiveql]
+    definition: "SQL query layer over files in distributed storage, compiling queries into batch jobs."
+
+  - id: stream_processing
+    label: Stream Processing
+    category: concept
+    aliases: [streaming pipeline, real-time processing, stream analytics]
+    definition: "Computing over unbounded data continuously as records arrive rather than in scheduled batches."
+
+  - id: apache_flink
+    label: Apache Flink
+    category: framework
+    aliases: [flink, spark streaming, kafka streams]
+    definition: "Engine for stateful computation over continuous event streams with exactly-once semantics."
+
+  - id: batch_processing
+    label: Batch Processing
+    category: concept
+    aliases: [batch job, scheduled processing]
+    definition: "Processing a bounded dataset on a schedule rather than continuously."
+
+  - id: data_lake
+    label: Data Lake
+    category: concept
+    aliases: [delta lake, apache iceberg, lakehouse, object storage layer]
+    definition: "Store holding raw and curated files in open formats, queried in place rather than loaded first."
+
+  - id: databricks
+    label: Databricks
+    category: tool
+    aliases: []
+    definition: "Managed platform packaging Spark, notebooks and a lakehouse storage layer as one service."
+
+  - id: dbt
+    label: dbt
+    category: tool
+    aliases: [data build tool]
+    definition: "Tool that expresses warehouse transformations as version-controlled, tested SQL models."
+
+  - id: data_governance
+    label: Data Governance
+    category: concept
+    aliases: [data stewardship, data policy]
+    definition: "Rules and ownership determining how data may be accessed, retained and changed."
+
+  - id: data_lineage
+    label: Data Lineage
+    category: concept
+    aliases: [data provenance, lineage tracking]
+    definition: "Record of where a dataset came from and every transformation applied on the way."
+
+  - id: metadata_management
+    label: Metadata Management
+    category: concept
+    aliases: [data catalog, data cataloging, data discovery]
+    definition: "Maintaining the descriptions, schemas and ownership that make datasets findable and usable."
+
 edges:
   - from: linear_algebra
     to: mathematics
@@ -546,3 +702,117 @@ edges:
   - from: data_analysis
     to: statistics
     kind: enhances
+
+  # --- inferential statistics ---
+  - from: hypothesis_testing
+    to: statistics
+    kind: broader
+    note: "Significance testing is a core statistical inference procedure."
+  - from: experimental_design
+    to: statistics
+    kind: broader
+    note: "Designing an experiment is the statistical discipline of controlling how evidence is gathered."
+  - from: causal_inference
+    to: statistics
+    kind: broader
+    note: "Causal estimation is a branch of statistical inference."
+  - from: causal_inference
+    to: experimental_design
+    kind: prereq
+    note: "Reading a causal estimate requires knowing how treatment assignment was controlled."
+  - from: bayesian_inference
+    to: statistics
+    kind: broader
+    note: "Bayesian inference is one of the two main schools of statistical inference."
+  - from: bayesian_inference
+    to: probability
+    kind: prereq
+    note: "A posterior is a probability distribution; the calculus is prerequisite."
+  - from: mcmc
+    to: bayesian_inference
+    kind: broader
+    note: "MCMC is the standard machinery for sampling a Bayesian posterior."
+  - from: hierarchical_modeling
+    to: bayesian_inference
+    kind: broader
+    note: "Multilevel models are most commonly specified and fitted in the Bayesian framework."
+  - from: probabilistic_programming
+    to: bayesian_inference
+    kind: broader
+    note: "Probabilistic programming languages exist to express and fit Bayesian models."
+  - from: monte_carlo_simulation
+    to: probability
+    kind: broader
+    note: "Monte Carlo estimation is applied probability: sampling a distribution to estimate its properties."
+  - from: survival_analysis
+    to: statistics
+    kind: broader
+    note: "Survival modelling is a statistical technique for censored time-to-event data."
+  - from: cohort_analysis
+    to: data_analysis
+    kind: broader
+    note: "Cohort analysis is a standard analytical technique over behavioural data."
+  - from: jupyter
+    to: data_analysis
+    kind: broader
+    note: "Notebooks are where exploratory analysis is actually carried out."
+
+  # --- distributed data processing ---
+  - from: distributed_computing
+    to: data_engineering
+    kind: broader
+    note: "Processing data across a cluster is the engineering half of data engineering at scale."
+  - from: apache_spark
+    to: distributed_computing
+    kind: broader
+    note: "Spark is a distributed execution engine."
+  - from: hadoop
+    to: distributed_computing
+    kind: broader
+    note: "Hadoop is the original open-source distributed processing stack."
+  - from: hive
+    to: data_warehouse
+    kind: broader
+    note: "Hive presents distributed files as warehouse tables queried with SQL."
+  - from: stream_processing
+    to: data_engineering
+    kind: broader
+    note: "Streaming is one of the two execution models data engineering builds on."
+  - from: apache_flink
+    to: stream_processing
+    kind: broader
+    note: "Flink is a stream processing engine."
+  - from: apache_kafka
+    to: stream_processing
+    kind: prereq
+    note: "Stream processors consume from a log; Kafka is the log they consume from."
+  - from: batch_processing
+    to: data_pipeline
+    kind: broader
+    note: "A scheduled batch job is the classic form of a data pipeline run."
+  - from: data_lake
+    to: data_engineering
+    kind: broader
+    note: "The lake is one of the standard storage layouts a data platform is built on."
+  - from: databricks
+    to: apache_spark
+    kind: prereq
+    note: "Databricks is a managed Spark platform; the workloads that run on it are Spark workloads."
+  - from: dbt
+    to: etl
+    kind: broader
+    note: "dbt performs the transform step of ELT inside the warehouse."
+
+  # --- governance ---
+  - from: data_governance
+    to: data_engineering
+    kind: broader
+    note: "Governing access and retention is part of operating a data platform."
+  - from: data_lineage
+    to: data_governance
+    kind: broader
+    note: "Lineage is the evidence base governance decisions are made from."
+  - from: metadata_management
+    to: data_governance
+    kind: broader
+    note: "Cataloguing and describing datasets is a governance function."
