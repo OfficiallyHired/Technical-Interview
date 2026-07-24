@@ -240,3 +240,8 @@ data/test_samples/matrix_summary.json
 # Baseline evaluation caches: embedding vectors and LLM judge responses. Derived
 # artifacts, regenerated on demand, and the vector files are large.
 data/eval/cache/
+
+
+# Real, non-anonymized CV corpus for real-world extraction testing. Personal
+# data — must never enter version control; kept local-only.
+data/real_world_cvs/
