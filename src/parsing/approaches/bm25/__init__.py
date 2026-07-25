@@ -1,24 +1,3 @@
-"""BM25: the standard lexical ranking function, as a passage-retrieval baseline.
-
-The strongest thing you can do with term statistics alone, and the function search
-engines used for two decades before dense retrieval. Unlike fuzzy matching it weights
-rare terms above common ones, so "TensorRT" counts for more than "experience", and it
-saturates term frequency so a CV cannot win by repeating a word.
-
-The setup is passage retrieval: the CV's segments are the document collection, each
-requirement is a query, and a requirement's score is the best-matching segment.
-
-IDF is computed over that one CV's segments, deliberately, rather than pooled across
-every CV in the evaluation set. Pooling would make one candidate's score depend on which
-other candidates happen to be in the fixture set -- the score would move when an
-unrelated CV was added, which is an evaluation leak and would make the numbers
-irreproducible outside this repository.
-
-What it cannot do is recognise a term it has not seen. BM25 has no notion that PyTorch
-is deep learning; "pytorch" and "deep learning" share no tokens and score zero against
-each other. Its similarity is also symmetric, which is what the asymmetry probe exploits.
-"""
-
 from __future__ import annotations
 
 import math
@@ -30,18 +9,26 @@ from parsing.approaches._text import cv_segments, requirement_text, tokens
 from parsing.approaches.base import ApproachResult
 from parsing.approaches.scoring import statuses_to_result, threshold_status
 
-# Standard Robertson/Sparck Jones parameters. k1 controls term-frequency saturation,
-# b controls length normalisation; these are the values BM25 is almost always run at.
 K1 = 1.5
+"""
+The k1 Parameter: What it does: Controls term frequency saturation.
+How it works: It sets how much extra credit a document gets when a query word appears more than once.
+If k1 is high, repeating a word many times keeps increasing the score.
+If k1 is low (or zero), extra repetitions stop adding value very quickly.
+Typical value: Usually set between 1.2 and 2.0 (default is often 1.2 in tools like Elasticsearch).
+"""
 B = 0.75
-
+"""
+The b Parameter: What it does: Controls document length normalization.
+How it works: It decides how much a document's length matters
+compared to the average length of all documents.
+When b = 1.0, long documents are heavily penalized so they do not win just because they have more words.
+When b = 0.0, length is completely ignored.Typical value: Usually set to 0.75
+"""
 
 @dataclass
 class BM25Approach:
     name: str = "bm25"
-    # Defaults are placeholders; --sweep replaces them with this approach's optimum.
-    # BM25 is unbounded above, so the sweep works from observed score quantiles rather
-    # than from a fixed 0..1 range.
     matched_at: float = 3.0
     partial_at: float = 1.0
 

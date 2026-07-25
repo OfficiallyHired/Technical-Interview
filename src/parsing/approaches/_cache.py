@@ -1,19 +1,3 @@
-"""Disk-backed vector cache, so an embedding baseline is paid for once.
-
-The embedding backend in core already batches, retries and normalises, and caches within
-a process. This adds the part the comparison needs: persistence *across* processes.
-
-Two properties follow, and both matter for a result that has to be defensible months
-later. The evaluation is reproducible -- the same vectors produce the same table on
-every run, so a reported number can be re-derived rather than taken on trust. And after
-the first run the harness needs neither network nor an API key, which keeps the whole
-comparison runnable on a machine that has never held a credential.
-
-Vectors are keyed by a hash of the embedding model plus the text. Changing the model
-therefore misses rather than silently reusing vectors from a different vector space,
-which would produce cosines that look plausible and mean nothing.
-"""
-
 from __future__ import annotations
 
 import hashlib
@@ -59,10 +43,6 @@ class VectorCache:
                 keys = [str(key) for key in payload["keys"]]
                 rows = np.asarray(payload["vectors"], dtype=np.float64)
         except (OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
-            # BadZipFile is the one that actually happens: an .npz is a zip, and a
-            # reader that opens it mid-write sees a truncated archive. save() writes
-            # atomically to prevent that, but a cache left corrupt by an older build or
-            # a killed process must degrade to a rebuild rather than crash a run.
             logger.warning("vector cache %s unreadable (%s); rebuilding", self._path, exc)
             return
         if len(keys) != rows.shape[0]:
@@ -76,11 +56,6 @@ class VectorCache:
             return
         self._path.parent.mkdir(parents=True, exist_ok=True)
         keys = sorted(self._vectors)
-        # Write to a temporary file and rename it into place. os.replace is atomic on
-        # POSIX, so a concurrent reader sees either the previous cache or the new one
-        # and never a half-written archive. Chunked saving makes long runs resumable,
-        # which means writes now happen repeatedly while other runs may be reading --
-        # exactly the window a direct write would leave open.
         temporary = self._path.with_suffix(f".{os.getpid()}.tmp.npz")
         try:
             np.savez_compressed(
@@ -99,11 +74,6 @@ class VectorCache:
         texts: list[str],
         backend: Callable[[], EmbeddingBackend],
     ) -> np.ndarray:
-        """Vectors for `texts`, embedding only what is missing.
-
-        `backend` is a factory rather than a backend so that a fully cached run never
-        constructs a client, and therefore never needs an API key.
-        """
         if not texts:
             return np.zeros((0, 0), dtype=np.float64)
         model = self._settings.embedding_model
@@ -121,12 +91,6 @@ class VectorCache:
             )
             items = list(missing.items())
             client = backend()
-            # Persist after every chunk rather than once at the end. Hosted free tiers
-            # meter per request and per minute, so a long run WILL be interrupted by a
-            # quota error partway through; writing only at the end would throw away
-            # every vector already paid for and make the next attempt start from
-            # nothing. Chunked persistence makes the run resumable: rerun it and it
-            # picks up from the last chunk that landed.
             size = max(self._settings.embedding_batch_size, 1)
             for start in range(0, len(items), size):
                 chunk = items[start : start + size]

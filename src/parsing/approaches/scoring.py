@@ -1,11 +1,3 @@
-"""One scoring rule for every approach.
-
-Each baseline decides its own statuses; none of them decides how a status becomes a
-score. That arithmetic is the engine's -- must-have weighting and STATUS_CREDIT, reused
-from parsing.alignment.scoring -- so a difference in the comparison table reflects a
-difference in classification and never a difference in how the total was totted up.
-"""
-
 from __future__ import annotations
 
 from core import JDRequirements, MatchStatus, Settings, get_settings
@@ -30,6 +22,11 @@ def weighted_score(
         weight = _effective_weight(requirement, settings)
         total += weight
         earned += weight * STATUS_CREDIT[status]
+        """
+        if status of JD requirement Matched for user he earn the same weight.
+        if its partial he earned 0.5 from the weight.
+        if its GAP he earned 0 (nothing).
+        """
     return 100.0 * earned / total if total else 0.0
 
 
@@ -46,13 +43,6 @@ def statuses_to_result(
 def threshold_status(
     score: float, matched_at: float, partial_at: float
 ) -> MatchStatus:
-    """The two-threshold rule every similarity baseline shares.
-
-    A continuous score has to be cut into the engine's three statuses somewhere, and
-    where it is cut decides the whole comparison -- which is why the cut points are
-    swept per approach rather than chosen by hand. See the sweep objective in
-    scripts/evaluate.py.
-    """
     if score >= matched_at:
         return MatchStatus.MATCHED
     if score >= partial_at:

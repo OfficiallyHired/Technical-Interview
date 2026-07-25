@@ -1,12 +1,3 @@
-"""The system under test, behind the common approach interface.
-
-Deliberately an adapter over `parsing.alignment` rather than a new home for it. The
-engine is production code; this package is a benchmark harness. Relocating the modules
-the whole project imports, in order to satisfy a directory shape, would risk a
-regression in the one component whose correctness every number in the evaluation
-depends on.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -32,8 +23,7 @@ class OntologyApproach:
             if self.graph is not None
             else load_ontology(tuple(settings.ontology_packs))
         )
-        # embeddings=None: the engine resolves this domain lexically, proven in
-        # tests/parsing/test_determinism.py, so the harness stays offline and exact.
+
         table = compute_graph_alignment(
             cv, jd, None, settings, graph, cv_text=cv_text
         ).table

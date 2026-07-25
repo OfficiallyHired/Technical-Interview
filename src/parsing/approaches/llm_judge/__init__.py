@@ -1,27 +1,3 @@
-"""LLM-as-judge: hand the CV and the requirements to the model and take its verdicts.
-
-The baseline that answers "why not just ask the model?", which is the first question
-anyone asks about this architecture. It is given a good-faith prompt that states the
-asymmetry rule outright and defines every status (see JUDGE_SYSTEM_PROMPT), because
-beating a deliberately under-briefed model would prove nothing.
-
-Two things separate it from the engine, and both are measurable rather than rhetorical.
-
-It is not reproducible. Temperature is 0, which makes it *mostly* stable, not stable --
-`--runs N` in scripts/evaluate.py counts how often identical inputs produce different
-verdicts. The engine's flip count is zero by construction, proven in
-tests/parsing/test_determinism.py.
-
-It cannot show its work. A status arrives with a sentence of prose rather than a path
-through a graph, so a disputed verdict cannot be audited, only re-litigated with the
-model. The `reason` field is captured for inspection but never scored.
-
-Responses are cached to disk by content hash so the confusion matrix is reproducible
-across runs and re-running the harness costs nothing. The determinism experiment
-bypasses that cache deliberately -- caching a non-deterministic process and then
-reporting it as stable would be measuring the cache.
-"""
-
 from __future__ import annotations
 
 import hashlib
@@ -134,10 +110,6 @@ class LLMJudgeApproach:
         self.calls += 1
 
         returned = {row.topic: row.status for row in verdicts.rows}
-        # The model is asked to copy topics back verbatim, but a judge that drops or
-        # renames a row must not silently score as a gap -- that would flatter the
-        # engine. Missing rows are recorded as gap and logged loudly, because failing to
-        # return a verdict IS the approach's failure and belongs in its numbers.
         missing = [topic for topic in topics if topic not in returned]
         if missing:
             logger.warning(
