@@ -245,3 +245,7 @@ data/eval/cache/
 # Real, non-anonymized CV corpus for real-world extraction testing. Personal
 # data — must never enter version control; kept local-only.
 data/real_world_cvs/
+
+
+data/reports/
+data/AI_Dataset/
