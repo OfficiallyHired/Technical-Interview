@@ -1,0 +1,12 @@
+criterion: clarity
+instructions: >
+  Judge only the clarity and precision of the answer's wording — how easy it is
+  to understand on a single read. Do NOT judge factual correctness, completeness,
+  or depth here; only wording, ambiguity, and readability.
+anchors:
+  1: "confusing or ambiguous wording, requires re-reading to understand"
+  2: "understandable but awkward or imprecise phrasing in places"
+  3: "generally clear, a few ambiguous or clunky sentences"
+  4: "clear and precise, minor room for tightening"
+  5: "precise, unambiguous, no room for misreading"
+uses_ground_truth: false

@@ -1,0 +1,12 @@
+criterion: coherence
+instructions: >
+  Judge only the logical flow and structure of the answer — whether ideas
+  connect and build on each other in a sensible order. Do NOT judge factual
+  correctness or wording clarity here; only structure and flow.
+anchors:
+  1: "disconnected or jumbled, ideas appear in no coherent order"
+  2: "some logical connection but frequent jarring jumps"
+  3: "mostly follows a thread but has a few unclear transitions"
+  4: "logical progression with only minor structural rough edges"
+  5: "clean logical progression, each point clearly follows from the last"
+uses_ground_truth: false

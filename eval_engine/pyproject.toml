@@ -1,0 +1,31 @@
+[project]
+name = "eval-engine"
+version = "0.1.0"
+description = "LLM-based answer evaluation on six criteria: correctness, completeness, clarity, coherence, depth, problem_solving."
+requires-python = ">=3.11"
+dependencies = [
+    "langchain-core",
+    "langchain-anthropic",
+    "langchain-google-genai",
+    "pydantic>=2",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+markers = [
+    "integration: tests that call a live LLM (need API keys)",
+]
