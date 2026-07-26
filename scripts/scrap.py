@@ -10,7 +10,7 @@ import requests
 import yaml
 from bs4 import BeautifulSoup
 
-ONTOLOGY_PATHS = ["ontology.core.yaml", "ontology.mldl.yaml"]
+ONTOLOGY_PATHS = ["src/knowledge/data/ontology.core.yaml", "src/knowledge/data/ontology.mldl.yaml"]
 
 INTERN = "intern"
 JUNIOR = "junior"
@@ -30,7 +30,7 @@ DEVINTERVIEW_README = "https://raw.githubusercontent.com/Devinterview-io/{}-inte
 
 DEVINTERVIEW_FOUNDATION = [
     "linear-algebra", "probability", "statistics", "numpy", "pandas", "python",
-    "python-ml", "r", "matlab", "julia", "scala", "java", "cpp", "rust", "golang",
+    "python-ml",
     "sql", "nosql", "git", "linear-regression", "logistic-regression", "naive-bayes",
     "k-nearest-neighbors", "k-means-clustering", "cluster-analysis",
     "classification-algorithms", "supervised-learning", "unsupervised-learning",
@@ -46,6 +46,7 @@ DEVINTERVIEW_CORE = [
     "recommendation-systems", "anomaly-detection", "data-mining",
     "transfer-learning", "optimization", "data-scientist", "data-engineer",
     "apache-spark", "hadoop", "mongodb", "redis", "genetic-algorithms",
+    "api-design",
 ]
 
 DEVINTERVIEW_ADVANCED = [
@@ -80,31 +81,81 @@ HTML_SOURCES = [
     ("https://www.geeksforgeeks.org/mongodb/mongodb-interview-questions/", [JUNIOR, MID], "nosql databases"),
     ("https://www.geeksforgeeks.org/postgresql-interview-questions/", WORKING_LEVELS, "relational databases"),
     ("https://www.geeksforgeeks.org/interview-experiences/ai-ml-ds-interview/", [MID], "ai ml ds hub"),
-    ("https://www.geeksforgeeks.org/r-language/r-interview-questions/", ENTRY_LEVELS, "r for data science"),
     ("https://www.analyticsvidhya.com/blog/2022/03/common-a-b-testing-questions-asked-during-interviews/", ADVANCED_LEVELS, "ab testing and experiment design"),
     ("https://letsdatascience.com/blog/statistics-hypothesis-testing-interview-questions-data-science", WORKING_LEVELS, "hypothesis testing"),
     ("https://www.interviews.chat/questions/federated-learning-engineer", [SENIOR, STAFF], "federated learning"),
     ("https://www.interviewnode.com/post/reinforcement-learning-interview-questions-concepts-and-example-answers", LEADERSHIP_LEVELS, "reinforcement learning"),
+    # Additional hosts beyond GeeksforGeeks. Each was checked to parse and tag on the
+    # current ontology before being added; question counts in the trailing comment are
+    # what one pass extracted at verification time. projectpro/interviewprep/roadmap.sh
+    # structure their Q&A as headings, which the same extractor handles as root pages.
+    ("https://www.projectpro.io/article/machine-learning-interview-questions-and-answers-for-2021/357", ENTRY_LEVELS, "machine learning"),  # ~87
+    ("https://www.projectpro.io/article/100-deep-learning-interview-questions-and-answers-for-2021/419", WORKING_LEVELS, "deep learning"),  # ~61
+    ("https://www.projectpro.io/article/convolutional-neural-network-interview-questions-and-answers/727", WORKING_LEVELS, "convolutional neural networks"),
+    ("https://www.projectpro.io/article/airflow-interview-questions-and-answers/685", WORKING_LEVELS, "apache airflow"),  # ~48
+    # ProjectPro cluster pages: one page tags many thin sub-topics at once. Each was run
+    # through the parser and its thin-node lift measured before inclusion.
+    ("https://www.projectpro.io/article/100-data-science-interview-questions-and-answers-for-2021/184", ENTRY_LEVELS, "data science"),  # ~77, lifts 24 thin nodes
+    ("https://www.projectpro.io/article/nlp-interview-questions-and-answers/439", WORKING_LEVELS, "nlp"),  # tokenization, ner, translation, summarization
+    ("https://www.projectpro.io/article/computer-vision-engineer-interview-questions/450", WORKING_LEVELS, "computer vision"),  # opencv, yolo, ocr
+    ("https://www.projectpro.io/article/llm-interview-questions-and-answers/1025", ADVANCED_LEVELS, "large language models"),  # fine-tuning, rag, prompting
+    ("https://www.projectpro.io/article/rag-interview-questions-and-answers/1065", ADVANCED_LEVELS, "retrieval augmented generation"),  # +30 to rag
+    ("https://www.projectpro.io/article/generative-ai-interview-questions-and-answers/1051", ADVANCED_LEVELS, "generative ai"),  # gpt, prompting, diffusion
+    ("https://www.projectpro.io/article/agentic-ai-interview-questions-and-answers/1127", ADVANCED_LEVELS, "agentic ai and llm agents"),  # lifts 16 thin nodes
+    ("https://www.projectpro.io/article/mlops-interview-questions-and-answers/971", ADVANCED_LEVELS, "mlops"),  # mlflow, drift, registry, azure
+    ("https://www.projectpro.io/article/time-series-interview-questions/968", WORKING_LEVELS, "time series"),
+    ("https://www.razorops.com/blog/top-100-mlops-interview-questions-and-answers", ADVANCED_LEVELS, "mlops"),  # ~97
+    ("https://roadmap.sh/questions/rest-api", WORKING_LEVELS, "rest api design"),  # ~37
+    ("https://roadmap.sh/questions/python", ENTRY_LEVELS, "python"),
+    ("https://roadmap.sh/questions/sql", ENTRY_LEVELS, "sql"),
+    ("https://roadmap.sh/questions/devops", WORKING_LEVELS, "devops and ci cd"),
+    # A hub, not a Q&A page: with roadmap.sh in FOLLOW_HOSTS the crawler harvests its
+    # /questions/<topic> pages (system-design, kubernetes, docker, aws, git, ...) at ~60
+    # questions each. Off-domain topics (angular, spring-boot) parse fine but resolve to
+    # no ontology node and are dropped, so the hub costs a few wasted fetches for a lot
+    # of on-domain questions the explicit roots above do not name.
+    ("https://roadmap.sh/questions", WORKING_LEVELS, "engineering interview hub"),
 ]
 
 SOURCE_NODE_HINTS = {
-    "https://www.geeksforgeeks.org/r-language/r-interview-questions/": ["r_language"],
     "https://www.analyticsvidhya.com/blog/2022/03/common-a-b-testing-questions-asked-during-interviews/": ["ab_testing", "experimental_design"],
     "https://letsdatascience.com/blog/statistics-hypothesis-testing-interview-questions-data-science": ["hypothesis_testing", "experimental_design"],
     "https://www.interviews.chat/questions/federated-learning-engineer": ["federated_learning", "privacy_preserving_ml"],
+    "https://www.projectpro.io/article/airflow-interview-questions-and-answers/685": ["apache_airflow"],
+    "https://www.projectpro.io/article/convolutional-neural-network-interview-questions-and-answers/727": ["convolutional_neural_network"],
+    "https://www.projectpro.io/article/rag-interview-questions-and-answers/1065": ["retrieval_augmented_generation"],
+    "https://www.projectpro.io/article/llm-interview-questions-and-answers/1025": ["large_language_model"],
+    "https://www.razorops.com/blog/top-100-mlops-interview-questions-and-answers": ["mlops"],
+    "https://roadmap.sh/questions/rest-api": ["rest_api", "api_design"],
 }
 
 DEVINTERVIEW_NODE_HINTS = {
-    "r": ["r_language"],
-    "cpp": ["cpp"],
-    "julia": ["julia"],
-    "matlab": ["matlab"],
-    "scala": ["scala"],
-    "golang": ["go_language"],
-    "rust": ["rust"],
+    "api-design": ["api_design", "rest_api"],
     "time-series": ["time_series_forecasting"],
     "explainable-ai": ["model_interpretability", "responsible_ai"],
     "llmops": ["mlops", "large_language_model"],
+}
+
+INTERVIEWPREP = "https://interviewprep.org/{}-interview-questions/"
+
+# interviewprep.org's per-topic slug is predictable, but ~85% of its pages are a
+# client-rendered SPA shell a static fetch reads as empty. This is the subset verified
+# to return real question HTML; the SPA topics (bert, gpt, quantization, most NLP/CV
+# sub-topics) are covered through the ProjectPro cluster pages instead.
+INTERVIEWPREP_STATIC = {
+    "fastapi": ["fastapi", "rest_api"],
+    "pytorch": ["pytorch"],
+    "scikit-learn": ["scikit_learn"],
+    "keras": ["keras"],
+    "opencv": ["opencv"],
+    "seaborn": ["seaborn"],
+    "matplotlib": ["matplotlib"],
+    "linear-algebra": ["linear_algebra"],
+    "calculus": ["calculus"],
+    "mysql": ["mysql"],
+    "redis": ["redis"],
+    "elasticsearch": ["elasticsearch"],
+    "databricks": ["databricks"],
 }
 
 
@@ -132,20 +183,31 @@ def build_sources():
                 "format": "markdown",
                 "nodes": DEVINTERVIEW_NODE_HINTS.get(topic, []),
             })
+    for slug, node_hints in INTERVIEWPREP_STATIC.items():
+        sources.append({
+            "url": INTERVIEWPREP.format(slug),
+            "levels": list(WORKING_LEVELS),
+            "focus": slug.replace("-", " "),
+            "format": "html",
+            "nodes": node_hints,
+        })
     return sources
 
 
 ROOT_SOURCES = build_sources()
 ROOT_URLS = [source["url"] for source in ROOT_SOURCES]
 
-OUTPUT_DIR = "dataset4"
+OUTPUT_DIR = "data/AI_QA_DS/AI_QA/"
 REQUEST_DELAY_SECONDS = 1.5
 REQUEST_TIMEOUT_SECONDS = 25
-MAX_LINKS_PER_PAGE = 12
+MAX_LINKS_PER_PAGE = 30
+REQUEST_RETRIES = 3
+RETRY_BACKOFF_SECONDS = 3.0
+RETRY_STATUS = {429, 500, 502, 503, 504}
 
 MIN_QUESTION_CHARS = 12
 MAX_QUESTION_CHARS = 300
-MIN_ANSWER_CHARS = 120
+MIN_ANSWER_CHARS = 90
 MAX_ANSWER_CHARS = 8000
 MIN_SURFACE_CHARS = 3
 MAX_ANCESTOR_DEPTH = 6
@@ -195,7 +257,7 @@ STRIP_TAGS = ["script", "style", "nav", "header", "footer", "aside", "form", "no
 
 LINK_SLUG_MARKERS = ("interview-question", "interview-answer")
 
-FOLLOW_HOSTS = {"www.geeksforgeeks.org"}
+FOLLOW_HOSTS = {"www.geeksforgeeks.org", "www.projectpro.io", "roadmap.sh"}
 
 MAX_CONTAINER_CANDIDATES = 6
 
@@ -392,7 +454,7 @@ def build_node_documents(nodes):
 
 def load_encoder():
     try:
-        from sentence_transformers import SentenceTransformer
+        from sentence_transformers import SentenceTransformer # type: ignore
     except Exception as error:
         print("semantic topics disabled, sentence-transformers unavailable: " + str(error))
         return None
@@ -599,6 +661,12 @@ def is_question(text):
     if not MIN_QUESTION_CHARS <= len(text) <= MAX_QUESTION_CHARS:
         return False
     lowered = text.lower()
+    # A page/section title, not a question. Left untreated one of these opens a heading
+    # that swallows every real question beneath it -- an h2 "List of 70 Kafka Interview
+    # Questions with Answers" sitting above a run of h3 questions took the whole page as
+    # its own answer, blew past MAX_ANSWER_CHARS, and dropped all 70.
+    if "interview question" in lowered or lowered.startswith("list of "):
+        return False
     if lowered.endswith("?"):
         return True
     if "difference between" in lowered or "vs " in lowered:
@@ -859,10 +927,16 @@ def is_followable_link(url, root_url):
         return False
     if any(part in EXCLUDED_PATH_MARKERS for part in parts):
         return False
-    slug = parts[-1]
-    if any(marker in slug for marker in EXCLUDED_SLUG_MARKERS):
+    if any(marker in part for part in parts for marker in EXCLUDED_SLUG_MARKERS):
         return False
-    return any(marker in slug for marker in LINK_SLUG_MARKERS)
+    # roadmap.sh keeps each Q&A at /questions/<topic>; the marker is the path segment,
+    # not the slug, so match on that.
+    if parsed.netloc == "roadmap.sh":
+        return parts[0] == "questions"
+    # GeeksforGeeks and ProjectPro both spell "interview-questions" in a path segment,
+    # but ProjectPro's trailing segment is a numeric id -- scan every segment, not the
+    # last one only.
+    return any(marker in part for part in parts for marker in LINK_SLUG_MARKERS)
 
 
 def extract_links(container, page_url):
@@ -884,12 +958,34 @@ def detect_format(url, declared):
     return "markdown" if urlparse(url).netloc in MARKDOWN_HOSTS else "html"
 
 
+def get_with_retry(target):
+    """GET with a few backed-off retries on transient failures.
+
+    Connection resets, read timeouts and 429/5xx are what cost whole pages on a long
+    crawl -- three of them failed the last run for no reason but load. Permanent 4xx
+    (a dead link, a 403 block) raise immediately, so a bad URL is not retried nine times.
+    """
+    last_error = None
+    for attempt in range(REQUEST_RETRIES):
+        try:
+            response = requests.get(target, headers=HEADERS, timeout=REQUEST_TIMEOUT_SECONDS)
+        except (requests.ConnectionError, requests.Timeout) as error:
+            last_error = error
+        else:
+            if response.status_code not in RETRY_STATUS:
+                response.raise_for_status()
+                return response
+            last_error = requests.HTTPError(f"{response.status_code} from {target}")
+        if attempt + 1 < REQUEST_RETRIES:
+            time.sleep(RETRY_BACKOFF_SECONDS * (attempt + 1))
+    raise last_error # type: ignore
+
+
 def fetch_page(url, page_format):
     target = normalize_url(url)
     if target in _page_cache:
         return _page_cache[target]
-    response = requests.get(target, headers=HEADERS, timeout=REQUEST_TIMEOUT_SECONDS)
-    response.raise_for_status()
+    response = get_with_retry(target)
     if page_format == "markdown":
         body = response.text
         heading = re.search(r"^#\s+(.*)$", body, re.MULTILINE)
@@ -922,15 +1018,21 @@ def scrape_source(source):
     resolved["url"] = page["url"]
     resolved["title"] = page["title"]
 
+    # Collect both parsing passes and union them. The plain pass reads ## / <h_>
+    # headings as questions; the bold pass also promotes leading **bold** lines. On
+    # many pages the two find different questions, so taking both (deduped, plain pass
+    # winning collisions since it runs first) yields more than stopping at the first.
     records = []
+    seen_ids = set()
     for bold_mode in (False, True):
         if page["format"] == "markdown":
             blocks = collect_markdown_blocks(page["source"], bold_mode)
         else:
             blocks = collect_html_blocks(page["container"], bold_mode)
-        records = records_from_blocks(blocks, resolved)
-        if records:
-            break
+        for record in records_from_blocks(blocks, resolved):
+            if record["id"] not in seen_ids:
+                seen_ids.add(record["id"])
+                records.append(record)
 
     links = []
     if page["format"] == "html":
