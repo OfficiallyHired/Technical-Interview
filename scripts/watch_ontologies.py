@@ -18,7 +18,7 @@ def sync_yaml_to_neo4j():
         NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD)
     )
 
-    yaml_files = glob.glob("**/*.yaml", recursive=True)
+    yaml_files = ["src/knowledge/data/ontology.core.yaml", "src/knowledge/data/ontology.mldl.yaml"] # glob.glob("**/*.yaml", recursive=True)
     print(f"Found {len(yaml_files)} YAML files: {yaml_files}")
     
     if not yaml_files:
