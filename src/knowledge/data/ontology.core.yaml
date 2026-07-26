@@ -56,48 +56,6 @@ nodes:
     aliases: [structured query language]
     definition: "Declarative language for querying and manipulating data in relational databases."
 
-  - id: cpp
-    label: C++
-    category: language
-    aliases: [cpp, cplusplus]
-    definition: "Compiled systems language used where inference latency or hardware control matters."
-
-  - id: c_language
-    label: C
-    category: language
-    aliases: [ansi c]
-    definition: "Low-level compiled language underlying most numerical and systems libraries."
-
-  - id: rust
-    label: Rust
-    category: language
-    aliases: [rustlang]
-    definition: "Compiled systems language emphasising memory safety without garbage collection."
-
-  - id: java
-    label: Java
-    category: language
-    aliases: [jvm]
-    definition: "Object-oriented language common in large-scale enterprise data platforms."
-
-  - id: scala
-    label: Scala
-    category: language
-    aliases: []
-    definition: "JVM language widely used for distributed data processing pipelines."
-
-  - id: r_language
-    label: R
-    category: language
-    aliases: [rstats, r lang]
-    definition: "Language and environment purpose-built for statistical computing and graphics."
-
-  - id: bash
-    label: Bash
-    category: language
-    aliases: [shell scripting, shell script, zsh]
-    definition: "Unix shell language used to automate build, training and deployment tasks."
-
   - id: software_engineering
     label: Software Engineering
     category: concept
@@ -357,24 +315,6 @@ nodes:
     aliases: [spreadsheets, google sheets, microsoft excel]
     definition: "Spreadsheet application used for ad-hoc data manipulation and reporting."
 
-  - id: julia
-    label: Julia
-    category: language
-    aliases: [julialang]
-    definition: "Compiled scientific language aimed at numerical work without a C extension layer."
-
-  - id: matlab
-    label: MATLAB
-    category: language
-    aliases: [octave, simulink]
-    definition: "Numerical computing environment common in signal processing and academic modelling."
-
-  - id: go_language
-    label: Go
-    category: language
-    aliases: [golang, go lang]
-    definition: "Compiled language with first-class concurrency, common in ML platform and infrastructure code."
-
   - id: jupyter
     label: Jupyter
     category: tool
@@ -404,42 +344,6 @@ nodes:
     category: concept
     aliases: [bayesian statistics, bayesian methods, posterior inference, prior distribution]
     definition: "Updating a prior belief into a posterior distribution using observed evidence."
-
-  - id: mcmc
-    label: Markov Chain Monte Carlo
-    category: concept
-    aliases: [mcmc, gibbs sampling, metropolis hastings, hamiltonian monte carlo]
-    definition: "Sampling from an intractable posterior by simulating a Markov chain that converges to it."
-
-  - id: hierarchical_modeling
-    label: Hierarchical Modeling
-    category: concept
-    aliases: [multilevel model, mixed effects model, random effects model, partial pooling]
-    definition: "Modelling grouped data with parameters that themselves vary across the groups."
-
-  - id: probabilistic_programming
-    label: Probabilistic Programming
-    category: framework
-    aliases: [pymc, pymc3, stan language, numpyro, jags]
-    definition: "Declaring a generative model in code and letting the runtime perform the inference."
-
-  - id: monte_carlo_simulation
-    label: Monte Carlo Simulation
-    category: concept
-    aliases: [monte carlo method, simulation study]
-    definition: "Estimating a quantity by repeated random sampling from a modelled process."
-
-  - id: survival_analysis
-    label: Survival Analysis
-    category: concept
-    aliases: [time to event analysis, kaplan meier, cox proportional hazards]
-    definition: "Modelling the time until an event occurs, accounting for observations still censored."
-
-  - id: cohort_analysis
-    label: Cohort Analysis
-    category: concept
-    aliases: [retention analysis, funnel analysis]
-    definition: "Tracking a metric over groups defined by when they entered, to separate age from calendar effects."
 
   - id: distributed_computing
     label: Distributed Computing
@@ -657,9 +561,6 @@ edges:
     to: data_engineering
     kind: broader
     note: "Kafka is streaming data infrastructure."
-  - from: apache_spark
-    to: scala
-    kind: co_occurs
   - from: etl
     to: sql
     kind: enhances
@@ -728,30 +629,6 @@ edges:
     to: probability
     kind: prereq
     note: "A posterior is a probability distribution; the calculus is prerequisite."
-  - from: mcmc
-    to: bayesian_inference
-    kind: broader
-    note: "MCMC is the standard machinery for sampling a Bayesian posterior."
-  - from: hierarchical_modeling
-    to: bayesian_inference
-    kind: broader
-    note: "Multilevel models are most commonly specified and fitted in the Bayesian framework."
-  - from: probabilistic_programming
-    to: bayesian_inference
-    kind: broader
-    note: "Probabilistic programming languages exist to express and fit Bayesian models."
-  - from: monte_carlo_simulation
-    to: probability
-    kind: broader
-    note: "Monte Carlo estimation is applied probability: sampling a distribution to estimate its properties."
-  - from: survival_analysis
-    to: statistics
-    kind: broader
-    note: "Survival modelling is a statistical technique for censored time-to-event data."
-  - from: cohort_analysis
-    to: data_analysis
-    kind: broader
-    note: "Cohort analysis is a standard analytical technique over behavioural data."
   - from: jupyter
     to: data_analysis
     kind: broader

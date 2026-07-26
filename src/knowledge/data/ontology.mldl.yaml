@@ -332,23 +332,11 @@ nodes:
     aliases: []
     definition: "High-level neural network API providing concise model definition over TensorFlow."
 
-  - id: jax
-    label: JAX
-    category: framework
-    aliases: [flax]
-    definition: "Numerical library offering composable function transforms and XLA-compiled autograd."
-
   - id: huggingface_transformers
     label: Hugging Face Transformers
     category: framework
     aliases: [huggingface, hugging face, transformers library, hf transformers]
     definition: "Library distributing pretrained transformer models behind a common training interface."
-
-  - id: onnx
-    label: ONNX
-    category: tool
-    aliases: [open neural network exchange]
-    definition: "Interchange format for exporting trained models between frameworks and runtimes."
 
   - id: nlp
     label: Natural Language Processing
@@ -518,18 +506,6 @@ nodes:
     aliases: [motion estimation, object tracking]
     definition: "Estimating per-pixel motion between consecutive video frames."
 
-  - id: structure_from_motion
-    label: Structure from Motion
-    category: concept
-    aliases: [sfm, multi-view stereo, bundle adjustment, 3d reconstruction]
-    definition: "Recovering three-dimensional scene geometry from a set of two-dimensional views."
-
-  - id: image_registration
-    label: Image Registration
-    category: concept
-    aliases: [image alignment, image stitching]
-    definition: "Aligning two or more images of the same scene into a common coordinate frame."
-
   - id: pose_estimation
     label: Pose Estimation
     category: concept
@@ -632,41 +608,17 @@ nodes:
     aliases: [distillation, distilling, model distillation, student model, teacher model]
     definition: "Training a small student network to reproduce a larger teacher's behaviour."
 
-  - id: mixed_precision
-    label: Mixed Precision Training
-    category: concept
-    aliases: [fp16, bf16, amp training]
-    definition: "Training with reduced-precision arithmetic to cut memory use and increase throughput."
-
   - id: tensorrt
     label: TensorRT
     category: tool
     aliases: [tensor rt, openvino]
     definition: "NVIDIA runtime that compiles and optimises trained networks for low-latency inference."
 
-  - id: edge_deployment
-    label: Edge Deployment
-    category: concept
-    aliases: [edge inference, on-device inference, jetson, embedded inference]
-    definition: "Running inference on constrained hardware near the data rather than in a datacentre."
-
   - id: tensorflow_lite
     label: TensorFlow Lite
     category: framework
     aliases: [tflite, tf lite, litert]
     definition: "TensorFlow runtime for on-device inference, fed by models converted from a trained graph."
-
-  - id: core_ml
-    label: Core ML
-    category: framework
-    aliases: [coreml, mlmodel, core ml tools, coremltools]
-    definition: "Apple framework running converted models on-device across iOS and macOS."
-
-  - id: onnx_runtime
-    label: ONNX Runtime
-    category: tool
-    aliases: [onnxruntime, ort]
-    definition: "Cross-platform engine that executes models serialised in the ONNX exchange format."
 
   - id: model_evaluation
     label: Model Evaluation
@@ -822,23 +774,11 @@ nodes:
     aliases: [deep rl]
     definition: "Reinforcement learning where the policy or value function is a neural network."
 
-  - id: multi_agent_rl
-    label: Multi-Agent Reinforcement Learning
-    category: concept
-    aliases: [multi agent reinforcement learning, marl, multi-agent rl]
-    definition: "Reinforcement learning where several agents learn simultaneously and affect each other's returns."
-
   - id: openai_gym
     label: OpenAI Gym
     category: framework
     aliases: [gym, gymnasium, pettingzoo]
     definition: "Standard environment interface used to benchmark reinforcement learning agents."
-
-  - id: ray
-    label: Ray
-    category: framework
-    aliases: [ray rllib, rllib, ray core, ray train]
-    definition: "Python framework for distributing training, tuning and reinforcement learning across a cluster."
 
   # ---------------------------------------------------------------------------
   # Classical modelling gaps
@@ -854,24 +794,6 @@ nodes:
     category: concept
     aliases: [automated machine learning, h2o, h2o.ai, autogluon, auto-sklearn]
     definition: "Automating model selection, feature handling and tuning behind a single fit call."
-
-  - id: exponential_smoothing
-    label: Exponential Smoothing
-    category: concept
-    aliases: [holt winters, ets model]
-    definition: "Forecasting by weighting recent observations more heavily than distant ones."
-
-  - id: seasonal_decomposition
-    label: Seasonal Decomposition
-    category: concept
-    aliases: [stl decomposition, seasonality analysis, trend decomposition]
-    definition: "Splitting a series into trend, seasonal and residual components before modelling it."
-
-  - id: prophet
-    label: Prophet
-    category: framework
-    aliases: [fbprophet, facebook prophet]
-    definition: "Additive forecasting library fitting trend, seasonality and holiday effects."
 
   - id: data_mining
     label: Data Mining
@@ -912,12 +834,6 @@ nodes:
     aliases: [token classification, sequence tagging, pos tagging]
     definition: "Assigning a label to every token in a sequence rather than to the sequence as a whole."
 
-  - id: conditional_random_field
-    label: Conditional Random Field
-    category: concept
-    aliases: [crf, crfs, linear chain crf]
-    definition: "Discriminative model over label sequences that scores whole labellings jointly."
-
   - id: information_retrieval
     label: Information Retrieval
     category: domain
@@ -948,24 +864,6 @@ nodes:
     aliases: [bleu, rouge, meteor, sacrebleu]
     definition: "N-gram overlap metrics scoring generated text against one or more references."
 
-  - id: word_error_rate
-    label: Word Error Rate
-    category: concept
-    aliases: [wer]
-    definition: "Edit distance between a transcript and its reference, normalised by reference length."
-
-  - id: acoustic_modeling
-    label: Acoustic Modeling
-    category: concept
-    aliases: [acoustic model, ctc loss, rnn-t]
-    definition: "Mapping an audio signal to the phonetic or character units a transcript is built from."
-
-  - id: mfcc
-    label: MFCC
-    category: concept
-    aliases: [mel frequency cepstral coefficients, fbank, mel spectrogram, log mel]
-    definition: "Spectral features summarising short audio frames on a perceptually spaced frequency scale."
-
   - id: dialogue_management
     label: Dialogue Management
     category: concept
@@ -993,30 +891,6 @@ nodes:
   # ---------------------------------------------------------------------------
   # Computer vision: geometry, video and imaging
   # ---------------------------------------------------------------------------
-  - id: depth_estimation
-    label: Depth Estimation
-    category: concept
-    aliases: [monocular depth, stereo depth, disparity estimation]
-    definition: "Recovering per-pixel distance to the camera from one or more images."
-
-  - id: point_cloud
-    label: Point Cloud Processing
-    category: concept
-    aliases: [point cloud, lidar, lidar processing, pcl library, open3d]
-    definition: "Working with unordered sets of 3D points produced by depth sensors or reconstruction."
-
-  - id: slam
-    label: SLAM
-    category: concept
-    aliases: [simultaneous localization and mapping, visual slam, orb-slam]
-    definition: "Building a map of an unknown environment while tracking the sensor's pose within it."
-
-  - id: camera_calibration
-    label: Camera Calibration
-    category: concept
-    aliases: [camera intrinsics, stereo calibration, lens distortion]
-    definition: "Estimating the optical parameters that relate image pixels to rays in the world."
-
   - id: edge_detection
     label: Edge Detection
     category: concept
@@ -1041,12 +915,6 @@ nodes:
     aliases: [medical imaging, radiology ai, dicom, mri segmentation]
     definition: "Applying vision models to clinical scans for segmentation, detection and measurement."
 
-  - id: detectron2
-    label: Detectron2
-    category: framework
-    aliases: [detectron]
-    definition: "Reference implementation library for detection and segmentation architectures."
-
   - id: mediapipe
     label: MediaPipe
     category: framework
@@ -1067,12 +935,6 @@ nodes:
     category: tool
     aliases: [seldon core, bentoml, kserve]
     definition: "Serving layer that wraps trained models as scalable inference services on a cluster."
-
-  - id: model_packaging
-    label: Model Packaging
-    category: concept
-    aliases: [model artifact, model bundling]
-    definition: "Bundling weights, code and dependencies into a versioned artifact a runtime can load."
 
   - id: model_governance
     label: Model Governance
@@ -1107,36 +969,6 @@ nodes:
     aliases: [qat]
     definition: "Simulating low-precision arithmetic during training so the final quantised model holds accuracy."
 
-  - id: layer_fusion
-    label: Layer Fusion
-    category: concept
-    aliases: [kernel fusion, operator fusion, graph optimization]
-    definition: "Merging adjacent operations into one kernel to cut memory traffic and launch overhead."
-
-  - id: apache_tvm
-    label: Apache TVM
-    category: tool
-    aliases: [tvm, microtvm]
-    definition: "Compiler stack that lowers a trained graph to optimised code for a chosen hardware target."
-
-  - id: xla
-    label: XLA
-    category: tool
-    aliases: [openxla]
-    definition: "Compiler that fuses and specialises tensor graphs ahead of execution."
-
-  - id: tinyml
-    label: TinyML
-    category: concept
-    aliases: [tiny ml, microcontroller inference, tflite micro, cmsis-nn]
-    definition: "Running inference within the kilobytes of memory and milliwatts a microcontroller offers."
-
-  - id: on_device_training
-    label: On-Device Training
-    category: concept
-    aliases: [on device learning]
-    definition: "Updating model weights on the end device rather than shipping data to a training cluster."
-
   # ---------------------------------------------------------------------------
   # Privacy-preserving machine learning
   # ---------------------------------------------------------------------------
@@ -1158,51 +990,9 @@ nodes:
     aliases: [privacy budget, epsilon differential privacy, noise calibration]
     definition: "Bounding how much any single record can influence a released result, by calibrated noise."
 
-  - id: homomorphic_encryption
-    label: Homomorphic Encryption
-    category: concept
-    aliases: [fhe, fully homomorphic encryption]
-    definition: "Computing directly on ciphertext so the operator never sees the underlying values."
-
-  - id: secure_aggregation
-    label: Secure Aggregation
-    category: concept
-    aliases: [secure multi-party computation, smpc, secure computation]
-    definition: "Combining client updates so the server learns the sum and nothing about any contributor."
-
-  - id: tensorflow_federated
-    label: TensorFlow Federated
-    category: framework
-    aliases: [tff, pysyft]
-    definition: "Framework for expressing and simulating federated training computations."
-
   # ---------------------------------------------------------------------------
   # Interpretability and robustness
   # ---------------------------------------------------------------------------
-  - id: counterfactual_explanation
-    label: Counterfactual Explanation
-    category: concept
-    aliases: [counterfactual, what-if analysis]
-    definition: "Explaining a decision by the smallest input change that would have reversed it."
-
-  - id: surrogate_model
-    label: Surrogate Model
-    category: concept
-    aliases: [global surrogate, model approximation]
-    definition: "Fitting an interpretable model to a black box's predictions in order to describe it."
-
-  - id: partial_dependence_plot
-    label: Partial Dependence Plot
-    category: concept
-    aliases: [pdp, ice plot, partial dependence]
-    definition: "Curve showing how a prediction moves as one feature varies with the others averaged out."
-
-  - id: captum
-    label: Captum
-    category: tool
-    aliases: [integrated gradients, saliency map, grad-cam]
-    definition: "Attribution library computing which inputs a network's output was most sensitive to."
-
   - id: adversarial_robustness
     label: Adversarial Robustness
     category: concept
@@ -1214,12 +1004,6 @@ nodes:
     category: tool
     aliases: [aif360, ai fairness 360, themis-ml]
     definition: "Toolkit measuring group fairness metrics and applying mitigation algorithms."
-
-  - id: model_card
-    label: Model Card
-    category: concept
-    aliases: [model documentation, datasheet for datasets]
-    definition: "Standard document stating a model's intended use, training data and measured limitations."
 
 edges:
   - from: machine_learning
@@ -1489,14 +1273,6 @@ edges:
     to: tensorflow
     kind: prereq
     note: "Keras is the high-level API of TensorFlow."
-  - from: jax
-    to: python
-    kind: prereq
-    note: "JAX is a Python library; using it entails writing Python."
-  - from: jax
-    to: deep_learning
-    kind: broader
-    note: "JAX is used to build and train neural networks."
   - from: huggingface_transformers
     to: pytorch
     kind: prereq
@@ -1505,9 +1281,6 @@ edges:
     to: nlp
     kind: broader
     note: "The library exists to apply transformer models to language tasks."
-  - from: onnx
-    to: model_deployment
-    kind: enhances
   - from: scikit_learn
     to: pandas
     kind: co_occurs
@@ -1664,14 +1437,6 @@ edges:
     to: computer_vision
     kind: broader
     note: "Optical flow estimation is a computer vision technique."
-  - from: structure_from_motion
-    to: computer_vision
-    kind: broader
-    note: "Structure from motion is a geometric computer vision technique."
-  - from: image_registration
-    to: computer_vision
-    kind: broader
-    note: "Image registration is a computer vision technique."
   - from: pose_estimation
     to: computer_vision
     kind: broader
@@ -1683,11 +1448,6 @@ edges:
   - from: convolutional_neural_network
     to: computer_vision
     kind: co_occurs
-  - from: structure_from_motion
-    to: linear_algebra
-    kind: prereq
-    note: "Reconstruction is solved through projective geometry and matrix decompositions."
-
   - from: mlops
     to: machine_learning
     kind: broader
@@ -1761,10 +1521,6 @@ edges:
     to: model_optimization
     kind: broader
     note: "Distillation compresses a model into a smaller one."
-  - from: mixed_precision
-    to: model_optimization
-    kind: broader
-    note: "Mixed precision reduces the compute and memory cost of a model."
   - from: tensorrt
     to: model_optimization
     kind: broader
@@ -1773,34 +1529,10 @@ edges:
     to: cuda
     kind: prereq
     note: "TensorRT targets NVIDIA GPUs through the CUDA stack."
-  - from: edge_deployment
-    to: model_deployment
-    kind: broader
-    note: "Edge deployment is deployment onto constrained hardware."
-  - from: edge_deployment
-    to: quantization
-    kind: co_occurs
   - from: tensorflow_lite
     to: tensorflow
     kind: prereq
     note: "A .tflite model is produced by converting a trained TensorFlow graph, so the converter path runs through TensorFlow."
-  - from: tensorflow_lite
-    to: edge_deployment
-    kind: broader
-    note: "TensorFlow Lite is one way of doing on-device deployment."
-  - from: core_ml
-    to: edge_deployment
-    kind: broader
-    note: "Core ML is Apple's on-device deployment target."
-  - from: onnx_runtime
-    to: onnx
-    kind: prereq
-    note: "ONNX Runtime executes ONNX graphs; using it entails producing one."
-  - from: onnx_runtime
-    to: model_serving
-    kind: broader
-    note: "ONNX Runtime is an inference engine, which is what serving a model means in practice."
-
   - from: model_evaluation
     to: machine_learning
     kind: broader
@@ -1922,23 +1654,10 @@ edges:
     to: deep_learning
     kind: prereq
     note: "The policy and value networks are trained exactly as any other deep model."
-  - from: multi_agent_rl
-    to: reinforcement_learning
-    kind: broader
-    note: "Multi-agent RL extends the single-agent setting to several simultaneous learners."
   - from: openai_gym
     to: reinforcement_learning
     kind: broader
     note: "Gym is the standard environment API; using it is doing reinforcement learning."
-  - from: ray
-    to: distributed_computing
-    kind: broader
-    note: "Ray is a distributed execution framework for Python workloads."
-  - from: ray
-    to: python
-    kind: prereq
-    note: "Ray's interface is Python; using it entails writing Python."
-
   # --- classical modelling ---
   - from: ensemble_methods
     to: supervised_learning
@@ -1960,18 +1679,6 @@ edges:
     to: hyperparameter_tuning
     kind: prereq
     note: "An AutoML run is a hyperparameter and model search underneath the single fit call."
-  - from: exponential_smoothing
-    to: time_series_forecasting
-    kind: broader
-    note: "Exponential smoothing is a classical forecasting family."
-  - from: seasonal_decomposition
-    to: time_series_forecasting
-    kind: broader
-    note: "Decomposing seasonality is a standard step in forecasting a series."
-  - from: prophet
-    to: time_series_forecasting
-    kind: broader
-    note: "Prophet is a forecasting library; using it is doing forecasting."
   - from: data_mining
     to: data_analysis
     kind: broader
@@ -2015,10 +1722,6 @@ edges:
     to: sequence_labeling
     kind: broader
     note: "NER is sequence labelling with entity tags."
-  - from: conditional_random_field
-    to: sequence_labeling
-    kind: broader
-    note: "CRFs are the classical model for sequence labelling."
   - from: information_retrieval
     to: nlp
     kind: broader
@@ -2043,18 +1746,6 @@ edges:
     to: model_evaluation
     kind: broader
     note: "BLEU and its relatives are evaluation metrics for generated text."
-  - from: word_error_rate
-    to: model_evaluation
-    kind: broader
-    note: "WER is the standard evaluation metric for transcription."
-  - from: acoustic_modeling
-    to: speech_recognition
-    kind: broader
-    note: "The acoustic model is the component of a recogniser that consumes audio."
-  - from: mfcc
-    to: acoustic_modeling
-    kind: broader
-    note: "MFCCs are the classical input features to an acoustic model."
   - from: dialogue_management
     to: nlp
     kind: broader
@@ -2085,22 +1776,6 @@ edges:
     note: "NLTK is a Python library; using it entails writing Python."
 
   # --- computer vision ---
-  - from: depth_estimation
-    to: computer_vision
-    kind: broader
-    note: "Recovering depth from images is a computer vision task."
-  - from: point_cloud
-    to: computer_vision
-    kind: broader
-    note: "Point cloud processing is the 3D branch of computer vision."
-  - from: slam
-    to: structure_from_motion
-    kind: broader
-    note: "SLAM is structure from motion solved online, with pose tracking as an output."
-  - from: camera_calibration
-    to: computer_vision
-    kind: broader
-    note: "Calibration is prerequisite geometry for any metric vision system."
   - from: edge_detection
     to: computer_vision
     kind: broader
@@ -2117,10 +1792,6 @@ edges:
     to: computer_vision
     kind: broader
     note: "Medical image analysis is computer vision applied to clinical scans."
-  - from: detectron2
-    to: object_detection
-    kind: broader
-    note: "Detectron2 implements detection and segmentation architectures."
   - from: mediapipe
     to: pose_estimation
     kind: broader
@@ -2139,10 +1810,6 @@ edges:
     to: model_serving
     kind: broader
     note: "Seldon wraps a model as an inference service."
-  - from: model_packaging
-    to: model_deployment
-    kind: broader
-    note: "Packaging the artifact is the first half of deploying it."
   - from: model_governance
     to: mlops
     kind: broader
@@ -2165,27 +1832,6 @@ edges:
     to: quantization
     kind: broader
     note: "QAT is quantisation folded into the training loop."
-  - from: layer_fusion
-    to: model_optimization
-    kind: broader
-    note: "Fusing operators is a graph-level inference optimisation."
-  - from: apache_tvm
-    to: model_optimization
-    kind: broader
-    note: "TVM compiles trained graphs into optimised target code."
-  - from: xla
-    to: model_optimization
-    kind: broader
-    note: "XLA specialises and fuses tensor graphs ahead of execution."
-  - from: tinyml
-    to: edge_deployment
-    kind: broader
-    note: "TinyML is edge deployment at microcontroller scale."
-  - from: on_device_training
-    to: edge_deployment
-    kind: broader
-    note: "Training on the device is the training-side counterpart of on-device inference."
-
   # --- privacy-preserving ML ---
   - from: privacy_preserving_ml
     to: machine_learning
@@ -2203,40 +1849,7 @@ edges:
     to: privacy_preserving_ml
     kind: broader
     note: "Differential privacy is the formal guarantee the field is built around."
-  - from: homomorphic_encryption
-    to: privacy_preserving_ml
-    kind: broader
-    note: "Homomorphic encryption allows inference without revealing the inputs."
-  - from: secure_aggregation
-    to: federated_learning
-    kind: broader
-    note: "Secure aggregation is the protocol that makes federated updates private."
-  - from: tensorflow_federated
-    to: federated_learning
-    kind: broader
-    note: "TFF exists to express federated computations."
-  - from: tensorflow_federated
-    to: tensorflow
-    kind: prereq
-    note: "TFF builds on TensorFlow and cannot be used without it."
-
   # --- interpretability and robustness ---
-  - from: counterfactual_explanation
-    to: model_interpretability
-    kind: broader
-    note: "Counterfactuals are an explanation technique."
-  - from: surrogate_model
-    to: model_interpretability
-    kind: broader
-    note: "Fitting an interpretable stand-in is an explanation technique."
-  - from: partial_dependence_plot
-    to: model_interpretability
-    kind: broader
-    note: "Partial dependence is a standard global explanation plot."
-  - from: captum
-    to: model_interpretability
-    kind: broader
-    note: "Captum computes attributions, which is interpretability tooling."
   - from: adversarial_robustness
     to: responsible_ai
     kind: broader
@@ -2245,7 +1858,3 @@ edges:
     to: model_fairness
     kind: broader
     note: "Fairlearn measures and mitigates group fairness metrics."
-  - from: model_card
-    to: responsible_ai
-    kind: broader
-    note: "Documenting intended use and limitations is a responsible AI practice."
