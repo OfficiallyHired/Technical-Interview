@@ -12,7 +12,7 @@ from core import (
 )
 from logs.logger import get_logger
 
-logger = get_logger("alignment")
+logger = get_logger("fallback_alignment")
 
 
 def cv_corpus(cv_analysis: CVAnalysis, cv_text: str = "") -> str:

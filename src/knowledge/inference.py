@@ -20,7 +20,7 @@ from core import (
 from knowledge.graph import SkillGraph
 from logs.logger import get_logger
 
-logger = get_logger("ontology")
+logger = get_logger("ontology_inference")
 
 
 def _confidence(claim: SkillClaim) -> float:

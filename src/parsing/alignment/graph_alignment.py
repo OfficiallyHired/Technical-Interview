@@ -39,7 +39,7 @@ from parsing.alignment.requirement_types import (
 )
 from parsing.alignment.scoring import coverage, overall_score
 
-logger = get_logger("alignment")
+logger = get_logger("graph_alignment")
 
 
 @dataclass(frozen=True)

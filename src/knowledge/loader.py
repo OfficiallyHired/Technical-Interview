@@ -16,7 +16,7 @@ from core.schemas.constants import (
 from core import EdgeKind, NodeId, OntologyEdge, OntologyNode, OntologyPack
 from logs.logger import get_logger
 
-logger = get_logger("ontology")
+logger = get_logger("ontology_loader")
 
 
 class OntologyError(Exception):

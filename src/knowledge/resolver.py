@@ -27,7 +27,7 @@ from knowledge.node_embeddings import build_node_vectors
 from knowledge.normalization import normalize, query_variants, variants
 from logs.logger import get_logger
 
-logger = get_logger("ontology")
+logger = get_logger("ontology_resolver")
 
 
 def _strip_framing(surface: str) -> str:
