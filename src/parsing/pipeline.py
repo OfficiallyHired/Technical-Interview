@@ -15,7 +15,7 @@ from core import (
     build_embeddings,
     get_settings,
 )
-from knowledge import SkillGraph, load_ontology
+from knowledge import Resolver, SkillGraph, load_ontology
 from logs.logger import get_logger
 from parsing import (
     analyze_cv,
@@ -46,6 +46,7 @@ def build_candidate_profile(
     cv_analysis: CVAnalysis = analyze_cv(document.extracted_text, settings, chat_model)
     jd_requirements: JDRequirements = analyze_jd(jd_text, settings, chat_model)
     graph: SkillGraph = load_ontology(tuple(settings.ontology_packs))
+    resolver = Resolver(graph, embeddings, settings)
     result = compute_graph_alignment(
         cv_analysis,
         jd_requirements,
@@ -77,6 +78,7 @@ def build_candidate_profile(
             is_under_levelled=is_under_levelled(
                 cv_analysis.seniority_signal, jd_requirements.seniority_level
             ),
+            resolver=resolver,
         ),
     )
     logger.info(

@@ -19,7 +19,7 @@ from core.schemas.constants import (
     NICE_TO_HAVE_FACTOR,
     TOPIC_SOURCE_BASE,
 )
-from knowledge import SkillGraph
+from knowledge import Resolver, SkillGraph
 
 
 def derive_interview_focus_topics(
@@ -29,6 +29,7 @@ def derive_interview_focus_topics(
     settings: Settings,
     graph: SkillGraph | None = None,
     is_under_levelled: bool = False,
+    resolver: Resolver | None = None,
 ) -> list[InterviewTopic]:
     candidates: list[InterviewTopic] = []
     for match in matches:
@@ -76,7 +77,7 @@ def derive_interview_focus_topics(
         candidates.append(
             _topic(
                 text=skill.name,
-                node_id=None,
+                node_id=_resolve_node(resolver, skill.name),
                 source=TopicSource.CLAIMED_ONLY,
                 must_have=False,
                 weight=1.0,
@@ -88,7 +89,7 @@ def derive_interview_focus_topics(
         candidates.append(
             _topic(
                 text=text,
-                node_id=None,
+                node_id=_resolve_node(resolver, text),
                 source=TopicSource.DOMAIN_FOCUS,
                 must_have=False,
                 weight=1.0,
@@ -124,17 +125,34 @@ def _topic(
     )
 
 
+def _resolve_node(resolver: Resolver | None, text: str) -> str | None:
+    """Anchor a free-text topic (a domain theme or an unbacked claim) to an ontology node
+    so retrieval can pull node-tagged questions. Returns None when the resolver is absent
+    or the text has no confident match -- an honest null, never a wrong anchor."""
+    if resolver is None:
+        return None
+    return resolver.resolve(text).node_id
+
+
 def _rank_and_dedupe(
     candidates: list[InterviewTopic], settings: Settings
 ) -> list[InterviewTopic]:
     ordered = sorted(candidates, key=lambda topic: (-topic.priority, topic.topic))
     kept: list[InterviewTopic] = []
+    seen_node_ids: set[str] = set()
     for candidate in ordered:
         if not candidate.topic:
+            continue
+        # Iteration is highest-priority-first, so the first topic reaching a node wins and
+        # later ones for the same node (e.g. a requirement and the domain theme both
+        # resolving to data_engineering) are dropped. Null-node topics skip this check.
+        if candidate.node_id is not None and candidate.node_id in seen_node_ids:
             continue
         if _restates_a_kept_topic(candidate.topic, [topic.topic for topic in kept]):
             continue
         kept.append(candidate)
+        if candidate.node_id is not None:
+            seen_node_ids.add(candidate.node_id)
         if len(kept) == settings.max_focus_topics:
             break
     return kept
