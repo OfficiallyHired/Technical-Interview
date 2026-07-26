@@ -63,7 +63,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CV_DIR = REPO_ROOT / "data" / "real_world_cvs"
 DEFAULT_JD = REPO_ROOT / "data" / "jd_samples" / "junior_ml_engineer.txt"
 DEFAULT_OUT = REPO_ROOT / "data" / "reports" / "real_world"
-EMBED_APPROACHES = frozenset({"embedding", "embedding_document"})
+EMBED_APPROACHE = frozenset({"embedding"})
 
 
 def status_counts(statuses: dict[str, MatchStatus]) -> dict[str, int]:
@@ -120,7 +120,7 @@ def tune_thresholds(
         approach = APPROACHES[name]
         if not isinstance(approach, ScoredApproach):
             continue
-        if name in EMBED_APPROACHES and not live:
+        if name in EMBED_APPROACHE and not live:
             continue
         if hasattr(approach, "embeddings"):
             approach.embeddings = embeddings # type: ignore
@@ -181,7 +181,7 @@ def score_cv(
     record["approaches"] = {}
     for name in names:
         approach = APPROACHES[name]
-        if name in EMBED_APPROACHES and not live:
+        if name in EMBED_APPROACHE and not live:
             record["approaches"][name] = {"skipped": "embedding quota unavailable"}
             continue
         try:
