@@ -44,10 +44,18 @@ SCOPE
 - Extract techniques and concepts from achievement bullets, not only named tools.
   "Cut inference latency 40% by distilling the classifier into a smaller student
   model" evidences model distillation as a concept skill.
+- A bullet that applies a technique to a specific model demonstrates the TECHNIQUE, and
+  that technique is the transferable skill to emit. "Fine-tuned the wav2vec model for
+  Arabic speech" evidences fine-tuning -- extract the technique, not just the model name.
+  A one-off or niche model name is not itself the skill the bullet teaches.
 - Ignore unrelated skills (e.g. retail experience, a driving licence)
   unless the CV explicitly ties them to the target topics.
 - Normalize names to their widely recognised spelling (e.g., "PyTorch", not
   "pytorch"; "scikit-learn", not "sklearn"). Merge duplicates into a single entry.
+- Emit one canonical name per skill; never bundle a full name with its abbreviation in
+  parentheses. Write "Retrieval-Augmented Generation" or "RAG", not "Retrieval-Augmented
+  Generation (RAG)" -- the trailing "(RAG)" stops the name from being recognised. Use the
+  form the field uses most.
 EVIDENCE
 - Every skill must be grounded. evidence_snippet is a VERBATIM quote from the CV:
   copy the words, do not paraphrase.
@@ -190,6 +198,10 @@ ATOMICITY
 - Do not merge distinct skills into one row. Do not emit the same requirement twice.
 - Ignore boilerplate that cannot be evidenced from a CV: benefits, salary, company
   history, equal-opportunity statements, application instructions.
+- A formal-education or degree requirement is a credential check, not a technical skill,
+  so it is not a requirement row. "A degree in computer science, or equivalent practical
+  experience" names no checkable technical ability -- skip it. Keep a specific technology
+  even when a certification frames it: "AWS certified" still yields the skill "AWS".
 TEXT vs TOPIC
 - Every requirement carries both, and they have different jobs. Do not make them the
   same string, and do not make text shorter to close the gap.
