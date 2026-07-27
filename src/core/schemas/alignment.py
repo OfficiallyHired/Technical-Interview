@@ -3,7 +3,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Mapping
 
-from pydantic import Field, computed_field
+from pydantic import (
+    Field,
+    SerializerFunctionWrapHandler,
+    computed_field,
+    field_serializer,
+    model_serializer,
+)
 
 from core.schemas.base import LLMResponse, Schema
 from core.schemas.cv import SkillEvidence
@@ -79,6 +85,10 @@ class MatchProvenance(Schema):
             self.kind, self.evidence_node, self.path, self.hops, self.note
         )
 
+    @field_serializer("resolution_score")
+    def _round_resolution_score(self, value: float | None) -> float | None:
+        return None if value is None else round(value, 3)
+
 
 class RequirementMatch(Schema):
     requirement: JDRequirement = Field(
@@ -108,6 +118,10 @@ class RequirementMatch(Schema):
         description="matched, partial, or gap -- decided by graph position, not by a "
         "similarity threshold.",
     )
+
+    @field_serializer("confidence")
+    def _round_confidence(self, value: float) -> float:
+        return round(value, 3)
 
 
 class AlignmentAnalysis(Schema):
@@ -169,6 +183,27 @@ class AlignmentAnalysis(Schema):
             "graph is not doing the work, the capped text fallback is."
         ),
     )
+
+    @model_serializer(mode="wrap")
+    def _serialize(self, handler: SerializerFunctionWrapHandler) -> dict[str, object]:
+        """Round the scores to three decimals and drop the note fields when they are
+        null -- a null seniority_note or scope_note is noise in the output, not signal.
+        Serialization only; the raw values stay full-precision for the decisions built
+        on them (e.g. screening thresholds)."""
+        data = dict(handler(self))
+        for key in (
+            "overall_score",
+            "must_have_coverage",
+            "nice_to_have_coverage",
+            "ontology_coverage",
+        ):
+            value = data.get(key)
+            if isinstance(value, float):
+                data[key] = round(value, 3)
+        for key in ("seniority_note", "scope_note"):
+            if data.get(key) is None:
+                data.pop(key, None)
+        return data
 
 
 @dataclass(frozen=True)

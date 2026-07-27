@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from pydantic import Field
+from pydantic import Field, field_serializer
 
 from core.schemas.alignment import AlignmentAnalysis
 from core.schemas.base import Schema
@@ -36,6 +36,10 @@ class InterviewTopic(Schema):
         default="",
         description="One line explaining why this is worth asking about.",
     )
+
+    @field_serializer("priority")
+    def _round_priority(self, value: float) -> float:
+        return round(value, 3)
 
 
 class ScreeningDecision(Schema):
