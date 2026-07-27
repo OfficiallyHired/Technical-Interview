@@ -45,7 +45,7 @@ DEVINTERVIEW_CORE = [
     "pytorch", "scikit-learn", "nlp", "computer-vision", "time-series",
     "recommendation-systems", "anomaly-detection", "data-mining",
     "transfer-learning", "optimization", "data-scientist", "data-engineer",
-    "apache-spark", "hadoop", "mongodb", "redis", "genetic-algorithms",
+    "apache-spark", "hadoop", "mongodb", "genetic-algorithms",
     "api-design",
 ]
 
@@ -105,15 +105,21 @@ HTML_SOURCES = [
     ("https://www.projectpro.io/article/mlops-interview-questions-and-answers/971", ADVANCED_LEVELS, "mlops"),  # mlflow, drift, registry, azure
     ("https://www.projectpro.io/article/time-series-interview-questions/968", WORKING_LEVELS, "time series"),
     ("https://www.razorops.com/blog/top-100-mlops-interview-questions-and-answers", ADVANCED_LEVELS, "mlops"),  # ~97
+    # Previously-uncovered ontology nodes, each backed by a probe-verified dedicated Q&A
+    # page (counts from one pass). SQLite is on GeeksforGeeks (a FOLLOW_HOST, so it also
+    # crawls sibling DB pages); Plotly is on climbtheladder, which is not a FOLLOW_HOST, so
+    # only the single page is taken. customer_segmentation is covered via INTERVIEWPREP_STATIC.
+    ("https://www.geeksforgeeks.org/sqlite/sqlite-interview-questions-for-2024/", ENTRY_LEVELS, "sqlite"),  # ~40
+    ("https://climbtheladder.com/plotly-interview-questions/", ENTRY_LEVELS, "plotly"),  # ~18
     ("https://roadmap.sh/questions/rest-api", WORKING_LEVELS, "rest api design"),  # ~37
     ("https://roadmap.sh/questions/python", ENTRY_LEVELS, "python"),
     ("https://roadmap.sh/questions/sql", ENTRY_LEVELS, "sql"),
     ("https://roadmap.sh/questions/devops", WORKING_LEVELS, "devops and ci cd"),
     # A hub, not a Q&A page: with roadmap.sh in FOLLOW_HOSTS the crawler harvests its
     # /questions/<topic> pages (system-design, kubernetes, docker, aws, git, ...) at ~60
-    # questions each. Off-domain topics (angular, spring-boot) parse fine but resolve to
-    # no ontology node and are dropped, so the hub costs a few wasted fetches for a lot
-    # of on-domain questions the explicit roots above do not name.
+    # questions each. ROADMAP_QUESTION_DENY gates which topics are followed, so the web-dev
+    # and language sets (angular, react, spring-boot, java, ...) are never fetched -- the
+    # hub costs one empty fetch for a lot of on-domain questions the explicit roots omit.
     ("https://roadmap.sh/questions", WORKING_LEVELS, "engineering interview hub"),
 ]
 
@@ -127,6 +133,8 @@ SOURCE_NODE_HINTS = {
     "https://www.projectpro.io/article/llm-interview-questions-and-answers/1025": ["large_language_model"],
     "https://www.razorops.com/blog/top-100-mlops-interview-questions-and-answers": ["mlops"],
     "https://roadmap.sh/questions/rest-api": ["rest_api", "api_design"],
+    "https://www.geeksforgeeks.org/sqlite/sqlite-interview-questions-for-2024/": ["sqlite"],
+    "https://climbtheladder.com/plotly-interview-questions/": ["plotly"],
 }
 
 DEVINTERVIEW_NODE_HINTS = {
@@ -153,9 +161,9 @@ INTERVIEWPREP_STATIC = {
     "linear-algebra": ["linear_algebra"],
     "calculus": ["calculus"],
     "mysql": ["mysql"],
-    "redis": ["redis"],
     "elasticsearch": ["elasticsearch"],
     "databricks": ["databricks"],
+    "customer-segmentation": ["customer_segmentation"],
 }
 
 
@@ -258,6 +266,19 @@ STRIP_TAGS = ["script", "style", "nav", "header", "footer", "aside", "form", "no
 LINK_SLUG_MARKERS = ("interview-question", "interview-answer")
 
 FOLLOW_HOSTS = {"www.geeksforgeeks.org", "www.projectpro.io", "roadmap.sh"}
+
+# roadmap.sh publishes a /questions/<topic> set per technology and links all of them from
+# every page's sidebar, reaching far past AI/CS into front-end and language trivia. These
+# topics are pure software/web dev, not foundations for an ML/MLOps role, so the crawler
+# never follows them. The list mirrors the off-domain topics an audit found being force-
+# tagged onto AI nodes; anything missed here still has to clear the topic threshold at
+# scoring time, so a stray page yields no forced label -- it simply produces no records.
+ROADMAP_QUESTION_DENY = {
+    "angular", "react", "vue", "svelte", "javascript", "typescript",
+    "nodejs", "java", "spring-boot", "golang", "go", "cpp", "c", "csharp",
+    "dotnet", "php", "rust", "ruby", "kotlin", "swift",
+    "frontend", "backend", "full-stack", "html", "css", "tailwind",
+}
 
 MAX_CONTAINER_CANDIDATES = 6
 
@@ -561,8 +582,11 @@ def score_topics(candidate, similarity_row, matchers, adjacency, nodes, weights,
 
     ranked = sorted(candidate_ids, key=lambda node_id: final[node_id], reverse=True)
     kept = [node_id for node_id in ranked if final[node_id] >= threshold][:MAX_TOPICS_PER_QUESTION]
-    if not kept and ranked:
-        kept = ranked[:1]
+    # No forced fallback. A question whose best topic scores below threshold has no genuine
+    # ontology match, so it is dropped (finalize_records skips a candidate with no topics)
+    # rather than pinned to the nearest AI node. Pinning ranked[:1] here is what tagged
+    # off-domain questions -- React as actor_critic, Angular as model_monitoring, JavaScript
+    # as object_detection -- and forced 600+ software-dev questions into an AI/CS dataset.
     rejected = [node_id for node_id in ranked if node_id not in kept][:MAX_TOPICS_PER_QUESTION]
     scores = {node_id: round(final[node_id], 4) for node_id in kept}
     rejected_scores = {node_id: round(final[node_id], 4) for node_id in rejected}
@@ -930,9 +954,10 @@ def is_followable_link(url, root_url):
     if any(marker in part for part in parts for marker in EXCLUDED_SLUG_MARKERS):
         return False
     # roadmap.sh keeps each Q&A at /questions/<topic>; the marker is the path segment,
-    # not the slug, so match on that.
+    # not the slug. Follow the on-domain topics and skip the web-dev/language ones so the
+    # crawler never harvests them from a sibling page's sidebar.
     if parsed.netloc == "roadmap.sh":
-        return parts[0] == "questions"
+        return parts[0] == "questions" and parts[1] not in ROADMAP_QUESTION_DENY
     # GeeksforGeeks and ProjectPro both spell "interview-questions" in a path segment,
     # but ProjectPro's trailing segment is a numeric id -- scan every segment, not the
     # last one only.
@@ -1148,6 +1173,14 @@ def run(sources=None, output_dir=OUTPUT_DIR, max_links=MAX_LINKS_PER_PAGE):
             visited.add(link_url)
             child_source = dict(source)
             child_source["url"] = link_url
+            # A crawled sibling is a different page, so it must not inherit the parent's
+            # page-specific hints or focus. Inheriting them is what forced the Airflow
+            # root's apache_airflow hint onto every question on its crawled Kafka and
+            # Big-Data siblings (Znodes, ZooKeeper quorum, "7 V's of Big Data" all came
+            # back tagged apache_airflow). Give the child only the hints registered for
+            # its own URL, if any -- and let its topics otherwise be earned lexically.
+            child_source["nodes"] = SOURCE_NODE_HINTS.get(link_url, [])
+            child_source["focus"] = None
             child = {"url": link_url, "role": "linked", "parent": target, "status": "ok", "records": 0}
             print("  link: " + link_url)
             try:
