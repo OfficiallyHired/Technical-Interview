@@ -56,12 +56,6 @@ nodes:
     aliases: [structured query language]
     definition: "Declarative language for querying and manipulating data in relational databases."
 
-  - id: software_engineering
-    label: Software Engineering
-    category: concept
-    aliases: [software development, programming practice]
-    definition: "Disciplined construction of maintainable, tested and reviewable software systems."
-
   - id: version_control
     label: Version Control
     category: concept
@@ -73,12 +67,6 @@ nodes:
     category: tool
     aliases: [github, gitlab]
     definition: "Distributed version control system that records project history as a commit graph."
-
-  - id: software_testing
-    label: Software Testing
-    category: concept
-    aliases: [unit testing, pytest, test automation, integration testing]
-    definition: "Verifying software behaviour automatically to catch regressions before release."
 
   - id: api_design
     label: API Design
@@ -139,12 +127,6 @@ nodes:
     category: tool
     aliases: [mongo]
     definition: "Document-oriented database storing schema-flexible JSON-like records."
-
-  - id: redis
-    label: Redis
-    category: tool
-    aliases: []
-    definition: "In-memory key-value store used for caching and low-latency feature lookup."
 
   - id: vector_database
     label: Vector Database
@@ -333,12 +315,6 @@ nodes:
     aliases: [design of experiments, doe, randomised controlled trial]
     definition: "Planning how treatments are assigned so the resulting comparison supports a causal claim."
 
-  - id: causal_inference
-    label: Causal Inference
-    category: concept
-    aliases: [causal analysis, treatment effect, propensity score, instrumental variables]
-    definition: "Estimating the effect of an intervention rather than a correlation observed in the data."
-
   - id: bayesian_inference
     label: Bayesian Inference
     category: concept
@@ -443,22 +419,10 @@ edges:
     kind: prereq
     note: "Entropy and mutual information are defined over probability distributions."
 
-  - from: version_control
-    to: software_engineering
-    kind: broader
-    note: "Version control is one of the core practices of software engineering."
   - from: git
     to: version_control
     kind: broader
     note: "Git is a version control system; using it is doing version control."
-  - from: software_testing
-    to: software_engineering
-    kind: broader
-    note: "Automated testing is a core software engineering practice."
-  - from: api_design
-    to: software_engineering
-    kind: broader
-    note: "Designing service interfaces is a software engineering activity."
   - from: rest_api
     to: api_design
     kind: broader
@@ -492,10 +456,6 @@ edges:
     to: nosql_database
     kind: broader
     note: "MongoDB is a document-oriented NoSQL database."
-  - from: redis
-    to: nosql_database
-    kind: broader
-    note: "Redis is a key-value NoSQL store."
   - from: data_warehouse
     to: sql
     kind: prereq
@@ -613,14 +573,6 @@ edges:
     to: statistics
     kind: broader
     note: "Designing an experiment is the statistical discipline of controlling how evidence is gathered."
-  - from: causal_inference
-    to: statistics
-    kind: broader
-    note: "Causal estimation is a branch of statistical inference."
-  - from: causal_inference
-    to: experimental_design
-    kind: prereq
-    note: "Reading a causal estimate requires knowing how treatment assignment was controlled."
   - from: bayesian_inference
     to: statistics
     kind: broader

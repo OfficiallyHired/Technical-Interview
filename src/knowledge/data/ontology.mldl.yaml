@@ -224,12 +224,6 @@ nodes:
     aliases: [finetuning, fine tune, fine-tuned, finetuned]
     definition: "Continuing training of a pretrained model on task-specific data."
 
-  - id: distributed_training
-    label: Distributed Training
-    category: concept
-    aliases: [multi-gpu training, data parallelism, model parallelism, deepspeed]
-    definition: "Splitting a training run across several devices or machines to fit or accelerate it."
-
   - id: convolutional_neural_network
     label: Convolutional Neural Network
     category: concept
@@ -313,12 +307,6 @@ nodes:
     category: framework
     aliases: [torch, py-torch, libtorch]
     definition: "Deep learning framework with dynamic computation graphs and tensor autograd."
-
-  - id: pytorch_lightning
-    label: PyTorch Lightning
-    category: framework
-    aliases: [lightning]
-    definition: "Training-loop abstraction over PyTorch that standardises boilerplate and scaling."
 
   - id: tensorflow
     label: TensorFlow
@@ -488,12 +476,6 @@ nodes:
     aliases: [cv2]
     definition: "Library of classical computer vision primitives for image and video processing."
 
-  - id: scikit_image
-    label: scikit-image
-    category: framework
-    aliases: [skimage, pillow, pil]
-    definition: "Python library of image processing routines built on NumPy arrays."
-
   - id: vision_transformer
     label: Vision Transformer
     category: concept
@@ -607,12 +589,6 @@ nodes:
     category: concept
     aliases: [distillation, distilling, model distillation, student model, teacher model]
     definition: "Training a small student network to reproduce a larger teacher's behaviour."
-
-  - id: tensorrt
-    label: TensorRT
-    category: tool
-    aliases: [tensor rt, openvino]
-    definition: "NVIDIA runtime that compiles and optimises trained networks for low-latency inference."
 
   - id: tensorflow_lite
     label: TensorFlow Lite
@@ -768,21 +744,6 @@ nodes:
     aliases: [reward engineering, reward function design, reward model]
     definition: "Designing the reward signal so the intended behaviour is what actually gets reinforced."
 
-  - id: deep_reinforcement_learning
-    label: Deep Reinforcement Learning
-    category: concept
-    aliases: [deep rl]
-    definition: "Reinforcement learning where the policy or value function is a neural network."
-
-  - id: openai_gym
-    label: OpenAI Gym
-    category: framework
-    aliases: [gym, gymnasium, pettingzoo]
-    definition: "Standard environment interface used to benchmark reinforcement learning agents."
-
-  # ---------------------------------------------------------------------------
-  # Classical modelling gaps
-  # ---------------------------------------------------------------------------
   - id: ensemble_methods
     label: Ensemble Methods
     category: concept
@@ -827,12 +788,6 @@ nodes:
     category: concept
     aliases: [lda, latent dirichlet allocation, topic model]
     definition: "Discovering the latent themes that explain word co-occurrence across a corpus."
-
-  - id: sequence_labeling
-    label: Sequence Labeling
-    category: concept
-    aliases: [token classification, sequence tagging, pos tagging]
-    definition: "Assigning a label to every token in a sequence rather than to the sequence as a whole."
 
   - id: information_retrieval
     label: Information Retrieval
@@ -915,26 +870,11 @@ nodes:
     aliases: [medical imaging, radiology ai, dicom, mri segmentation]
     definition: "Applying vision models to clinical scans for segmentation, detection and measurement."
 
-  - id: mediapipe
-    label: MediaPipe
-    category: framework
-    aliases: []
-    definition: "Cross-platform library of ready-made perception pipelines for pose, hands and face."
-
-  # ---------------------------------------------------------------------------
-  # MLOps
-  # ---------------------------------------------------------------------------
   - id: kubeflow
     label: Kubeflow
     category: tool
     aliases: [kubeflow pipelines]
     definition: "Toolkit for running machine learning workflows on Kubernetes."
-
-  - id: seldon
-    label: Seldon
-    category: tool
-    aliases: [seldon core, bentoml, kserve]
-    definition: "Serving layer that wraps trained models as scalable inference services on a cluster."
 
   - id: model_governance
     label: Model Governance
@@ -957,21 +897,6 @@ nodes:
   # ---------------------------------------------------------------------------
   # Inference optimisation and on-device execution
   # ---------------------------------------------------------------------------
-  - id: post_training_quantization
-    label: Post-Training Quantization
-    category: concept
-    aliases: [ptq]
-    definition: "Lowering the precision of an already-trained network without retraining it."
-
-  - id: quantization_aware_training
-    label: Quantization-Aware Training
-    category: concept
-    aliases: [qat]
-    definition: "Simulating low-precision arithmetic during training so the final quantised model holds accuracy."
-
-  # ---------------------------------------------------------------------------
-  # Privacy-preserving machine learning
-  # ---------------------------------------------------------------------------
   - id: privacy_preserving_ml
     label: Privacy-Preserving Machine Learning
     category: domain
@@ -984,26 +909,11 @@ nodes:
     aliases: [federated training, flower framework, openfl, cross-device learning]
     definition: "Training a shared model from decentralised data that never leaves the devices holding it."
 
-  - id: differential_privacy
-    label: Differential Privacy
-    category: concept
-    aliases: [privacy budget, epsilon differential privacy, noise calibration]
-    definition: "Bounding how much any single record can influence a released result, by calibrated noise."
-
-  # ---------------------------------------------------------------------------
-  # Interpretability and robustness
-  # ---------------------------------------------------------------------------
   - id: adversarial_robustness
     label: Adversarial Robustness
     category: concept
     aliases: [adversarial attack, adversarial example, adversarial training, robustness testing]
     definition: "Resistance of a model to inputs perturbed deliberately to induce a wrong prediction."
-
-  - id: fairlearn
-    label: Fairlearn
-    category: tool
-    aliases: [aif360, ai fairness 360, themis-ml]
-    definition: "Toolkit measuring group fairness metrics and applying mitigation algorithms."
 
 edges:
   - from: machine_learning
@@ -1175,15 +1085,6 @@ edges:
     to: transfer_learning
     kind: broader
     note: "Fine-tuning is the most common form of transfer learning."
-  - from: distributed_training
-    to: deep_learning
-    kind: broader
-    note: "Distributed training is a deep learning engineering practice."
-  - from: distributed_training
-    to: gpu_computing
-    kind: prereq
-    note: "Multi-device training presupposes accelerator hardware."
-
   - from: convolutional_neural_network
     to: neural_network
     kind: broader
@@ -1257,10 +1158,6 @@ edges:
     to: deep_learning
     kind: broader
     note: "PyTorch is a deep learning framework; using it is doing deep learning."
-  - from: pytorch_lightning
-    to: pytorch
-    kind: prereq
-    note: "Lightning is a wrapper over PyTorch and cannot be used without it."
   - from: tensorflow
     to: python
     kind: prereq
@@ -1417,14 +1314,6 @@ edges:
     to: python
     kind: prereq
     note: "OpenCV is used from Python in practically all ML work."
-  - from: scikit_image
-    to: computer_vision
-    kind: broader
-    note: "scikit-image provides image processing routines for vision work."
-  - from: scikit_image
-    to: numpy
-    kind: prereq
-    note: "scikit-image operates directly on NumPy arrays."
   - from: vision_transformer
     to: transformer_architecture
     kind: broader
@@ -1521,14 +1410,6 @@ edges:
     to: model_optimization
     kind: broader
     note: "Distillation compresses a model into a smaller one."
-  - from: tensorrt
-    to: model_optimization
-    kind: broader
-    note: "TensorRT exists to optimise trained networks for inference."
-  - from: tensorrt
-    to: cuda
-    kind: prereq
-    note: "TensorRT targets NVIDIA GPUs through the CUDA stack."
   - from: tensorflow_lite
     to: tensorflow
     kind: prereq
@@ -1646,19 +1527,6 @@ edges:
     to: reinforcement_learning
     kind: broader
     note: "Designing the reward is part of specifying a reinforcement learning problem."
-  - from: deep_reinforcement_learning
-    to: reinforcement_learning
-    kind: broader
-    note: "Deep RL is reinforcement learning with neural function approximators."
-  - from: deep_reinforcement_learning
-    to: deep_learning
-    kind: prereq
-    note: "The policy and value networks are trained exactly as any other deep model."
-  - from: openai_gym
-    to: reinforcement_learning
-    kind: broader
-    note: "Gym is the standard environment API; using it is doing reinforcement learning."
-  # --- classical modelling ---
   - from: ensemble_methods
     to: supervised_learning
     kind: broader
@@ -1714,14 +1582,6 @@ edges:
     to: unsupervised_learning
     kind: broader
     note: "Topics are discovered without labelled targets."
-  - from: sequence_labeling
-    to: nlp
-    kind: broader
-    note: "Per-token labelling is a standard NLP task formulation."
-  - from: named_entity_recognition
-    to: sequence_labeling
-    kind: broader
-    note: "NER is sequence labelling with entity tags."
   - from: information_retrieval
     to: nlp
     kind: broader
@@ -1792,12 +1652,6 @@ edges:
     to: computer_vision
     kind: broader
     note: "Medical image analysis is computer vision applied to clinical scans."
-  - from: mediapipe
-    to: pose_estimation
-    kind: broader
-    note: "MediaPipe ships ready-made pose and landmark pipelines."
-
-  # --- MLOps ---
   - from: kubeflow
     to: mlops
     kind: broader
@@ -1806,10 +1660,6 @@ edges:
     to: kubernetes
     kind: prereq
     note: "Kubeflow runs on Kubernetes and cannot be operated without it."
-  - from: seldon
-    to: model_serving
-    kind: broader
-    note: "Seldon wraps a model as an inference service."
   - from: model_governance
     to: mlops
     kind: broader
@@ -1824,15 +1674,6 @@ edges:
     note: "Instrumenting the serving stack is part of operating models in production."
 
   # --- inference optimisation ---
-  - from: post_training_quantization
-    to: quantization
-    kind: broader
-    note: "PTQ is quantisation applied after training has finished."
-  - from: quantization_aware_training
-    to: quantization
-    kind: broader
-    note: "QAT is quantisation folded into the training loop."
-  # --- privacy-preserving ML ---
   - from: privacy_preserving_ml
     to: machine_learning
     kind: broader
@@ -1841,20 +1682,7 @@ edges:
     to: privacy_preserving_ml
     kind: broader
     note: "Federated learning keeps training data on the device that produced it."
-  - from: federated_learning
-    to: distributed_training
-    kind: prereq
-    note: "A federated round is distributed training with an unreliable, non-IID worker pool."
-  - from: differential_privacy
-    to: privacy_preserving_ml
-    kind: broader
-    note: "Differential privacy is the formal guarantee the field is built around."
-  # --- interpretability and robustness ---
   - from: adversarial_robustness
     to: responsible_ai
     kind: broader
     note: "Robustness against crafted inputs is a safety property of a deployed model."
-  - from: fairlearn
-    to: model_fairness
-    kind: broader
-    note: "Fairlearn measures and mitigates group fairness metrics."
