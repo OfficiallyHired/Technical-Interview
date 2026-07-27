@@ -18,6 +18,7 @@ from .enums import (
     MatchEvidenceKind,
     MatchStatus,
     ResolutionMethod,
+    ScreeningOutcome,
     SeniorityLevel,
     SkillCategory,
     SkillDepth,
@@ -30,7 +31,7 @@ from .inference import (
     Resolution,
     SkillClaim,
 )
-from .interview import CandidateProfile, InterviewTopic
+from .interview import CandidateProfile, InterviewTopic, ScreeningDecision
 from .jd import JDRequirement, JDRequirements
 from .ontology import (
     ImplicationPath,
@@ -60,6 +61,8 @@ __all__ = [
     "ExtractionMethod",
     "FileType",
     "InterviewTopic",
+    "ScreeningDecision",
+    "ScreeningOutcome",
     "JDRequirement",
     "JDRequirements",
     "LLMResponse",

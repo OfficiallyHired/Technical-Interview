@@ -83,6 +83,11 @@ def summarise(profile: CandidateProfile, seconds: float) -> dict:
             }
             for match in alignment.matches
         ],
+        "screening": {
+            "outcome": profile.screening.outcome.value,
+            "reason": profile.screening.reason,
+            "unmet_must_haves": profile.screening.unmet_must_haves,
+        },
         "interview_focus_topics": [
             {
                 "topic": topic.topic,

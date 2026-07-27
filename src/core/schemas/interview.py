@@ -6,7 +6,7 @@ from core.schemas.alignment import AlignmentAnalysis
 from core.schemas.base import Schema
 from core.schemas.constants import SCHEMA_VERSION
 from core.schemas.cv import CVAnalysis
-from core.schemas.enums import TopicSource
+from core.schemas.enums import ScreeningOutcome, TopicSource
 from core.schemas.jd import JDRequirements
 
 
@@ -38,6 +38,22 @@ class InterviewTopic(Schema):
     )
 
 
+class ScreeningDecision(Schema):
+    outcome: ScreeningOutcome = Field(
+        description="Whether the candidate advances to the interview (PROCEED), is screened "
+        "out (REJECT), or the role sits outside what the system can assess (UNASSESSABLE).",
+    )
+    reason: str = Field(
+        description="Deterministic, candidate-facing explanation of the outcome, quoting the "
+        "score, must-have coverage and the thresholds that decided it.",
+    )
+    unmet_must_haves: list[str] = Field(
+        default_factory=list,
+        description="Must-have requirements shown as GAP in the CV -- the concrete reasons "
+        "behind a REJECT. Empty for PROCEED and UNASSESSABLE.",
+    )
+
+
 class CandidateProfile(Schema):
     schema_version: str = Field(
         default=SCHEMA_VERSION,
@@ -52,6 +68,10 @@ class CandidateProfile(Schema):
     alignment: AlignmentAnalysis = Field(
         description="Deterministic CV<->JD alignment plus its qualitative narrative.",
     )
+    screening: ScreeningDecision = Field(
+        description="Deterministic gate over the alignment: advance, reject, or cannot "
+        "assess. When REJECT, the rest of this profile is the audit trail behind it.",
+    )
     interview_focus_topics: list[InterviewTopic] = Field(
         default_factory=list,
         description=(
@@ -62,4 +82,4 @@ class CandidateProfile(Schema):
     )
 
 
-__all__ = ["CandidateProfile", "InterviewTopic"]
+__all__ = ["CandidateProfile", "InterviewTopic", "ScreeningDecision"]

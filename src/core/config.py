@@ -201,6 +201,22 @@ class Settings(BaseSettings):
         ge=1.0,
         description="Weight multiplier applied to must-have requirements when scoring.",
     )
+    screening_min_score: float = Field(
+        default=50.0,
+        ge=0.0,
+        le=100.0,
+        description="Overall alignment score a candidate must reach to advance to the "
+        "interview. Below it, the profile is screened out (REJECT). Does not apply when the "
+        "role is out of scope and overall_score is None -- that is UNASSESSABLE, not reject.",
+    )
+    screening_min_must_have_coverage: float = Field(
+        default=0.5,
+        ge=0.0,
+        le=1.0,
+        description="Fraction of must-have requirements that must be MATCHED to advance. "
+        "Partials do not count, so this is strict -- calibrate against real screens. A JD "
+        "with no must-haves passes this trivially and is never rejected for it.",
+    )
     duration_partial_ratio: float = Field(
         default=0.7,
         ge=0.0,

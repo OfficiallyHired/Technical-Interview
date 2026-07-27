@@ -71,6 +71,12 @@ class TopicSource(str, Enum):
     DOMAIN_FOCUS = "domain_focus"
 
 
+class ScreeningOutcome(str, Enum):
+    PROCEED = "proceed"
+    REJECT = "reject"
+    UNASSESSABLE = "unassessable"
+
+
 class EdgeKind(str, Enum):
     PREREQ = "prereq"
     BROADER = "broader"

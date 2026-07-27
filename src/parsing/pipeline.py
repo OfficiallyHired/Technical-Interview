@@ -22,6 +22,7 @@ from parsing import (
     analyze_jd,
     build_alignment,
     compute_graph_alignment,
+    decide_screening,
     derive_interview_focus_topics,
     explain,
     extract_with_fallback,
@@ -65,10 +66,12 @@ def build_candidate_profile(
         ontology_coverage=result.ontology_coverage,
         settings=settings,
     )
+    screening = decide_screening(alignment, settings)
     profile = CandidateProfile(
         cv_analysis=cv_analysis,
         jd_requirements=jd_requirements,
         alignment=alignment,
+        screening=screening,
         interview_focus_topics=derive_interview_focus_topics(
             cv_analysis,
             jd_requirements,
@@ -82,11 +85,12 @@ def build_candidate_profile(
         ),
     )
     logger.info(
-        "profile built: role=%r score=%s focus_topics=%d ontology_coverage=%.2f",
+        "profile built: role=%r score=%s screening=%s focus_topics=%d ontology_coverage=%.2f",
         jd_requirements.role_title,
         "out of scope"
         if alignment.overall_score is None
         else f"{alignment.overall_score:.1f}",
+        screening.outcome.value,
         len(profile.interview_focus_topics),
         result.ontology_coverage,
     )
