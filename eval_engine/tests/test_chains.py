@@ -139,24 +139,6 @@ async def test_depth_chain_good_vs_bad():
 
 @pytest.mark.integration
 @pytest.mark.asyncio
-async def test_problem_solving_chain_good_vs_bad():
-    from langchain_google_genai import ChatGoogleGenerativeAI
-    from eval_engine.chains import build_rubric_chain
-
-    llm = ChatGoogleGenerativeAI(model="gemini-flash-latest", temperature=0)
-    chain = build_rubric_chain("problem_solving", llm)
-
-    good = await chain.ainvoke({
-        "question": QUESTION, "answer": GOOD_ANSWER, "ground_truth": GROUND_TRUTH
-    })
-    bad = await chain.ainvoke({
-        "question": QUESTION, "answer": BAD_ANSWER, "ground_truth": GROUND_TRUTH
-    })
-    assert good.score > bad.score
-
-
-@pytest.mark.integration
-@pytest.mark.asyncio
 async def test_decompose_returns_multiple_claims():
     from langchain_google_genai import ChatGoogleGenerativeAI
     from eval_engine.claims import decompose

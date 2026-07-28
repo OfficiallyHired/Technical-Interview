@@ -1,4 +1,4 @@
-"""Core chains: build_rubric_chain for all four rubric criteria, plus
+"""Core chains: build_rubric_chain for rubric criteria, plus
 claim-based scoring helpers for correctness/completeness."""
 
 from langchain_core.prompts import ChatPromptTemplate
@@ -23,7 +23,7 @@ def build_rubric_chain(criterion_name: str, llm) -> Runnable:
         anchors_text,
     ]
 
-    # Include stages checklist if present (problem_solving)
+    # Include stages checklist if present
     if "stages" in rubric:
         system_parts.append("")
         system_parts.append("Reason through each of these stages explicitly:")

@@ -1,7 +1,7 @@
 # eval_engine
 
 LLM-based answer evaluation that scores a candidate answer against a ground-truth
-reference on **six criteria**:
+reference on **five criteria**:
 
 | Criterion | What it measures |
 |---|---|
@@ -10,7 +10,6 @@ reference on **six criteria**:
 | **Clarity** | Wording quality, readability, absence of ambiguity |
 | **Coherence** | Logical flow and structural organisation of ideas |
 | **Depth** | Substantive insight beyond surface facts (why, implications, edge cases) |
-| **Problem Solving** | Quality of the reasoning *process* (framing → approach → execution → verification) |
 
 ## Quick start
 
