@@ -31,6 +31,30 @@ def parse_args() -> argparse.Namespace:
         type=str,
         help="Path to a JSON file with keys: question, ground_truth, answer.",
     )
+    parser.add_argument(
+        "--model",
+        type=str,
+        default=None,
+        help="Default model for all evaluation steps (e.g. gemini-flash-latest, gemini-1.5-pro).",
+    )
+    parser.add_argument(
+        "--model-decomposing",
+        type=str,
+        default=None,
+        help="Model for facts decomposing step.",
+    )
+    parser.add_argument(
+        "--model-correctness-completeness",
+        type=str,
+        default=None,
+        help="Model for claim verification (correctness and completeness).",
+    )
+    parser.add_argument(
+        "--model-rubrics",
+        type=str,
+        default=None,
+        help="Model for rubric criteria (clarity, depth, coherence).",
+    )
     return parser.parse_args()
 
 
@@ -58,7 +82,13 @@ async def main() -> None:
         print("Provide --question/--ground-truth/--answer, or --file.", file=sys.stderr)
         sys.exit(1)
 
-    report = await run_evaluation(**data)
+    report = await run_evaluation(
+        **data,
+        llm=args.model,
+        model_decomposing=args.model_decomposing,
+        model_correctness_completeness=args.model_correctness_completeness,
+        model_rubrics=args.model_rubrics,
+    )
 
     # ── Pretty-print results ────────────────────────────────────────────
     print(f"\n{'='*60}")

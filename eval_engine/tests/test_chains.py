@@ -37,7 +37,20 @@ GROUND_TRUTH = (
 )
 
 
-# ── Pure unit tests (no LLM) ───────────────────────────────────────────────
+def test_model_name_enum_and_resolver():
+    from eval_engine.models import ModelName
+    from eval_engine.evaluate import resolve_llm
+
+    assert ModelName.GEMINI_FLASH == "gemini-flash-latest"
+    assert ModelName.GEMINI_1_5_PRO == "gemini-1.5-pro"
+    assert ModelName.GEMINI_2_0_FLASH == "gemini-2.0-flash"
+
+    # Test resolver returns Chat model with correct model name
+    llm1 = resolve_llm(ModelName.GEMINI_1_5_PRO)
+    assert getattr(llm1, "model", None) == "gemini-1.5-pro"
+
+    llm2 = resolve_llm("gemini-2.0-flash")
+    assert getattr(llm2, "model", None) == "gemini-2.0-flash"
 
 
 @pytest.mark.asyncio

@@ -19,3 +19,9 @@ def _auto_load_env():
 
 
 _auto_load_env()
+
+from eval_engine.models import ModelName
+from eval_engine.evaluate import run_evaluation
+
+__all__ = ["ModelName", "run_evaluation"]
+
