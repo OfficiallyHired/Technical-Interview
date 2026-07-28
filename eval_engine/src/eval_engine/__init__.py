@@ -1,4 +1,4 @@
-"""eval_engine — LLM-based answer evaluation on six criteria."""
+"""eval_engine — LLM-based answer evaluation on five criteria."""
 
 import os
 from pathlib import Path

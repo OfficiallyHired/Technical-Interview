@@ -1,6 +1,16 @@
 """Pydantic schemas for evaluation data. No logic, no LangChain/YAML imports."""
 
+from enum import Enum
 from pydantic import BaseModel, Field
+
+
+class ModelName(str, Enum):
+    """Supported LLM model names for evaluation engine components."""
+    GEMINI_FLASH = "gemini-flash-latest"
+    GEMINI_1_5_FLASH = "gemini-1.5-flash"
+    GEMINI_1_5_PRO = "gemini-1.5-pro"
+    GEMINI_2_0_FLASH = "gemini-2.0-flash"
+    GEMINI_PRO = "gemini-pro"
 
 
 class Claim(BaseModel):

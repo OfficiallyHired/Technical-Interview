@@ -1,7 +1,7 @@
 [project]
 name = "eval-engine"
 version = "0.1.0"
-description = "LLM-based answer evaluation on six criteria: correctness, completeness, clarity, coherence, depth, problem_solving."
+description = "LLM-based answer evaluation on five criteria: correctness, completeness, clarity, coherence, depth."
 requires-python = ">=3.11"
 dependencies = [
     "langchain-core",
