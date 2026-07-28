@@ -11,6 +11,10 @@ class ModelName(str, Enum):
     GEMINI_1_5_PRO = "gemini-1.5-pro"
     GEMINI_2_0_FLASH = "gemini-2.0-flash"
     GEMINI_PRO = "gemini-pro"
+    GEMMA_4_31B = 'gemma-4-31b-it'
+    GEMINI_3_5_FLASH = "gemini-3.5-flash"
+    GEMINI_3_1_FLASH_LITE = "gemini-3.1-flash-lite"
+    GEMMA_4_26B = "gemma-4-26b-a4b-it"
 
 
 class Claim(BaseModel):

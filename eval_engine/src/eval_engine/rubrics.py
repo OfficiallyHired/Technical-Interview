@@ -5,8 +5,15 @@ from pathlib import Path
 import yaml
 
 
-def load_rubric(name: str, base_path: Path = Path("configs/rubrics")) -> dict:
+def load_rubric(name: str, base_path: Path | None = None) -> dict:
     """Read configs/rubrics/{name}.yaml and return the parsed dict as-is."""
+    if base_path is None:
+        pkg_base = Path(__file__).resolve().parents[2] / "configs" / "rubrics"
+        if pkg_base.exists():
+            base_path = pkg_base
+        else:
+            base_path = Path("configs/rubrics")
+
     path = base_path / f"{name}.yaml"
     if not path.exists():
         raise FileNotFoundError(
@@ -15,3 +22,4 @@ def load_rubric(name: str, base_path: Path = Path("configs/rubrics")) -> dict:
         )
     with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)
+
