@@ -49,7 +49,7 @@ async def run_eval_with_retry(**data) -> object:
 
 async def main() -> None:
     # ── Load sample question with precomputed claims ─────────────────────
-    item = load_sample_item(DATASET_PATH, item_id="q2")
+    item = load_sample_item(DATASET_PATH, item_id="q9")
 
     question = item["question"]
     ground_truth = item["ground_truth"]

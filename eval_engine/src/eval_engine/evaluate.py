@@ -31,23 +31,16 @@ async def run_evaluation(
     model_correctness_completeness: ModelName | str | Any | None = None,
     model_rubrics: ModelName | str | Any | None = None,
     precomputed_claims: list[Claim] | list[dict] | None = None,
+    temperature: float = 0.0,
 ) -> EvaluationReport:
-    """Score a candidate answer against ground truth on all five criteria.
-    
-    Model selection can be controlled per component category via ModelName enum or string:
-    - model_decomposing: LLM used for facts decomposing.
-    - model_correctness_completeness: LLM used for correctness & completeness (claim verification).
-    - model_rubrics: LLM used for clarity, depth, and coherence rubrics.
-
-    If precomputed_claims is provided, decomposition of ground truth is skipped.
-    """
+    """Score a candidate answer against ground truth on all five criteria."""
     logger.step("run_evaluation", f"Question: {question[:60]}")
 
-    default_llm = resolve_llm(llm) if llm is not None else resolve_llm(ModelName.MERCURY_2)
+    default_llm = resolve_llm(llm, temperature=temperature) if llm is not None else resolve_llm(ModelName.MERCURY_2, temperature=temperature)
 
-    llm_decomposing = resolve_llm(model_decomposing) if model_decomposing is not None else default_llm
-    llm_claim_verify = resolve_llm(model_correctness_completeness) if model_correctness_completeness is not None else default_llm
-    llm_rubrics = resolve_llm(model_rubrics) if model_rubrics is not None else default_llm
+    llm_decomposing = resolve_llm(model_decomposing, temperature=temperature) if model_decomposing is not None else default_llm
+    llm_claim_verify = resolve_llm(model_correctness_completeness, temperature=temperature) if model_correctness_completeness is not None else default_llm
+    llm_rubrics = resolve_llm(model_rubrics, temperature=temperature) if model_rubrics is not None else default_llm
 
     # -- Step 1: claim decomposition + intersection --
     if precomputed_claims is not None:

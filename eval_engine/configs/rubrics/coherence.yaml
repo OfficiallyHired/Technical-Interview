@@ -2,14 +2,22 @@ criterion: coherence
 instructions: >
   The candidate answer was spoken aloud and transcribed by a speech-to-text
   model. It will lack punctuation, capitalization, and written formatting — do
-  NOT penalize for any of these. Judge only the logical flow of ideas —
-  whether the speaker's points connect and build on each other in a sensible
-  order. Spoken answers may include filler words or self-corrections; focus
-  on the underlying logical progression, not surface-level polish.
+  NOT penalize for any of these. Judge the logical progression and organization
+  of ideas in answering the technical question.
+
+  SCORING RULES:
+  - 0 (Non-Answer / Admission of Ignorance / Refusal): If the candidate answer is a refusal, admission of ignorance, non-answer, or empty text (e.g., "i don't know", "no idea", "pass", "skip", "idk", "not sure", or empty response), assign 0 because no logical thread or technical explanation is presented.
+  - 1 (Extremely Incoherent / Disorganized): Disorganized topic jumps, erratic thought loops, or contradictory ramblings where thoughts fail to form a logical sequence.
+  - 2 (Rough Flow): Some logical connection, but frequent abrupt topic jumps or disjointed structure.
+  - 3 (Mostly Coherent): Mostly follows a logical thread with minor rough transitions.
+  - 4 (Coherent & Well-Structured): Clear logical progression, points follow naturally from one another.
+  - 5 (Flawlessly Coherent): Flawless logical structure, seamless flow from premise to conclusion.
+
 anchors:
-  1: "ideas are disconnected or jumbled with no logical thread"
-  2: "some logical connection but frequent topic jumps"
-  3: "mostly follows a logical thread, a few unclear transitions"
-  4: "logical progression with only minor rough spots"
-  5: "clear logical progression, each point follows naturally from the last"
+  0: "non-answer, refusal, admission of ignorance, or empty text"
+  1: "disorganized topic jumps, erratic thought loops, or incoherent ramblings"
+  2: "some logical connection, but frequent abrupt topic jumps"
+  3: "mostly follows a logical thread, minor rough transitions"
+  4: "clear logical progression, points follow naturally"
+  5: "flawless logical structure, seamless flow of ideas"
 uses_ground_truth: false

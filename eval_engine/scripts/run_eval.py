@@ -55,6 +55,12 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Model for rubric criteria (clarity, depth, coherence).",
     )
+    parser.add_argument(
+        "--temperature",
+        type=float,
+        default=0.0,
+        help="Sampling temperature for models (default: 0.0 for deterministic outputs).",
+    )
     return parser.parse_args()
 
 
@@ -88,6 +94,7 @@ async def main() -> None:
         model_decomposing=args.model_decomposing,
         model_correctness_completeness=args.model_correctness_completeness,
         model_rubrics=args.model_rubrics,
+        temperature=args.temperature,
     )
 
     # ── Pretty-print results ────────────────────────────────────────────

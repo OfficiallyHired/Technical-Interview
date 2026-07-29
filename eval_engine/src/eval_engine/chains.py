@@ -109,10 +109,10 @@ async def score_correctness_from_intersection(
     logger.result("correctness.total", total)
 
     if total == 0:
-        logger.result("correctness.score", 1.0)
+        logger.result("correctness.score", 0.0)
         return ClaimBasedScore(
-            score=1.0,
-            reasoning="No claims to verify -- treating as fully correct.",
+            score=0.0,
+            reasoning="No factual claims in candidate answer to verify correctness.",
             details=intersection.assessments,
         )
 

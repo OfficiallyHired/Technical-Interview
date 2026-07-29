@@ -11,7 +11,7 @@
       {"id": "c3", "text": "Binary search compares the target to the midpoint."},
       {"id": "c4", "text": "Binary search discards the irrelevant half each iteration."}
     ],
-    "mock_answer": "so binary search is like log n time complexity because every time you check the middle element and then you throw away half the array so if you have a million elements you only need like twenty checks because you keep cutting it in half"
+    "mock_answer": "Binary search runs in O(log n) time. It repeatedly divides the sorted array in half, comparing the target to the midpoint, and discarding the irrelevant half each iteration."
   },
   {
     "id": "q2",
