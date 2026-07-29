@@ -102,6 +102,16 @@ async def test_score_completeness_empty_claims():
 
 
 @pytest.mark.asyncio
+async def test_score_correctness_from_intersection_zero_claims():
+    from eval_engine.chains import score_correctness_from_intersection
+    from eval_engine.models import ClaimIntersection
+
+    result = await score_correctness_from_intersection([], ClaimIntersection(assessments=[]))
+    assert result.score == 0.0
+    assert "no factual claims" in result.reasoning.lower()
+
+
+@pytest.mark.asyncio
 async def test_score_correctness_from_intersection_worked_example():
     """Verify correctness score with the 6-claim worked example under both policies."""
     from eval_engine.chains import score_correctness_from_intersection

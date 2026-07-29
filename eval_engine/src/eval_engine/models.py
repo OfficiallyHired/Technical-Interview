@@ -72,7 +72,7 @@ class ClaimIntersection(BaseModel):
 
 class RubricScore(BaseModel):
     reasoning: str = Field(description="step-by-step justification written before the score")
-    score: float = Field(description="score from 1 to 5 per the rubric anchors")
+    score: float = Field(description="score from 0 to 5 per the rubric anchors")
 
 
 class ClaimBasedScore(BaseModel):
