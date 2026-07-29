@@ -5,8 +5,37 @@ import sys
 from pathlib import Path
 from typing import Any
 
-# Default log file location
-DEFAULT_LOG_FILE = Path("eval_engine.log")
+# Default log file location inside logs/ directory
+PACKAGE_DIR = Path(__file__).resolve().parent
+REPOS_DIR = PACKAGE_DIR.parents[1]
+DEFAULT_LOG_FILE = REPOS_DIR / "logs" / "eval_engine.log"
+
+_BASE_LOGGER_NAME = "eval_engine"
+
+
+def _configure_shared_logger(log_file: Path, console: bool = True, level: int = logging.INFO) -> logging.Logger:
+    """Configure shared base logger with FileHandler and StreamHandler."""
+    base_logger = logging.getLogger(_BASE_LOGGER_NAME)
+    base_logger.setLevel(level)
+
+    if not base_logger.handlers:
+        formatter = logging.Formatter(
+            "[%(asctime)s] [%(levelname)s] [%(name)s] - %(message)s",
+            datefmt="%Y-%m-%d %H:%M:%S",
+        )
+
+        if console:
+            console_handler = logging.StreamHandler(sys.stdout)
+            console_handler.setFormatter(formatter)
+            base_logger.addHandler(console_handler)
+
+        if log_file:
+            log_file.parent.mkdir(parents=True, exist_ok=True)
+            file_handler = logging.FileHandler(log_file, encoding="utf-8")
+            file_handler.setFormatter(formatter)
+            base_logger.addHandler(file_handler)
+
+    return base_logger
 
 
 class Logger:
@@ -14,33 +43,16 @@ class Logger:
 
     def __init__(
         self,
-        name: str = "eval_engine",
+        name: str = _BASE_LOGGER_NAME,
         level: int = logging.INFO,
         log_file: str | Path | None = DEFAULT_LOG_FILE,
         console: bool = True,
     ):
+        target_log_file = Path(log_file) if log_file else DEFAULT_LOG_FILE
+        _configure_shared_logger(target_log_file, console=console, level=level)
+
         self.logger = logging.getLogger(name)
         self.logger.setLevel(level)
-
-        # Avoid adding duplicate handlers if re-initialized
-        if not self.logger.handlers:
-            formatter = logging.Formatter(
-                "[%(asctime)s] [%(levelname)s] [%(name)s] - %(message)s",
-                datefmt="%Y-%m-%d %H:%M:%S",
-            )
-
-            if console:
-                console_handler = logging.StreamHandler(sys.stdout)
-                console_handler.setFormatter(formatter)
-                self.logger.addHandler(console_handler)
-
-            if log_file:
-                log_path = Path(log_file)
-                if log_path.parent:
-                    log_path.parent.mkdir(parents=True, exist_ok=True)
-                file_handler = logging.FileHandler(log_path, encoding="utf-8")
-                file_handler.setFormatter(formatter)
-                self.logger.addHandler(file_handler)
 
     def debug(self, msg: str, *args: Any, **kwargs: Any) -> None:
         """Log debug level message."""
@@ -82,10 +94,10 @@ class Logger:
         self.logger.info(msg)
 
 
-def get_logger(name: str = "eval_engine") -> Logger:
+def get_logger(name: str = _BASE_LOGGER_NAME) -> Logger:
     """Get a Logger wrapper instance for the specified module name."""
     return Logger(name=name)
 
 
 # Default module logger instance
-logger = get_logger("eval_engine")
+logger = get_logger(_BASE_LOGGER_NAME)
