@@ -8,7 +8,11 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.runnables import RunnableParallel
 
 from eval_engine import claims
-from eval_engine.chains import build_rubric_chain, score_completeness, score_correctness
+from eval_engine.chains import (
+    build_rubric_chain,
+    score_completeness_from_intersection,
+    score_correctness_from_intersection,
+)
 from eval_engine.logger import get_logger
 from eval_engine.models import Claim, EvaluationReport, ModelName
 
@@ -44,7 +48,7 @@ async def run_evaluation(
     - model_correctness_completeness: LLM used for correctness & completeness (claim verification).
     - model_rubrics: LLM used for clarity, depth, and coherence rubrics.
 
-    If precomputed_claims is provided, decomposition is skipped entirely.
+    If precomputed_claims is provided, decomposition of ground truth is skipped.
     """
     logger.step("run_evaluation", f"Question: {question[:60]}")
 
@@ -54,18 +58,19 @@ async def run_evaluation(
     llm_claim_verify = resolve_llm(model_correctness_completeness) if model_correctness_completeness is not None else default_llm
     llm_rubrics = resolve_llm(model_rubrics) if model_rubrics is not None else default_llm
 
-    # -- Step 1: claim decomposition (or use precomputed) + verification --
+    # -- Step 1: claim decomposition + intersection --
     if precomputed_claims is not None:
-        claim_list = [
+        ref_claims = [
             Claim(**c) if isinstance(c, dict) else c
             for c in precomputed_claims
         ]
-        logger.info(f"Using {len(claim_list)} precomputed claims")
+        logger.info(f"Using {len(ref_claims)} precomputed claims for reference")
     else:
-        claim_list = await claims.decompose(ground_truth, llm_decomposing)
-        logger.result("claims_decomposed", len(claim_list))
+        ref_claims = await claims.decompose(ground_truth, llm_decomposing)
+        logger.result("claims_decomposed", len(ref_claims))
 
-    verdicts = await claims.verify(claim_list, answer, llm_claim_verify)
+    answer_claims = await claims.decompose(answer, llm_claim_verify)
+    intersection = await claims.intersect(question, ref_claims, answer_claims, llm_claim_verify)
 
     # -- Step 2: run rubric chains + claim-based scores concurrently -----
     rubric_parallel = RunnableParallel(
@@ -82,8 +87,8 @@ async def run_evaluation(
 
     rubric_results, correctness, completeness = await asyncio.gather(
         rubric_parallel.ainvoke(invoke_input),
-        score_correctness(claim_list, verdicts),
-        score_completeness(claim_list, verdicts),
+        score_correctness_from_intersection(answer_claims, intersection),
+        score_completeness_from_intersection(ref_claims, intersection),
     )
 
     # -- Step 3: assemble report -----------------------------------------

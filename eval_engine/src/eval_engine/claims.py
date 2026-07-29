@@ -8,7 +8,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel
 
 from eval_engine.logger import get_logger
-from eval_engine.models import Claim, ClaimVerdict, ModelName
+from eval_engine.models import AnswerClaimAssessment, Claim, ClaimIntersection, ClaimVerdict, ModelName
 
 logger = get_logger(__name__)
 
@@ -85,6 +85,69 @@ async def verify(claims: list[Claim], answer: str, llm: ModelName | str | typing
     result = await chain.ainvoke({"claims_text": claims_text, "answer": answer})
 
     return result.verdicts
+
+
+async def intersect(
+    question: str,
+    ground_truth_claims: list[Claim],
+    answer_claims: list[Claim],
+    llm: ModelName | str | typing.Any = ModelName.GEMINI_FLASH,
+) -> ClaimIntersection:
+    """Classify every answer claim into exactly one category relative to ground truth claims."""
+    if not answer_claims:
+        return ClaimIntersection(assessments=[])
+
+    logger.step(
+        "intersect",
+        f"Assessing {len(answer_claims)} answer claims against {len(ground_truth_claims)} reference claims",
+    )
+    llm = _resolve_llm(llm)
+
+    ref_claims_text = (
+        "\n".join(f"- [{c.id}] {c.text}" for c in ground_truth_claims)
+        if ground_truth_claims
+        else "None"
+    )
+    ans_claims_text = "\n".join(f"- [{c.id}] {c.text}" for c in answer_claims)
+
+    prompt = ChatPromptTemplate.from_messages([
+        (
+            "system",
+            "You are a factual claim evaluator. Your task is to classify EVERY candidate answer claim "
+            "into EXACTLY ONE of four mutually exclusive and exhaustive categories relative to the question "
+            "and the ground-truth reference claims:\n\n"
+            "1. matched: Semantically supported by or equivalent to a specific reference claim. "
+            "Must set `matched_reference_claim_id` to that reference claim's id.\n"
+            "2. contradicted: Directly conflicts with or contradicts a specific reference claim. "
+            "Should set `matched_reference_claim_id` to indicate which reference claim it contradicts.\n"
+            "3. irrelevant: Off-topic to the question being asked. Not a factual claim about the question's subject.\n"
+            "4. unverified: Relevant/on-topic to the question, but the ground truth reference claims neither "
+            "confirm nor contradict it (the reference ground truth is simply silent on this point).\n\n"
+            "CRITICAL DISTINCTIONS:\n"
+            "- 'irrelevant' vs 'unverified':\n"
+            "  * Example 1 (irrelevant): Question: 'What are the health benefits of turmeric?' "
+            "Answer claim: 'Turmeric is a common spice in Indian cuisine.' -> This is off-topic to the question about health benefits, so category is 'irrelevant'.\n"
+            "  * Example 2 (unverified): Question: 'What are the health benefits of turmeric?' "
+            "Answer claim: 'Turmeric boosts brain function.' (Ground truth only mentions anti-inflammatory and liver health) -> This is on-topic regarding health benefits, but the reference ground truth doesn't address brain function, so category is 'unverified'.\n\n"
+            "CONSTRAINTS:\n"
+            "- Every answer claim gets exactly one category assessment.\n"
+            "- One reference claim MUST NOT be the `matched_reference_claim_id` for more than one 'matched' answer claim (if multiple answer claims match the same reference claim, pick the strongest match and classify others as unverified or irrelevant as appropriate).\n"
+            "- Set `matched_reference_claim_id` ONLY when category is 'matched' or 'contradicted'.",
+        ),
+        (
+            "human",
+            "Question:\n{question}\n\nGround-Truth Reference Claims:\n{ref_claims_text}\n\nCandidate Answer Claims:\n{ans_claims_text}",
+        ),
+    ])
+
+    chain = prompt | llm.with_structured_output(ClaimIntersection)
+    result = await chain.ainvoke({
+        "question": question,
+        "ref_claims_text": ref_claims_text,
+        "ans_claims_text": ans_claims_text,
+    })
+
+    return result
 
 
 async def decompose_dataset(

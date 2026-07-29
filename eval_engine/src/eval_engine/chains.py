@@ -4,8 +4,20 @@ claim-based scoring helpers for correctness/completeness."""
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import Runnable
 
-from eval_engine.models import Claim, ClaimBasedScore, ClaimVerdict, RubricScore
+from eval_engine.logger import get_logger
+from eval_engine.models import (
+    AnswerClaimAssessment,
+    Claim,
+    ClaimBasedScore,
+    ClaimIntersection,
+    ClaimVerdict,
+    RubricScore,
+)
 from eval_engine.rubrics import load_rubric
+
+logger = get_logger(__name__)
+
+UNVERIFIED_COUNTS_AS_INCORRECT: bool = False  # policy flag, see docstring
 
 
 def build_rubric_chain(criterion_name: str, llm) -> Runnable:
@@ -60,6 +72,95 @@ def build_rubric_chain(criterion_name: str, llm) -> Runnable:
 
 
 # -- Claim-based scoring (no LLM calls -- pure aggregation) -----------------
+
+async def score_correctness_from_intersection(
+    answer_claims: list[Claim],
+    intersection: ClaimIntersection,
+    unverified_counts_as_incorrect: bool | None = None,
+) -> ClaimBasedScore:
+    """
+    Precision, with relevance filtering:
+    - 'irrelevant' claims are excluded from both numerator and denominator.
+    - 'matched' claims count toward the numerator and denominator.
+    - 'contradicted' claims count toward the denominator only.
+    - 'unverified' claims are excluded from both numerator and denominator
+      (like 'irrelevant') UNLESS UNVERIFIED_COUNTS_AS_INCORRECT is True, in
+      which case they count toward the denominator only (like 'contradicted').
+    """
+    if unverified_counts_as_incorrect is None:
+        unverified_counts_as_incorrect = UNVERIFIED_COUNTS_AS_INCORRECT
+
+    matched = sum(1 for a in intersection.assessments if a.category == "matched")
+    contradicted = sum(1 for a in intersection.assessments if a.category == "contradicted")
+    irrelevant = sum(1 for a in intersection.assessments if a.category == "irrelevant")
+    unverified = sum(1 for a in intersection.assessments if a.category == "unverified")
+
+    if unverified_counts_as_incorrect:
+        total = matched + contradicted + unverified
+        unverified_tag = "(counted as incorrect)"
+    else:
+        total = matched + contradicted
+        unverified_tag = "(excluded)"
+
+    logger.result("correctness.matched", matched)
+    logger.result("correctness.contradicted", contradicted)
+    logger.result("correctness.irrelevant", irrelevant)
+    logger.result("correctness.unverified", unverified)
+    logger.result("correctness.total", total)
+
+    if total == 0:
+        logger.result("correctness.score", 1.0)
+        return ClaimBasedScore(
+            score=1.0,
+            reasoning="No claims to verify -- treating as fully correct.",
+            details=intersection.assessments,
+        )
+
+    precision = matched / total
+    score = round(precision * 5, 2)
+    logger.result("correctness.score", score)
+
+    reasoning = (
+        f"{matched} matched, {contradicted} contradicted, "
+        f"{unverified} unverified {unverified_tag}, {irrelevant} irrelevant (excluded) — "
+        f"correctness = {precision:.2%}."
+    )
+
+    return ClaimBasedScore(
+        score=score,
+        reasoning=reasoning,
+        details=intersection.assessments,
+    )
+
+
+async def score_completeness_from_intersection(
+    ref_claims: list[Claim],
+    intersection: ClaimIntersection,
+) -> ClaimBasedScore:
+    """Recall framing: fraction of reference claims covered by matched answer claims."""
+    total = len(ref_claims)
+    if total == 0:
+        return ClaimBasedScore(
+            score=1.0,
+            reasoning="No claims in the reference -- treating as fully complete.",
+            details=intersection.assessments,
+        )
+
+    matched_ref_ids = {
+        a.matched_reference_claim_id
+        for a in intersection.assessments
+        if a.category == "matched" and a.matched_reference_claim_id is not None
+    }
+    covered = sum(1 for c in ref_claims if c.id in matched_ref_ids)
+    recall = covered / total
+    score = round(recall * 5, 2)
+
+    return ClaimBasedScore(
+        score=score,
+        reasoning=f"{covered} of {total} reference claims covered (recall = {recall:.2%}).",
+        details=intersection.assessments,
+    )
+
 
 async def score_correctness(
     claims: list[Claim], verdicts: list[ClaimVerdict]

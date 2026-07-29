@@ -1,6 +1,7 @@
 """Pydantic schemas for evaluation data. No logic, no LangChain/YAML imports."""
 
 from enum import Enum
+from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 
@@ -29,6 +30,17 @@ class ClaimVerdict(BaseModel):
     evidence: str | None
 
 
+class AnswerClaimAssessment(BaseModel):
+    answer_claim_id: str
+    category: Literal["matched", "contradicted", "irrelevant", "unverified"]
+    matched_reference_claim_id: str | None = None
+    explanation: str | None = None
+
+
+class ClaimIntersection(BaseModel):
+    assessments: list[AnswerClaimAssessment]
+
+
 class RubricScore(BaseModel):
     reasoning: str = Field(description="step-by-step justification written before the score")
     score: float = Field(description="score from 1 to 5 per the rubric anchors")
@@ -37,7 +49,7 @@ class RubricScore(BaseModel):
 class ClaimBasedScore(BaseModel):
     score: float
     reasoning: str
-    details: list[ClaimVerdict]
+    details: list[AnswerClaimAssessment] | list[ClaimVerdict] | list[Any] = Field(default_factory=list)
 
 
 class EvaluationReport(BaseModel):
