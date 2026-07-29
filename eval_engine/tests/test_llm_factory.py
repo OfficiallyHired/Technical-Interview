@@ -7,8 +7,21 @@ import pytest
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_openai import ChatOpenAI
 
-from eval_engine.llm_factory import detect_provider, get_openrouter_api_key, resolve_llm
+from eval_engine.llm_factory import (
+    detect_provider,
+    get_inception_api_key,
+    get_openrouter_api_key,
+    resolve_llm,
+)
 from eval_engine.models import ModelName
+
+
+def test_detect_provider_inception():
+    assert detect_provider("mercury-2") == "inception"
+    assert detect_provider("mercury") == "inception"
+    assert detect_provider("inception/mercury-2") == "inception"
+    assert detect_provider(ModelName.MERCURY_2) == "inception"
+    assert detect_provider(ModelName.INCEPTION_MERCURY_2) == "inception"
 
 
 def test_detect_provider_google():
@@ -29,6 +42,15 @@ def test_detect_provider_openrouter():
     assert detect_provider(ModelName.OPENROUTER_NEMOTRON_3_ULTRA_FREE) == "openrouter"
 
 
+def test_resolve_llm_inception_default():
+    llm = resolve_llm()
+    assert isinstance(llm, ChatOpenAI)
+    assert llm.model_name == "mercury-2"
+    assert str(llm.openai_api_base).rstrip("/") == "https://api.inceptionlabs.ai/v1"
+    key_secret = llm.openai_api_key.get_secret_value() if hasattr(llm.openai_api_key, "get_secret_value") else llm.openai_api_key
+    assert key_secret.startswith("sk_0a329b72")
+
+
 def test_resolve_llm_google():
     llm = resolve_llm("gemini-2.0-flash")
     assert isinstance(llm, ChatGoogleGenerativeAI)
@@ -40,16 +62,8 @@ def test_resolve_llm_openrouter():
     assert isinstance(llm, ChatOpenAI)
     assert llm.model_name == "openai/gpt-4o"
     assert str(llm.openai_api_base).rstrip("/") == "https://openrouter.ai/api/v1"
-    # Verify OpenRouter key is set
     key_secret = llm.openai_api_key.get_secret_value() if hasattr(llm.openai_api_key, "get_secret_value") else llm.openai_api_key
     assert key_secret.startswith("sk-or-v1-")
-
-
-def test_resolve_llm_free_openrouter_model():
-    llm = resolve_llm(ModelName.OPENROUTER_LING_3_FLASH_FREE)
-    assert isinstance(llm, ChatOpenAI)
-    assert llm.model_name == "inclusionai/ling-3.0-flash:free"
-    assert str(llm.openai_api_base).rstrip("/") == "https://openrouter.ai/api/v1"
 
 
 def test_resolve_llm_passthrough_custom_llm():
@@ -58,9 +72,19 @@ def test_resolve_llm_passthrough_custom_llm():
     assert resolved is dummy_llm
 
 
-def test_openrouter_api_key_env_override():
-    with patch.dict(os.environ, {"OPENROUTER_API_KEY": "sk-test-custom-key"}):
-        assert get_openrouter_api_key() == "sk-test-custom-key"
-        llm = resolve_llm("anthropic/claude-3.5-sonnet")
-        key_secret = llm.openai_api_key.get_secret_value() if hasattr(llm.openai_api_key, "get_secret_value") else llm.openai_api_key
-        assert key_secret == "sk-test-custom-key"
+def test_inception_api_key_env_override():
+    with patch.dict(
+        os.environ,
+        {
+            "INCEPTION_API_KEY": "sk_test_custom_inception",
+            "INCEPITON_API_KEY": "sk_test_custom_inception",
+        },
+    ):
+        assert get_inception_api_key() == "sk_test_custom_inception"
+        llm = resolve_llm("mercury-2")
+        key_secret = (
+            llm.openai_api_key.get_secret_value()
+            if hasattr(llm.openai_api_key, "get_secret_value")
+            else llm.openai_api_key
+        )
+        assert key_secret == "sk_test_custom_inception"

@@ -43,7 +43,7 @@ async def run_evaluation(
     """
     logger.step("run_evaluation", f"Question: {question[:60]}")
 
-    default_llm = resolve_llm(llm) if llm is not None else resolve_llm(ModelName.GEMINI_FLASH)
+    default_llm = resolve_llm(llm) if llm is not None else resolve_llm(ModelName.MERCURY_2)
 
     llm_decomposing = resolve_llm(model_decomposing) if model_decomposing is not None else default_llm
     llm_claim_verify = resolve_llm(model_correctness_completeness) if model_correctness_completeness is not None else default_llm

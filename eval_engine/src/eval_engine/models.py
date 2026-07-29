@@ -7,6 +7,10 @@ from pydantic import BaseModel, Field
 
 class ModelName(str, Enum):
     """Supported LLM model names for evaluation engine components."""
+    # Inception AI models
+    MERCURY_2 = "mercury-2"
+    INCEPTION_MERCURY_2 = "mercury-2"
+
     # Native Google models
     GEMINI_FLASH = "gemini-2.0-flash"
     GEMINI_1_5_FLASH = "gemini-1.5-flash"

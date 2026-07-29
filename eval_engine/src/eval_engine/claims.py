@@ -35,7 +35,7 @@ _decompose_cache: dict[str, list[Claim]] = {}
 
 # -- Public async functions --------------------------------------------------
 
-async def decompose(ground_truth: str, llm: ModelName | str | typing.Any = ModelName.GEMINI_FLASH) -> list[Claim]:
+async def decompose(ground_truth: str, llm: ModelName | str | typing.Any = ModelName.MERCURY_2) -> list[Claim]:
     """Break the ground truth into atomic, independently-checkable factual claims."""
     logger.step("decompose", f"Extracting claims from ground truth ({len(ground_truth)} chars)")
     llm = _resolve_llm(llm)
@@ -62,7 +62,7 @@ async def decompose(ground_truth: str, llm: ModelName | str | typing.Any = Model
     return result.claims
 
 
-async def verify(claims: list[Claim], answer: str, llm: ModelName | str | typing.Any = ModelName.GEMINI_FLASH) -> list[ClaimVerdict]:
+async def verify(claims: list[Claim], answer: str, llm: ModelName | str | typing.Any = ModelName.MERCURY_2) -> list[ClaimVerdict]:
     """Check each claim against the candidate answer. NOT cached (varies per answer)."""
     llm = _resolve_llm(llm)
     claims_text = "\n".join(f"- [{c.id}] {c.text}" for c in claims)
@@ -91,7 +91,7 @@ async def intersect(
     question: str,
     ground_truth_claims: list[Claim],
     answer_claims: list[Claim],
-    llm: ModelName | str | typing.Any = ModelName.GEMINI_FLASH,
+    llm: ModelName | str | typing.Any = ModelName.MERCURY_2,
 ) -> ClaimIntersection:
     """Classify every answer claim into exactly one category relative to ground truth claims."""
     if not answer_claims:
@@ -152,7 +152,7 @@ async def intersect(
 
 async def decompose_dataset(
     dataset: list[dict[str, typing.Any]],
-    llm: ModelName | str | typing.Any = ModelName.GEMINI_FLASH,
+    llm: ModelName | str | typing.Any = ModelName.MERCURY_2,
     offset: int = 0,
     limit: int | None = None,
     batch_size: int | None = None,

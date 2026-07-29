@@ -64,7 +64,7 @@ async def main() -> None:
         ground_truth=ground_truth,
         answer=answer,
         precomputed_claims=precomputed_claims,
-        llm=ModelName.GEMMA_4_26B,
+        llm=ModelName.MERCURY_2,
     )
 
     # ── Pretty-print results ────────────────────────────────────────────

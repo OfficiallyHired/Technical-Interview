@@ -15,8 +15,8 @@ from pathlib import Path
 # Ensure the package is importable when running from the repo root
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from langchain_google_genai import ChatGoogleGenerativeAI
 from eval_engine.claims import decompose_dataset
+from eval_engine.llm_factory import resolve_llm
 
 
 def parse_args() -> argparse.Namespace:
@@ -75,8 +75,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--model",
         type=str,
-        default="gemini-flash-latest",
-        help="LLM model to use for decomposition (default: gemini-flash-latest).",
+        default="mercury-2",
+        help="LLM model to use for decomposition (default: mercury-2).",
     )
     return parser.parse_args()
 
@@ -126,7 +126,7 @@ async def main() -> None:
         print(f"Batch settings: {args.batch_size} items per batch, {args.delay}s delay between batches.")
     print(f"Concurrency limit per batch: {args.concurrency}.")
 
-    llm = ChatGoogleGenerativeAI(model=args.model, temperature=0)
+    llm = resolve_llm(args.model)
 
     results = await decompose_dataset(
         dataset=dataset,
