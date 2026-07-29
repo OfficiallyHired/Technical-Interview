@@ -1,9 +1,11 @@
 criterion: depth
 instructions: >
-  Judge how far the answer goes beyond stating the surface fact — does it
-  explain why, discuss implications, edge cases, or trade-offs. Compare
-  against the reference answer's own depth level; do not reward length or
-  padding, only reward substantive additional insight.
+  The candidate answer was spoken aloud and transcribed by a speech-to-text
+  model. It will lack punctuation, capitalization, and written formatting — do
+  NOT penalize for any of these. Judge how far the answer goes beyond
+  stating the surface fact — does it explain why, discuss implications, edge
+  cases, or trade-offs? Compare against the reference answer's own depth
+  level. Do not reward verbosity, only substantive insight.
 anchors:
   1: "states the fact only, no explanation of why or how"
   2: "brief gesture at explanation, mostly surface-level"

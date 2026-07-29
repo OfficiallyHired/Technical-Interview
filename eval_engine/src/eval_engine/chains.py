@@ -12,7 +12,7 @@ def build_rubric_chain(criterion_name: str, llm) -> Runnable:
     """Build a prompt | llm.with_structured_output(RubricScore) chain for any rubric."""
     rubric = load_rubric(criterion_name)
 
-    # ── System message ──────────────────────────────────────────────────
+    # -- System message ------------------------------------------------------
     anchors_text = "\n".join(
         f"  {level}: {desc}" for level, desc in rubric["anchors"].items()
     )
@@ -38,7 +38,7 @@ def build_rubric_chain(criterion_name: str, llm) -> Runnable:
     )
     system_msg = "\n".join(system_parts)
 
-    # ── Human message (conditionally includes ground_truth) ─────────────
+    # -- Human message (conditionally includes ground_truth) -----------------
     if rubric.get("uses_ground_truth", False):
         human_template = (
             "Question: {question}\n\n"
@@ -59,7 +59,7 @@ def build_rubric_chain(criterion_name: str, llm) -> Runnable:
     return prompt | llm.with_structured_output(RubricScore)
 
 
-# ── Claim-based scoring (no LLM calls — pure aggregation) ──────────────────
+# -- Claim-based scoring (no LLM calls -- pure aggregation) -----------------
 
 async def score_correctness(
     claims: list[Claim], verdicts: list[ClaimVerdict]
@@ -69,7 +69,7 @@ async def score_correctness(
     if total == 0:
         return ClaimBasedScore(
             score=1.0,
-            reasoning="No claims to verify — treating as fully correct.",
+            reasoning="No claims to verify -- treating as fully correct.",
             details=verdicts,
         )
     supported = sum(1 for v in verdicts if v.supported)
@@ -89,7 +89,7 @@ async def score_completeness(
     if total == 0:
         return ClaimBasedScore(
             score=1.0,
-            reasoning="No claims in the reference — treating as fully complete.",
+            reasoning="No claims in the reference -- treating as fully complete.",
             details=verdicts,
         )
     supported = sum(1 for v in verdicts if v.supported)

@@ -1,7 +1,16 @@
-"""eval_engine — LLM-based answer evaluation on five criteria."""
+"""eval_engine -- LLM-based answer evaluation on five criteria."""
 
 import os
+import sys
+import logging
 from pathlib import Path
+
+# Ensure UTF-8 output encoding for Windows consoles
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
 
 def _auto_load_env():
@@ -20,8 +29,8 @@ def _auto_load_env():
 
 _auto_load_env()
 
-from eval_engine.models import ModelName
-from eval_engine.evaluate import run_evaluation
+from eval_engine.models import ModelName  # noqa: E402
+from eval_engine.evaluate import run_evaluation  # noqa: E402
+from eval_engine.logger import Logger, get_logger, logger  # noqa: E402
 
-__all__ = ["ModelName", "run_evaluation"]
-
+__all__ = ["ModelName", "run_evaluation", "Logger", "get_logger", "logger"]

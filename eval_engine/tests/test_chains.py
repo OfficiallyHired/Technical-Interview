@@ -41,7 +41,7 @@ def test_model_name_enum_and_resolver():
     from eval_engine.models import ModelName
     from eval_engine.evaluate import resolve_llm
 
-    assert ModelName.GEMINI_FLASH == "gemini-flash-latest"
+    assert ModelName.GEMINI_FLASH == "gemini-2.0-flash"
     assert ModelName.GEMINI_1_5_PRO == "gemini-1.5-pro"
     assert ModelName.GEMINI_2_0_FLASH == "gemini-2.0-flash"
 

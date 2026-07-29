@@ -1,4 +1,4 @@
-"""Claim decomposition and verification — used by correctness/completeness scoring."""
+"""Claim decomposition and verification -- used by correctness/completeness scoring."""
 
 import asyncio
 import hashlib
@@ -7,7 +7,10 @@ import typing
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel
 
+from eval_engine.logger import get_logger
 from eval_engine.models import Claim, ClaimVerdict, ModelName
+
+logger = get_logger(__name__)
 
 
 def _resolve_llm(model):
@@ -15,7 +18,7 @@ def _resolve_llm(model):
     return resolve_llm(model)
 
 
-# ── Inline wrapper schemas for structured output ────────────────────────────
+# -- Inline wrapper schemas for structured output ----------------------------
 
 class ClaimList(BaseModel):
     claims: list[Claim]
@@ -25,18 +28,20 @@ class ClaimVerdictList(BaseModel):
     verdicts: list[ClaimVerdict]
 
 
-# ── In-process cache for decomposition (keyed on ground-truth hash) ─────────
+# -- In-process cache for decomposition (keyed on ground-truth hash) ---------
 
 _decompose_cache: dict[str, list[Claim]] = {}
 
 
-# ── Public async functions ──────────────────────────────────────────────────
+# -- Public async functions --------------------------------------------------
 
 async def decompose(ground_truth: str, llm: ModelName | str | typing.Any = ModelName.GEMINI_FLASH) -> list[Claim]:
     """Break the ground truth into atomic, independently-checkable factual claims."""
+    logger.step("decompose", f"Extracting claims from ground truth ({len(ground_truth)} chars)")
     llm = _resolve_llm(llm)
     cache_key = hashlib.sha256(ground_truth.encode()).hexdigest()
     if cache_key in _decompose_cache:
+        logger.info("Retrieved claims from decomposition cache")
         return _decompose_cache[cache_key]
 
     prompt = ChatPromptTemplate.from_messages([
@@ -45,13 +50,14 @@ async def decompose(ground_truth: str, llm: ModelName | str | typing.Any = Model
             "You are a precise fact extractor. Break the following reference answer "
             "into atomic, independently-checkable factual claims. Each claim should "
             "be a single, self-contained statement. Give each claim a short unique id "
-            "(c1, c2, …).",
+            "(c1, c2, ...).",
         ),
         ("human", "{ground_truth}"),
     ])
 
     chain = prompt | llm.with_structured_output(ClaimList)
     result = await chain.ainvoke({"ground_truth": ground_truth})
+
     _decompose_cache[cache_key] = result.claims
     return result.claims
 
@@ -77,6 +83,7 @@ async def verify(claims: list[Claim], answer: str, llm: ModelName | str | typing
 
     chain = prompt | llm.with_structured_output(ClaimVerdictList)
     result = await chain.ainvoke({"claims_text": claims_text, "answer": answer})
+
     return result.verdicts
 
 
@@ -140,5 +147,3 @@ async def decompose_dataset(
         results = list(await asyncio.gather(*tasks))
 
     return results
-
-

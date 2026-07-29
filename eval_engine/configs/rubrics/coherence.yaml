@@ -1,12 +1,15 @@
 criterion: coherence
 instructions: >
-  Judge only the logical flow and structure of the answer — whether ideas
-  connect and build on each other in a sensible order. Do NOT judge factual
-  correctness or wording clarity here; only structure and flow.
+  The candidate answer was spoken aloud and transcribed by a speech-to-text
+  model. It will lack punctuation, capitalization, and written formatting — do
+  NOT penalize for any of these. Judge only the logical flow of ideas —
+  whether the speaker's points connect and build on each other in a sensible
+  order. Spoken answers may include filler words or self-corrections; focus
+  on the underlying logical progression, not surface-level polish.
 anchors:
-  1: "disconnected or jumbled, ideas appear in no coherent order"
-  2: "some logical connection but frequent jarring jumps"
-  3: "mostly follows a thread but has a few unclear transitions"
-  4: "logical progression with only minor structural rough edges"
-  5: "clean logical progression, each point clearly follows from the last"
+  1: "ideas are disconnected or jumbled with no logical thread"
+  2: "some logical connection but frequent topic jumps"
+  3: "mostly follows a logical thread, a few unclear transitions"
+  4: "logical progression with only minor rough spots"
+  5: "clear logical progression, each point follows naturally from the last"
 uses_ground_truth: false

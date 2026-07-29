@@ -1,0 +1,57 @@
+[
+  {
+    "id": "q1",
+    "question": "What is the time complexity of binary search? Explain why.",
+    "ground_truth": "Binary search runs in O(log n) time. It repeatedly divides the sorted array in half, comparing the target to the midpoint, and discarding the irrelevant half each iteration.",
+    "claims": [
+      {"id": "c1", "text": "Binary search runs in O(log n) time."},
+      {"id": "c2", "text": "Binary search repeatedly divides the sorted array in half."},
+      {"id": "c3", "text": "Binary search compares the target to the midpoint."},
+      {"id": "c4", "text": "Binary search discards the irrelevant half each iteration."}
+    ],
+    "mock_answer": "so binary search is like log n time complexity because every time you check the middle element and then you throw away half the array so if you have a million elements you only need like twenty checks because you keep cutting it in half"
+  },
+  {
+    "id": "q2",
+    "question": "Explain how HashMap handles key collisions in Java.",
+    "ground_truth": "Java HashMap handles key collisions using chaining with linked lists or balanced trees (red-black trees) when a bin exceeds a threshold (TREEIFY_THRESHOLD=8). Hash codes are generated for keys, masked to array index bounds, and items with identical indices are stored in the bucket's node structure.",
+    "claims": [
+      {"id": "c1", "text": "Java HashMap handles key collisions using chaining."},
+      {"id": "c2", "text": "Chaining initially uses linked lists."},
+      {"id": "c3", "text": "Linked lists are converted to balanced trees (red-black trees) when a bin exceeds a threshold."},
+      {"id": "c4", "text": "The treeify threshold is TREEIFY_THRESHOLD=8."},
+      {"id": "c5", "text": "Hash codes are generated for keys."},
+      {"id": "c6", "text": "Hash codes are masked to array index bounds."},
+      {"id": "c7", "text": "Items with identical indices are stored in the bucket's node structure."}
+    ],
+    "mock_answer": "when two keys have the same hash they go to the same bucket and java uses a linked list to store them there and if there are too many collisions in one bucket it converts the linked list to a red black tree for better performance i think the threshold is eight"
+  },
+  {
+    "id": "q3",
+    "question": "What is the difference between processes and threads?",
+    "ground_truth": "Processes are independent execution environments with their own separate virtual memory address spaces, file descriptors, and system resources. Threads are lightweight execution units within a single process that share memory, address space, and resources while maintaining individual stacks and registers.",
+    "claims": [
+      {"id": "c1", "text": "Processes are independent execution environments."},
+      {"id": "c2", "text": "Processes have their own separate virtual memory address spaces."},
+      {"id": "c3", "text": "Processes have their own file descriptors."},
+      {"id": "c4", "text": "Processes have their own system resources."},
+      {"id": "c5", "text": "Threads are lightweight execution units within a single process."},
+      {"id": "c6", "text": "Threads share memory, address space, and resources."},
+      {"id": "c7", "text": "Threads maintain individual stacks and registers."}
+    ],
+    "mock_answer": "threads are parts of processes a process is like the whole program running and threads are smaller units inside it that share the same memory space so they can communicate easily but processes are separate they have their own memory"
+  },
+  {
+    "id": "q4",
+    "question": "What is the CAP Theorem in distributed systems?",
+    "ground_truth": "The CAP theorem states that a distributed data store can simultaneously provide at most two out of three guarantees: Consistency (every read receives the most recent write or an error), Availability (every request receives a non-error response), and Partition Tolerance (the system continues to operate despite network message loss or delay).",
+    "claims": [
+      {"id": "c1", "text": "The CAP theorem applies to distributed data stores."},
+      {"id": "c2", "text": "A distributed system can provide at most two out of three CAP guarantees simultaneously."},
+      {"id": "c3", "text": "Consistency means every read receives the most recent write or an error."},
+      {"id": "c4", "text": "Availability means every request receives a non-error response."},
+      {"id": "c5", "text": "Partition Tolerance means the system continues to operate despite network message loss or delay."}
+    ],
+    "mock_answer": "cap theorem says you can only pick two out of three things in a distributed system consistency availability and partition tolerance so like if there is a network partition you have to choose between being consistent or being available you cant have both at the same time"
+  }
+]
