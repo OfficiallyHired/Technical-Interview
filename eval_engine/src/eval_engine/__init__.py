@@ -14,23 +14,35 @@ if hasattr(sys.stdout, "reconfigure"):
 
 
 def _auto_load_env():
-    if "GOOGLE_API_KEY" not in os.environ and "GEMINI_API_KEY" not in os.environ:
-        # Search cwd and parent dirs up to repo root
-        for p in (Path.cwd() / ".env", Path(__file__).resolve().parents[2] / ".env"):
-            if p.exists():
-                with open(p, encoding="utf-8") as f:
-                    for line in f:
-                        line = line.strip()
-                        if line and not line.startswith("#") and "=" in line:
-                            k, v = line.split("=", 1)
-                            os.environ.setdefault(k.strip(), v.strip())
-                break
+    # Search cwd, package dir, and parent dirs up to repo root
+    search_paths = (
+        Path.cwd() / ".env",
+        Path(__file__).resolve().parent.parent.parent / ".env",
+        Path(__file__).resolve().parent.parent.parent.parent / ".env",
+    )
+    for p in search_paths:
+        if p.exists():
+            with open(p, encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if line and not line.startswith("#") and "=" in line:
+                        k, v = line.split("=", 1)
+                        os.environ.setdefault(k.strip(), v.strip())
 
 
 _auto_load_env()
 
 from eval_engine.models import ModelName  # noqa: E402
+from eval_engine.llm_factory import resolve_llm, detect_provider  # noqa: E402
 from eval_engine.evaluate import run_evaluation  # noqa: E402
 from eval_engine.logger import Logger, get_logger, logger  # noqa: E402
 
-__all__ = ["ModelName", "run_evaluation", "Logger", "get_logger", "logger"]
+__all__ = [
+    "ModelName",
+    "run_evaluation",
+    "resolve_llm",
+    "detect_provider",
+    "Logger",
+    "get_logger",
+    "logger",
+]

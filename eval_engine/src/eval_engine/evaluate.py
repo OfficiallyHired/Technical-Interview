@@ -19,16 +19,7 @@ from eval_engine.models import Claim, EvaluationReport, ModelName
 logger = get_logger(__name__)
 
 
-def resolve_llm(model: ModelName | str | Any = ModelName.GEMINI_FLASH) -> Any:
-    """Resolve ModelName enum, string model name, or LLM instance to a Chat model."""
-    if model is None:
-        model = ModelName.GEMINI_FLASH
-
-    if isinstance(model, ModelName):
-        return ChatGoogleGenerativeAI(model=model.value, temperature=0, max_retries=6)
-    elif isinstance(model, str):
-        return ChatGoogleGenerativeAI(model=model, temperature=0, max_retries=6)
-    return model
+from eval_engine.llm_factory import resolve_llm
 
 
 async def run_evaluation(

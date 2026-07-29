@@ -9,6 +9,7 @@ dependencies = [
     "langchain-google-genai",
     "pydantic>=2",
     "pyyaml",
+    "langchain-openai>=1.4.1",
 ]
 
 [project.optional-dependencies]

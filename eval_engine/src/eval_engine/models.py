@@ -7,15 +7,40 @@ from pydantic import BaseModel, Field
 
 class ModelName(str, Enum):
     """Supported LLM model names for evaluation engine components."""
+    # Native Google models
     GEMINI_FLASH = "gemini-2.0-flash"
     GEMINI_1_5_FLASH = "gemini-1.5-flash"
     GEMINI_1_5_PRO = "gemini-1.5-pro"
     GEMINI_2_0_FLASH = "gemini-2.0-flash"
     GEMINI_PRO = "gemini-pro"
-    GEMMA_4_31B = 'gemma-4-31b-it'
+    GEMMA_4_31B = "gemma-4-31b-it"
     GEMINI_3_5_FLASH = "gemini-3.5-flash"
     GEMINI_3_1_FLASH_LITE = "gemini-3.1-flash-lite"
     GEMMA_4_26B = "gemma-4-26b-a4b-it"
+
+    # OpenRouter Free Models (detected via OpenRouter API key)
+    OPENROUTER_FREE = "openrouter/free"
+    OPENROUTER_LING_3_FLASH_FREE = "inclusionai/ling-3.0-flash:free"
+    OPENROUTER_LAGUNA_S_FREE = "poolside/laguna-s-2.1:free"
+    OPENROUTER_LAGUNA_XS_FREE = "poolside/laguna-xs-2.1:free"
+    OPENROUTER_NORTH_MINI_CODE_FREE = "cohere/north-mini-code:free"
+    OPENROUTER_NEMOTRON_3_5_SAFETY_FREE = "nvidia/nemotron-3.5-content-safety:free"
+    OPENROUTER_NEMOTRON_3_ULTRA_FREE = "nvidia/nemotron-3-ultra-550b-a55b:free"
+    OPENROUTER_NEMOTRON_3_NANO_OMNI_FREE = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+    OPENROUTER_GEMMA_4_26B_FREE = "google/gemma-4-26b-a4b-it:free"
+    OPENROUTER_GEMMA_4_31B_FREE = "google/gemma-4-31b-it:free"
+    OPENROUTER_LYRIA_3_PRO_PREVIEW = "google/lyria-3-pro-preview"
+    OPENROUTER_LYRIA_3_CLIP_PREVIEW = "google/lyria-3-clip-preview"
+    OPENROUTER_NEMOTRON_3_SUPER_FREE = "nvidia/nemotron-3-super-120b-a12b:free"
+    OPENROUTER_NEMOTRON_3_NANO_FREE = "nvidia/nemotron-3-nano-30b-a3b:free"
+    OPENROUTER_NEMOTRON_NANO_12B_FREE = "nvidia/nemotron-nano-12b-v2-vl:free"
+    OPENROUTER_NEMOTRON_NANO_9B_FREE = "nvidia/nemotron-nano-9b-v2:free"
+    OPENROUTER_GPT_OSS_20B_FREE = "openai/gpt-oss-20b:free"
+
+    # Other Popular OpenRouter Models
+    OPENROUTER_GPT_4O = "openai/gpt-4o"
+    OPENROUTER_CLAUDE_3_5_SONNET = "anthropic/claude-3.5-sonnet"
+    OPENROUTER_DEEPSEEK_R1 = "deepseek/deepseek-r1"
 
 
 class Claim(BaseModel):
