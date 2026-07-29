@@ -32,10 +32,13 @@ def load_test_dataset(path: Path) -> list[dict]:
 
 def print_report(item: dict, report, item_idx: int, total: int, elapsed: float) -> None:
     """Pretty-print a single evaluation report to stdout."""
-    hdr = f"  [{item_idx}/{total}] {item['id']}: {item['question'][:70]}"
+    case_title = f" - {item['case_name']}" if "case_name" in item else ""
+    hdr = f"  [{item_idx}/{total}] {item['id']}{case_title}: {item['question'][:70]}"
     print(f"\n{'=' * 80}")
     print(hdr)
     print(f"{'=' * 80}")
+    if "target_criteria" in item:
+        print(f"  Target Case  : {item['target_criteria']}")
     print(f"  Ground truth : {item['ground_truth'][:90]}...")
     print(f"  Mock answer  : {item['mock_answer'][:90]}...")
     print(f"  Claims used  : {len(item.get('claims', []))} (precomputed)")
@@ -128,6 +131,13 @@ async def main() -> None:
         help="Path to test dataset JSON.",
     )
     parser.add_argument(
+        "--id",
+        "-i",
+        type=str,
+        default=None,
+        help="Run evaluation for a specific item ID only (e.g., q1, q2, q3).",
+    )
+    parser.add_argument(
         "--delay",
         type=float,
         default=0.0,
@@ -149,12 +159,22 @@ async def main() -> None:
 
     print(f"  Dataset : {args.dataset}")
     print(f"  Model   : {args.model}")
+    if args.id:
+        print(f"  Filter  : Item ID '{args.id}'")
     if args.delay > 0:
         print(f"  Delay   : {args.delay}s between items")
     print()
 
     dataset = load_test_dataset(Path(args.dataset))
-    print(f"  Loaded {len(dataset)} items\n")
+
+    if args.id:
+        filtered = [item for item in dataset if item["id"].lower() == args.id.lower()]
+        if not filtered:
+            print(f"  ERROR: No item found matching ID '{args.id}'. Available IDs: {[x['id'] for x in dataset]}")
+            return
+        dataset = filtered
+
+    print(f"  Loaded {len(dataset)} items to evaluate\n")
 
     reports: list[tuple[dict, object]] = []
     total_start = time.perf_counter()

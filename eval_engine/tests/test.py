@@ -13,7 +13,7 @@ from eval_engine import ModelName, run_evaluation
 DATASET_PATH = Path(__file__).resolve().parent.parent / "data" / "test_dataset.json"
 
 
-def load_sample_item(path: Path, item_id: str = "q3") -> dict:
+def load_sample_item(path: Path, item_id: str = "q2") -> dict:
     """Load a specific question item with pre-decomposed claims from the test dataset."""
     if not path.exists():
         raise FileNotFoundError(f"Dataset file not found at: {path}")
@@ -49,7 +49,7 @@ async def run_eval_with_retry(**data) -> object:
 
 async def main() -> None:
     # ── Load sample question with precomputed claims ─────────────────────
-    item = load_sample_item(DATASET_PATH, item_id="q3")
+    item = load_sample_item(DATASET_PATH, item_id="q2")
 
     question = item["question"]
     ground_truth = item["ground_truth"]
