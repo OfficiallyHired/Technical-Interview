@@ -1,0 +1,92 @@
+"""Top-level evaluator -- knows all five criteria and orchestrates them."""
+from evaluation.engine.llm_factory import resolve_llm
+
+import asyncio
+
+from typing import Any
+
+from langchain_core.runnables import RunnableParallel
+
+from evaluation.engine import claims
+from evaluation.engine.chains import (
+    build_rubric_chain,
+    score_completeness_from_intersection,
+    score_correctness_from_intersection,
+)
+from evaluation.engine.logger import get_logger
+from evaluation.engine.models import Claim, EvaluationReport, ModelName
+
+logger = get_logger(__name__)
+
+
+
+
+async def run_evaluation(
+    question: str,
+    ground_truth: str,
+    answer: str,
+    llm: ModelName | str | Any | None = None,
+    model_decomposing: ModelName | str | Any | None = None,
+    model_correctness_completeness: ModelName | str | Any | None = None,
+    model_rubrics: ModelName | str | Any | None = None,
+    precomputed_claims: list[Claim] | list[dict] | None = None,
+    temperature: float = 0.0,
+) -> EvaluationReport:
+    """Score a candidate answer against ground truth on all five criteria."""
+    logger.step("run_evaluation", f"Question: {question[:60]}")
+
+    default_llm = resolve_llm(llm, temperature=temperature) if llm is not None else resolve_llm(ModelName.MERCURY_2, temperature=temperature)
+
+    llm_decomposing = resolve_llm(model_decomposing, temperature=temperature) if model_decomposing is not None else default_llm
+    llm_claim_verify = resolve_llm(model_correctness_completeness, temperature=temperature) if model_correctness_completeness is not None else default_llm
+    llm_rubrics = resolve_llm(model_rubrics, temperature=temperature) if model_rubrics is not None else default_llm
+
+    # -- Step 1: claim decomposition + intersection --
+    if precomputed_claims is not None:
+        ref_claims = [
+            Claim(**c) if isinstance(c, dict) else c
+            for c in precomputed_claims
+        ]
+        logger.info(f"Using {len(ref_claims)} precomputed claims for reference")
+    else:
+        ref_claims = await claims.decompose(ground_truth, llm_decomposing)
+        logger.result("claims_decomposed", len(ref_claims))
+
+    answer_claims = await claims.decompose(answer, llm_claim_verify)
+    intersection = await claims.intersect(question, ref_claims, answer_claims, llm_claim_verify)
+
+    # -- Step 2: run rubric chains + claim-based scores concurrently -----
+    rubric_parallel = RunnableParallel(
+        clarity=build_rubric_chain("clarity", llm_rubrics),
+        coherence=build_rubric_chain("coherence", llm_rubrics),
+        depth=build_rubric_chain("depth", llm_rubrics),
+    )
+
+    invoke_input = {
+        "question": question,
+        "answer": answer,
+        "ground_truth": ground_truth,
+    }
+
+    rubric_results, correctness, completeness = await asyncio.gather(
+        rubric_parallel.ainvoke(invoke_input),
+        score_correctness_from_intersection(answer_claims, intersection),
+        score_completeness_from_intersection(ref_claims, intersection),
+    )
+
+    # -- Step 3: assemble report -----------------------------------------
+    results = {
+        "correctness": correctness,
+        "completeness": completeness,
+        **rubric_results,
+    }
+
+    report = EvaluationReport(
+        question=question,
+        ground_truth=ground_truth,
+        answer=answer,
+        results=results,
+    )
+
+    logger.result("overall_score", f"{report.overall():.2f}")
+    return report

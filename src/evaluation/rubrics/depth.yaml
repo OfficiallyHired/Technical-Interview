@@ -1,0 +1,23 @@
+criterion: depth
+instructions: >
+  The candidate answer was spoken aloud and transcribed by a speech-to-text
+  model. It will lack punctuation, capitalization, and written formatting — do
+  NOT penalize for any of these. Compare the candidate answer's depth directly
+  against the reference answer's depth.
+
+  SCORING RULES:
+  - 0 (Non-Answer / Admission of Ignorance / Refusal): If the candidate answer is a refusal, admission of ignorance, non-answer, or empty text (e.g., "i don't know", "no idea", "pass", "skip", "idk", "not sure", or empty response), assign 0.
+  - 1 (Surface-Level / Shallow): Merely states a surface fact or restates a single definition without explaining why or how (e.g., "b trees make queries faster").
+  - 2 (Brief Explanation): Provides a brief gesture at an explanation, but remains shallow compared to reference depth.
+  - 3 (Basic Explanation): Explains why/how, but lacks several key technical mechanisms or details present in the reference answer.
+  - 4 (Detailed Explanation): Explains why/how clearly, covering most of the depth and detail of the reference answer.
+  - 5 (Full / Expert Depth): Fully matches or exceeds the reference answer's depth (e.g., thorough mechanism explanation, concrete examples, or trade-offs). Matching reference depth IS full depth (score 5). Do NOT penalize for omitting unprompted edge cases if absent from reference.
+
+anchors:
+  0: "non-answer, refusal, admission of ignorance, or empty text"
+  1: "states surface facts only, no explanation of why or how"
+  2: "brief gesture at explanation, shallow or mostly surface-level"
+  3: "provides basic explanation, but lacks several key details present in reference answer"
+  4: "explains why/how clearly, covering most depth and detail of reference answer"
+  5: "explains why/how thoroughly, fully matching or exceeding reference answer depth"
+uses_ground_truth: true

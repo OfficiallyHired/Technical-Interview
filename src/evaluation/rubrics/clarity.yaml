@@ -1,0 +1,23 @@
+criterion: clarity
+instructions: >
+  The candidate answer was spoken aloud and transcribed by a speech-to-text
+  model. It will lack punctuation, capitalization, and written formatting — do
+  NOT penalize for any of these. Judge only how clearly the candidate
+  communicated a substantive answer to the technical question.
+
+  SCORING RULES:
+  - 0 (Non-Answer / Admission of Ignorance / Refusal): If the candidate answer is a refusal, admission of ignorance, non-answer, or empty text (e.g., "i don't know", "no idea", "pass", "skip", "idk", "not sure", or empty response), assign 0. Do NOT reward non-answers or admissions of ignorance with high clarity scores.
+  - 1 (Extremely Unclear / Vague): Meaning is extremely vague, rambling, or relies heavily on imprecise placeholder words (e.g., "thing", "stuff", "doing something with a thing").
+  - 2 (Understandable with Effort): Understandable with effort, but vague or imprecise in key technical terms.
+  - 3 (Generally Clear): Meaning is generally clear, with minor informal phrasing or minor ambiguity.
+  - 4 (Clear and Precise): Meaning is clear, precise, and immediately understandable.
+  - 5 (Exceptionally Clear): Meaning is crystal clear, precise, and leaves no ambiguity whatsoever.
+
+anchors:
+  0: "non-answer, refusal, admission of ignorance, or empty text"
+  1: "extremely vague, rambling, or heavy use of imprecise placeholder words"
+  2: "understandable with effort, but vague or imprecise in key places"
+  3: "generally clear meaning, minor informal phrasing or ambiguity"
+  4: "clear and precise meaning, immediately understandable"
+  5: "crystal clear and precise, no ambiguity whatsoever"
+uses_ground_truth: false
