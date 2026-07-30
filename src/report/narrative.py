@@ -3,12 +3,10 @@ from __future__ import annotations
 from core import (
     NARRATIVE_SYSTEM_PROMPT,
     NARRATIVE_USER_PREFIX,
-    AlignmentAnalysis,
     ChatModel,
     MatchStatus,
     NarrativeResponse,
     RequirementMatch,
-    ScoreTable,
     Settings,
     get_settings,
     structured_completion,
@@ -58,21 +56,21 @@ def render_score_table(matches: list[RequirementMatch]) -> str:
 
 
 def explain(
-    table: ScoreTable,
+    matches: list[RequirementMatch],
     settings: Settings | None = None,
     chat_model: ChatModel | None = None,
     seniority_note: str | None = None,
 ) -> NarrativeResponse:
     settings = settings or get_settings()
-    if not table.matches:
+    if not matches:
         logger.warning("empty score table; skipping the narrative call")
         return NarrativeResponse()
     logger.info(
         "explaining score table: rows=%d seniority_note=%s",
-        len(table.matches),
+        len(matches),
         seniority_note is not None,
     )
-    rendered = render_score_table(table.matches)
+    rendered = render_score_table(matches)
     context = f"{seniority_note}\n\n" if seniority_note else ""
     return structured_completion(
         system=NARRATIVE_SYSTEM_PROMPT,
@@ -84,44 +82,4 @@ def explain(
     )
 
 
-def build_alignment(
-    table: ScoreTable,
-    prose: NarrativeResponse,
-    seniority_note: str | None = None,
-    ontology_coverage: float = 0.0,
-    settings: Settings | None = None,
-) -> AlignmentAnalysis:
-    settings = settings or get_settings()
-    in_scope = ontology_coverage >= settings.min_ontology_coverage
-    scope_note = (
-        None
-        if in_scope
-        else (
-            f"Out of scope: the skill graph recognised {ontology_coverage:.0%} of this "
-            f"role's requirements, below the {settings.min_ontology_coverage:.0%} "
-            "needed to score it. The requirement rows below still stand, but no "
-            "overall score is reported -- this role sits outside the domain the "
-            "ontology covers, which is not the same as the candidate being unqualified."
-        )
-    )
-    if not in_scope:
-        logger.warning(
-            "alignment out of scope: ontology_coverage=%.2f < %.2f; withholding score",
-            ontology_coverage,
-            settings.min_ontology_coverage,
-        )
-    return AlignmentAnalysis(
-        matches=table.matches,
-        overall_score=table.overall_score if in_scope else None,
-        must_have_coverage=table.must_have_coverage,
-        nice_to_have_coverage=table.nice_to_have_coverage,
-        strengths=prose.strengths,
-        gaps=prose.gaps,
-        recommendations=prose.recommendations,
-        seniority_note=seniority_note,
-        ontology_coverage=ontology_coverage,
-        scope_note=scope_note,
-    )
-
-
-__all__ = ["build_alignment", "explain", "render_score_table"]
+__all__ = ["explain", "render_score_table"]

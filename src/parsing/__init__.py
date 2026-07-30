@@ -1,5 +1,5 @@
+from .alignment.assemble import build_alignment
 from .alignment.graph_alignment import compute_graph_alignment
-from .alignment.narrative import build_alignment, explain
 from .alignment.requirement_types import (
     RequirementKind,
     required_years,
@@ -23,7 +23,6 @@ __all__ = [
     "coverage",
     "decide_screening",
     "derive_interview_focus_topics",
-    "explain",
     "extract_with_fallback",
     "is_under_levelled",
     "overall_score",

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 from pathlib import Path
 
 from core import (
@@ -24,13 +25,35 @@ from parsing import (
     compute_graph_alignment,
     decide_screening,
     derive_interview_focus_topics,
-    explain,
     extract_with_fallback,
-    is_under_levelled,
     seniority_note,
 )
 
 logger = get_logger("pipeline")
+
+
+async def _gather_independent_inputs(
+    cv_path: Path,
+    jd_text: str,
+    settings: Settings,
+    chat_model: ChatModel,
+    ontology_packs: tuple[str, ...],
+) -> tuple[ExtractedDocument, CVAnalysis, JDRequirements, SkillGraph]:
+    async def cv_chain() -> tuple[ExtractedDocument, CVAnalysis]:
+        document = await asyncio.to_thread(
+            extract_with_fallback, cv_path, settings, chat_model
+        )
+        cv_analysis = await asyncio.to_thread(
+            analyze_cv, document.extracted_text, settings, chat_model
+        )
+        return document, cv_analysis
+
+    (document, cv_analysis), jd_requirements, graph = await asyncio.gather(
+        cv_chain(),
+        asyncio.to_thread(analyze_jd, jd_text, settings, chat_model),
+        asyncio.to_thread(load_ontology, ontology_packs),
+    )
+    return document, cv_analysis, jd_requirements, graph
 
 
 def build_candidate_profile(
@@ -43,10 +66,12 @@ def build_candidate_profile(
     settings = settings or get_settings()
     chat_model = chat_model if chat_model is not None else build_chat_model(settings)
     embeddings = embeddings if embeddings is not None else build_embeddings(settings)
-    document: ExtractedDocument = extract_with_fallback(cv_path, settings, chat_model)
-    cv_analysis: CVAnalysis = analyze_cv(document.extracted_text, settings, chat_model)
-    jd_requirements: JDRequirements = analyze_jd(jd_text, settings, chat_model)
-    graph: SkillGraph = load_ontology(tuple(settings.ontology_packs))
+
+    document, cv_analysis, jd_requirements, graph = asyncio.run(
+        _gather_independent_inputs(
+            cv_path, jd_text, settings, chat_model, tuple(settings.ontology_packs)
+        )
+    )
     resolver = Resolver(graph, embeddings, settings)
     result = compute_graph_alignment(
         cv_analysis,
@@ -61,7 +86,6 @@ def build_candidate_profile(
     )
     alignment: AlignmentAnalysis = build_alignment(
         result.table,
-        explain(result.table, settings, chat_model, note),
         seniority_note=note,
         ontology_coverage=result.ontology_coverage,
         settings=settings,
@@ -78,9 +102,6 @@ def build_candidate_profile(
             result.table.matches,
             settings,
             graph=graph,
-            is_under_levelled=is_under_levelled(
-                cv_analysis.seniority_signal, jd_requirements.seniority_level
-            ),
             resolver=resolver,
         ),
     )
