@@ -7,14 +7,14 @@ import typing
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel
 
-from eval_engine.logger import get_logger
-from eval_engine.models import AnswerClaimAssessment, Claim, ClaimIntersection, ClaimVerdict, ModelName
+from evaluation.engine.logger import get_logger
+from evaluation.engine.models import AnswerClaimAssessment, Claim, ClaimIntersection, ClaimVerdict, ModelName
 
 logger = get_logger(__name__)
 
 
 def _resolve_llm(model):
-    from eval_engine.evaluate import resolve_llm
+    from evaluation.engine.evaluate import resolve_llm
     return resolve_llm(model)
 
 

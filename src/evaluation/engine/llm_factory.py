@@ -18,8 +18,8 @@ from langchain_core.runnables import Runnable
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_openai import ChatOpenAI
 
-from eval_engine.logger import get_logger
-from eval_engine.models import ModelName
+from evaluation.engine.logger import get_logger
+from evaluation.engine.models import ModelName
 
 logger = get_logger(__name__)
 

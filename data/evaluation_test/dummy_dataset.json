@@ -12,10 +12,7 @@
   {
     "id": "q3",
     "question": "What is the difference between processes and threads?",
-    "ground_truth": "Processes are independent execution environments with their own separate virtual memory address spaces, file descriptors, and system resources. Threads are lightweight execution units within a single process that share memory, address space, and resources while maintaining individual stacks and registers.",
-
-
-
+    "ground_truth": "Processes are independent execution environments with their own separate virtual memory address spaces, file descriptors, and system resources. Threads are lightweight execution units within a single process that share memory, address space, and resources while maintaining individual stacks and registers."
   },
   {
     "id": "q4",

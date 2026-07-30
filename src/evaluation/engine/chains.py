@@ -4,8 +4,8 @@ claim-based scoring helpers for correctness/completeness."""
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import Runnable
 
-from eval_engine.logger import get_logger
-from eval_engine.models import (
+from evaluation.engine.logger import get_logger
+from evaluation.engine.models import (
     AnswerClaimAssessment,
     Claim,
     ClaimBasedScore,
@@ -13,7 +13,7 @@ from eval_engine.models import (
     ClaimVerdict,
     RubricScore,
 )
-from eval_engine.rubrics import load_rubric
+from evaluation.engine.rubrics import load_rubric
 
 logger = get_logger(__name__)
 

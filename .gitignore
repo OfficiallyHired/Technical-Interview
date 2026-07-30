@@ -216,4 +216,38 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-/.idea/inspectionProfiles/profiles_settings.xml
+
+# AI Markdown
+CLAUDE.md
+GEMINI.md
+
+# logs, including rotated files (ontology.log.1, ontology.log.2, ...)
+*.log
+*.log.*
+
+# Precomputed ontology node vectors. Never commit these: the filename carries the
+# embedding model and a hash of the node definitions, so a cache that no longer
+# matches is meant to be regenerated. A committed one that silently disagrees with
+# the configured model misaligns every lookup without raising.
+src/knowledge/data/embeddings/
+
+tests/
+
+# Per-run artifact of scripts/run_test_matrix.py, overwritten by whatever subset
+# was last run. The per-pair profile JSONs next to it are the real fixtures.
+data/test_samples/matrix_summary.json
+
+# Baseline evaluation caches: embedding vectors and LLM judge responses. Derived
+# artifacts, regenerated on demand, and the vector files are large.
+data/eval/cache/
+
+
+# Real, non-anonymized CV corpus for real-world extraction testing. Personal
+# data — must never enter version control; kept local-only.
+data/real_world_cvs/
+
+
+data/reports/
+data/AI_QA_DS/
+
+papers/

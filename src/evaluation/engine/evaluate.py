@@ -8,18 +8,18 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.runnables import RunnableParallel
 
 from eval_engine import claims
-from eval_engine.chains import (
+from evaluation.engine.chains import (
     build_rubric_chain,
     score_completeness_from_intersection,
     score_correctness_from_intersection,
 )
-from eval_engine.logger import get_logger
-from eval_engine.models import Claim, EvaluationReport, ModelName
+from evaluation.engine.logger import get_logger
+from evaluation.engine.models import Claim, EvaluationReport, ModelName
 
 logger = get_logger(__name__)
 
 
-from eval_engine.llm_factory import resolve_llm
+from evaluation.engine.llm_factory import resolve_llm
 
 
 async def run_evaluation(

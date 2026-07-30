@@ -32,10 +32,10 @@ def _auto_load_env():
 
 _auto_load_env()
 
-from eval_engine.models import ModelName  # noqa: E402
-from eval_engine.llm_factory import resolve_llm, detect_provider  # noqa: E402
-from eval_engine.evaluate import run_evaluation  # noqa: E402
-from eval_engine.logger import Logger, get_logger, logger  # noqa: E402
+from evaluation.engine.models import ModelName  # noqa: E402
+from evaluation.engine.llm_factory import resolve_llm, detect_provider  # noqa: E402
+from evaluation.engine.evaluate import run_evaluation  # noqa: E402
+from evaluation.engine.logger import Logger, get_logger, logger  # noqa: E402
 
 __all__ = [
     "ModelName",
