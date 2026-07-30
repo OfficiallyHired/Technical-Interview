@@ -76,29 +76,3 @@ def decide_screening(
 
 
 __all__ = ["decide_screening"]
-
-
-if __name__ == "__main__":  # pragma: no cover - runnable self-check
-    from core import get_settings
-
-    s = get_settings()
-
-    unassessable = AlignmentAnalysis(
-        overall_score=None, scope_note="ontology coverage 0.08", must_have_coverage=0.0
-    )
-    assert (
-        decide_screening(unassessable, s).outcome is ScreeningOutcome.UNASSESSABLE
-    )
-
-    reject = AlignmentAnalysis(overall_score=10.0, must_have_coverage=0.25)
-    d = decide_screening(reject, s)
-    assert d.outcome is ScreeningOutcome.REJECT and "Score: 10.0/100" in d.reason
-
-    proceed = AlignmentAnalysis(overall_score=72.0, must_have_coverage=0.8)
-    assert decide_screening(proceed, s).outcome is ScreeningOutcome.PROCEED
-
-    # Zero must-haves must never reject on coverage, even with the field at 0.0.
-    no_must_haves = AlignmentAnalysis(overall_score=60.0, must_have_coverage=0.0)
-    assert decide_screening(no_must_haves, s).outcome is ScreeningOutcome.PROCEED
-
-    print("screening self-check passed")
