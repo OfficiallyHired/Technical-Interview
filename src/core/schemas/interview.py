@@ -17,10 +17,10 @@ class InterviewTopic(Schema):
     )
     node_id: str | None = Field(
         default=None,
-        description="Ontology anchor for node-tagged retrieval. Null when the topic has no "
-        "confident ontology match -- a broad JD requirement (e.g. 'computer science') or a "
-        "seniority theme. Retrieval anchors on this when present; null topics fall back to "
-        "vector search over the topic text.",
+        description="Ontology anchor for node-tagged retrieval. A topic that resolves to no "
+        "node is dropped during derivation, so every topic in a finished profile carries "
+        "one; the field stays optional only because topics are built before that filter "
+        "runs.",
     )
     source: TopicSource = Field(
         description="What put this topic on the list.",
