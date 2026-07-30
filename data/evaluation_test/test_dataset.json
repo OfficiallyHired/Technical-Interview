@@ -1,0 +1,152 @@
+[
+  {
+    "id": "q1",
+    "case_name": "Ideal Answer (High All Criteria)",
+    "target_criteria": "Baseline - All Criteria High (~5.0)",
+    "question": "What is the time complexity of binary search? Explain why.",
+    "ground_truth": "Binary search runs in O(log n) time. It repeatedly divides the sorted array in half, comparing the target to the midpoint, and discarding the irrelevant half each iteration.",
+    "claims": [
+      {"id": "c1", "text": "Binary search runs in O(log n) time."},
+      {"id": "c2", "text": "Binary search repeatedly divides the sorted array in half."},
+      {"id": "c3", "text": "Binary search compares the target to the midpoint."},
+      {"id": "c4", "text": "Binary search discards the irrelevant half each iteration."}
+    ],
+    "mock_answer": "Binary search runs in O(log n) time. It repeatedly divides the sorted array in half, comparing the target to the midpoint, and discarding the irrelevant half each iteration."
+  },
+  {
+    "id": "q2",
+    "case_name": "Incomplete Answer (Low Completeness)",
+    "target_criteria": "Completeness (Low ~1.4) | Correctness (High ~5.0)",
+    "question": "Explain how HashMap handles key collisions in Java.",
+    "ground_truth": "Java HashMap handles key collisions using chaining with linked lists or balanced trees (red-black trees) when a bin exceeds a threshold (TREEIFY_THRESHOLD=8). Hash codes are generated for keys, masked to array index bounds, and items with identical indices are stored in the bucket's node structure.",
+    "claims": [
+      {"id": "c1", "text": "Java HashMap handles key collisions using chaining."},
+      {"id": "c2", "text": "Chaining initially uses linked lists."},
+      {"id": "c3", "text": "Linked lists are converted to balanced trees (red-black trees) when a bin exceeds a threshold."},
+      {"id": "c4", "text": "The treeify threshold is TREEIFY_THRESHOLD=8."},
+      {"id": "c5", "text": "Hash codes are generated for keys."},
+      {"id": "c6", "text": "Hash codes are masked to array index bounds."},
+      {"id": "c7", "text": "Items with identical indices are stored in the bucket's node structure."}
+    ],
+    "mock_answer": "when two keys collide java puts them in a linked list inside the bucket"
+  },
+  {
+    "id": "q3",
+    "case_name": "Incorrect Answer (Low Correctness)",
+    "target_criteria": "Correctness (Low ~0.0 - 1.5) | Contradictions",
+    "question": "What is the difference between processes and threads?",
+    "ground_truth": "Processes are independent execution environments with their own separate virtual memory address spaces, file descriptors, and system resources. Threads are lightweight execution units within a single process that share memory, address space, and resources while maintaining individual stacks and registers.",
+    "claims": [
+      {"id": "c1", "text": "Processes are independent execution environments."},
+      {"id": "c2", "text": "Processes have their own separate virtual memory address spaces."},
+      {"id": "c3", "text": "Processes have their own file descriptors."},
+      {"id": "c4", "text": "Processes have their own system resources."},
+      {"id": "c5", "text": "Threads are lightweight execution units within a single process."},
+      {"id": "c6", "text": "Threads share memory, address space, and resources."},
+      {"id": "c7", "text": "Threads maintain individual stacks and registers."}
+    ],
+    "mock_answer": "processes share the exact same memory space and address space with each other while threads are completely isolated execution units that have their own separate memory and cannot access each other's memory"
+  },
+  {
+    "id": "q4",
+    "case_name": "Irrelevant Answer (Off-Topic)",
+    "target_criteria": "Completeness (0.0) | Irrelevant Claim Filtering",
+    "question": "What is the CAP Theorem in distributed systems?",
+    "ground_truth": "The CAP theorem states that a distributed data store can simultaneously provide at most two out of three guarantees: Consistency (every read receives the most recent write or an error), Availability (every request receives a non-error response), and Partition Tolerance (the system continues to operate despite network message loss or delay).",
+    "claims": [
+      {"id": "c1", "text": "The CAP theorem applies to distributed data stores."},
+      {"id": "c2", "text": "A distributed system can provide at most two out of three CAP guarantees simultaneously."},
+      {"id": "c3", "text": "Consistency means every read receives the most recent write or an error."},
+      {"id": "c4", "text": "Availability means every request receives a non-error response."},
+      {"id": "c5", "text": "Partition Tolerance means the system continues to operate despite network message loss or delay."}
+    ],
+    "mock_answer": "cap theorem is all about garbage collection in java where you have the g1 garbage collector and zgc managing heap memory allocation to prevent memory leaks and out of memory errors"
+  },
+  {
+    "id": "q5",
+    "case_name": "Unclear Answer (Low Clarity)",
+    "target_criteria": "Clarity (Low ~1.0 - 2.0) | Vague Spoken Terms",
+    "question": "What is a deadlock in operating systems and what are its four necessary conditions?",
+    "ground_truth": "A deadlock is a state where a set of processes are blocked because each holds a resource and waits for another resource held by another process. The four necessary conditions are Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait.",
+    "claims": [
+      {"id": "c1", "text": "A deadlock is a state where processes are blocked waiting for resources held by each other."},
+      {"id": "c2", "text": "Mutual Exclusion is a necessary condition for deadlock."},
+      {"id": "c3", "text": "Hold and Wait is a necessary condition for deadlock."},
+      {"id": "c4", "text": "No Preemption is a necessary condition for deadlock."},
+      {"id": "c5", "text": "Circular Wait is a necessary condition for deadlock."}
+    ],
+    "mock_answer": "deadlock is like when things happen where one thing is doing something with a thing and another thing wants that thing but the first thing is waiting on like another stuff so nobody moves and there are like four things you need like circular stuff and holding things without giving them up"
+  },
+  {
+    "id": "q6",
+    "case_name": "Incoherent Answer (Low Coherence)",
+    "target_criteria": "Coherence (Low ~1.0 - 2.0) | Disorganized Topic Jumps",
+    "question": "Explain the difference between SQL and NoSQL databases.",
+    "ground_truth": "SQL databases are relational, structured, and use predefined schemas with ACID compliance for transactional consistency. NoSQL databases are non-relational, schema-less or dynamic, optimized for distributed data, and offer flexible scaling with eventual consistency.",
+    "claims": [
+      {"id": "c1", "text": "SQL databases are relational and structured."},
+      {"id": "c2", "text": "SQL databases use predefined schemas."},
+      {"id": "c3", "text": "SQL databases provide ACID compliance for transactional consistency."},
+      {"id": "c4", "text": "NoSQL databases are non-relational and schema-less or dynamic."},
+      {"id": "c5", "text": "NoSQL databases are optimized for distributed data and flexible scaling with eventual consistency."}
+    ],
+    "mock_answer": "nosql has dynamic schemas but wait sql has tables acid transactions are important for sql because relational data models need tables mongo is nosql which is distributed anyway sql is rigid while nosql scales horizontally so back to tables sql tables use schemas"
+  },
+  {
+    "id": "q7",
+    "case_name": "Shallow Answer (Low Depth)",
+    "target_criteria": "Depth (Low ~1.0 - 2.0) | Correct & Clear Surface Fact",
+    "question": "Explain how index structures like B-Trees speed up database queries.",
+    "ground_truth": "B-Trees organize keys in balanced search trees stored on disk. They minimize disk I/O operations by maintaining high fan-out nodes, allowing search, insertion, and deletion in O(log n) operations, significantly reducing the number of block reads compared to full table scans.",
+    "claims": [
+      {"id": "c1", "text": "B-Trees organize keys in balanced search trees on disk."},
+      {"id": "c2", "text": "B-Trees minimize disk I/O operations."},
+      {"id": "c3", "text": "B-Trees maintain high fan-out nodes."},
+      {"id": "c4", "text": "B-Trees enable O(log n) searches, insertions, and deletions."},
+      {"id": "c5", "text": "B-Trees reduce block reads compared to full table scans."}
+    ],
+    "mock_answer": "b trees make database queries faster and run in log n time"
+  },
+  {
+    "id": "q8",
+    "case_name": "Mixed Claims (Intersection Matrix Test)",
+    "target_criteria": "Claim Intersection (Matched, Contradicted, Unverified, Irrelevant)",
+    "question": "What is Garbage Collection in Java and how does the generational hypothesis work?",
+    "ground_truth": "Garbage collection in Java automatically reclaims memory occupied by unreferenced objects. The generational hypothesis states that most objects die young, so memory is divided into Young (Eden, Survivor) and Tenured/Old generations to optimize collection frequency.",
+    "claims": [
+      {"id": "c1", "text": "Garbage collection automatically reclaims memory of unreferenced objects."},
+      {"id": "c2", "text": "The generational hypothesis states that most objects die young."},
+      {"id": "c3", "text": "Memory is divided into Young generation (Eden, Survivor) and Tenured/Old generation."},
+      {"id": "c4", "text": "Generational division optimizes collection frequency."}
+    ],
+    "mock_answer": "garbage collection frees up unreferenced objects automatically which is great and most objects die young in java so they start in eden space but actually garbage collection in java completely prevents any memory leaks from ever happening and python also uses JVM garbage collection for its memory management"
+  },
+  {
+    "id": "q9",
+    "case_name": "Minimal / Empty Answer",
+    "target_criteria": "Edge Case (Minimal Answer)",
+    "question": "Explain the concept of RESTful API architectural constraints.",
+    "ground_truth": "REST is an architectural style based on six constraints: Client-Server separation, Statelessness, Cacheability, Layered System, Code-on-Demand (optional), and Uniform Interface using standard HTTP methods and URIs.",
+    "claims": [
+      {"id": "c1", "text": "REST is an architectural style with six constraints."},
+      {"id": "c2", "text": "REST constraints include Client-Server separation and Statelessness."},
+      {"id": "c3", "text": "REST constraints include Cacheability and Layered System."},
+      {"id": "c4", "text": "REST uses a Uniform Interface with standard HTTP methods."}
+    ],
+    "mock_answer": "i don't know"
+  },
+  {
+    "id": "q10",
+    "case_name": "Deep Expert Answer (High Depth)",
+    "target_criteria": "Depth (High ~5.0) | High Correctness & Completeness",
+    "question": "What is the difference between TCP and UDP protocols?",
+    "ground_truth": "TCP is a connection-oriented, reliable protocol that guarantees ordered delivery of packets using handshakes, acknowledgments, retransmissions, and flow/congestion control. UDP is a connectionless, unreliable, stateless protocol with lower latency, sending packets without handshakes or delivery guarantees.",
+    "claims": [
+      {"id": "c1", "text": "TCP is connection-oriented and reliable."},
+      {"id": "c2", "text": "TCP guarantees ordered delivery using handshakes, ACKs, retransmissions, and flow control."},
+      {"id": "c3", "text": "UDP is connectionless and unreliable."},
+      {"id": "c4", "text": "UDP has lower latency with no handshakes or delivery guarantees."}
+    ],
+    "mock_answer": "tcp is connection oriented establishing a three way handshake syn syn-ack ack before transmitting data and ensures reliability through sequence numbers sliding window flow control and congestion control algorithms like cubic whereas udp is connectionless overhead free header size of only 8 bytes vs 20 bytes for tcp making udp ideal for real time streaming or gaming where low latency is critical and packet loss can be tolerated"
+  }
+]

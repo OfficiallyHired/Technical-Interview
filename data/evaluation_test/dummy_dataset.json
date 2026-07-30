@@ -1,0 +1,22 @@
+[
+  {
+    "id": "q1",
+    "question": "What is the time complexity of binary search? Explain why.",
+    "ground_truth": "Binary search runs in O(log n) time. It repeatedly divides the sorted array in half, comparing the target to the midpoint, and discarding the irrelevant half each iteration."
+  },
+  {
+    "id": "q2",
+    "question": "Explain how HashMap handles key collisions in Java.",
+    "ground_truth": "Java HashMap handles key collisions using chaining with linked lists or balanced trees (red-black trees) when a bin exceeds a threshold (TREEIFY_THRESHOLD=8). Hash codes are generated for keys, masked to array index bounds, and items with identical indices are stored in the bucket's node structure."
+  },
+  {
+    "id": "q3",
+    "question": "What is the difference between processes and threads?",
+    "ground_truth": "Processes are independent execution environments with their own separate virtual memory address spaces, file descriptors, and system resources. Threads are lightweight execution units within a single process that share memory, address space, and resources while maintaining individual stacks and registers."
+  },
+  {
+    "id": "q4",
+    "question": "What is the CAP Theorem in distributed systems?",
+    "ground_truth": "The CAP theorem states that a distributed data store can simultaneously provide at most two out of three guarantees: Consistency (every read receives the most recent write or an error), Availability (every request receives a non-error response), and Partition Tolerance (the system continues to operate despite network message loss or delay)."
+  }
+]
