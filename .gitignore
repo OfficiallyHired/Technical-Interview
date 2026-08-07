@@ -251,3 +251,6 @@ data/reports/
 data/AI_QA_DS/
 
 papers/
+
+.claude/
+.agents/
