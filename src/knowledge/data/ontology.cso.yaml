@@ -1,0 +1,2666 @@
+version: 1
+pack: cso
+
+nodes:
+  - id: abstracting_and_indexing
+    label: "abstracting and indexing"
+    category: concept
+    definition: "The information-science practice of producing condensed document surrogates (abstracts) and controlled index terms to support later retrieval."
+
+  - id: adaptive_critic_designs
+    label: "adaptive critic designs"
+    category: concept
+    definition: "A family of approximate-dynamic-programming architectures in which a critic network estimates a cost-to-go value function to train an actor controller by reinforcement learning."
+
+  - id: adaptive_genetic_algorithms
+    label: "adaptive genetic algorithms"
+    category: concept
+    definition: "Genetic algorithms whose control parameters, such as crossover and mutation rates, are adjusted dynamically during the search in response to population statistics."
+
+  - id: adaptive_learning
+    label: "adaptive learning"
+    category: concept
+    definition: "An educational-technology approach that continuously tailors instructional content and pacing to each learner using a model of their performance."
+
+  - id: adversarial_machine_learning
+    label: "adversarial machine learning"
+    category: domain
+    definition: "The study of attacks that manipulate machine-learning models through crafted inputs and of the defenses that make models robust to them."
+
+  - id: agent_based_simulation
+    label: "agent based simulation"
+    category: concept
+    definition: "A modeling technique that represents a system as many autonomous interacting agents in order to study the emergent macro-behavior arising from their local rules."
+
+  - id: agentic_artificial_intelligence
+    label: "agentic artificial intelligence"
+    category: domain
+    definition: "AI built around autonomous agents that pursue goals by planning, invoking tools, and taking multi-step actions with minimal human intervention."
+
+  - id: agentic_rag
+    label: "agentic rag"
+    category: concept
+    definition: "An agentic form of retrieval-augmented generation in which an LLM-based agent iteratively plans, issues retrieval queries, and reasons over results across multiple steps rather than doing a single retrieve-then-generate pass."
+
+  - id: ai_applications
+    label: "ai applications"
+    category: domain
+    definition: "The application of artificial-intelligence techniques to concrete problems across domains such as vision, language, healthcare, and robotics."
+
+  - id: analytic_hierarchies
+    label: "analytic hierarchies"
+    category: concept
+    definition: "Hierarchical decompositions of a decision problem into goal, criteria, and alternatives, as used by the Analytic Hierarchy Process."
+
+  - id: analytic_hierarchy
+    label: "analytic hierarchy"
+    category: concept
+    definition: "A structured multi-criteria decision method that organizes a problem into a hierarchy of goal, criteria, and alternatives evaluated through pairwise comparisons."
+
+  - id: analytic_network_process
+    label: "analytic network process"
+    category: concept
+    definition: "A generalization of the Analytic Hierarchy Process that models a decision as a network allowing feedback and interdependence among criteria and alternatives."
+
+  - id: approximate_inference
+    label: "approximate inference"
+    category: concept
+    definition: "Techniques that estimate intractable posterior or marginal probabilities in probabilistic models using sampling or optimization instead of exact computation."
+
+  - id: artificial_intelligence
+    label: "artificial intelligence"
+    category: domain
+    definition: "The field of computer science concerned with building systems that perform tasks normally requiring human intelligence, such as perception, reasoning, learning, and decision-making."
+
+  - id: association_rule_learning
+    label: "association rule learning"
+    category: concept
+    definition: "An unsupervised data-mining method that discovers frequent co-occurrence patterns expressed as if-then association rules, as in market-basket analysis."
+
+  - id: associative_processing
+    label: "associative processing"
+    category: concept
+    definition: "A computing paradigm in which data are accessed and processed by content rather than by address, typically using content-addressable memory."
+
+  - id: automated_reasoning
+    label: "automated reasoning"
+    category: domain
+    definition: "The subfield of AI concerned with algorithms that mechanically draw logical conclusions from formal knowledge, such as checking entailment or proving theorems."
+
+  - id: automated_theorem_proving
+    label: "automated theorem proving"
+    category: concept
+    definition: "The use of computer programs to prove or disprove logical and mathematical statements formally from axioms and inference rules."
+
+  - id: autonomous_agents
+    label: "autonomous agents"
+    category: concept
+    definition: "Computational entities that perceive their environment and act upon it to achieve goals without step-by-step human control."
+
+  - id: bayesian_classifier
+    label: "bayesian classifier"
+    category: concept
+    definition: "A classifier that assigns each instance the class of highest posterior probability given its features, computed via Bayes' theorem."
+
+  - id: bayesian_estimation
+    label: "bayesian estimation"
+    category: concept
+    definition: "Parameter estimation that treats unknowns as random variables and combines a prior distribution with observed data to form a posterior."
+
+  - id: bayesian_filtering
+    label: "bayesian filtering"
+    category: concept
+    definition: "A recursive Bayesian technique for estimating the evolving hidden state of a dynamic system from noisy sequential observations, as in Kalman and particle filters."
+
+  - id: binary_decision_diagrams
+    label: "binary decision diagrams"
+    category: concept
+    definition: "A canonical, compressed rooted-graph representation of Boolean functions that enables efficient manipulation and equivalence checking."
+
+  - id: biomedical_text_mining
+    label: "biomedical text mining"
+    category: domain
+    definition: "The application of natural-language-processing and information-extraction techniques to biomedical literature and clinical text to obtain structured knowledge."
+
+  - id: boolean_algebra
+    label: "boolean algebra"
+    category: concept
+    definition: "The algebraic system of variables and the operations AND, OR, and NOT over truth values that underlies digital logic and propositional reasoning."
+
+  - id: case_based_reasoning
+    label: "case-based reasoning"
+    category: concept
+    definition: "A problem-solving paradigm that solves new problems by retrieving and adapting stored solutions to previously encountered similar cases."
+
+  - id: cellular_automata
+    label: "cellular automata"
+    category: concept
+    definition: "Discrete computational models consisting of a grid of cells whose states evolve in parallel according to local rules over neighboring cells."
+
+  - id: cellular_automata_models
+    label: "cellular automata models"
+    category: concept
+    definition: "Models that use cellular automata to simulate the spatial and temporal dynamics of complex systems through purely local interaction rules."
+
+  - id: cellular_automaton
+    label: "cellular automaton"
+    category: concept
+    definition: "A discrete dynamical system of lattice cells, each synchronously updating its state from a fixed local-neighborhood rule."
+
+  - id: classifiers
+    label: "classifiers"
+    category: concept
+    definition: "Algorithms that assign input instances to discrete categories based on features learned from labeled training data."
+
+  - id: clinical_decision_support_systems
+    label: "clinical decision support systems"
+    category: tool
+    definition: "Health-information systems that analyze patient data to give clinicians case-specific assessments or recommendations at the point of care."
+
+  - id: common_sense
+    label: "common sense"
+    category: concept
+    definition: "The body of implicit everyday knowledge about the world that humans apply effortlessly and that AI systems struggle to represent and reason with."
+
+  - id: common_sense_knowledge_bases
+    label: "common-sense knowledge bases"
+    category: concept
+    definition: "Structured repositories encoding everyday commonsense facts and relations to support human-like reasoning in AI, such as Cyc and ConceptNet."
+
+  - id: commonsense_knowledge
+    label: "commonsense knowledge"
+    category: concept
+    definition: "General default knowledge about ordinary objects, situations, and causality that people assume when understanding language and events."
+
+  - id: computability_and_decidability
+    label: "computability and decidability"
+    category: domain
+    definition: "The branch of theoretical computer science studying which problems can be solved by algorithms and which are provably unsolvable."
+
+  - id: computational_grammars
+    label: "computational grammars"
+    category: concept
+    definition: "Formal grammars and their algorithmic implementations used to specify and parse the syntactic structure of natural or formal languages."
+
+  - id: computing_with_words
+    label: "computing with words"
+    category: concept
+    definition: "A fuzzy-logic methodology, due to Zadeh, that performs reasoning and computation directly on words and linguistic terms rather than numeric values."
+
+  - id: consensus_problems
+    label: "consensus problems"
+    category: concept
+    definition: "Problems in multi-agent and distributed systems concerning how agents reach agreement on a common value or state through local interaction."
+
+  - id: constraint_networks
+    label: "constraint networks"
+    category: concept
+    definition: "Graph representations of constraint-satisfaction problems in which nodes are variables and edges encode the constraints among them."
+
+  - id: constraint_satisfaction_problems_28csp_29
+    label: "constraint satisfaction problems (csp)"
+    category: concept
+    definition: "Problems of assigning values to variables subject to a set of constraints, solved by search combined with constraint propagation."
+
+  - id: contrastive_learning
+    label: "contrastive learning"
+    category: concept
+    definition: "A self-supervised representation-learning approach that learns embeddings by pulling together augmented views of the same instance and pushing apart different instances."
+
+  - id: control_and_automation
+    label: "control and automation"
+    category: domain
+    definition: "The engineering field concerned with regulating the behavior of dynamical systems and automating processes through feedback control."
+
+  - id: coordination_mechanisms
+    label: "coordination mechanisms"
+    category: concept
+    definition: "Protocols and strategies that let multiple agents organize their actions coherently toward joint or compatible goals."
+
+  - id: cross_language_information_retrieval
+    label: "cross language information retrieval"
+    category: concept
+    definition: "Information retrieval in which the query and the retrieved documents are in different languages, requiring translation or cross-lingual representations."
+
+  - id: crossover_and_mutation
+    label: "crossover and mutation"
+    category: concept
+    definition: "The two primary variation operators of genetic algorithms, recombining parent solutions (crossover) and introducing random changes (mutation)."
+
+  - id: decision_analysis
+    label: "decision analysis"
+    category: concept
+    definition: "A systematic quantitative methodology for evaluating and choosing among alternatives under uncertainty using probabilities and utilities."
+
+  - id: decision_making_2c_computer_assisted
+    label: "decision making, computer-assisted"
+    category: concept
+    definition: "The use of computer systems and models to support or partly automate human decision-making processes."
+
+  - id: decision_models
+    label: "decision models"
+    category: concept
+    definition: "Formal representations of a decision problem specifying alternatives, uncertainties, and preferences to guide or automate choices."
+
+  - id: decision_procedure
+    label: "decision procedure"
+    category: concept
+    definition: "An algorithm that always terminates with a correct yes-or-no answer for a decidable logical or mathematical problem."
+
+  - id: decision_support_systems
+    label: "decision support systems"
+    category: tool
+    definition: "Interactive information systems that help users make decisions by combining data, models, and analytical tools."
+
+  - id: decision_support_techniques
+    label: "decision support techniques"
+    category: concept
+    definition: "Analytical and computational methods used to structure problems and evaluate options within decision support systems."
+
+  - id: decision_systems
+    label: "decision systems"
+    category: tool
+    definition: "Systems that automate or assist decision-making by applying rules, models, or learned policies to input data."
+
+  - id: decision_tables
+    label: "decision tables"
+    category: concept
+    definition: "A tabular representation of conditions and corresponding actions used to specify complex decision logic compactly."
+
+  - id: decision_theory
+    label: "decision theory"
+    category: domain
+    definition: "The formal study of rational choice, prescribing how to select actions that maximize expected utility under uncertainty."
+
+  - id: deep_belief_networks
+    label: "deep belief networks"
+    category: concept
+    definition: "Generative neural networks built by stacking restricted Boltzmann machines and trained greedily layer by layer to learn hierarchical features."
+
+  - id: delay_dependents
+    label: "delay dependents"
+    category: concept
+    definition: "Delay-dependent conditions in control theory that certify the stability of time-delay systems while explicitly accounting for the magnitude of the delay."
+
+  - id: dempster_shafer_theory
+    label: "dempster-shafer theory"
+    category: concept
+    definition: "A mathematical theory of evidence that represents and combines degrees of belief through belief and plausibility functions, generalizing Bayesian probability."
+
+  - id: deontic_logic
+    label: "deontic logic"
+    category: concept
+    definition: "A branch of modal logic that formalizes reasoning about obligation, permission, and prohibition."
+
+  - id: dependency_parsing
+    label: "dependency parsing"
+    category: concept
+    definition: "The natural-language task of analyzing a sentence into a tree of binary head-dependent grammatical relations between words."
+
+  - id: description_logic
+    label: "description logic"
+    category: concept
+    definition: "A family of decidable fragments of first-order logic for representing and reasoning about concepts, roles, and individuals, underpinning ontologies and OWL."
+
+  - id: dialogue_systems
+    label: "dialogue systems"
+    category: tool
+    definition: "Computational systems that converse with users in natural language, managing turns, intent, and context to accomplish tasks or chat."
+
+  - id: discrete_dynamical_systems
+    label: "discrete dynamical systems"
+    category: concept
+    definition: "Systems whose state evolves in discrete time steps according to a fixed update rule, studied for stability and long-term behavior."
+
+  - id: distributed_parameter_networks
+    label: "distributed parameter networks"
+    category: concept
+    definition: "Network models of systems whose variables depend continuously on spatial position, described by partial differential equations."
+
+  - id: distributed_parameter_systems
+    label: "distributed parameter systems"
+    category: concept
+    definition: "Dynamical systems whose state is a function of both time and space and is governed by partial rather than ordinary differential equations."
+
+  - id: domain_knowledge
+    label: "domain knowledge"
+    category: concept
+    definition: "Specialized knowledge about a particular application area that is incorporated into an AI system to improve its reasoning or learning."
+
+  - id: energy_based_models
+    label: "energy-based models"
+    category: concept
+    definition: "Probabilistic models that assign a scalar energy to each configuration and define distributions in which lower-energy states are more probable."
+
+  - id: epistemic_logic
+    label: "epistemic logic"
+    category: concept
+    definition: "A modal logic for reasoning about knowledge and belief, formalizing what agents know and what they know about others' knowledge."
+
+  - id: evidential_reasoning
+    label: "evidential reasoning"
+    category: concept
+    definition: "Reasoning that combines uncertain and possibly conflicting pieces of evidence to reach conclusions, often using Dempster-Shafer theory."
+
+  - id: evolutionary_algorithms
+    label: "evolutionary algorithms"
+    category: concept
+    definition: "Population-based stochastic optimization methods inspired by biological evolution that iteratively apply selection, recombination, and mutation."
+
+  - id: expert_knowledge
+    label: "expert knowledge"
+    category: concept
+    definition: "The specialized, often heuristic knowledge of human experts that is elicited and encoded into knowledge-based systems."
+
+  - id: expert_systems
+    label: "expert systems"
+    category: tool
+    definition: "AI programs that emulate a human expert's decision-making in a narrow domain using an explicit knowledge base and an inference engine."
+
+  - id: fairness_in_ai
+    label: "fairness in ai"
+    category: domain
+    definition: "The study and mitigation of unwanted bias in AI systems so that their predictions and decisions do not unjustly disadvantage particular groups."
+
+  - id: feature_vectors
+    label: "feature vectors"
+    category: concept
+    definition: "Numerical vectors that encode the measured attributes of an instance as input to machine-learning algorithms."
+
+  - id: few_shot_learning
+    label: "few-shot learning"
+    category: concept
+    definition: "Machine learning that generalizes to a new task from only a handful of labeled examples per class."
+
+  - id: fine_tuning_learning
+    label: "fine-tuning learning"
+    category: concept
+    definition: "Adapting a pretrained model to a specific task or domain by continuing its training on task-specific data."
+
+  - id: first_order_logic
+    label: "first order logic"
+    category: concept
+    definition: "A formal logic that extends propositional logic with quantifiers and predicates over objects, enabling the expression of relations and generality."
+
+  - id: fitness_functions
+    label: "fitness functions"
+    category: concept
+    definition: "Objective functions in evolutionary computation that quantify how good each candidate solution is and thereby guide selection."
+
+  - id: forecasting_models
+    label: "forecasting models"
+    category: concept
+    definition: "Statistical or machine-learning models that predict future values of a variable from historical and contextual data."
+
+  - id: formal_logic
+    label: "formal logic"
+    category: domain
+    definition: "The systematic study of valid inference using formal languages with precise syntax and semantics."
+
+  - id: formal_methods
+    label: "formal methods"
+    category: concept
+    definition: "Mathematically rigorous techniques for specifying, developing, and verifying software and hardware systems."
+
+  - id: formal_proofs
+    label: "formal proofs"
+    category: concept
+    definition: "Derivations in which every step follows from axioms and inference rules of a formal system, allowing mechanical checking."
+
+  - id: formation_control
+    label: "formation control"
+    category: concept
+    definition: "A multi-agent control problem of driving a group of agents to attain and maintain a prescribed geometric formation."
+
+  - id: fuzzy_expert_systems
+    label: "fuzzy expert systems"
+    category: tool
+    definition: "Expert systems that use fuzzy logic and linguistic if-then rules to reason with imprecise or vague knowledge."
+
+  - id: fuzzy_inference_systems
+    label: "fuzzy inference systems"
+    category: tool
+    definition: "Systems that map inputs to outputs through fuzzy sets, fuzzy if-then rules, and a defuzzification step."
+
+  - id: fuzzy_simulation
+    label: "fuzzy simulation"
+    category: concept
+    definition: "Simulation techniques that model system uncertainty with fuzzy sets and fuzzy arithmetic rather than probability."
+
+  - id: gaussian_mixture_of_experts
+    label: "gaussian mixture of experts"
+    category: concept
+    definition: "A mixture-of-experts model whose gating and expert components use Gaussian distributions to partition the input space and make predictions."
+
+  - id: generative_ai
+    label: "generative ai"
+    category: domain
+    definition: "AI models that produce novel content such as text, images, audio, or code by learning the distribution of their training data."
+
+  - id: generative_model
+    label: "generative model"
+    category: concept
+    definition: "A model of the joint distribution of the data that can synthesize new samples resembling the training data."
+
+  - id: genetic_algorithms
+    label: "genetic algorithms"
+    category: concept
+    definition: "Evolutionary optimization algorithms that evolve a population of encoded candidate solutions using selection, crossover, and mutation."
+
+  - id: genetic_fuzzy_systems
+    label: "genetic fuzzy systems"
+    category: concept
+    definition: "Fuzzy systems whose rule base or membership functions are automatically tuned or learned using genetic algorithms."
+
+  - id: genetic_programming
+    label: "genetic programming"
+    category: concept
+    definition: "An evolutionary technique that evolves executable programs or expression trees to solve a problem under a fitness measure."
+
+  - id: gibbs_sampler
+    label: "gibbs sampler"
+    category: concept
+    definition: "An MCMC algorithm that samples from a joint distribution by iteratively drawing each variable from its conditional given the others."
+
+  - id: gibbs_sampling
+    label: "gibbs sampling"
+    category: concept
+    definition: "A Markov-chain Monte Carlo method that generates samples by successively sampling each variable conditioned on the current values of the rest."
+
+  - id: grammatical_inference
+    label: "grammatical inference"
+    category: concept
+    definition: "The task of learning a formal grammar or automaton from example strings of a language."
+
+  - id: graphical_model
+    label: "graphical model"
+    category: concept
+    definition: "A probabilistic model whose conditional-dependence structure among random variables is expressed as a graph."
+
+  - id: group_decision_making
+    label: "group decision-making"
+    category: concept
+    definition: "The process and methods by which multiple stakeholders jointly arrive at a collective decision."
+
+  - id: group_support_systems
+    label: "group support systems"
+    category: tool
+    definition: "Collaborative software that supports group communication, idea generation, and joint decision-making."
+
+  - id: heuristic_approaches
+    label: "heuristic approaches"
+    category: concept
+    definition: "Problem-solving strategies that use practical, experience-based rules to find good-enough solutions quickly without guaranteeing optimality."
+
+  - id: heuristic_programming
+    label: "heuristic programming"
+    category: concept
+    definition: "An early term for AI programming in which problems are solved with heuristic rules rather than exhaustive algorithms."
+
+  - id: higher_order_logic
+    label: "higher-order logic"
+    category: concept
+    definition: "A logic that allows quantification over predicates and functions, not merely individuals, giving greater expressive power than first-order logic."
+
+  - id: hospital_data_processing
+    label: "hospital data processing"
+    category: concept
+    definition: "The management and computational processing of hospital administrative and clinical data."
+
+  - id: human_ai_collaboration
+    label: "human-ai collaboration"
+    category: concept
+    definition: "Interaction paradigms in which humans and AI systems work jointly, combining complementary strengths to accomplish tasks."
+
+  - id: hybrid_genetic_algorithms
+    label: "hybrid genetic algorithms"
+    category: concept
+    definition: "Genetic algorithms combined with local search or other optimization methods to improve convergence and solution quality, also called memetic algorithms."
+
+  - id: improved_genetic_algorithms
+    label: "improved genetic algorithms"
+    category: concept
+    definition: "Variants of the standard genetic algorithm with modified operators or parameters aimed at faster or better convergence."
+
+  - id: index_weight
+    label: "index weight"
+    category: concept
+    definition: "A weighting coefficient assigned to a criterion or index to reflect its relative importance in multi-criteria evaluation or retrieval scoring."
+
+  - id: inductive_logic_programming_28ilp_29
+    label: "inductive logic programming (ilp)"
+    category: concept
+    definition: "A machine-learning approach that induces first-order logic rules from examples together with background knowledge."
+
+  - id: inference
+    label: "inference"
+    category: concept
+    definition: "The process of deriving new conclusions or estimates from premises, data, or a model."
+
+  - id: inference_algorithm
+    label: "inference algorithm"
+    category: concept
+    definition: "An algorithm that computes conclusions or probability estimates from a model and observed evidence."
+
+  - id: inference_engines
+    label: "inference engines"
+    category: tool
+    definition: "The reasoning component of a knowledge-based system that applies logical rules to the knowledge base to derive conclusions."
+
+  - id: information_extraction
+    label: "information extraction"
+    category: concept
+    definition: "The natural-language task of automatically extracting structured information such as entities, relations, and events from unstructured text."
+
+  - id: information_retrieval_technology
+    label: "information retrieval technology"
+    category: domain
+    definition: "The technologies and methods for indexing, querying, and ranking documents to satisfy users' information needs."
+
+  - id: intelligence_analysis
+    label: "intelligence analysis"
+    category: domain
+    definition: "The process of evaluating and interpreting collected information to produce assessments that support decision-making, especially in security contexts."
+
+  - id: intelligence_analysts
+    label: "intelligence analysts"
+    category: concept
+    definition: "Practitioners who apply structured analytic techniques to evaluate and interpret information and produce intelligence assessments."
+
+  - id: intelligent_agents
+    label: "intelligent agents"
+    category: concept
+    definition: "Software or robotic entities that autonomously perceive their environment and act rationally to achieve their goals."
+
+  - id: intelligent_control
+    label: "intelligent control"
+    category: concept
+    definition: "Control methodologies that use AI techniques such as fuzzy logic, neural networks, or learning to govern complex or uncertain systems."
+
+  - id: intelligent_controllers
+    label: "intelligent controllers"
+    category: tool
+    definition: "Controllers that employ AI methods to adapt and make control decisions for systems with nonlinearity or uncertainty."
+
+  - id: intelligent_decision_support_systems
+    label: "intelligent decision support systems"
+    category: tool
+    definition: "Decision support systems augmented with AI techniques to provide more adaptive, knowledge-driven recommendations."
+
+  - id: intelligent_tutoring_system
+    label: "intelligent tutoring system"
+    category: tool
+    definition: "An AI-based educational system that delivers individualized instruction and feedback by modeling both the learner and the domain."
+
+  - id: knowledge_base
+    label: "knowledge base"
+    category: concept
+    definition: "A structured repository of facts, rules, and relationships that an AI system uses for reasoning."
+
+  - id: knowledge_based_systems
+    label: "knowledge based systems"
+    category: tool
+    definition: "Systems that solve problems by reasoning over an explicit, curated body of domain knowledge."
+
+  - id: knowledge_engineering
+    label: "knowledge engineering"
+    category: domain
+    definition: "The discipline of eliciting, structuring, and encoding human expertise into knowledge-based systems."
+
+  - id: knowledge_management
+    label: "knowledge management"
+    category: domain
+    definition: "The organizational processes and technologies for capturing, storing, sharing, and applying knowledge."
+
+  - id: knowledge_representation
+    label: "knowledge representation"
+    category: domain
+    definition: "The subfield of AI concerned with formalisms for encoding knowledge so that machines can reason with it."
+
+  - id: kripke_semantics
+    label: "kripke semantics"
+    category: concept
+    definition: "A formal semantics for modal and related logics that interprets necessity and possibility over possible worlds linked by an accessibility relation."
+
+  - id: language_identification
+    label: "language identification"
+    category: concept
+    definition: "The natural-language task of automatically determining the language in which a given text is written."
+
+  - id: latent_variable_generative_models
+    label: "latent variable generative models"
+    category: concept
+    definition: "Generative models that explain observed data through unobserved latent variables, such as variational autoencoders and latent Dirichlet allocation."
+
+  - id: latent_variable_models
+    label: "latent variable models"
+    category: concept
+    definition: "Statistical models that posit hidden variables to account for correlations among the observed variables."
+
+  - id: lexical_database
+    label: "lexical database"
+    category: tool
+    definition: "A structured database of words and their semantic relations, such as WordNet."
+
+  - id: lexical_semantics
+    label: "lexical semantics"
+    category: domain
+    definition: "The study of word meaning and of the semantic relationships between words, such as synonymy and hyponymy."
+
+  - id: link_prediction
+    label: "link prediction"
+    category: concept
+    definition: "The graph-mining task of predicting missing or future edges between nodes in a network."
+
+  - id: logic_programming
+    label: "logic programming"
+    category: concept
+    definition: "A declarative programming paradigm in which programs are sets of logical clauses and computation is automated deduction, as in Prolog."
+
+  - id: loopy_belief_propagation
+    label: "loopy belief propagation"
+    category: concept
+    definition: "An approximate-inference algorithm that applies belief propagation to graphs with cycles, iterating message passing until convergence."
+
+  - id: machine_perception
+    label: "machine perception"
+    category: domain
+    definition: "The capability of computers to interpret sensory data such as images, sound, or touch in a human-like way."
+
+  - id: machine_storytelling
+    label: "machine storytelling"
+    category: concept
+    definition: "The automatic generation of coherent narratives by computational systems."
+
+  - id: machine_translations
+    label: "machine translations"
+    category: concept
+    definition: "The automatic translation of text or speech from one natural language into another by software."
+
+  - id: marginals
+    label: "marginals"
+    category: concept
+    definition: "The probability distributions of a subset of variables obtained by summing or integrating the others out of a joint distribution."
+
+  - id: markov_chain_monte_carlo_algorithms
+    label: "markov chain monte carlo algorithms"
+    category: concept
+    definition: "Algorithms that sample from complex probability distributions by constructing a Markov chain whose stationary distribution is the target."
+
+  - id: markov_chain_monte_carlo_method
+    label: "markov chain monte carlo method"
+    category: concept
+    definition: "A class of methods that estimate distributions and expectations by simulating a Markov chain that converges to the target distribution."
+
+  - id: maximum_entropy_models
+    label: "maximum entropy models"
+    category: concept
+    definition: "Probabilistic models that select the maximum-entropy distribution consistent with given constraints, equivalent to log-linear models."
+
+  - id: mcmc_method
+    label: "mcmc method"
+    category: concept
+    definition: "A sampling method that draws correlated samples from a target distribution via a Markov chain, widely used for Bayesian inference."
+
+  - id: medical_computing
+    label: "medical computing"
+    category: domain
+    definition: "The application of computing techniques to medicine and healthcare, including diagnosis, imaging, and records."
+
+  - id: medical_database
+    label: "medical database"
+    category: tool
+    definition: "A structured store of medical or clinical data used for patient care, research, or decision support."
+
+  - id: message_passing_algorithm
+    label: "message passing algorithm"
+    category: concept
+    definition: "An inference algorithm on graphical models in which nodes iteratively exchange local messages to compute marginals or beliefs."
+
+  - id: meta_learning
+    label: "meta-learning"
+    category: concept
+    definition: "Learning-to-learn methods that improve a model's ability to adapt quickly to new tasks by leveraging experience across many tasks."
+
+  - id: mobile_agents
+    label: "mobile agents"
+    category: concept
+    definition: "Software agents able to migrate across networked hosts to execute tasks locally where the data or resources reside."
+
+  - id: modal_logic
+    label: "modal logic"
+    category: concept
+    definition: "A logic that extends classical logic with operators for modalities such as necessity and possibility."
+
+  - id: multi_agent
+    label: "multi-agent"
+    category: concept
+    definition: "Pertaining to systems composed of multiple interacting autonomous agents."
+
+  - id: multi_agent_simulation
+    label: "multi-agent simulation"
+    category: concept
+    definition: "Simulation of a system as many interacting autonomous agents in order to study emergent collective behavior."
+
+  - id: multi_criteria_decision_analysis
+    label: "multi-criteria decision analysis"
+    category: concept
+    definition: "A set of methods for evaluating and ranking alternatives against multiple, often conflicting criteria."
+
+  - id: multi_criteria_decision_making
+    label: "multi-criteria decision making"
+    category: domain
+    definition: "The discipline of choosing among alternatives that are judged on several conflicting criteria."
+
+  - id: multi_objective_learning
+    label: "multi-objective learning"
+    category: concept
+    definition: "Machine learning that simultaneously optimizes several, potentially conflicting objectives and seeks Pareto-efficient trade-offs."
+
+  - id: multiagent_system
+    label: "multiagent system"
+    category: concept
+    definition: "A system of multiple autonomous agents that interact, coordinate, or compete within a shared environment."
+
+  - id: multimodal_ai
+    label: "multimodal ai"
+    category: domain
+    definition: "AI systems that jointly process and relate information from multiple modalities such as text, images, and audio."
+
+  - id: multitask_learning
+    label: "multitask learning"
+    category: concept
+    definition: "A learning paradigm in which one model is trained on several related tasks at once to improve generalization through shared representations."
+
+  - id: n_gram_language_models
+    label: "n-gram language models"
+    category: concept
+    definition: "Statistical language models that estimate the probability of a word from the preceding n-1 words."
+
+  - id: natural_language_generation
+    label: "natural language generation"
+    category: domain
+    definition: "The natural-language subfield concerned with producing coherent, meaningful text from data or internal representations."
+
+  - id: natural_language_text
+    label: "natural language text"
+    category: concept
+    definition: "Unstructured text written in a human language, the primary input to natural-language-processing systems."
+
+  - id: neural_networks
+    label: "neural networks"
+    category: concept
+    definition: "Machine-learning models composed of layers of interconnected units whose weighted connections are learned from data."
+
+  - id: neurosymbolic_ai
+    label: "neurosymbolic ai"
+    category: domain
+    definition: "AI approaches that integrate neural sub-symbolic learning with symbolic reasoning to combine perception with structured inference."
+
+  - id: non_parametric_bayesian
+    label: "non-parametric bayesian"
+    category: concept
+    definition: "Bayesian models whose effective complexity grows with the data through priors over infinite-dimensional parameter spaces, such as Dirichlet processes."
+
+  - id: one_shot_learning
+    label: "one-shot learning"
+    category: concept
+    definition: "Learning to recognize a new category from a single labeled example."
+
+  - id: out_of_distribution_detection
+    label: "out-of-distribution detection"
+    category: concept
+    definition: "Techniques that identify inputs at inference time which differ from the training distribution so that a model can flag or abstain on them."
+
+  - id: out_of_distribution_generalization
+    label: "out-of-distribution generalization"
+    category: concept
+    definition: "The ability of a model to perform well on data drawn from distributions different from those seen during training."
+
+  - id: parameter_learning
+    label: "parameter learning"
+    category: concept
+    definition: "Estimating the numerical parameters of a model from data, given its fixed structure."
+
+  - id: parse_trees
+    label: "parse trees"
+    category: concept
+    definition: "Tree structures that represent the syntactic constituency or dependency structure of a sentence according to a grammar."
+
+  - id: parsing_algorithm
+    label: "parsing algorithm"
+    category: concept
+    definition: "An algorithm that analyzes an input string to determine its grammatical structure with respect to a formal grammar."
+
+  - id: part_of_speech
+    label: "part of speech"
+    category: concept
+    definition: "A grammatical category of words, such as noun, verb, or adjective, assigned during linguistic analysis."
+
+  - id: pattern_recognition
+    label: "pattern recognition"
+    category: domain
+    definition: "The automated identification of regularities, categories, or structures in data."
+
+  - id: pedagogical_agents
+    label: "pedagogical agents"
+    category: concept
+    definition: "Animated or conversational software agents that support learning by guiding, tutoring, or motivating students."
+
+  - id: penalty_function
+    label: "penalty function"
+    category: concept
+    definition: "A term added to an optimization objective that penalizes constraint violations, converting a constrained problem into an unconstrained one."
+
+  - id: personal_health_record
+    label: "personal health record"
+    category: concept
+    definition: "A digital record of an individual's health information that is managed and controlled by the patient."
+
+  - id: planning_algorithms
+    label: "planning algorithms"
+    category: concept
+    definition: "Algorithms that compute a sequence of actions transforming an initial state into a goal state in AI planning."
+
+  - id: positive_unlabeled_learning
+    label: "positive-unlabeled learning"
+    category: concept
+    definition: "A weakly supervised setting in which a classifier is trained from only positive and unlabeled examples, with no labeled negatives."
+
+  - id: posterior_distributions
+    label: "posterior distributions"
+    category: concept
+    definition: "The updated probability distributions over parameters or hypotheses after conditioning on observed data via Bayes' rule."
+
+  - id: prior_information
+    label: "prior information"
+    category: concept
+    definition: "Knowledge about parameters or hypotheses available before observing data, encoded as a prior distribution in Bayesian analysis."
+
+  - id: probabilistic_graphical_models
+    label: "probabilistic graphical models"
+    category: concept
+    definition: "Models that compactly represent a joint distribution via a graph encoding conditional independencies, including Bayesian and Markov networks."
+
+  - id: probabilistic_inference
+    label: "probabilistic inference"
+    category: concept
+    definition: "Computing the probabilities of query variables given evidence within a probabilistic model."
+
+  - id: probabilistic_models
+    label: "probabilistic models"
+    category: concept
+    definition: "Models that represent uncertainty explicitly through probability distributions over variables."
+
+  - id: program_verification
+    label: "program verification"
+    category: concept
+    definition: "The formal process of proving that a program satisfies its specification."
+
+  - id: proof_system
+    label: "proof system"
+    category: concept
+    definition: "A formal system of axioms and inference rules for deriving theorems, together with criteria for what counts as a valid proof."
+
+  - id: pseudo_relevance_feedback
+    label: "pseudo relevance feedback"
+    category: concept
+    definition: "An automatic query-expansion technique that assumes the top-ranked documents are relevant and uses their terms to refine the query."
+
+  - id: quantized_llms
+    label: "quantized llms"
+    category: concept
+    definition: "Large language models whose weights, and sometimes activations, are stored in low-bit precision to reduce memory and accelerate inference."
+
+  - id: quantum_dot_cellular_automata
+    label: "quantum-dot cellular automata"
+    category: concept
+    definition: "A nanoscale computing paradigm that encodes and processes binary information through the charge configuration of coupled quantum dots rather than current flow."
+
+  - id: quantum_machine_learning
+    label: "quantum machine learning"
+    category: domain
+    definition: "The study of machine-learning algorithms that run on quantum computers or exploit quantum phenomena for computational advantage."
+
+  - id: real_time_systems
+    label: "real time systems"
+    category: concept
+    definition: "Computing systems whose correctness depends on producing results within strict timing deadlines."
+
+  - id: records_management
+    label: "records management"
+    category: domain
+    definition: "The systematic control of an organization's records throughout their lifecycle, from creation to disposition."
+
+  - id: relevance_models
+    label: "relevance models"
+    category: concept
+    definition: "Probabilistic information-retrieval models that estimate the likelihood of a document being relevant to a query."
+
+  - id: representation_learning
+    label: "representation learning"
+    category: concept
+    definition: "Machine-learning methods that automatically discover useful feature representations of data rather than relying on hand-crafted features."
+
+  - id: rule_base
+    label: "rule base"
+    category: concept
+    definition: "The collection of if-then rules that encode the domain knowledge of a rule-based or expert system."
+
+  - id: sat_solvers
+    label: "sat solvers"
+    category: tool
+    definition: "Programs that decide the Boolean satisfiability problem, determining whether a propositional formula has a satisfying assignment."
+
+  - id: satisfiability
+    label: "satisfiability"
+    category: concept
+    definition: "The problem of determining whether some assignment of variables makes a logical formula true."
+
+  - id: semantic_similarity
+    label: "semantic similarity"
+    category: concept
+    definition: "A measure of the degree to which two words, texts, or concepts are alike in meaning."
+
+  - id: semi_supervised_learning
+    label: "semi-supervised learning"
+    category: concept
+    definition: "Learning that combines a small amount of labeled data with a large amount of unlabeled data to improve a model."
+
+  - id: separation_logic
+    label: "separation logic"
+    category: concept
+    definition: "An extension of Hoare logic for reasoning about programs that manipulate pointers and shared mutable heap data structures."
+
+  - id: sequence_dependent_setup_time
+    label: "sequence-dependent setup time"
+    category: concept
+    definition: "In scheduling, the setup time for a job that depends on which job was processed immediately before it."
+
+  - id: sequence_labeling
+    label: "sequence labeling"
+    category: concept
+    definition: "The natural-language task of assigning a label to each element of an input sequence, as in part-of-speech tagging and named-entity recognition."
+
+  - id: sequent_calculus
+    label: "sequent calculus"
+    category: concept
+    definition: "A formal proof system, due to Gentzen, that derives sequents relating sets of formulas using structural and logical inference rules."
+
+  - id: simulated_annealing
+    label: "simulated annealing"
+    category: concept
+    definition: "A probabilistic optimization metaheuristic that escapes local optima by occasionally accepting worse solutions with a probability that decreases over time."
+
+  - id: smart_sensors
+    label: "smart sensors"
+    category: tool
+    definition: "Sensors with integrated processing that perform local signal conditioning, computation, and communication."
+
+  - id: soft_computing
+    label: "soft computing"
+    category: domain
+    definition: "A family of tolerant computing techniques, including fuzzy logic, neural networks, and evolutionary computation, that exploit imprecision for robustness and low cost."
+
+  - id: software_agents
+    label: "software agents"
+    category: concept
+    definition: "Software programs that act autonomously on behalf of a user or system to perform tasks."
+
+  - id: stigmergy
+    label: "stigmergy"
+    category: concept
+    definition: "An indirect coordination mechanism in which agents communicate by modifying a shared environment, as with ant pheromone trails."
+
+  - id: strongly_connected
+    label: "strongly connected"
+    category: concept
+    definition: "A property of a directed graph in which every vertex is reachable from every other vertex."
+
+  - id: structure_learning
+    label: "structure learning"
+    category: concept
+    definition: "Learning the graph structure of dependencies among variables in a probabilistic model from data."
+
+  - id: supervised_machine_learning
+    label: "supervised machine learning"
+    category: concept
+    definition: "Learning a mapping from inputs to outputs from labeled training examples."
+
+  - id: swarm_intelligence
+    label: "swarm intelligence"
+    category: domain
+    definition: "Collective problem-solving behavior emerging from the local interactions of many simple agents, inspiring algorithms such as ant colony and particle swarm optimization."
+
+  - id: symbolic_knowledge_distillation
+    label: "symbolic knowledge distillation"
+    category: concept
+    definition: "A technique that extracts symbolic knowledge, such as commonsense statements, from large language models to build structured knowledge bases or smaller models."
+
+  - id: synthetic_data
+    label: "synthetic data"
+    category: concept
+    definition: "Artificially generated data that mimic the statistical properties of real data, used for training or testing when real data are scarce or sensitive."
+
+  - id: system_theory
+    label: "system theory"
+    category: domain
+    definition: "The interdisciplinary study of the structure, behavior, feedback, and interconnection of dynamical systems."
+
+  - id: telehealth
+    label: "telehealth"
+    category: domain
+    definition: "The delivery of healthcare services and information remotely through telecommunications technology."
+
+  - id: temporal_logic
+    label: "temporal logic"
+    category: concept
+    definition: "A modal logic for reasoning about propositions whose truth varies over time, widely used to verify reactive systems."
+
+  - id: test_samples
+    label: "test samples"
+    category: concept
+    definition: "The held-out data instances used to evaluate a trained model's generalization performance."
+
+  - id: theorem_provers
+    label: "theorem provers"
+    category: tool
+    definition: "Software systems that automatically or interactively construct formal proofs of logical statements."
+
+  - id: training_sample
+    label: "training sample"
+    category: concept
+    definition: "A labeled data instance used to fit the parameters of a machine-learning model."
+
+  - id: tutoring_system
+    label: "tutoring system"
+    category: tool
+    definition: "A computer-based system that delivers instruction and feedback to learners."
+
+  - id: two_dimensional_cellular_automata
+    label: "two-dimensional cellular automata"
+    category: concept
+    definition: "Cellular automata defined on a two-dimensional grid, such as Conway's Game of Life."
+
+  - id: type_inferences
+    label: "type inferences"
+    category: concept
+    definition: "The automatic deduction of the types of expressions in a program without explicit type annotations."
+
+  - id: variational_approximation
+    label: "variational approximation"
+    category: concept
+    definition: "An approximate-inference method that recasts computing an intractable distribution as optimizing a simpler distribution to be close to it."
+
+  - id: variational_bayesian
+    label: "variational bayesian"
+    category: concept
+    definition: "A Bayesian inference framework that approximates posterior distributions by optimization within a tractable family, maximizing a variational lower bound."
+
+  - id: variational_inference
+    label: "variational inference"
+    category: concept
+    definition: "An approximate-inference technique that turns posterior computation into optimization by minimizing the divergence to a simpler tractable distribution."
+
+  - id: zero_shot_learning
+    label: "zero-shot learning"
+    category: concept
+    definition: "Learning to recognize classes never seen during training by leveraging auxiliary semantic descriptions or attributes."
+
+edges:
+  - from: active_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"active learning\" is a sub-topic of \"machine learning\"."
+  - from: adaptive_critic_designs
+    to: heuristic_programming
+    kind: broader
+    note: "CSO hierarchy: \"adaptive critic designs\" is a sub-topic of \"heuristic programming\"."
+  - from: adaptive_genetic_algorithms
+    to: genetic_algorithms
+    kind: broader
+    note: "CSO hierarchy: \"adaptive genetic algorithms\" is a sub-topic of \"genetic algorithms\"."
+  - from: adaptive_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"adaptive learning\" is a sub-topic of \"machine learning\"."
+  - from: adversarial_machine_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"adversarial machine learning\" is a sub-topic of \"machine learning\"."
+  - from: agent_based_simulation
+    to: multiagent_system
+    kind: broader
+    note: "CSO hierarchy: \"agent based simulation\" is a sub-topic of \"multiagent system\"."
+  - from: agentic_artificial_intelligence
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"agentic artificial intelligence\" is a sub-topic of \"artificial intelligence\"."
+  - from: ai_applications
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"ai applications\" is a sub-topic of \"artificial intelligence\"."
+  - from: analytic_hierarchies
+    to: decision_theory
+    kind: broader
+    note: "CSO hierarchy: \"analytic hierarchies\" is a sub-topic of \"decision theory\"."
+  - from: analytic_hierarchy
+    to: decision_theory
+    kind: broader
+    note: "CSO hierarchy: \"analytic hierarchy\" is a sub-topic of \"decision theory\"."
+  - from: analytic_network_process
+    to: decision_theory
+    kind: broader
+    note: "CSO hierarchy: \"analytic network process\" is a sub-topic of \"decision theory\"."
+  - from: approximate_inference
+    to: graphical_model
+    kind: broader
+    note: "CSO hierarchy: \"approximate inference\" is a sub-topic of \"graphical model\"."
+  - from: approximate_inference
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"approximate inference\" is a sub-topic of \"inference engines\"."
+  - from: association_rule_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"association rule learning\" is a sub-topic of \"machine learning\"."
+  - from: associative_processing
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"associative processing\" is a sub-topic of \"machine learning\"."
+  - from: automated_reasoning
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"automated reasoning\" is a sub-topic of \"formal logic\"."
+  - from: automated_theorem_proving
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"automated theorem proving\" is a sub-topic of \"formal logic\"."
+  - from: autonomous_agents
+    to: multiagent_system
+    kind: broader
+    note: "CSO hierarchy: \"autonomous agents\" is a sub-topic of \"multiagent system\"."
+  - from: bayesian_classifier
+    to: classifiers
+    kind: broader
+    note: "CSO hierarchy: \"bayesian classifier\" is a sub-topic of \"classifiers\"."
+  - from: bayesian_inference
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"bayesian inference\" is a sub-topic of \"inference engines\"."
+  - from: binary_decision_diagrams
+    to: decision_theory
+    kind: broader
+    note: "CSO hierarchy: \"binary decision diagrams\" is a sub-topic of \"decision theory\"."
+  - from: boolean_algebra
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"boolean algebra\" is a sub-topic of \"formal logic\"."
+  - from: case_based_reasoning
+    to: knowledge_based_systems
+    kind: broader
+    note: "CSO hierarchy: \"case-based reasoning\" is a sub-topic of \"knowledge based systems\"."
+  - from: cellular_automata
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"cellular automata\" is a sub-topic of \"artificial intelligence\"."
+  - from: cellular_automata_models
+    to: cellular_automata
+    kind: broader
+    note: "CSO hierarchy: \"cellular automata models\" is a sub-topic of \"cellular automata\"."
+  - from: cellular_automaton
+    to: cellular_automata
+    kind: broader
+    note: "CSO hierarchy: \"cellular automaton\" is a sub-topic of \"cellular automata\"."
+  - from: classifiers
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"classifiers\" is a sub-topic of \"machine learning\"."
+  - from: clinical_decision_support_systems
+    to: decision_support_systems
+    kind: broader
+    note: "CSO hierarchy: \"clinical decision support systems\" is a sub-topic of \"decision support systems\"."
+  - from: common_sense
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"common sense\" is a sub-topic of \"artificial intelligence\"."
+  - from: common_sense_knowledge_bases
+    to: knowledge_based_systems
+    kind: broader
+    note: "CSO hierarchy: \"common-sense knowledge bases\" is a sub-topic of \"knowledge based systems\"."
+  - from: commonsense_knowledge
+    to: common_sense
+    kind: broader
+    note: "CSO hierarchy: \"commonsense knowledge\" is a sub-topic of \"common sense\"."
+  - from: commonsense_knowledge
+    to: knowledge_based_systems
+    kind: broader
+    note: "CSO hierarchy: \"commonsense knowledge\" is a sub-topic of \"knowledge based systems\"."
+  - from: computability_and_decidability
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"computability and decidability\" is a sub-topic of \"formal logic\"."
+  - from: computing_with_words
+    to: soft_computing
+    kind: broader
+    note: "CSO hierarchy: \"computing with words\" is a sub-topic of \"soft computing\"."
+  - from: consensus_problems
+    to: multiagent_system
+    kind: broader
+    note: "CSO hierarchy: \"consensus problems\" is a sub-topic of \"multiagent system\"."
+  - from: constraint_networks
+    to: constraint_satisfaction_problems_28csp_29
+    kind: broader
+    note: "CSO hierarchy: \"constraint networks\" is a sub-topic of \"constraint satisfaction problems (csp)\"."
+  - from: constraint_satisfaction_problems_28csp_29
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"constraint satisfaction problems (csp)\" is a sub-topic of \"artificial intelligence\"."
+  - from: contrastive_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"contrastive learning\" is a sub-topic of \"machine learning\"."
+  - from: control_and_automation
+    to: intelligent_control
+    kind: broader
+    note: "CSO hierarchy: \"control and automation\" is a sub-topic of \"intelligent control\"."
+  - from: coordination_mechanisms
+    to: multiagent_system
+    kind: broader
+    note: "CSO hierarchy: \"coordination mechanisms\" is a sub-topic of \"multiagent system\"."
+  - from: crossover_and_mutation
+    to: genetic_algorithms
+    kind: broader
+    note: "CSO hierarchy: \"crossover and mutation\" is a sub-topic of \"genetic algorithms\"."
+  - from: decision_analysis
+    to: decision_theory
+    kind: broader
+    note: "CSO hierarchy: \"decision analysis\" is a sub-topic of \"decision theory\"."
+  - from: decision_making_2c_computer_assisted
+    to: decision_support_systems
+    kind: broader
+    note: "CSO hierarchy: \"decision making, computer-assisted\" is a sub-topic of \"decision support systems\"."
+  - from: decision_models
+    to: decision_support_systems
+    kind: broader
+    note: "CSO hierarchy: \"decision models\" is a sub-topic of \"decision support systems\"."
+  - from: decision_models
+    to: decision_theory
+    kind: broader
+    note: "CSO hierarchy: \"decision models\" is a sub-topic of \"decision theory\"."
+  - from: decision_procedure
+    to: computability_and_decidability
+    kind: broader
+    note: "CSO hierarchy: \"decision procedure\" is a sub-topic of \"computability and decidability\"."
+  - from: decision_procedure
+    to: satisfiability
+    kind: broader
+    note: "CSO hierarchy: \"decision procedure\" is a sub-topic of \"satisfiability\"."
+  - from: decision_support_systems
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"decision support systems\" is a sub-topic of \"artificial intelligence\"."
+  - from: decision_support_techniques
+    to: decision_support_systems
+    kind: broader
+    note: "CSO hierarchy: \"decision support techniques\" is a sub-topic of \"decision support systems\"."
+  - from: decision_systems
+    to: decision_support_systems
+    kind: broader
+    note: "CSO hierarchy: \"decision systems\" is a sub-topic of \"decision support systems\"."
+  - from: decision_tables
+    to: decision_theory
+    kind: broader
+    note: "CSO hierarchy: \"decision tables\" is a sub-topic of \"decision theory\"."
+  - from: decision_theory
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"decision theory\" is a sub-topic of \"artificial intelligence\"."
+  - from: delay_dependents
+    to: intelligent_control
+    kind: broader
+    note: "CSO hierarchy: \"delay dependents\" is a sub-topic of \"intelligent control\"."
+  - from: dempster_shafer_theory
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"dempster-shafer theory\" is a sub-topic of \"formal logic\"."
+  - from: deontic_logic
+    to: modal_logic
+    kind: broader
+    note: "CSO hierarchy: \"deontic logic\" is a sub-topic of \"modal logic\"."
+  - from: deontic_logic
+    to: multiagent_system
+    kind: broader
+    note: "CSO hierarchy: \"deontic logic\" is a sub-topic of \"multiagent system\"."
+  - from: description_logic
+    to: knowledge_representation
+    kind: broader
+    note: "CSO hierarchy: \"description logic\" is a sub-topic of \"knowledge representation\"."
+  - from: description_logic
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"description logic\" is a sub-topic of \"formal logic\"."
+  - from: discrete_dynamical_systems
+    to: cellular_automata
+    kind: broader
+    note: "CSO hierarchy: \"discrete dynamical systems\" is a sub-topic of \"cellular automata\"."
+  - from: distributed_parameter_networks
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"distributed parameter networks\" is a sub-topic of \"inference engines\"."
+  - from: distributed_parameter_systems
+    to: intelligent_control
+    kind: broader
+    note: "CSO hierarchy: \"distributed parameter systems\" is a sub-topic of \"intelligent control\"."
+  - from: domain_knowledge
+    to: knowledge_based_systems
+    kind: broader
+    note: "CSO hierarchy: \"domain knowledge\" is a sub-topic of \"knowledge based systems\"."
+  - from: energy_based_models
+    to: generative_ai
+    kind: broader
+    note: "CSO hierarchy: \"energy-based models\" is a sub-topic of \"generative ai\"."
+  - from: epistemic_logic
+    to: modal_logic
+    kind: broader
+    note: "CSO hierarchy: \"epistemic logic\" is a sub-topic of \"modal logic\"."
+  - from: epistemic_logic
+    to: multiagent_system
+    kind: broader
+    note: "CSO hierarchy: \"epistemic logic\" is a sub-topic of \"multiagent system\"."
+  - from: evidential_reasoning
+    to: dempster_shafer_theory
+    kind: broader
+    note: "CSO hierarchy: \"evidential reasoning\" is a sub-topic of \"dempster-shafer theory\"."
+  - from: evidential_reasoning
+    to: decision_theory
+    kind: broader
+    note: "CSO hierarchy: \"evidential reasoning\" is a sub-topic of \"decision theory\"."
+  - from: evolutionary_algorithms
+    to: genetic_algorithms
+    kind: broader
+    note: "CSO hierarchy: \"evolutionary algorithms\" is a sub-topic of \"genetic algorithms\"."
+  - from: expert_knowledge
+    to: expert_systems
+    kind: broader
+    note: "CSO hierarchy: \"expert knowledge\" is a sub-topic of \"expert systems\"."
+  - from: expert_knowledge
+    to: knowledge_based_systems
+    kind: broader
+    note: "CSO hierarchy: \"expert knowledge\" is a sub-topic of \"knowledge based systems\"."
+  - from: expert_systems
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"expert systems\" is a sub-topic of \"artificial intelligence\"."
+  - from: fairness_in_ai
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"fairness in ai\" is a sub-topic of \"artificial intelligence\"."
+  - from: feature_vectors
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"feature vectors\" is a sub-topic of \"machine learning\"."
+  - from: federated_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"federated learning\" is a sub-topic of \"machine learning\"."
+  - from: few_shot_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"few-shot learning\" is a sub-topic of \"machine learning\"."
+  - from: fine_tuning_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"fine-tuning learning\" is a sub-topic of \"machine learning\"."
+  - from: first_order_logic
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"first order logic\" is a sub-topic of \"formal logic\"."
+  - from: fitness_functions
+    to: genetic_algorithms
+    kind: broader
+    note: "CSO hierarchy: \"fitness functions\" is a sub-topic of \"genetic algorithms\"."
+  - from: forecasting_models
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"forecasting models\" is a sub-topic of \"machine learning\"."
+  - from: formal_logic
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"formal logic\" is a sub-topic of \"artificial intelligence\"."
+  - from: formal_methods
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"formal methods\" is a sub-topic of \"formal logic\"."
+  - from: formal_proofs
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"formal proofs\" is a sub-topic of \"formal logic\"."
+  - from: formation_control
+    to: multiagent_system
+    kind: broader
+    note: "CSO hierarchy: \"formation control\" is a sub-topic of \"multiagent system\"."
+  - from: fuzzy_expert_systems
+    to: expert_systems
+    kind: broader
+    note: "CSO hierarchy: \"fuzzy expert systems\" is a sub-topic of \"expert systems\"."
+  - from: fuzzy_inference_systems
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"fuzzy inference systems\" is a sub-topic of \"inference engines\"."
+  - from: fuzzy_simulation
+    to: genetic_algorithms
+    kind: broader
+    note: "CSO hierarchy: \"fuzzy simulation\" is a sub-topic of \"genetic algorithms\"."
+  - from: gaussian_mixture_of_experts
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"gaussian mixture of experts\" is a sub-topic of \"machine learning\"."
+  - from: generative_ai
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"generative ai\" is a sub-topic of \"artificial intelligence\"."
+  - from: generative_model
+    to: generative_ai
+    kind: broader
+    note: "CSO hierarchy: \"generative model\" is a sub-topic of \"generative ai\"."
+  - from: genetic_algorithms
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"genetic algorithms\" is a sub-topic of \"artificial intelligence\"."
+  - from: genetic_fuzzy_systems
+    to: genetic_algorithms
+    kind: broader
+    note: "CSO hierarchy: \"genetic fuzzy systems\" is a sub-topic of \"genetic algorithms\"."
+  - from: genetic_programming
+    to: genetic_algorithms
+    kind: broader
+    note: "CSO hierarchy: \"genetic programming\" is a sub-topic of \"genetic algorithms\"."
+  - from: gibbs_sampling
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"gibbs sampling\" is a sub-topic of \"inference engines\"."
+  - from: grammatical_inference
+    to: computational_grammars
+    kind: broader
+    note: "CSO hierarchy: \"grammatical inference\" is a sub-topic of \"computational grammars\"."
+  - from: grammatical_inference
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"grammatical inference\" is a sub-topic of \"inference engines\"."
+  - from: group_decision_making
+    to: decision_theory
+    kind: broader
+    note: "CSO hierarchy: \"group decision-making\" is a sub-topic of \"decision theory\"."
+  - from: group_support_systems
+    to: decision_support_systems
+    kind: broader
+    note: "CSO hierarchy: \"group support systems\" is a sub-topic of \"decision support systems\"."
+  - from: heuristic_approaches
+    to: heuristic_programming
+    kind: broader
+    note: "CSO hierarchy: \"heuristic approaches\" is a sub-topic of \"heuristic programming\"."
+  - from: heuristic_programming
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"heuristic programming\" is a sub-topic of \"artificial intelligence\"."
+  - from: higher_order_logic
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"higher-order logic\" is a sub-topic of \"formal logic\"."
+  - from: hospital_data_processing
+    to: medical_computing
+    kind: broader
+    note: "CSO hierarchy: \"hospital data processing\" is a sub-topic of \"medical computing\"."
+  - from: human_ai_collaboration
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"human-ai collaboration\" is a sub-topic of \"artificial intelligence\"."
+  - from: hybrid_genetic_algorithms
+    to: genetic_algorithms
+    kind: broader
+    note: "CSO hierarchy: \"hybrid genetic algorithms\" is a sub-topic of \"genetic algorithms\"."
+  - from: improved_genetic_algorithms
+    to: genetic_algorithms
+    kind: broader
+    note: "CSO hierarchy: \"improved genetic algorithms\" is a sub-topic of \"genetic algorithms\"."
+  - from: index_weight
+    to: decision_theory
+    kind: broader
+    note: "CSO hierarchy: \"index weight\" is a sub-topic of \"decision theory\"."
+  - from: inductive_logic_programming_28ilp_29
+    to: logic_programming
+    kind: broader
+    note: "CSO hierarchy: \"inductive logic programming (ilp)\" is a sub-topic of \"logic programming\"."
+  - from: inductive_logic_programming_28ilp_29
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"inductive logic programming (ilp)\" is a sub-topic of \"machine learning\"."
+  - from: inference
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"inference\" is a sub-topic of \"inference engines\"."
+  - from: inference_algorithm
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"inference algorithm\" is a sub-topic of \"inference engines\"."
+  - from: inference_engines
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"inference engines\" is a sub-topic of \"artificial intelligence\"."
+  - from: intelligence_analysis
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"intelligence analysis\" is a sub-topic of \"artificial intelligence\"."
+  - from: intelligence_analysts
+    to: intelligence_analysis
+    kind: broader
+    note: "CSO hierarchy: \"intelligence analysts\" is a sub-topic of \"intelligence analysis\"."
+  - from: intelligent_agents
+    to: multiagent_system
+    kind: broader
+    note: "CSO hierarchy: \"intelligent agents\" is a sub-topic of \"multiagent system\"."
+  - from: intelligent_control
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"intelligent control\" is a sub-topic of \"artificial intelligence\"."
+  - from: intelligent_controllers
+    to: intelligent_control
+    kind: broader
+    note: "CSO hierarchy: \"intelligent controllers\" is a sub-topic of \"intelligent control\"."
+  - from: intelligent_decision_support_systems
+    to: decision_support_systems
+    kind: broader
+    note: "CSO hierarchy: \"intelligent decision support systems\" is a sub-topic of \"decision support systems\"."
+  - from: intelligent_decision_support_systems
+    to: decision_theory
+    kind: broader
+    note: "CSO hierarchy: \"intelligent decision support systems\" is a sub-topic of \"decision theory\"."
+  - from: intelligent_tutoring_system
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"intelligent tutoring system\" is a sub-topic of \"artificial intelligence\"."
+  - from: knowledge_base
+    to: knowledge_based_systems
+    kind: broader
+    note: "CSO hierarchy: \"knowledge base\" is a sub-topic of \"knowledge based systems\"."
+  - from: knowledge_based_systems
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"knowledge based systems\" is a sub-topic of \"artificial intelligence\"."
+  - from: knowledge_distillation
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"knowledge distillation\" is a sub-topic of \"machine learning\"."
+  - from: knowledge_engineering
+    to: knowledge_based_systems
+    kind: broader
+    note: "CSO hierarchy: \"knowledge engineering\" is a sub-topic of \"knowledge based systems\"."
+  - from: knowledge_management
+    to: knowledge_based_systems
+    kind: broader
+    note: "CSO hierarchy: \"knowledge management\" is a sub-topic of \"knowledge based systems\"."
+  - from: knowledge_representation
+    to: knowledge_based_systems
+    kind: broader
+    note: "CSO hierarchy: \"knowledge representation\" is a sub-topic of \"knowledge based systems\"."
+  - from: kripke_semantics
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"kripke semantics\" is a sub-topic of \"formal logic\"."
+  - from: latent_variable_generative_models
+    to: generative_ai
+    kind: broader
+    note: "CSO hierarchy: \"latent variable generative models\" is a sub-topic of \"generative ai\"."
+  - from: link_prediction
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"link prediction\" is a sub-topic of \"machine learning\"."
+  - from: logic_programming
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"logic programming\" is a sub-topic of \"formal logic\"."
+  - from: loopy_belief_propagation
+    to: graphical_model
+    kind: broader
+    note: "CSO hierarchy: \"loopy belief propagation\" is a sub-topic of \"graphical model\"."
+  - from: loopy_belief_propagation
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"loopy belief propagation\" is a sub-topic of \"inference engines\"."
+  - from: machine_learning
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"machine learning\" is a sub-topic of \"artificial intelligence\"."
+  - from: machine_perception
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"machine perception\" is a sub-topic of \"artificial intelligence\"."
+  - from: machine_storytelling
+    to: ai_applications
+    kind: broader
+    note: "CSO hierarchy: \"machine storytelling\" is a sub-topic of \"ai applications\"."
+  - from: marginals
+    to: graphical_model
+    kind: broader
+    note: "CSO hierarchy: \"marginals\" is a sub-topic of \"graphical model\"."
+  - from: marginals
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"marginals\" is a sub-topic of \"inference engines\"."
+  - from: markov_chain_monte_carlo_algorithms
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"markov chain monte carlo algorithms\" is a sub-topic of \"inference engines\"."
+  - from: medical_computing
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"medical computing\" is a sub-topic of \"artificial intelligence\"."
+  - from: medical_database
+    to: medical_computing
+    kind: broader
+    note: "CSO hierarchy: \"medical database\" is a sub-topic of \"medical computing\"."
+  - from: message_passing_algorithm
+    to: graphical_model
+    kind: broader
+    note: "CSO hierarchy: \"message passing algorithm\" is a sub-topic of \"graphical model\"."
+  - from: message_passing_algorithm
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"message passing algorithm\" is a sub-topic of \"inference engines\"."
+  - from: meta_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"meta-learning\" is a sub-topic of \"machine learning\"."
+  - from: mobile_agents
+    to: multiagent_system
+    kind: broader
+    note: "CSO hierarchy: \"mobile agents\" is a sub-topic of \"multiagent system\"."
+  - from: modal_logic
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"modal logic\" is a sub-topic of \"formal logic\"."
+  - from: multi_agent
+    to: multiagent_system
+    kind: broader
+    note: "CSO hierarchy: \"multi-agent\" is a sub-topic of \"multiagent system\"."
+  - from: multi_agent_simulation
+    to: multiagent_system
+    kind: broader
+    note: "CSO hierarchy: \"multi-agent simulation\" is a sub-topic of \"multiagent system\"."
+  - from: multi_criteria_decision_analysis
+    to: decision_analysis
+    kind: broader
+    note: "CSO hierarchy: \"multi-criteria decision analysis\" is a sub-topic of \"decision analysis\"."
+  - from: multi_criteria_decision_analysis
+    to: decision_support_systems
+    kind: broader
+    note: "CSO hierarchy: \"multi-criteria decision analysis\" is a sub-topic of \"decision support systems\"."
+  - from: multi_criteria_decision_making
+    to: decision_theory
+    kind: broader
+    note: "CSO hierarchy: \"multi-criteria decision making\" is a sub-topic of \"decision theory\"."
+  - from: multi_objective_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"multi-objective learning\" is a sub-topic of \"machine learning\"."
+  - from: multiagent_system
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"multiagent system\" is a sub-topic of \"artificial intelligence\"."
+  - from: multimodal_ai
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"multimodal ai\" is a sub-topic of \"artificial intelligence\"."
+  - from: multitask_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"multitask learning\" is a sub-topic of \"machine learning\"."
+  - from: neural_networks
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"neural networks\" is a sub-topic of \"machine learning\"."
+  - from: neurosymbolic_ai
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"neurosymbolic ai\" is a sub-topic of \"artificial intelligence\"."
+  - from: non_parametric_bayesian
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"non-parametric bayesian\" is a sub-topic of \"inference engines\"."
+  - from: one_shot_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"one-shot learning\" is a sub-topic of \"machine learning\"."
+  - from: out_of_distribution_detection
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"out-of-distribution detection\" is a sub-topic of \"machine learning\"."
+  - from: out_of_distribution_generalization
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"out-of-distribution generalization\" is a sub-topic of \"machine learning\"."
+  - from: parameter_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"parameter learning\" is a sub-topic of \"machine learning\"."
+  - from: pattern_recognition
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"pattern recognition\" is a sub-topic of \"machine learning\"."
+  - from: pedagogical_agents
+    to: intelligent_agents
+    kind: broader
+    note: "CSO hierarchy: \"pedagogical agents\" is a sub-topic of \"intelligent agents\"."
+  - from: pedagogical_agents
+    to: intelligent_tutoring_system
+    kind: broader
+    note: "CSO hierarchy: \"pedagogical agents\" is a sub-topic of \"intelligent tutoring system\"."
+  - from: penalty_function
+    to: genetic_algorithms
+    kind: broader
+    note: "CSO hierarchy: \"penalty function\" is a sub-topic of \"genetic algorithms\"."
+  - from: personal_health_record
+    to: medical_computing
+    kind: broader
+    note: "CSO hierarchy: \"personal health record\" is a sub-topic of \"medical computing\"."
+  - from: planning_algorithms
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"planning algorithms\" is a sub-topic of \"artificial intelligence\"."
+  - from: positive_unlabeled_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"positive-unlabeled learning\" is a sub-topic of \"machine learning\"."
+  - from: posterior_distributions
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"posterior distributions\" is a sub-topic of \"inference engines\"."
+  - from: probabilistic_graphical_models
+    to: graphical_model
+    kind: broader
+    note: "CSO hierarchy: \"probabilistic graphical models\" is a sub-topic of \"graphical model\"."
+  - from: probabilistic_graphical_models
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"probabilistic graphical models\" is a sub-topic of \"inference engines\"."
+  - from: probabilistic_inference
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"probabilistic inference\" is a sub-topic of \"inference engines\"."
+  - from: program_verification
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"program verification\" is a sub-topic of \"formal logic\"."
+  - from: prompt_engineering
+    to: generative_ai
+    kind: broader
+    note: "CSO hierarchy: \"prompt engineering\" is a sub-topic of \"generative ai\"."
+  - from: proof_system
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"proof system\" is a sub-topic of \"formal logic\"."
+  - from: quantized_llms
+    to: generative_ai
+    kind: broader
+    note: "CSO hierarchy: \"quantized llms\" is a sub-topic of \"generative ai\"."
+  - from: quantum_dot_cellular_automata
+    to: cellular_automata
+    kind: broader
+    note: "CSO hierarchy: \"quantum-dot cellular automata\" is a sub-topic of \"cellular automata\"."
+  - from: quantum_machine_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"quantum machine learning\" is a sub-topic of \"machine learning\"."
+  - from: real_time_systems
+    to: knowledge_based_systems
+    kind: broader
+    note: "CSO hierarchy: \"real time systems\" is a sub-topic of \"knowledge based systems\"."
+  - from: records_management
+    to: medical_computing
+    kind: broader
+    note: "CSO hierarchy: \"records management\" is a sub-topic of \"medical computing\"."
+  - from: relational_database
+    to: knowledge_based_systems
+    kind: broader
+    note: "CSO hierarchy: \"relational database\" is a sub-topic of \"knowledge based systems\"."
+  - from: representation_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"representation learning\" is a sub-topic of \"machine learning\"."
+  - from: retrieval_augmented_generation
+    to: generative_ai
+    kind: broader
+    note: "CSO hierarchy: \"retrieval-augmented generation\" is a sub-topic of \"generative ai\"."
+  - from: rule_base
+    to: knowledge_based_systems
+    kind: broader
+    note: "CSO hierarchy: \"rule base\" is a sub-topic of \"knowledge based systems\"."
+  - from: sat_solvers
+    to: satisfiability
+    kind: broader
+    note: "CSO hierarchy: \"sat solvers\" is a sub-topic of \"satisfiability\"."
+  - from: sat_solvers
+    to: decision_theory
+    kind: broader
+    note: "CSO hierarchy: \"sat solvers\" is a sub-topic of \"decision theory\"."
+  - from: satisfiability
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"satisfiability\" is a sub-topic of \"formal logic\"."
+  - from: semi_supervised_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"semi-supervised learning\" is a sub-topic of \"machine learning\"."
+  - from: separation_logic
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"separation logic\" is a sub-topic of \"formal logic\"."
+  - from: sequence_dependent_setup_time
+    to: genetic_algorithms
+    kind: broader
+    note: "CSO hierarchy: \"sequence-dependent setup time\" is a sub-topic of \"genetic algorithms\"."
+  - from: sequent_calculus
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"sequent calculus\" is a sub-topic of \"formal logic\"."
+  - from: simulated_annealing
+    to: genetic_algorithms
+    kind: broader
+    note: "CSO hierarchy: \"simulated annealing\" is a sub-topic of \"genetic algorithms\"."
+  - from: smart_sensors
+    to: intelligent_control
+    kind: broader
+    note: "CSO hierarchy: \"smart sensors\" is a sub-topic of \"intelligent control\"."
+  - from: soft_computing
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"soft computing\" is a sub-topic of \"artificial intelligence\"."
+  - from: software_agents
+    to: multiagent_system
+    kind: broader
+    note: "CSO hierarchy: \"software agents\" is a sub-topic of \"multiagent system\"."
+  - from: stigmergy
+    to: multiagent_system
+    kind: broader
+    note: "CSO hierarchy: \"stigmergy\" is a sub-topic of \"multiagent system\"."
+  - from: stigmergy
+    to: swarm_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"stigmergy\" is a sub-topic of \"swarm intelligence\"."
+  - from: strongly_connected
+    to: multiagent_system
+    kind: broader
+    note: "CSO hierarchy: \"strongly connected\" is a sub-topic of \"multiagent system\"."
+  - from: structure_learning
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"structure learning\" is a sub-topic of \"inference engines\"."
+  - from: supervised_machine_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"supervised machine learning\" is a sub-topic of \"machine learning\"."
+  - from: swarm_intelligence
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"swarm intelligence\" is a sub-topic of \"artificial intelligence\"."
+  - from: symbolic_knowledge_distillation
+    to: generative_ai
+    kind: broader
+    note: "CSO hierarchy: \"symbolic knowledge distillation\" is a sub-topic of \"generative ai\"."
+  - from: synthetic_data
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"synthetic data\" is a sub-topic of \"machine learning\"."
+  - from: system_theory
+    to: artificial_intelligence
+    kind: broader
+    note: "CSO hierarchy: \"system theory\" is a sub-topic of \"artificial intelligence\"."
+  - from: telehealth
+    to: medical_computing
+    kind: broader
+    note: "CSO hierarchy: \"telehealth\" is a sub-topic of \"medical computing\"."
+  - from: temporal_logic
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"temporal logic\" is a sub-topic of \"formal logic\"."
+  - from: test_samples
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"test samples\" is a sub-topic of \"machine learning\"."
+  - from: theorem_provers
+    to: formal_logic
+    kind: broader
+    note: "CSO hierarchy: \"theorem provers\" is a sub-topic of \"formal logic\"."
+  - from: training_sample
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"training sample\" is a sub-topic of \"machine learning\"."
+  - from: transfer_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"transfer learning\" is a sub-topic of \"machine learning\"."
+  - from: tutoring_system
+    to: intelligent_tutoring_system
+    kind: broader
+    note: "CSO hierarchy: \"tutoring system\" is a sub-topic of \"intelligent tutoring system\"."
+  - from: two_dimensional_cellular_automata
+    to: cellular_automata
+    kind: broader
+    note: "CSO hierarchy: \"two-dimensional cellular automata\" is a sub-topic of \"cellular automata\"."
+  - from: type_inferences
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"type inferences\" is a sub-topic of \"inference engines\"."
+  - from: variational_approximation
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"variational approximation\" is a sub-topic of \"inference engines\"."
+  - from: variational_bayesian
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"variational bayesian\" is a sub-topic of \"inference engines\"."
+  - from: variational_inference
+    to: inference_engines
+    kind: broader
+    note: "CSO hierarchy: \"variational inference\" is a sub-topic of \"inference engines\"."
+  - from: zero_shot_learning
+    to: machine_learning
+    kind: broader
+    note: "CSO hierarchy: \"zero-shot learning\" is a sub-topic of \"machine learning\"."
+  - from: decision_tables
+    to: binary_decision_diagrams
+    kind: enhances
+    note: "CSO: \"decision tables\" contributes to \"binary decision diagrams\"."
+  - from: decision_theory
+    to: computability_and_decidability
+    kind: enhances
+    note: "CSO: \"decision theory\" contributes to \"computability and decidability\"."
+  - from: computability_and_decidability
+    to: satisfiability
+    kind: enhances
+    note: "CSO: \"computability and decidability\" contributes to \"satisfiability\"."
+  - from: computability_and_decidability
+    to: separation_logic
+    kind: enhances
+    note: "CSO: \"computability and decidability\" contributes to \"separation logic\"."
+  - from: computability_and_decidability
+    to: sequent_calculus
+    kind: enhances
+    note: "CSO: \"computability and decidability\" contributes to \"sequent calculus\"."
+  - from: computability_and_decidability
+    to: modal_logic
+    kind: enhances
+    note: "CSO: \"computability and decidability\" contributes to \"modal logic\"."
+  - from: modal_logic
+    to: decision_procedure
+    kind: enhances
+    note: "CSO: \"modal logic\" contributes to \"decision procedure\"."
+  - from: modal_logic
+    to: kripke_semantics
+    kind: enhances
+    note: "CSO: \"modal logic\" contributes to \"kripke semantics\"."
+  - from: modal_logic
+    to: sequent_calculus
+    kind: enhances
+    note: "CSO: \"modal logic\" contributes to \"sequent calculus\"."
+  - from: computability_and_decidability
+    to: description_logic
+    kind: enhances
+    note: "CSO: \"computability and decidability\" contributes to \"description logic\"."
+  - from: decision_theory
+    to: satisfiability
+    kind: enhances
+    note: "CSO: \"decision theory\" contributes to \"satisfiability\"."
+  - from: decision_theory
+    to: dempster_shafer_theory
+    kind: enhances
+    note: "CSO: \"decision theory\" contributes to \"dempster-shafer theory\"."
+  - from: decision_theory
+    to: clinical_decision_support_systems
+    kind: enhances
+    note: "CSO: \"decision theory\" contributes to \"clinical decision support systems\"."
+  - from: intelligent_control
+    to: consensus_problems
+    kind: enhances
+    note: "CSO: \"intelligent control\" contributes to \"consensus problems\"."
+  - from: intelligent_control
+    to: formation_control
+    kind: enhances
+    note: "CSO: \"intelligent control\" contributes to \"formation control\"."
+  - from: named_entity_recognition
+    to: sequence_labeling
+    kind: enhances
+    note: "CSO: \"named entity recognition\" contributes to \"sequence labeling\"."
+  - from: knowledge_base
+    to: description_logic
+    kind: enhances
+    note: "CSO: \"knowledge base\" contributes to \"description logic\"."
+  - from: knowledge_base
+    to: rule_base
+    kind: enhances
+    note: "CSO: \"knowledge base\" contributes to \"rule base\"."
+  - from: boolean_algebra
+    to: sat_solvers
+    kind: enhances
+    note: "CSO: \"boolean algebra\" contributes to \"sat solvers\"."
+  - from: program_verification
+    to: separation_logic
+    kind: enhances
+    note: "CSO: \"program verification\" contributes to \"separation logic\"."
+  - from: theorem_provers
+    to: higher_order_logic
+    kind: enhances
+    note: "CSO: \"theorem provers\" contributes to \"higher-order logic\"."
+  - from: temporal_logic
+    to: decision_procedure
+    kind: enhances
+    note: "CSO: \"temporal logic\" contributes to \"decision procedure\"."
+  - from: temporal_logic
+    to: epistemic_logic
+    kind: enhances
+    note: "CSO: \"temporal logic\" contributes to \"epistemic logic\"."
+  - from: temporal_logic
+    to: deontic_logic
+    kind: enhances
+    note: "CSO: \"temporal logic\" contributes to \"deontic logic\"."
+  - from: formal_methods
+    to: real_time_systems
+    kind: enhances
+    note: "CSO: \"formal methods\" contributes to \"real time systems\"."
+  - from: formal_methods
+    to: theorem_provers
+    kind: enhances
+    note: "CSO: \"formal methods\" contributes to \"theorem provers\"."
+  - from: formal_methods
+    to: formal_proofs
+    kind: enhances
+    note: "CSO: \"formal methods\" contributes to \"formal proofs\"."
+  - from: first_order_logic
+    to: decision_procedure
+    kind: enhances
+    note: "CSO: \"first order logic\" contributes to \"decision procedure\"."
+  - from: formal_logic
+    to: computational_grammars
+    kind: enhances
+    note: "CSO: \"formal logic\" contributes to \"computational grammars\"."
+  - from: formal_logic
+    to: inductive_logic_programming_28ilp_29
+    kind: enhances
+    note: "CSO: \"formal logic\" contributes to \"inductive logic programming (ilp)\"."
+  - from: formal_logic
+    to: knowledge_base
+    kind: enhances
+    note: "CSO: \"formal logic\" contributes to \"knowledge base\"."
+  - from: formal_logic
+    to: binary_decision_diagrams
+    kind: enhances
+    note: "CSO: \"formal logic\" contributes to \"binary decision diagrams\"."
+  - from: logic_programming
+    to: computability_and_decidability
+    kind: enhances
+    note: "CSO: \"logic programming\" contributes to \"computability and decidability\"."
+  - from: logic_programming
+    to: program_verification
+    kind: enhances
+    note: "CSO: \"logic programming\" contributes to \"program verification\"."
+  - from: logic_programming
+    to: automated_reasoning
+    kind: enhances
+    note: "CSO: \"logic programming\" contributes to \"automated reasoning\"."
+  - from: logic_programming
+    to: satisfiability
+    kind: enhances
+    note: "CSO: \"logic programming\" contributes to \"satisfiability\"."
+  - from: logic_programming
+    to: computational_grammars
+    kind: enhances
+    note: "CSO: \"logic programming\" contributes to \"computational grammars\"."
+  - from: logic_programming
+    to: automated_theorem_proving
+    kind: enhances
+    note: "CSO: \"logic programming\" contributes to \"automated theorem proving\"."
+  - from: logic_programming
+    to: sequent_calculus
+    kind: enhances
+    note: "CSO: \"logic programming\" contributes to \"sequent calculus\"."
+  - from: logic_programming
+    to: first_order_logic
+    kind: enhances
+    note: "CSO: \"logic programming\" contributes to \"first order logic\"."
+  - from: logic_programming
+    to: modal_logic
+    kind: enhances
+    note: "CSO: \"logic programming\" contributes to \"modal logic\"."
+  - from: logic_programming
+    to: description_logic
+    kind: enhances
+    note: "CSO: \"logic programming\" contributes to \"description logic\"."
+  - from: logic_programming
+    to: temporal_logic
+    kind: enhances
+    note: "CSO: \"logic programming\" contributes to \"temporal logic\"."
+  - from: logic_programming
+    to: knowledge_base
+    kind: enhances
+    note: "CSO: \"logic programming\" contributes to \"knowledge base\"."
+  - from: distributed_parameter_networks
+    to: probabilistic_graphical_models
+    kind: enhances
+    note: "CSO: \"distributed parameter networks\" contributes to \"probabilistic graphical models\"."
+  - from: distributed_parameter_networks
+    to: structure_learning
+    kind: enhances
+    note: "CSO: \"distributed parameter networks\" contributes to \"structure learning\"."
+  - from: bayesian_inference
+    to: posterior_distributions
+    kind: enhances
+    note: "CSO: \"bayesian inference\" contributes to \"posterior distributions\"."
+  - from: posterior_distributions
+    to: variational_bayesian
+    kind: enhances
+    note: "CSO: \"posterior distributions\" contributes to \"variational bayesian\"."
+  - from: bayesian_inference
+    to: gibbs_sampling
+    kind: enhances
+    note: "CSO: \"bayesian inference\" contributes to \"gibbs sampling\"."
+  - from: bayesian_inference
+    to: markov_chain_monte_carlo_method
+    kind: enhances
+    note: "CSO: \"bayesian inference\" contributes to \"markov chain monte carlo method\"."
+  - from: bayesian_inference
+    to: gibbs_sampler
+    kind: enhances
+    note: "CSO: \"bayesian inference\" contributes to \"gibbs sampler\"."
+  - from: variational_inference
+    to: variational_approximation
+    kind: enhances
+    note: "CSO: \"variational inference\" contributes to \"variational approximation\"."
+  - from: inference_engines
+    to: inductive_logic_programming_28ilp_29
+    kind: enhances
+    note: "CSO: \"inference engines\" contributes to \"inductive logic programming (ilp)\"."
+  - from: inference_engines
+    to: graphical_model
+    kind: enhances
+    note: "CSO: \"inference engines\" contributes to \"graphical model\"."
+  - from: inference_engines
+    to: probabilistic_models
+    kind: enhances
+    note: "CSO: \"inference engines\" contributes to \"probabilistic models\"."
+  - from: inference_engines
+    to: markov_chain_monte_carlo_method
+    kind: enhances
+    note: "CSO: \"inference engines\" contributes to \"markov chain monte carlo method\"."
+  - from: inference_engines
+    to: gibbs_sampler
+    kind: enhances
+    note: "CSO: \"inference engines\" contributes to \"gibbs sampler\"."
+  - from: decision_support_techniques
+    to: decision_making_2c_computer_assisted
+    kind: enhances
+    note: "CSO: \"decision support techniques\" contributes to \"decision making, computer-assisted\"."
+  - from: decision_support_systems
+    to: medical_computing
+    kind: enhances
+    note: "CSO: \"decision support systems\" contributes to \"medical computing\"."
+  - from: decision_support_systems
+    to: real_time_systems
+    kind: enhances
+    note: "CSO: \"decision support systems\" contributes to \"real time systems\"."
+  - from: decision_support_systems
+    to: expert_knowledge
+    kind: enhances
+    note: "CSO: \"decision support systems\" contributes to \"expert knowledge\"."
+  - from: decision_support_systems
+    to: group_decision_making
+    kind: enhances
+    note: "CSO: \"decision support systems\" contributes to \"group decision-making\"."
+  - from: decision_support_systems
+    to: multi_criteria_decision_making
+    kind: enhances
+    note: "CSO: \"decision support systems\" contributes to \"multi-criteria decision making\"."
+  - from: reinforcement_learning
+    to: dialogue_systems
+    kind: enhances
+    note: "CSO: \"reinforcement learning\" contributes to \"dialogue systems\"."
+  - from: evolutionary_algorithms
+    to: genetic_programming
+    kind: enhances
+    note: "CSO: \"evolutionary algorithms\" contributes to \"genetic programming\"."
+  - from: evolutionary_algorithms
+    to: fitness_functions
+    kind: enhances
+    note: "CSO: \"evolutionary algorithms\" contributes to \"fitness functions\"."
+  - from: evolutionary_algorithms
+    to: genetic_fuzzy_systems
+    kind: enhances
+    note: "CSO: \"evolutionary algorithms\" contributes to \"genetic fuzzy systems\"."
+  - from: evolutionary_algorithms
+    to: penalty_function
+    kind: enhances
+    note: "CSO: \"evolutionary algorithms\" contributes to \"penalty function\"."
+  - from: genetic_algorithms
+    to: fuzzy_inference_systems
+    kind: enhances
+    note: "CSO: \"genetic algorithms\" contributes to \"fuzzy inference systems\"."
+  - from: neural_networks
+    to: evolutionary_algorithms
+    kind: enhances
+    note: "CSO: \"neural networks\" contributes to \"evolutionary algorithms\"."
+  - from: neural_networks
+    to: knowledge_based_systems
+    kind: enhances
+    note: "CSO: \"neural networks\" contributes to \"knowledge based systems\"."
+  - from: knowledge_representation
+    to: automated_reasoning
+    kind: enhances
+    note: "CSO: \"knowledge representation\" contributes to \"automated reasoning\"."
+  - from: knowledge_representation
+    to: satisfiability
+    kind: enhances
+    note: "CSO: \"knowledge representation\" contributes to \"satisfiability\"."
+  - from: knowledge_representation
+    to: expert_knowledge
+    kind: enhances
+    note: "CSO: \"knowledge representation\" contributes to \"expert knowledge\"."
+  - from: knowledge_representation
+    to: knowledge_base
+    kind: enhances
+    note: "CSO: \"knowledge representation\" contributes to \"knowledge base\"."
+  - from: knowledge_representation
+    to: epistemic_logic
+    kind: enhances
+    note: "CSO: \"knowledge representation\" contributes to \"epistemic logic\"."
+  - from: knowledge_engineering
+    to: knowledge_base
+    kind: enhances
+    note: "CSO: \"knowledge engineering\" contributes to \"knowledge base\"."
+  - from: case_based_reasoning
+    to: latent_variable_models
+    kind: enhances
+    note: "CSO: \"case-based reasoning\" contributes to \"latent variable models\"."
+  - from: knowledge_based_systems
+    to: formal_logic
+    kind: enhances
+    note: "CSO: \"knowledge based systems\" contributes to \"formal logic\"."
+  - from: knowledge_based_systems
+    to: automated_reasoning
+    kind: enhances
+    note: "CSO: \"knowledge based systems\" contributes to \"automated reasoning\"."
+  - from: knowledge_based_systems
+    to: decision_procedure
+    kind: enhances
+    note: "CSO: \"knowledge based systems\" contributes to \"decision procedure\"."
+  - from: knowledge_based_systems
+    to: inductive_logic_programming_28ilp_29
+    kind: enhances
+    note: "CSO: \"knowledge based systems\" contributes to \"inductive logic programming (ilp)\"."
+  - from: knowledge_based_systems
+    to: clinical_decision_support_systems
+    kind: enhances
+    note: "CSO: \"knowledge based systems\" contributes to \"clinical decision support systems\"."
+  - from: knowledge_based_systems
+    to: genetic_fuzzy_systems
+    kind: enhances
+    note: "CSO: \"knowledge based systems\" contributes to \"genetic fuzzy systems\"."
+  - from: neural_networks
+    to: classifiers
+    kind: enhances
+    note: "CSO: \"neural networks\" contributes to \"classifiers\"."
+  - from: neural_networks
+    to: expert_systems
+    kind: enhances
+    note: "CSO: \"neural networks\" contributes to \"expert systems\"."
+  - from: expert_systems
+    to: real_time_systems
+    kind: enhances
+    note: "CSO: \"expert systems\" contributes to \"real time systems\"."
+  - from: expert_systems
+    to: medical_computing
+    kind: enhances
+    note: "CSO: \"expert systems\" contributes to \"medical computing\"."
+  - from: expert_systems
+    to: case_based_reasoning
+    kind: enhances
+    note: "CSO: \"expert systems\" contributes to \"case-based reasoning\"."
+  - from: expert_systems
+    to: rule_base
+    kind: enhances
+    note: "CSO: \"expert systems\" contributes to \"rule base\"."
+  - from: neural_networks
+    to: intelligent_control
+    kind: enhances
+    note: "CSO: \"neural networks\" contributes to \"intelligent control\"."
+  - from: neural_networks
+    to: expert_knowledge
+    kind: enhances
+    note: "CSO: \"neural networks\" contributes to \"expert knowledge\"."
+  - from: neural_networks
+    to: intelligent_controllers
+    kind: enhances
+    note: "CSO: \"neural networks\" contributes to \"intelligent controllers\"."
+  - from: neural_networks
+    to: bayesian_classifier
+    kind: enhances
+    note: "CSO: \"neural networks\" contributes to \"bayesian classifier\"."
+  - from: neural_networks
+    to: fuzzy_inference_systems
+    kind: enhances
+    note: "CSO: \"neural networks\" contributes to \"fuzzy inference systems\"."
+  - from: neural_networks
+    to: delay_dependents
+    kind: enhances
+    note: "CSO: \"neural networks\" contributes to \"delay dependents\"."
+  - from: machine_learning
+    to: naive_bayes
+    kind: enhances
+    note: "CSO: \"machine learning\" contributes to \"naive bayes\"."
+  - from: intelligent_agents
+    to: software_agents
+    kind: enhances
+    note: "CSO: \"intelligent agents\" contributes to \"software agents\"."
+  - from: intelligent_agents
+    to: autonomous_agents
+    kind: enhances
+    note: "CSO: \"intelligent agents\" contributes to \"autonomous agents\"."
+  - from: autonomous_agents
+    to: mobile_agents
+    kind: enhances
+    note: "CSO: \"autonomous agents\" contributes to \"mobile agents\"."
+  - from: intelligent_agents
+    to: real_time_systems
+    kind: enhances
+    note: "CSO: \"intelligent agents\" contributes to \"real time systems\"."
+  - from: intelligent_agents
+    to: agent_based_simulation
+    kind: enhances
+    note: "CSO: \"intelligent agents\" contributes to \"agent based simulation\"."
+  - from: intelligent_agents
+    to: mobile_agents
+    kind: enhances
+    note: "CSO: \"intelligent agents\" contributes to \"mobile agents\"."
+  - from: intelligent_agents
+    to: multi_agent
+    kind: enhances
+    note: "CSO: \"intelligent agents\" contributes to \"multi-agent\"."
+  - from: multiagent_system
+    to: reinforcement_learning
+    kind: enhances
+    note: "CSO: \"multiagent system\" contributes to \"reinforcement learning\"."
+  - from: multiagent_system
+    to: real_time_systems
+    kind: enhances
+    note: "CSO: \"multiagent system\" contributes to \"real time systems\"."
+  - from: multiagent_system
+    to: modal_logic
+    kind: enhances
+    note: "CSO: \"multiagent system\" contributes to \"modal logic\"."
+  - from: multiagent_system
+    to: description_logic
+    kind: enhances
+    note: "CSO: \"multiagent system\" contributes to \"description logic\"."
+  - from: multiagent_system
+    to: case_based_reasoning
+    kind: enhances
+    note: "CSO: \"multiagent system\" contributes to \"case-based reasoning\"."
+  - from: knowledge_management
+    to: knowledge_engineering
+    kind: enhances
+    note: "CSO: \"knowledge management\" contributes to \"knowledge engineering\"."
+  - from: knowledge_management
+    to: expert_knowledge
+    kind: enhances
+    note: "CSO: \"knowledge management\" contributes to \"expert knowledge\"."
+  - from: knowledge_management
+    to: domain_knowledge
+    kind: enhances
+    note: "CSO: \"knowledge management\" contributes to \"domain knowledge\"."
+  - from: knowledge_management
+    to: knowledge_base
+    kind: enhances
+    note: "CSO: \"knowledge management\" contributes to \"knowledge base\"."
+  - from: artificial_intelligence
+    to: knowledge_engineering
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"knowledge engineering\"."
+  - from: artificial_intelligence
+    to: computability_and_decidability
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"computability and decidability\"."
+  - from: artificial_intelligence
+    to: genetic_programming
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"genetic programming\"."
+  - from: artificial_intelligence
+    to: real_time_systems
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"real time systems\"."
+  - from: artificial_intelligence
+    to: evolutionary_algorithms
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"evolutionary algorithms\"."
+  - from: artificial_intelligence
+    to: classifiers
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"classifiers\"."
+  - from: artificial_intelligence
+    to: computational_grammars
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"computational grammars\"."
+  - from: artificial_intelligence
+    to: natural_language_generation
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"natural language generation\"."
+  - from: artificial_intelligence
+    to: probabilistic_graphical_models
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"probabilistic graphical models\"."
+  - from: artificial_intelligence
+    to: automated_theorem_proving
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"automated theorem proving\"."
+  - from: artificial_intelligence
+    to: gibbs_sampling
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"gibbs sampling\"."
+  - from: artificial_intelligence
+    to: naive_bayes
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"naive bayes\"."
+  - from: artificial_intelligence
+    to: tutoring_system
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"tutoring system\"."
+  - from: artificial_intelligence
+    to: inference
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"inference\"."
+  - from: artificial_intelligence
+    to: first_order_logic
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"first order logic\"."
+  - from: artificial_intelligence
+    to: modal_logic
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"modal logic\"."
+  - from: artificial_intelligence
+    to: mobile_agents
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"mobile agents\"."
+  - from: artificial_intelligence
+    to: computing_with_words
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"computing with words\"."
+  - from: artificial_intelligence
+    to: probabilistic_models
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"probabilistic models\"."
+  - from: artificial_intelligence
+    to: domain_knowledge
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"domain knowledge\"."
+  - from: artificial_intelligence
+    to: knowledge_base
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"knowledge base\"."
+  - from: artificial_intelligence
+    to: supervised_machine_learning
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"supervised machine learning\"."
+  - from: artificial_intelligence
+    to: unsupervised_learning
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"unsupervised learning\"."
+  - from: artificial_intelligence
+    to: epistemic_logic
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"epistemic logic\"."
+  - from: artificial_intelligence
+    to: decision_making_2c_computer_assisted
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"decision making, computer-assisted\"."
+  - from: artificial_intelligence
+    to: stigmergy
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"stigmergy\"."
+  - from: artificial_intelligence
+    to: natural_language_text
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"natural language text\"."
+  - from: artificial_intelligence
+    to: rule_base
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"rule base\"."
+  - from: artificial_intelligence
+    to: latent_variable_models
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"latent variable models\"."
+  - from: artificial_intelligence
+    to: pedagogical_agents
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"pedagogical agents\"."
+  - from: artificial_intelligence
+    to: proof_system
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"proof system\"."
+  - from: artificial_intelligence
+    to: decision_support_techniques
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"decision support techniques\"."
+  - from: artificial_intelligence
+    to: decision_models
+    kind: enhances
+    note: "CSO: \"artificial intelligence\" contributes to \"decision models\"."
+  - from: pattern_recognition
+    to: real_time_systems
+    kind: enhances
+    note: "CSO: \"pattern recognition\" contributes to \"real time systems\"."
+  - from: pattern_recognition
+    to: classifiers
+    kind: enhances
+    note: "CSO: \"pattern recognition\" contributes to \"classifiers\"."
+  - from: pattern_recognition
+    to: neural_networks
+    kind: enhances
+    note: "CSO: \"pattern recognition\" contributes to \"neural networks\"."
+  - from: pattern_recognition
+    to: unsupervised_learning
+    kind: enhances
+    note: "CSO: \"pattern recognition\" contributes to \"unsupervised learning\"."
+  - from: abstracting_and_indexing
+    to: information_retrieval
+    kind: broader
+    note: "Reconnects isolated CSO node: abstracting and indexing is a specific topic within Information Retrieval."
+  - from: agentic_rag
+    to: large_language_model
+    kind: broader
+    note: "Reconnects isolated CSO node: agentic rag is a specific topic within Large Language Model."
+  - from: bayesian_estimation
+    to: statistics
+    kind: broader
+    note: "Reconnects isolated CSO node: bayesian estimation is a specific topic within Statistics."
+  - from: bayesian_filtering
+    to: statistics
+    kind: broader
+    note: "Reconnects isolated CSO node: bayesian filtering is a specific topic within Statistics."
+  - from: biomedical_text_mining
+    to: nlp
+    kind: broader
+    note: "Reconnects isolated CSO node: biomedical text mining is a specific topic within Natural Language Processing."
+  - from: cross_language_information_retrieval
+    to: information_retrieval
+    kind: broader
+    note: "Reconnects isolated CSO node: cross language information retrieval is a specific topic within Information Retrieval."
+  - from: deep_belief_networks
+    to: neural_network
+    kind: broader
+    note: "Reconnects isolated CSO node: deep belief networks is a specific topic within Neural Network."
+  - from: dependency_parsing
+    to: nlp
+    kind: broader
+    note: "Reconnects isolated CSO node: dependency parsing is a specific topic within Natural Language Processing."
+  - from: information_extraction
+    to: nlp
+    kind: broader
+    note: "Reconnects isolated CSO node: information extraction is a specific topic within Natural Language Processing."
+  - from: information_retrieval_technology
+    to: information_retrieval
+    kind: broader
+    note: "Reconnects isolated CSO node: information retrieval technology is a specific topic within Information Retrieval."
+  - from: language_identification
+    to: nlp
+    kind: broader
+    note: "Reconnects isolated CSO node: language identification is a specific topic within Natural Language Processing."
+  - from: lexical_database
+    to: nlp
+    kind: broader
+    note: "Reconnects isolated CSO node: lexical database is a specific topic within Natural Language Processing."
+  - from: lexical_semantics
+    to: nlp
+    kind: broader
+    note: "Reconnects isolated CSO node: lexical semantics is a specific topic within Natural Language Processing."
+  - from: machine_translations
+    to: nlp
+    kind: broader
+    note: "Reconnects isolated CSO node: machine translations is a specific topic within Natural Language Processing."
+  - from: maximum_entropy_models
+    to: machine_learning
+    kind: broader
+    note: "Reconnects isolated CSO node: maximum entropy models is a specific topic within Machine Learning."
+  - from: mcmc_method
+    to: statistics
+    kind: broader
+    note: "Reconnects isolated CSO node: mcmc method is a specific topic within Statistics."
+  - from: n_gram_language_models
+    to: nlp
+    kind: broader
+    note: "Reconnects isolated CSO node: n-gram language models is a specific topic within Natural Language Processing."
+  - from: parse_trees
+    to: nlp
+    kind: broader
+    note: "Reconnects isolated CSO node: parse trees is a specific topic within Natural Language Processing."
+  - from: parsing_algorithm
+    to: nlp
+    kind: broader
+    note: "Reconnects isolated CSO node: parsing algorithm is a specific topic within Natural Language Processing."
+  - from: part_of_speech
+    to: nlp
+    kind: broader
+    note: "Reconnects isolated CSO node: part of speech is a specific topic within Natural Language Processing."
+  - from: prior_information
+    to: statistics
+    kind: broader
+    note: "Reconnects isolated CSO node: prior information is a specific topic within Statistics."
+  - from: pseudo_relevance_feedback
+    to: information_retrieval
+    kind: broader
+    note: "Reconnects isolated CSO node: pseudo relevance feedback is a specific topic within Information Retrieval."
+  - from: relevance_models
+    to: information_retrieval
+    kind: broader
+    note: "Reconnects isolated CSO node: relevance models is a specific topic within Information Retrieval."
+  - from: semantic_similarity
+    to: nlp
+    kind: broader
+    note: "Reconnects isolated CSO node: semantic similarity is a specific topic within Natural Language Processing."

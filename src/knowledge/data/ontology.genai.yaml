@@ -1,0 +1,131 @@
+version: 1
+pack: genai
+
+# Generative-AI pack: agent frameworks, parameter-efficient adaptation and RAG
+# tooling. Edges link back to base nodes in the `core` and `mldl` packs.
+# RAG (`retrieval_augmented_generation`, mldl) and the vector store
+# (`vector_database`, core) already exist, so they are referenced by edges here
+# rather than redefined.
+
+nodes:
+  # --- agent frameworks ---
+  - id: langchain
+    label: LangChain
+    category: framework
+    aliases: [lang chain]
+    definition: "Framework for composing language-model calls, tools and memory into applications."
+
+  - id: langgraph
+    label: LangGraph
+    category: framework
+    aliases: [lang graph]
+    definition: "Library for building stateful, cyclic agent workflows as graphs over LangChain runnables."
+
+  - id: llamaindex
+    label: LlamaIndex
+    category: framework
+    aliases: [llama index, gpt index]
+    definition: "Data framework for indexing documents and serving them to language models for retrieval."
+
+  - id: crewai
+    label: CrewAI
+    category: framework
+    aliases: [crew ai]
+    definition: "Framework for orchestrating collaborating role-based agents into a single task crew."
+
+  # --- parameter-efficient model adaptation ---
+  - id: peft
+    label: PEFT
+    category: concept
+    aliases: [parameter-efficient fine-tuning, parameter efficient fine tuning]
+    definition: "Adapting a pretrained model by training only a small added or selected parameter subset."
+
+  - id: lora
+    label: LoRA
+    category: concept
+    aliases: [low-rank adaptation, low rank adaptation]
+    definition: "Injecting trainable low-rank matrices into frozen weights to fine-tune cheaply."
+
+  - id: qlora
+    label: QLoRA
+    category: concept
+    aliases: [quantized lora, quantised low-rank adaptation]
+    definition: "Fine-tuning a 4-bit quantized model with LoRA adapters to cut memory further."
+
+  - id: rlhf
+    label: RLHF
+    category: concept
+    aliases: [reinforcement learning from human feedback]
+    definition: "Aligning a model to human preferences by optimising against a learned reward signal."
+
+  - id: dpo
+    label: DPO
+    category: concept
+    aliases: [direct preference optimization, direct preference optimisation]
+    definition: "Aligning a model directly from preference pairs without training a separate reward model."
+
+  # --- retrieval architecture ---
+  - id: embedding_model
+    label: Embedding Models
+    category: concept
+    aliases: [embedding model, sentence transformers, text embedding model]
+    definition: "Neural model that maps text into dense vectors placing related meanings close together."
+
+edges:
+  # --- agent frameworks link back to LLMs / RAG ---
+  - from: langgraph
+    to: langchain
+    kind: prereq
+    note: "LangGraph builds its stateful agent graphs on top of LangChain runnables and tools."
+  - from: langchain
+    to: large_language_model
+    kind: prereq
+    note: "LangChain exists to orchestrate calls to a large language model; the model is what it wires together."
+  - from: crewai
+    to: large_language_model
+    kind: prereq
+    note: "CrewAI coordinates agents that are each backed by a large language model."
+  - from: llamaindex
+    to: retrieval_augmented_generation
+    kind: enhances
+    note: "LlamaIndex specialises in the indexing and retrieval half of a RAG pipeline."
+  - from: crewai
+    to: langchain
+    kind: co_occurs
+    note: "Both are agent-orchestration frameworks and turn up together in multi-agent stacks."
+
+  # --- adaptation methods link back to fine-tuning / RL ---
+  - from: peft
+    to: fine_tuning
+    kind: broader
+    note: "PEFT is the family of fine-tuning methods that update only a small parameter subset."
+  - from: lora
+    to: peft
+    kind: broader
+    note: "LoRA is a specific PEFT technique using low-rank adapter matrices."
+  - from: qlora
+    to: peft
+    kind: broader
+    note: "QLoRA is a PEFT technique pairing LoRA adapters with a 4-bit quantized base model."
+  - from: rlhf
+    to: reinforcement_learning
+    kind: prereq
+    note: "The policy-optimisation step of RLHF is reinforcement learning applied to a reward model."
+  - from: dpo
+    to: rlhf
+    kind: enhances
+    note: "DPO reaches the same preference-alignment goal as RLHF without a separate reward model."
+
+  # --- retrieval architecture ---
+  - from: embedding_model
+    to: word_embeddings
+    kind: broader
+    note: "An embedding model is what produces the word and sentence embeddings downstream tasks consume."
+  - from: retrieval_augmented_generation
+    to: embedding_model
+    kind: prereq
+    note: "RAG retrieves by embedding the query and documents into a shared vector space first."
+  - from: vector_database
+    to: retrieval_augmented_generation
+    kind: co_occurs
+    note: "The retrieval step of RAG is served by a vector database at query time."
