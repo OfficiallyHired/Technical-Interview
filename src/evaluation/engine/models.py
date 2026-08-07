@@ -74,6 +74,10 @@ class RubricScore(BaseModel):
     reasoning: str = Field(description="step-by-step justification written before the score")
     score: float = Field(description="score from 0 to 5 per the rubric anchors")
 
+class CombinedRubricScore(BaseModel):
+    clarity: RubricScore
+    coherence: RubricScore
+    depth: RubricScore
 
 class ClaimBasedScore(BaseModel):
     score: float

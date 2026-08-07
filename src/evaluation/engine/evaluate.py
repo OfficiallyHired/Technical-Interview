@@ -1,15 +1,13 @@
 """Top-level evaluator -- knows all five criteria and orchestrates them."""
+from evaluation.engine.llm_factory import resolve_llm
 
 import asyncio
 
 from typing import Any
 
-from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_core.runnables import RunnableParallel
-
-from eval_engine import claims
+from evaluation.engine import claims
 from evaluation.engine.chains import (
-    build_rubric_chain,
+    build_combined_rubric_chain,
     score_completeness_from_intersection,
     score_correctness_from_intersection,
 )
@@ -19,7 +17,6 @@ from evaluation.engine.models import Claim, EvaluationReport, ModelName
 logger = get_logger(__name__)
 
 
-from evaluation.engine.llm_factory import resolve_llm
 
 
 async def run_evaluation(
@@ -42,44 +39,50 @@ async def run_evaluation(
     llm_claim_verify = resolve_llm(model_correctness_completeness, temperature=temperature) if model_correctness_completeness is not None else default_llm
     llm_rubrics = resolve_llm(model_rubrics, temperature=temperature) if model_rubrics is not None else default_llm
 
-    # -- Step 1: claim decomposition + intersection --
-    if precomputed_claims is not None:
-        ref_claims = [
-            Claim(**c) if isinstance(c, dict) else c
-            for c in precomputed_claims
-        ]
-        logger.info(f"Using {len(ref_claims)} precomputed claims for reference")
-    else:
-        ref_claims = await claims.decompose(ground_truth, llm_decomposing)
-        logger.result("claims_decomposed", len(ref_claims))
-
-    answer_claims = await claims.decompose(answer, llm_claim_verify)
-    intersection = await claims.intersect(question, ref_claims, answer_claims, llm_claim_verify)
-
-    # -- Step 2: run rubric chains + claim-based scores concurrently -----
-    rubric_parallel = RunnableParallel(
-        clarity=build_rubric_chain("clarity", llm_rubrics),
-        coherence=build_rubric_chain("coherence", llm_rubrics),
-        depth=build_rubric_chain("depth", llm_rubrics),
-    )
-
     invoke_input = {
         "question": question,
         "answer": answer,
         "ground_truth": ground_truth,
     }
 
-    rubric_results, correctness, completeness = await asyncio.gather(
-        rubric_parallel.ainvoke(invoke_input),
-        score_correctness_from_intersection(answer_claims, intersection),
-        score_completeness_from_intersection(ref_claims, intersection),
+    async def _reference_claims() -> list[Claim]:
+        if precomputed_claims is not None:
+            ref = [Claim(**c) if isinstance(c, dict) else c for c in precomputed_claims]
+            logger.info(f"Using {len(ref)} precomputed claims for reference")
+            return ref
+        ref = await claims.decompose(ground_truth, llm_decomposing)
+        logger.result("claims_decomposed", len(ref))
+        return ref
+
+    async def _claim_pipeline() -> tuple[list[Claim], list[Claim], Any]:
+        # Reference and answer claims are independent -> decompose them in parallel,
+        # then intersect (which needs both).
+        ref_claims, answer_claims = await asyncio.gather(
+            _reference_claims(),
+            claims.decompose(answer, llm_claim_verify),
+        )
+        intersection = await claims.intersect(
+            question, ref_claims, answer_claims, llm_claim_verify
+        )
+        return ref_claims, answer_claims, intersection
+
+    # -- Merged rubric call runs concurrently with the whole claim pipeline --
+    rubric, (ref_claims, answer_claims, intersection) = await asyncio.gather(
+        build_combined_rubric_chain(llm_rubrics).ainvoke(invoke_input),
+        _claim_pipeline(),
     )
 
-    # -- Step 3: assemble report -----------------------------------------
+    # correctness/completeness are pure-Python counts over the intersection (no LLM)
+    correctness = await score_correctness_from_intersection(answer_claims, intersection)
+    completeness = await score_completeness_from_intersection(ref_claims, intersection)
+
+    # -- assemble report -------------------------------------------------
     results = {
         "correctness": correctness,
         "completeness": completeness,
-        **rubric_results,
+        "clarity": rubric.clarity,
+        "coherence": rubric.coherence,
+        "depth": rubric.depth,
     }
 
     report = EvaluationReport(
