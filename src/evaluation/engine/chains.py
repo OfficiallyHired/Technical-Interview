@@ -6,10 +6,12 @@ from langchain_core.runnables import Runnable
 
 from evaluation.engine.logger import get_logger
 from evaluation.engine.models import (
+    AnswerClaimAssessment,
     Claim,
     ClaimBasedScore,
     ClaimIntersection,
     ClaimVerdict,
+    CombinedRubricScore,
     RubricScore,
 )
 from evaluation.engine.rubrics import load_rubric
@@ -69,6 +71,51 @@ def build_rubric_chain(criterion_name: str, llm) -> Runnable:
 
     return prompt | llm.with_structured_output(RubricScore)
 
+def _rubric_section(criterion_name: str) -> str:
+    rubric = load_rubric(criterion_name)
+    anchors_text = "\n".join(
+        f"    {level}: {desc}" for level, desc in rubric["anchors"].items()
+    )
+    parts = [
+        f"### {criterion_name.upper()}",
+        rubric["instructions"].strip(),
+        "",
+        "  Scoring anchors:",
+        anchors_text,
+    ]
+    if "stages" in rubric:
+        parts.append("  Reason through each of these stages explicitly:")
+        parts.extend(f"    - {stage}" for stage in rubric["stages"])
+    return "\n".join(parts)
+
+
+def build_combined_rubric_chain(llm) -> Runnable:
+    criteria = ["clarity", "coherence", "depth"]
+    sections = "\n\n".join(_rubric_section(name) for name in criteria)
+
+    system_msg = (
+        "You are a strict technical answer evaluator. Score the candidate answer on "
+        "THREE criteria, each defined below with its own anchors.\n\n"
+        f"{sections}\n\n"
+        "CRITICAL RULE: You MUST evaluate each criterion completely independently. A "
+        "poorly worded answer can still have perfect depth. A shallow answer can still "
+        "be perfectly clear and coherent. Do not let one criterion's weakness bleed "
+        "into another's score. Only the DEPTH criterion compares against the reference "
+        "answer; CLARITY and COHERENCE judge the candidate answer on its own terms.\n\n"
+        "For each criterion, reason step by step in `reasoning` before assigning `score`. "
+        "Do not let answer length influence any score. Score strictly per each criterion's "
+        "anchors."
+    )
+    human_template = (
+        "Question: {question}\n\n"
+        "Reference answer (for DEPTH comparison only): {ground_truth}\n\n"
+        "Candidate answer: {answer}"
+    )
+    prompt = ChatPromptTemplate.from_messages([
+        ("system", system_msg),
+        ("human", human_template),
+    ])
+    return prompt | llm.with_structured_output(CombinedRubricScore)
 
 # -- Claim-based scoring (no LLM calls -- pure aggregation) -----------------
 

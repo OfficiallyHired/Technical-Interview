@@ -8,7 +8,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel
 
 from evaluation.engine.logger import get_logger
-from evaluation.engine.models import Claim, ClaimIntersection, ClaimVerdict, ModelName
+from evaluation.engine.models import AnswerClaimAssessment, Claim, ClaimIntersection, ClaimVerdict, ModelName
 
 logger = get_logger(__name__)
 
@@ -35,10 +35,10 @@ _decompose_cache: dict[str, list[Claim]] = {}
 
 # -- Public async functions --------------------------------------------------
 
-async def decompose(ground_truth: str, llm_name: ModelName | str | typing.Any = ModelName.MERCURY_2) -> list[Claim]:
+async def decompose(ground_truth: str, llm: ModelName | str | typing.Any = ModelName.MERCURY_2) -> list[Claim]:
     """Break the ground truth into atomic, independently-checkable factual claims."""
     logger.step("decompose", f"Extracting claims from ground truth ({len(ground_truth)} chars)")
-    llm = _resolve_llm(llm_name)
+    llm = _resolve_llm(llm)
     cache_key = hashlib.sha256(ground_truth.encode()).hexdigest()
     if cache_key in _decompose_cache:
         logger.info("Retrieved claims from decomposition cache")
@@ -62,9 +62,9 @@ async def decompose(ground_truth: str, llm_name: ModelName | str | typing.Any = 
     return result.claims
 
 
-async def verify(claims: list[Claim], answer: str, llm_name: ModelName | str | typing.Any = ModelName.MERCURY_2) -> list[ClaimVerdict]:
+async def verify(claims: list[Claim], answer: str, llm: ModelName | str | typing.Any = ModelName.MERCURY_2) -> list[ClaimVerdict]:
     """Check each claim against the candidate answer. NOT cached (varies per answer)."""
-    llm = _resolve_llm(llm_name)
+    llm = _resolve_llm(llm)
     claims_text = "\n".join(f"- [{c.id}] {c.text}" for c in claims)
 
     prompt = ChatPromptTemplate.from_messages([
@@ -91,7 +91,7 @@ async def intersect(
     question: str,
     ground_truth_claims: list[Claim],
     answer_claims: list[Claim],
-    llm_name: ModelName | str | typing.Any = ModelName.MERCURY_2,
+    llm: ModelName | str | typing.Any = ModelName.MERCURY_2,
 ) -> ClaimIntersection:
     """Classify every answer claim into exactly one category relative to ground truth claims."""
     if not answer_claims:
@@ -101,7 +101,7 @@ async def intersect(
         "intersect",
         f"Assessing {len(answer_claims)} answer claims against {len(ground_truth_claims)} reference claims",
     )
-    llm = _resolve_llm(llm_name)
+    llm = _resolve_llm(llm)
 
     ref_claims_text = (
         "\n".join(f"- [{c.id}] {c.text}" for c in ground_truth_claims)

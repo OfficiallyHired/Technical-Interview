@@ -16,9 +16,9 @@ import sys
 from pathlib import Path
 
 # Ensure the package is importable when running from the repo root
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from evaluation.engine.evaluate import run_evaluation
+from eval_engine.evaluate import run_evaluation
 
 
 def parse_args() -> argparse.Namespace:

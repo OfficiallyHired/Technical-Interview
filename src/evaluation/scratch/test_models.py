@@ -1,7 +1,7 @@
 import os
 from google import genai
 
-key = os.environ.get("GOOGLE_API_KEY", "")
+key = os.environ.get("GOOGLE_API_KEY", "AQ.Ab8RN6LeXZyZX2BZQaDxsUXTs2pmsjxuJbg13h9LwwCC0mUPHA")
 client = genai.Client(api_key=key)
 
 candidates = [

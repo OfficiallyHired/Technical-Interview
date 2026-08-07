@@ -13,10 +13,10 @@ import sys
 from pathlib import Path
 
 # Ensure the package is importable when running from the repo root
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from evaluation.engine.claims import decompose_dataset
-from evaluation.engine.llm_factory import resolve_llm
+from eval_engine.claims import decompose_dataset
+from eval_engine.llm_factory import resolve_llm
 
 
 def parse_args() -> argparse.Namespace:

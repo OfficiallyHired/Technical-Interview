@@ -2,6 +2,7 @@
 
 import os
 import sys
+import logging
 from pathlib import Path
 
 # Ensure UTF-8 output encoding for Windows consoles

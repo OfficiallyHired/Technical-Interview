@@ -17,7 +17,6 @@ except ImportError:
 from langchain_core.runnables import Runnable
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_openai import ChatOpenAI
-from pydantic import SecretStr
 
 from evaluation.engine.logger import get_logger
 from evaluation.engine.models import ModelName
@@ -29,10 +28,10 @@ _env_path = Path(__file__).resolve().parent.parent.parent / ".env"
 if load_dotenv and _env_path.exists():
     load_dotenv(_env_path)
 
-DEFAULT_OPENROUTER_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+DEFAULT_OPENROUTER_KEY = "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"
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
-DEFAULT_INCEPTION_KEY = os.environ.get("INCEPTION_API_KEY", "")
+DEFAULT_INCEPTION_KEY = "sk_0a329b72beac37ae5c7bc324ee8bb6f0"
 INCEPTION_BASE_URL = "https://api.inceptionlabs.ai/v1"
 
 
@@ -124,9 +123,9 @@ def resolve_llm(
             target_model = target_model[len("inception/") :]
 
         return ChatOpenAI(
-            model=target_model,
-            api_key=SecretStr(inception_key),
-            base_url=INCEPTION_BASE_URL,
+            model_name=target_model,
+            openai_api_key=inception_key,
+            openai_api_base=INCEPTION_BASE_URL,
             temperature=temperature,
             max_retries=max_retries,
         )
@@ -154,9 +153,9 @@ def resolve_llm(
                 target_model = target_model[len("openrouter/") :]
 
         return ChatOpenAI(
-            model=target_model,
-            api_key=SecretStr(openrouter_key),
-            base_url=OPENROUTER_BASE_URL,
+            model_name=target_model,
+            openai_api_key=openrouter_key,
+            openai_api_base=OPENROUTER_BASE_URL,
             temperature=temperature,
             max_retries=max_retries,
             model_kwargs={"response_format": {"type": "json_object"}},
