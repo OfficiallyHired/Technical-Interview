@@ -5,12 +5,6 @@ from pydantic import Field
 from core.schemas.base import Schema
 from core.schemas.constants import SCHEMA_VERSION
 from core.schemas.enums import SeniorityLevel, TopicSource
-from core.schemas.interview import CandidateProfile
-
-
-class RetrievalRequest(Schema):
-    profile: CandidateProfile
-    limit: int = Field(default=10, ge=1, le=30)
 
 
 class RetrievedQuestion(Schema):
@@ -26,9 +20,11 @@ class RetrievedQuestion(Schema):
     selection_reason: str
     source_title: str = ""
     source_url: str = ""
+    section: str = ""
+    score: float = 0.0
 
 
-class RetrievalResponse(Schema):
+class RetrievalResult(Schema):
     schema_version: str = SCHEMA_VERSION
     corpus_generation: str
     corpus_fingerprint: str
@@ -43,15 +39,13 @@ class RetrievalStatus(Schema):
     corpus_generation: str | None = None
     corpus_fingerprint: str | None = None
     question_count: int = 0
-    embedding_model: str
-    reranker_model: str
+    model_spec: str | None = None
+    embedding_model: str | None = None
+    model_revision: str | None = None
+    embedding_dimension: int | None = None
+    deployment_alpha: float | None = None
     manifest_verified: bool = False
     detail: str = ""
 
 
-__all__ = [
-    "RetrievalRequest",
-    "RetrievalResponse",
-    "RetrievalStatus",
-    "RetrievedQuestion",
-]
+__all__ = ["RetrievalResult", "RetrievalStatus", "RetrievedQuestion"]

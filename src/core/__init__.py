@@ -62,8 +62,7 @@ from .schemas import (
     SkillDepth,
     SkillEvidence,
     TopicSource,
-    RetrievalRequest,
-    RetrievalResponse,
+    RetrievalResult,
     RetrievalStatus,
     RetrievedQuestion,
 )
@@ -128,8 +127,7 @@ __all__ = [
     "SkillDepth",
     "SkillEvidence",
     "TopicSource",
-    "RetrievalRequest",
-    "RetrievalResponse",
+    "RetrievalResult",
     "RetrievalStatus",
     "RetrievedQuestion",
 ]
