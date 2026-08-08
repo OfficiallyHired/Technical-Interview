@@ -11,12 +11,54 @@ _WHITESPACE = re.compile(r"\s+")
 _TOKEN = re.compile(r"\w+", re.UNICODE)
 QUESTION_STOPWORDS = frozenset(
     {
-        "a", "an", "and", "are", "as", "at", "be", "between", "by", "can",
-        "compare", "could", "define", "describe", "did", "difference", "do",
-        "does", "explain", "for", "from", "give", "how", "in", "is", "it",
-        "of", "on", "or", "should", "that", "the", "these", "this", "to",
-        "use", "using", "was", "were", "what", "when", "where", "which",
-        "why", "with", "would", "you", "your",
+        "a",
+        "an",
+        "and",
+        "are",
+        "as",
+        "at",
+        "be",
+        "between",
+        "by",
+        "can",
+        "compare",
+        "could",
+        "define",
+        "describe",
+        "did",
+        "difference",
+        "do",
+        "does",
+        "explain",
+        "for",
+        "from",
+        "give",
+        "how",
+        "in",
+        "is",
+        "it",
+        "of",
+        "on",
+        "or",
+        "should",
+        "that",
+        "the",
+        "these",
+        "this",
+        "to",
+        "use",
+        "using",
+        "was",
+        "were",
+        "what",
+        "when",
+        "where",
+        "which",
+        "why",
+        "with",
+        "would",
+        "you",
+        "your",
     }
 )
 
@@ -45,7 +87,9 @@ def fts_text(text: str) -> str:
 
 def fts_query(text: str) -> str:
     """Return a safe OR query; no caller text is interpreted as FTS syntax."""
-    return " OR ".join(f'"{token.replace(chr(34), chr(34) * 2)}"' for token in fts_text(text).split())
+    return " OR ".join(
+        f'"{token.replace(chr(34), chr(34) * 2)}"' for token in fts_text(text).split()
+    )
 
 
 def sha256_text(text: str) -> str:

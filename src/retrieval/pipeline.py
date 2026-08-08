@@ -1,5 +1,6 @@
-"""Public entry point for Phase 2 question retrieval."""
+"""Compatibility imports for direct Python retrieval callers."""
 
-from retrieval.search.service import RetrievalService
+from retrieval.runtime import RetrievalRuntime
+from retrieval.service import RetrievalService
 
-__all__ = ["RetrievalService"]
+__all__ = ["RetrievalRuntime", "RetrievalService"]

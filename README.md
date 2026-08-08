@@ -1,163 +1,93 @@
 # Technical Interview
 
 The project builds a structured candidate profile from a CV and job description,
-then uses its ranked interview-focus topics as retrieval queries.
+then retrieves seniority-appropriate interview questions for its ranked focus topics.
 
-## Interview-question retrieval
+## Local retrieval on Ubuntu 24.04
 
-`retrieval.search` is the independent Phase 2 runtime. It stores canonical
-question records and FTS5 search data in SQLite, keeps normalized question
-embeddings in a float32 matrix, performs exact semantic search, fuses metadata,
-BM25, and dense rankings, and reranks the candidate pool with a local
-cross-encoder. It does not share mutable state with `retrieval.dedup`.
+Retrieval is a synchronous Python library and CLI. It does not expose FastAPI or any
+other application endpoint. Embedded Weaviate owns the persistent question index,
+while embeddings are computed locally on CPU.
 
-Build and verify an immutable production generation:
+Create the Linux environment:
 
-```powershell
-uv run python -m retrieval.search build `
-  --input "data/AI_QA_DS/AI_QA/Ready DS/ai_interview_questions_production.json"
-uv run python -m retrieval.search verify
-uv run python -m retrieval.search status
+```bash
+uv sync --locked
 ```
 
-The first build downloads
-`sentence-transformers/multi-qa-mpnet-base-dot-v1`. The API startup also loads
-`cross-encoder/ms-marco-MiniLM-L6-v2`. Both run locally on CPU afterward. A
-build writes a checksummed generation beneath `retrieval_state/generations/`
-and atomically publishes `CURRENT.json`; restart the API to load it.
+Build the three comparison generations without changing the active alias:
 
-The Phase 1 endpoint remains unchanged. Send the resulting profile to:
-
-```text
-POST /api/v1/interviews/retrieve
-GET  /api/v1/interviews/status
+```bash
+uv run python -m retrieval index --model snowflake-native
+uv run python -m retrieval index --model qwen-native
+uv run python -m retrieval index --model qwen-768
+uv run python -m retrieval verify --model snowflake-native
+uv run python -m retrieval verify --model qwen-native
+uv run python -m retrieval verify --model qwen-768
 ```
 
-The request body is `{"profile": <CandidateProfile>, "limit": 10}`. The
-response contains verbatim questions and answers, topic coverage, source
-provenance, deterministic selection explanations, and the corpus fingerprint.
-If the index or models cannot load, only the retrieval endpoint returns 503;
-profile parsing remains available.
+The pinned candidates are `Snowflake/snowflake-arctic-embed-m-v2.0` at 768
+dimensions and `Qwen/Qwen3-Embedding-0.6B` at native 1,024 dimensions. The
+`qwen-768` generation is an equal-width Matryoshka diagnostic. Documents never
+receive query prompts; each model uses its frozen model-correct query adapter.
 
-Retrieval settings use the `RETRIEVAL_` environment prefix. Important overrides
-include `RETRIEVAL_STATE_DIR`, `RETRIEVAL_MODEL_THREADS`,
-`RETRIEVAL_ENABLE_RERANKER`, `RETRIEVAL_RERANK_CANDIDATES`, and the two model
-names. Candidate generation retains 40 hits per retrieval channel; the CPU
-production default reranks a stratified shortlist of six candidates per intent
-to meet the measured warm latency target. Increase that setting only after
-benchmarking the deployment CPU. Disable the reranker only when the offline
-quality gate shows that it underperforms hybrid retrieval.
+## Encoder comparison
 
-Evaluate human relevance judgments against all five retrieval modes:
+Create `data/eval/retrieval/encoder_cases.json` with at least 60 focus queries
+from at least 12 anonymized profiles. Complete profiles must belong wholly to
+either the development or held-out test split.
 
-```powershell
-uv run python -m retrieval.search evaluate `
-  --judgments path/to/retrieval_judgments.json
+Generate the blinded pool once:
+
+```bash
+uv run python -m retrieval prepare-encoder-judgments \
+  --cases data/eval/retrieval/encoder_cases.json \
+  --output data/eval/retrieval/encoder_judgments.json
 ```
 
-Each evaluation case points to a saved `CandidateProfile` and labels question
-IDs per focus-topic position with relevance 0..3, seniority appropriateness,
-and gap suitability. The report includes Recall@40, nDCG@10, and the configured
-hybrid/reranker release gates.
+Review every candidate with relevance 0–3, seniority appropriateness, and answer
+usability. Independently review at least 20% of cases, record agreement, adjudicate
+disagreements, and change the file status from `draft` to `adjudicated`.
 
-## Question-bank deduplication
+Run the frozen benchmark and activate only its conclusive winner:
 
-`retrieval.dedup` is an offline, human-reviewed preparation pipeline for the
-interview-question bank. It keeps its SQLite catalog, embedding shards, USearch
-index, review state, manifests, and exports under
-`data/AI_QA_DS/AI_QA/dedup_state/`. The source question file is never rewritten.
-
-Install the locked dependencies:
-
-```powershell
-uv sync
+```bash
+uv run python -m retrieval benchmark-encoders \
+  --judgments data/eval/retrieval/encoder_judgments.json \
+  --output data/eval/retrieval/encoder_benchmark.json
+uv run python -m retrieval activate \
+  --report data/eval/retrieval/encoder_benchmark.json
 ```
 
-Initialize the current corpus:
+An inconclusive report does not move the alias. A deliberate override requires
+`--force --model MODEL --reason TEXT` and is recorded in the generation manifest.
 
-```powershell
-uv run python -m retrieval.dedup init `
-  --input data/AI_QA_DS/AI_QA/interview_questions.json
+## Direct use
+
+```python
+from pathlib import Path
+
+from core import CandidateProfile
+from retrieval import RetrievalRuntime
+
+profile = CandidateProfile.model_validate_json(
+    Path("data/AI_QA_DS/yasen.json").read_text(encoding="utf-8")
+)
+with RetrievalRuntime() as runtime:
+    first = runtime.retrieve(profile, limit=10)
+    second = runtime.retrieve(profile, limit=5)
+    status = runtime.status()
 ```
 
-The first run downloads `sentence-transformers/all-mpnet-base-v2`, encodes the
-questions and answer prefixes on CPU, builds a local HNSW index, and creates a
-calibration queue.
+Equivalent CLI commands are:
 
-Start the reviewer:
-
-```powershell
-uv run python -m retrieval.dedup serve
+```bash
+uv run python -m retrieval status
+uv run python -m retrieval verify
+uv run python -m retrieval retrieve \
+  --profile data/AI_QA_DS/yasen.json --limit 10
 ```
 
-Open <http://127.0.0.1:8765>, select **Calibration**, and label the queue. A
-duplicate means that a strong answer to either question would substantially
-answer the other. Use **Related** for questions about the same subject that test
-different angles. You do not review the complete internal candidate pool. Label
-until you have at least 20 **Duplicate** and 20 nonduplicate (**Related** or
-**Distinct**) examples, then run `calibrate`. The initial visible queue contains
-100 diverse examples and grows only if the classifier still lacks enough labels.
-
-The reviewer also has a **Raw candidates** view for exploration. Its editable
-thresholds cover question cosine, answer cosine, question lexical cosine, and
-answer lexical cosine. Leave a threshold blank to disable it and combine enabled
-thresholds with **AND** or **OR**. Raw filtering does not add pairs to the main
-review queue.
-
-Train the candidate classifier and continue with the main review:
-
-```powershell
-uv run python -m retrieval.dedup calibrate
-uv run python -m retrieval.dedup serve
-```
-
-The main queue contains only pairs above the learned plausible-duplicate
-threshold, plus deterministic exact-text collisions. It has no fixed 1,500-pair
-minimum. The larger `raw_candidate_pairs_stored` count is an internal ANN/FTS
-retrieval pool and is never a manual workload.
-
-Resolve every pending or unsure review. If duplicate decisions form a cluster
-with conflicting preferred records, use **Resolve clusters** in the reviewer.
-Then finalize and verify:
-
-```powershell
-uv run python -m retrieval.dedup finalize
-uv run python -m retrieval.dedup verify-index
-uv run python -m retrieval.dedup status
-```
-
-Canonical JSON and JSONL files are written beneath `dedup_state/exports/`.
-Removed records, decisions, cluster choices, and canonical mappings remain in
-the per-batch audit files.
-
-### Adding future batches
-
-After the initial bank is committed:
-
-```powershell
-uv run python -m retrieval.dedup ingest --input path/to/new_questions.jsonl
-uv run python -m retrieval.dedup serve --batch <batch-id>
-uv run python -m retrieval.dedup finalize --batch <batch-id>
-```
-
-Only new-to-active and new-to-new comparisons are generated. Existing active
-questions are not compared with one another again.
-
-### Recovery and maintenance
-
-```powershell
-uv run python -m retrieval.dedup export
-uv run python -m retrieval.dedup verify-index
-uv run python -m retrieval.dedup rebuild-index
-uv run python -m retrieval.dedup refresh-features
-```
-
-The SQLite catalog is authoritative. Every semantic-index file has a checksum
-and catalog generation; ingestion and finalization stop if they disagree.
-`rebuild-index` recreates the derived index from active catalog records and
-stored or regenerated embeddings.
-
-`refresh-features` recomputes inexpensive question/answer lexical features and
-candidate ranking without downloading a model or regenerating embeddings. It is
-used after a feature-schema upgrade; recalibrate afterward if a classifier
-already existed.
+The first run requires network access for locked Python packages, the pinned
+Embedded Weaviate binary, and both Hugging Face revisions. Later runs reuse local
+files and the persistent `.weaviate/data` datastore.
