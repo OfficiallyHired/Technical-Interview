@@ -268,6 +268,20 @@ EXCLUDED_PATH_MARKERS = {
 
 EXCLUDED_SLUG_MARKERS = ("coding", "puzzle", "aptitude", "dsa", "sql-query")
 
+EXCLUDED_ROADMAP_TOPICS = {
+    "angular",
+    "backend",
+    "cpp",
+    "frontend",
+    "full-stack",
+    "golang",
+    "java",
+    "javascript",
+    "nodejs",
+    "react",
+    "spring-boot",
+}
+
 QUESTION_STARTERS = {
     "what", "why", "how", "when", "where", "which", "who", "whose",
     "explain", "define", "describe", "compare", "contrast", "differentiate",
@@ -932,7 +946,11 @@ def is_followable_link(url, root_url):
     # roadmap.sh keeps each Q&A at /questions/<topic>; the marker is the path segment,
     # not the slug, so match on that.
     if parsed.netloc == "roadmap.sh":
-        return parts[0] == "questions"
+        return (
+            len(parts) == 2
+            and parts[0] == "questions"
+            and parts[1] not in EXCLUDED_ROADMAP_TOPICS
+        )
     # GeeksforGeeks and ProjectPro both spell "interview-questions" in a path segment,
     # but ProjectPro's trailing segment is a numeric id -- scan every segment, not the
     # last one only.
