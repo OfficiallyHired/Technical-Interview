@@ -151,6 +151,7 @@ activemq-data/
 .env
 .envrc
 .venv
+.dedup-venv/
 env/
 venv/
 ENV/
@@ -231,8 +232,6 @@ GEMINI.md
 # the configured model misaligns every lookup without raising.
 src/knowledge/data/embeddings/
 
-tests/
-
 # Per-run artifact of scripts/run_test_matrix.py, overwritten by whatever subset
 # was last run. The per-pair profile JSONs next to it are the real fixtures.
 data/test_samples/matrix_summary.json
@@ -240,6 +239,12 @@ data/test_samples/matrix_summary.json
 # Baseline evaluation caches: embedding vectors and LLM judge responses. Derived
 # artifacts, regenerated on demand, and the vector files are large.
 data/eval/cache/
+
+# Embedded Weaviate binary, persistent datastore, and process lock.
+.weaviate/
+
+# Fingerprinted local encoder-vector caches and benchmark scratch data.
+data/eval/retrieval/cache/
 
 
 # Real, non-anonymized CV corpus for real-world extraction testing. Personal
@@ -249,7 +254,10 @@ data/real_world_cvs/
 
 data/reports/
 data/AI_QA_DS/
+*.whl
+.weaviate/
 
+tests/*
 papers/
 
 .agents/

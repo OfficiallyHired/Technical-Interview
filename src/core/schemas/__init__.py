@@ -40,6 +40,7 @@ from .ontology import (
     OntologyNode,
     OntologyPack,
 )
+from .retrieval import RetrievalResult, RetrievalStatus, RetrievedQuestion
 
 __all__ = [
     "SkillClaim",
@@ -84,4 +85,7 @@ __all__ = [
     "SkillDepth",
     "SkillEvidence",
     "TopicSource",
+    "RetrievalResult",
+    "RetrievalStatus",
+    "RetrievedQuestion",
 ]
