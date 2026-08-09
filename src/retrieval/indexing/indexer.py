@@ -3,17 +3,17 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from retrieval.collections import (
+from retrieval.database.collections import (
     QuestionCollectionManager,
     build_manifest,
     generation_name,
     question_uuid,
 )
-from retrieval.config import RetrievalSettings
-from retrieval.embeddings import LocalEmbeddingProvider
-from retrieval.exceptions import IndexVerificationError
-from retrieval.loader import QuestionBankLoader
-from retrieval.model_specs import EmbeddingModelSpec, get_model_spec
+from retrieval.core.config import RetrievalSettings
+from retrieval.embedding.embeddings import LocalEmbeddingProvider
+from retrieval.core.exceptions import IndexVerificationError
+from retrieval.indexing.loader import QuestionBankLoader
+from retrieval.core.model_specs import EmbeddingModelSpec, get_model_spec
 
 
 class QuestionBankIndexer:

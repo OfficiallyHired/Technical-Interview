@@ -4,14 +4,14 @@ from collections.abc import Callable
 from typing import Any
 
 from core import CandidateProfile, RetrievalResult, RetrievalStatus
-from retrieval.client import WeaviateClientManager
-from retrieval.collections import QuestionCollectionManager
-from retrieval.config import RetrievalSettings
-from retrieval.embeddings import LocalEmbeddingProvider
-from retrieval.exceptions import RetrievalUnavailableError
-from retrieval.model_specs import EmbeddingModelSpec, get_model_spec
-from retrieval.repository import QuestionRepository
-from retrieval.service import RetrievalService
+from retrieval.database.client import WeaviateClientManager
+from retrieval.database.collections import QuestionCollectionManager
+from retrieval.core.config import RetrievalSettings
+from retrieval.embedding.embeddings import LocalEmbeddingProvider
+from retrieval.core.exceptions import RetrievalUnavailableError
+from retrieval.core.model_specs import EmbeddingModelSpec, get_model_spec
+from retrieval.database.repository import QuestionRepository
+from retrieval.pipeline import RetrievalPipeline
 
 
 class RetrievalRuntime:
@@ -28,7 +28,7 @@ class RetrievalRuntime:
         self.manager = manager or WeaviateClientManager(self.settings)
         self.provider_factory = provider_factory
         self._provider: LocalEmbeddingProvider | None = None
-        self._service: RetrievalService | None = None
+        self._service: RetrievalPipeline | None = None
         self._closed = False
         self._health_error = ""
 
@@ -62,7 +62,7 @@ class RetrievalRuntime:
             provider.load()
             provider.warmup()
             self._provider = provider
-            self._service = RetrievalService(
+            self._service = RetrievalPipeline(
                 self.settings,
                 manifest,
                 provider,
@@ -104,7 +104,7 @@ class RetrievalRuntime:
             detail=self._health_error,
         )
 
-    def _require_service(self) -> RetrievalService:
+    def _require_service(self) -> RetrievalPipeline:
         if self._service is None:
             state = "closed" if self._closed else "not entered"
             raise RetrievalUnavailableError(f"RetrievalRuntime is {state}")

@@ -1,7 +1,7 @@
 """Context-managed local interview-question retrieval."""
 
 from core import RetrievalResult, RetrievalStatus, RetrievedQuestion
-from retrieval.exceptions import (
+from retrieval.core.exceptions import (
     CorpusValidationError,
     EmbeddingError,
     EvaluationError,
@@ -9,6 +9,7 @@ from retrieval.exceptions import (
     RetrievalError,
     RetrievalUnavailableError,
 )
+from retrieval.pipeline import RetrievalPipeline
 from retrieval.runtime import RetrievalRuntime
 
 __all__ = [
@@ -17,6 +18,7 @@ __all__ = [
     "EvaluationError",
     "IndexVerificationError",
     "RetrievalError",
+    "RetrievalPipeline",
     "RetrievalResult",
     "RetrievalRuntime",
     "RetrievalStatus",

@@ -5,8 +5,8 @@ import os
 from collections.abc import Callable
 from typing import Any
 
-from retrieval.config import RetrievalSettings
-from retrieval.exceptions import RetrievalUnavailableError
+from retrieval.core.config import RetrievalSettings
+from retrieval.core.exceptions import RetrievalUnavailableError
 
 
 class WeaviateClientManager:

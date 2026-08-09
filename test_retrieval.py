@@ -8,10 +8,10 @@ from typing import Any
 
 from core import CandidateProfile
 from retrieval import RetrievalRuntime
-from retrieval.collections import QUESTION_VECTOR
-from retrieval.config import RetrievalSettings
-from retrieval.queries import ProfileQueryBuilder
-from retrieval.repository import QuestionRepository
+from retrieval.database.collections import QUESTION_VECTOR
+from retrieval.core.config import RetrievalSettings
+from retrieval.search.queries import ProfileQueryBuilder
+from retrieval.database.repository import QuestionRepository
 
 
 def parse_args() -> argparse.Namespace:

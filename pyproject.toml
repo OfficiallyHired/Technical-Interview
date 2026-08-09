@@ -18,7 +18,7 @@ dependencies = [
     "pyyaml>=6.0.3",
     "sentence-transformers>=5.2.0",
     "torch>=2.6.0",
-    "transformers>=4.51.0",
+    "transformers>=4.51.0,<5",  # snowflake-arctic gte remote code breaks on transformers 5.x meta-device init
     "weaviate-client==4.22.0",
     "watchdog>=6.0.0",
 ]

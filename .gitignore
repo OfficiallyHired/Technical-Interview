@@ -256,3 +256,9 @@ data/reports/
 data/AI_QA_DS/
 *.whl
 .weaviate/
+
+tests/
+papers/
+
+.agents/
+.claude/

@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from retrieval.collections import QUESTION_VECTOR
+from retrieval.database.collections import QUESTION_VECTOR
 
 
 @dataclass(frozen=True, slots=True)

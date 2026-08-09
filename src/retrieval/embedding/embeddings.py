@@ -7,9 +7,9 @@ from typing import Any, Protocol
 
 import numpy as np
 
-from retrieval.config import RetrievalSettings
-from retrieval.exceptions import EmbeddingError
-from retrieval.model_specs import EmbeddingModelSpec
+from retrieval.core.config import RetrievalSettings
+from retrieval.core.exceptions import EmbeddingError
+from retrieval.core.model_specs import EmbeddingModelSpec
 
 
 class SentenceModel(Protocol):
@@ -60,7 +60,7 @@ class LocalEmbeddingProvider:
                 model.max_seq_length = self.settings.max_sequence_length
                 if hasattr(model, "eval"):
                     model.eval()
-                self._model = model
+                self._model = model # type: ignore
             except EmbeddingError:
                 raise
             except Exception as exc:
@@ -143,7 +143,7 @@ class LocalEmbeddingProvider:
             lengths = [len(ids) for ids in encoded["input_ids"]]
         return max(int(length) for length in lengths)
 
-    def _load_sentence_transformer(self, spec: EmbeddingModelSpec) -> SentenceModel:
+    def _load_sentence_transformer(self, spec: EmbeddingModelSpec):
         try:
             import torch
             from sentence_transformers import SentenceTransformer

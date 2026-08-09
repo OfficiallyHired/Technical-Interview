@@ -8,10 +8,10 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from retrieval.config import RetrievalSettings
-from retrieval.exceptions import IndexVerificationError
-from retrieval.loader import LoadedCorpus, QuestionRecord, canonical_json
-from retrieval.model_specs import EmbeddingModelSpec
+from retrieval.core.config import RetrievalSettings
+from retrieval.core.exceptions import IndexVerificationError
+from retrieval.indexing.loader import LoadedCorpus, QuestionRecord, canonical_json
+from retrieval.core.model_specs import EmbeddingModelSpec
 
 QUESTION_SCHEMA_VERSION = "interview-questions-v1"
 QUESTION_VECTOR = "question_embedding"
