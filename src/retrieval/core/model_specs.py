@@ -1,9 +1,10 @@
-from __future__ import annotations
+from __future__ import annotations  # noqa: EXE002
 
 import hashlib
 import json
 import re
 from dataclasses import asdict, dataclass
+from typing import Any
 
 _PINNED_REVISION = re.compile(r"^[0-9a-f]{7,40}$")
 QWEN_TASK = (
@@ -22,6 +23,11 @@ class EmbeddingModelSpec:
     batch_size_setting: str
     trust_remote_code: bool = False
     padding_side: str = "right"
+    # Overrides merged into the model's HF config at load time. Snowflake's GTE code
+    # defaults use_memory_efficient_attention=true, which hard-requires xformers; we
+    # disable it so it falls back to PyTorch SDPA on CPU. Excluded from the fingerprint
+    # (see fingerprint) because it swaps kernels, not the produced vectors.
+    config_overrides: tuple[tuple[str, Any], ...] = ()
     query_prefix: str = ""
     query_template: str = "{query}"
     adapter_version: str = "query-adapter-v1"
@@ -48,7 +54,12 @@ class EmbeddingModelSpec:
 
     @property
     def fingerprint(self) -> str:
-        payload = json.dumps(asdict(self), sort_keys=True, separators=(",", ":"))
+        fields = asdict(self)
+        # config_overrides selects execution kernels (e.g. the attention impl) that do
+        # not change the produced vectors, so they stay out of the identity that guards
+        # index compatibility -- otherwise a kernel swap would force a needless reindex.
+        fields.pop("config_overrides", None)
+        payload = json.dumps(fields, sort_keys=True, separators=(",", ":"))
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
@@ -60,6 +71,10 @@ SNOWFLAKE_NATIVE = EmbeddingModelSpec(
     output_dimension=768,
     batch_size_setting="snowflake_batch_size",
     trust_remote_code=True,
+    config_overrides=(
+        ("use_memory_efficient_attention", False),
+        ("unpad_inputs", False),
+    ),
     query_prefix="query: ",
 )
 QWEN_NATIVE = EmbeddingModelSpec(
@@ -72,18 +87,8 @@ QWEN_NATIVE = EmbeddingModelSpec(
     padding_side="left",
     query_template=f"Instruct: {QWEN_TASK}\nQuery:{{query}}",
 )
-QWEN_768 = EmbeddingModelSpec(
-    key="qwen-768",
-    model_id=QWEN_NATIVE.model_id,
-    revision=QWEN_NATIVE.revision,
-    native_dimension=QWEN_NATIVE.native_dimension,
-    output_dimension=768,
-    batch_size_setting="qwen_batch_size",
-    padding_side="left",
-    query_template=QWEN_NATIVE.query_template,
-)
 
-MODEL_SPECS = {spec.key: spec for spec in (SNOWFLAKE_NATIVE, QWEN_NATIVE, QWEN_768)}
+MODEL_SPECS = {spec.key: spec for spec in (SNOWFLAKE_NATIVE, QWEN_NATIVE)}
 MODEL_ALIASES = {"snowflake-768": "snowflake-native"}
 
 
@@ -104,11 +109,10 @@ def model_specs_fingerprint() -> str:
 
 
 __all__ = [
-    "EmbeddingModelSpec",
     "MODEL_SPECS",
-    "QWEN_768",
     "QWEN_NATIVE",
     "SNOWFLAKE_NATIVE",
+    "EmbeddingModelSpec",
     "get_model_spec",
     "model_specs_fingerprint",
 ]

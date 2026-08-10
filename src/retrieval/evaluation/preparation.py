@@ -1,4 +1,4 @@
-from __future__ import annotations
+from __future__ import annotations  # noqa: EXE002
 
 import hashlib
 import json
@@ -314,7 +314,7 @@ def prepare_encoder_judgments(
                 query_id=case.query_id,
                 profile_id=case.profile_id,
                 split=case.split,
-                domain=case.domain,
+                domain=case.skill,
                 focus_source=intent.source.value,
                 seniority=(
                     intent.target_seniority.value

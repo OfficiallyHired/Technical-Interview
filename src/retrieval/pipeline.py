@@ -1,13 +1,13 @@
-from __future__ import annotations
+from __future__ import annotations  # noqa: EXE002
 
 import time
 
 from core import CandidateProfile, RetrievalResult, RetrievalStatus
-from retrieval.database.collections import GenerationManifest
 from retrieval.core.config import RetrievalSettings
+from retrieval.database.collections import GenerationManifest
+from retrieval.database.repository import QuestionRepository
 from retrieval.embedding.embeddings import LocalEmbeddingProvider
 from retrieval.search.queries import ProfileQueryBuilder
-from retrieval.database.repository import QuestionRepository
 from retrieval.search.selector import QuestionSelector
 
 

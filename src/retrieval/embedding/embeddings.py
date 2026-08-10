@@ -1,4 +1,4 @@
-from __future__ import annotations
+from __future__ import annotations  # noqa: EXE002
 
 import threading
 from collections.abc import Callable, Sequence
@@ -65,7 +65,7 @@ class LocalEmbeddingProvider:
                 raise
             except Exception as exc:
                 raise EmbeddingError(
-                    f"Unable to load pinned embedding model {self.spec.key}"
+                    f"Unable to load pinned embedding model {self.spec.key}: {exc}"
                 ) from exc
 
     def warmup(self) -> None:
@@ -159,6 +159,7 @@ class LocalEmbeddingProvider:
             trust_remote_code=spec.trust_remote_code,
             device="cpu",
             model_kwargs={"torch_dtype": torch.float32},
+            config_kwargs=dict(spec.config_overrides),
         )
         model.tokenizer.padding_side = spec.padding_side
         return model

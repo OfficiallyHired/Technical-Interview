@@ -10,8 +10,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from retrieval.core.config import RetrievalSettings
 from retrieval.core.exceptions import IndexVerificationError
-from retrieval.indexing.loader import LoadedCorpus, QuestionRecord, canonical_json
 from retrieval.core.model_specs import EmbeddingModelSpec
+from retrieval.indexing.loader import LoadedCorpus, QuestionRecord, canonical_json
 
 QUESTION_SCHEMA_VERSION = "interview-questions-v1"
 QUESTION_VECTOR = "question_embedding"
@@ -395,10 +395,10 @@ class QuestionCollectionManager:
 
 
 __all__ = [
-    "GenerationManifest",
     "QUESTION_PROPERTY_NAMES",
     "QUESTION_SCHEMA_VERSION",
     "QUESTION_VECTOR",
+    "GenerationManifest",
     "QuestionCollectionManager",
     "build_manifest",
     "generation_digest",

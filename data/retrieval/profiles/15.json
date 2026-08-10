@@ -1,0 +1,497 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Mohamad Sami Yaseen is an AI engineering student and back-end developer with experience in building scalable systems and educational technology. He has demonstrated technical proficiency in Python-based machine learning, data analysis, and rule-based expert systems, alongside strong back-end engineering skills in Laravel and database optimization.",
+    "skills": [
+      {
+        "name": "Python",
+        "category": "language",
+        "evidence_snippet": "Developed a forward-chaining reasoning engine with Python, enabling dynamic rule evaluation across diverse zakat types.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "TensorFlow",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Keras",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "NumPy",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Pandas",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Deep Learning",
+        "category": "domain",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Unsupervised Learning",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Data Analysis",
+        "category": "domain",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Fine-tuning",
+        "category": "concept",
+        "evidence_snippet": "The system integrates a custom phonology dataset, a speech-recognition model (fine-tuned wav2vec2)",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Dataset Engineering",
+        "category": "concept",
+        "evidence_snippet": "Designed and curated Arabic phonology datasets; supervised recording and annotation for model training.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Expert Systems",
+        "category": "concept",
+        "evidence_snippet": "Developed a forward-chaining reasoning engine with Python, enabling dynamic rule evaluation across diverse zakat types.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "SQL",
+        "category": "language",
+        "evidence_snippet": "developed robust database schema balancing normalization and targeted denormalization for performance.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Redis",
+        "category": "tool",
+        "evidence_snippet": "Engineered multi-layered Redis caching and abstraction using observers, filters, and loaders to accelerate queries",
+        "depth": "hands_on",
+        "claimed_only": false
+      }
+    ],
+    "projects": [
+      {
+        "name": "Rafid — Classroom Management System",
+        "description": "An enterprise-grade classroom management platform for Damascus schools offering real-time student tracking, lesson tracking, and automated performance analytics.",
+        "technologies": [
+          "Telegram API",
+          "Redis"
+        ],
+        "role": "Project Manager & Back-End Developer & Operations Lead",
+        "outcomes": null
+      },
+      {
+        "name": "Halim — Learning Management System",
+        "description": "An e-learning platform for publishing and selling online courses with gamification elements and personalized course recommendations.",
+        "technologies": [],
+        "role": "Back-End Developer",
+        "outcomes": null
+      },
+      {
+        "name": "Zakat Al-Muslim",
+        "description": "A cross-platform mobile application that automates Zakat determination using a rule-based expert engine.",
+        "technologies": [
+          "Flutter",
+          "Python"
+        ],
+        "role": "Knowledge Engineer & Inference Engine Developer",
+        "outcomes": null
+      },
+      {
+        "name": "Huroof",
+        "description": "An AI-assisted pronunciation learning platform for non-Arabic speakers using speech recognition.",
+        "technologies": [
+          "wav2vec2"
+        ],
+        "role": "Dataset Engineer & Project Coordinator",
+        "outcomes": null
+      }
+    ],
+    "years_of_experience": 0.3,
+    "seniority_signal": "junior",
+    "education_highlights": [
+      "Bachelor of Science in Artificial Intelligence, Damascus University"
+    ],
+    "probing_points": [
+      "TensorFlow and Keras practical application",
+      "wav2vec2 fine-tuning implementation details",
+      "Unsupervised learning project experience",
+      "Inference engine architecture design"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Junior Machine Learning Engineer",
+    "seniority_level": "junior",
+    "requirements": [
+      {
+        "text": "Solid Python engineering skills",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Comfortable writing SQL against a relational database",
+        "topic": "SQL",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+        "topic": "machine learning",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Exposure to PyTorch",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to TensorFlow",
+        "topic": "TensorFlow",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with pandas for data cleaning",
+        "topic": "pandas",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with dashboards or reporting tools",
+        "topic": "data visualization",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.2
+      }
+    ],
+    "domain_focus": [
+      "machine learning",
+      "data engineering"
+    ],
+    "summary": "This is a junior-level machine learning engineering role focused on building a strong foundation in modelling. The position offers structured mentorship and requires proficiency in Python and SQL, alongside a basic understanding of classical machine learning algorithms."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Solid Python engineering skills",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Developed a forward-chaining reasoning engine with Python, enabling dynamic rule evaluation across diverse zakat types.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "python",
+          "evidence_node": "python",
+          "path": [
+            "python"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "python (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable writing SQL against a relational database",
+          "topic": "SQL",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": {
+          "name": "SQL",
+          "category": "language",
+          "evidence_snippet": "developed robust database schema balancing normalization and targeted denormalization for performance.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "sql",
+          "evidence_node": "sql",
+          "path": [
+            "sql"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "sql (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+          "topic": "machine learning",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Fine-tuning",
+          "category": "concept",
+          "evidence_snippet": "The system integrates a custom phonology dataset, a speech-recognition model (fine-tuned wav2vec2)",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.461,
+        "provenance": {
+          "kind": "specialization",
+          "requirement_node": "machine_learning",
+          "evidence_node": "fine_tuning",
+          "path": [
+            "fine_tuning",
+            "transfer_learning",
+            "deep_learning",
+            "machine_learning"
+          ],
+          "hops": 3,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "fine_tuning -> transfer_learning -> deep_learning -> machine_learning (specialization, 3 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to PyTorch",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Developed a forward-chaining reasoning engine with Python, enabling dynamic rule evaluation across diverse zakat types.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.72,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "pytorch",
+          "evidence_node": "python",
+          "path": [
+            "python",
+            "pytorch"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "the candidate holds something broader, not this",
+          "explanation": "python -> pytorch (generalization, 1 hop(s)); the candidate holds something broader, not this"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to TensorFlow",
+          "topic": "TensorFlow",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "TensorFlow",
+          "category": "framework",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.6,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "tensorflow",
+          "evidence_node": "tensorflow",
+          "path": [
+            "tensorflow"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "named on the CV but no work demonstrates it",
+          "explanation": "tensorflow (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with pandas for data cleaning",
+          "topic": "pandas",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.5
+        },
+        "matched_evidence": {
+          "name": "Pandas",
+          "category": "framework",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.6,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "pandas",
+          "evidence_node": "pandas",
+          "path": [
+            "pandas"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "named on the CV but no work demonstrates it",
+          "explanation": "pandas (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with dashboards or reporting tools",
+          "topic": "data visualization",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": {
+          "name": "Data Analysis",
+          "category": "domain",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.48,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "data_visualization",
+          "evidence_node": "data_analysis",
+          "path": [
+            "data_analysis",
+            "data_visualization"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "the candidate holds something broader, not this",
+          "explanation": "data_analysis -> data_visualization (generalization, 1 hop(s)); the candidate holds something broader, not this"
+        },
+        "status": "partial"
+      }
+    ],
+    "overall_score": 75.373,
+    "must_have_coverage": 0.667,
+    "nice_to_have_coverage": 0.0,
+    "strengths": [],
+    "gaps": [],
+    "recommendations": [],
+    "ontology_coverage": 1.0
+  },
+  "screening": {
+    "outcome": "proceed",
+    "reason": "Candidate meets the technical screening bar and is approved for the mock interview.",
+    "unmet_must_haves": []
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "machine learning",
+      "node_id": "machine_learning",
+      "source": "partial_requirement",
+      "priority": 0.915,
+      "rationale": "partial match: fine_tuning -> transfer_learning -> deep_learning -> machine_learning (specialization, 3 hop(s))"
+    },
+    {
+      "topic": "pandas",
+      "node_id": "pandas",
+      "source": "partial_requirement",
+      "priority": 0.476,
+      "rationale": "partial match: pandas (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+    },
+    {
+      "topic": "TensorFlow",
+      "node_id": "tensorflow",
+      "source": "partial_requirement",
+      "priority": 0.454,
+      "rationale": "partial match: tensorflow (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+    },
+    {
+      "topic": "PyTorch",
+      "node_id": "pytorch",
+      "source": "partial_requirement",
+      "priority": 0.453,
+      "rationale": "partial match: python -> pytorch (generalization, 1 hop(s)); the candidate holds something broader, not this"
+    },
+    {
+      "topic": "Unsupervised Learning",
+      "node_id": "unsupervised_learning",
+      "source": "claimed_only",
+      "priority": 0.425,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "data visualization",
+      "node_id": "data_visualization",
+      "source": "partial_requirement",
+      "priority": 0.407,
+      "rationale": "partial match: data_analysis -> data_visualization (generalization, 1 hop(s)); the candidate holds something broader, not this"
+    },
+    {
+      "topic": "data engineering",
+      "node_id": "data_engineering",
+      "source": "domain_focus",
+      "priority": 0.186,
+      "rationale": "a core theme of the role"
+    }
+  ]
+}

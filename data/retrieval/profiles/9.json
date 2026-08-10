@@ -1,0 +1,532 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Khalid Sinan Al-Nashi is an AI Engineer and 5th-year student at Damascus University with a focus on building scalable AI-driven platforms. He has hands-on experience in developing microservices-based architectures for real-time transcription, summarization, and knowledge graph integration. His technical background spans NLP, RAG systems, and mobile development.",
+    "skills": [
+      {
+        "name": "Python",
+        "category": "language",
+        "evidence_snippet": "Tech Stack: Python, LangGraph, ReAct, FAISS, Neo4j, Facebook/BART, QMSum, Google Meet API, Web Scraping, Microservices, Docker, REST APIs, NLP.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Hugging Face",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "TensorFlow",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Ray",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "PyTorch",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Unsloth",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "LangFuse",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "RAGAS",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "LangChain",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "LangGraph",
+        "category": "framework",
+        "evidence_snippet": "Created an agent using LangGraph and ReAct to extract appointments from speaker dialogue",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "LlamaIndex",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Prompt Engineering",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Neo4j",
+        "category": "tool",
+        "evidence_snippet": "Designed and maintained a Neo4j-backed graph system that maps factual relationships across meetings for advanced semantic querying.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Chroma",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "FAISS",
+        "category": "tool",
+        "evidence_snippet": "Implemented a conversational agent for querying previous meetings, using FAISS for efficient vector indexing and similarity search over meeting transcripts.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Docker",
+        "category": "tool",
+        "evidence_snippet": "Tech Stack: Python, LangGraph, ReAct, FAISS, Neo4j, Facebook/BART, QMSum, Google Meet API, Web Scraping, Microservices, Docker, REST APIs, NLP.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "NLP",
+        "category": "domain",
+        "evidence_snippet": "Tech Stack: Python, LangGraph, ReAct, FAISS, Neo4j, Facebook/BART, QMSum, Google Meet API, Web Scraping, Microservices, Docker, REST APIs, NLP.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Fine-tuning",
+        "category": "concept",
+        "evidence_snippet": "Built a summarization pipeline combining a custom encoder-decoder attention model with a fine-tuned Facebook/BART model trained on the QMSum dataset.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "ReAct",
+        "category": "concept",
+        "evidence_snippet": "Created an agent using LangGraph and ReAct to extract appointments from speaker dialogue",
+        "depth": "hands_on",
+        "claimed_only": false
+      }
+    ],
+    "projects": [
+      {
+        "name": "Meetly",
+        "description": "An AI-driven meeting assistant platform for Google Meet using microservices architecture, enabling real-time transcription, summarization, and knowledge retrieval.",
+        "technologies": [
+          "Python",
+          "LangGraph",
+          "ReAct",
+          "FAISS",
+          "Neo4j",
+          "Facebook/BART",
+          "QMSum",
+          "Google Meet API",
+          "Web Scraping",
+          "Microservices",
+          "Docker",
+          "REST APIs",
+          "NLP"
+        ],
+        "role": "AI Engineer",
+        "outcomes": null
+      },
+      {
+        "name": "JourneyJoy",
+        "description": "A travel app featuring a real-time notification system and a dynamic chat system for group trips.",
+        "technologies": [
+          "Firebase",
+          "WebSockets",
+          "Paypal"
+        ],
+        "role": "Flutter Mobile Developer",
+        "outcomes": null
+      },
+      {
+        "name": "Medist",
+        "description": "A pharmacy management application for ordering and delivery of medications.",
+        "technologies": [
+          "Bloc Provider"
+        ],
+        "role": "Flutter Mobile Developer",
+        "outcomes": null
+      }
+    ],
+    "years_of_experience": 1.5,
+    "seniority_signal": "junior",
+    "education_highlights": [
+      "5th Year Student at Damascus University"
+    ],
+    "probing_points": [
+      "TensorFlow and PyTorch project experience",
+      "Ray Distributed Framework usage",
+      "Unsloth fine-tuning implementation details",
+      "RAGAS framework application"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Junior Machine Learning Engineer",
+    "seniority_level": "junior",
+    "requirements": [
+      {
+        "text": "Solid Python engineering skills",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Comfortable writing SQL against a relational database",
+        "topic": "SQL",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+        "topic": "machine learning",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Exposure to PyTorch",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to TensorFlow",
+        "topic": "TensorFlow",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with pandas for data cleaning",
+        "topic": "pandas",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with dashboards or reporting tools",
+        "topic": "data visualization",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.2
+      }
+    ],
+    "domain_focus": [
+      "machine learning",
+      "data engineering"
+    ],
+    "summary": "This is a junior-level machine learning engineering role focused on building a strong foundation in modelling. The position offers structured mentorship and requires proficiency in Python and SQL, alongside a basic understanding of classical machine learning algorithms."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Solid Python engineering skills",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Tech Stack: Python, LangGraph, ReAct, FAISS, Neo4j, Facebook/BART, QMSum, Google Meet API, Web Scraping, Microservices, Docker, REST APIs, NLP.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "python",
+          "evidence_node": "python",
+          "path": [
+            "python"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "python (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable writing SQL against a relational database",
+          "topic": "SQL",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "sql",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+          "topic": "machine learning",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "NLP",
+          "category": "domain",
+          "evidence_snippet": "Tech Stack: Python, LangGraph, ReAct, FAISS, Neo4j, Facebook/BART, QMSum, Google Meet API, Web Scraping, Microservices, Docker, REST APIs, NLP.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.72,
+        "provenance": {
+          "kind": "specialization",
+          "requirement_node": "machine_learning",
+          "evidence_node": "nlp",
+          "path": [
+            "nlp",
+            "machine_learning"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "nlp -> machine_learning (specialization, 1 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to PyTorch",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "PyTorch",
+          "category": "framework",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.6,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "pytorch",
+          "evidence_node": "pytorch",
+          "path": [
+            "pytorch"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "named on the CV but no work demonstrates it",
+          "explanation": "pytorch (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to TensorFlow",
+          "topic": "TensorFlow",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "TensorFlow",
+          "category": "framework",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.6,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "tensorflow",
+          "evidence_node": "tensorflow",
+          "path": [
+            "tensorflow"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "named on the CV but no work demonstrates it",
+          "explanation": "tensorflow (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with pandas for data cleaning",
+          "topic": "pandas",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.5
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Tech Stack: Python, LangGraph, ReAct, FAISS, Neo4j, Facebook/BART, QMSum, Google Meet API, Web Scraping, Microservices, Docker, REST APIs, NLP.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.72,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "pandas",
+          "evidence_node": "python",
+          "path": [
+            "python",
+            "pandas"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "the candidate holds something broader, not this",
+          "explanation": "python -> pandas (generalization, 1 hop(s)); the candidate holds something broader, not this"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with dashboards or reporting tools",
+          "topic": "data visualization",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "data_visualization",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": 63.433,
+    "must_have_coverage": 0.667,
+    "nice_to_have_coverage": 0.0,
+    "strengths": [],
+    "gaps": [],
+    "recommendations": [],
+    "ontology_coverage": 1.0
+  },
+  "screening": {
+    "outcome": "proceed",
+    "reason": "Candidate meets the technical screening bar and is approved for the mock interview.",
+    "unmet_must_haves": []
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "SQL",
+      "node_id": "sql",
+      "source": "gap_requirement",
+      "priority": 0.648,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "pandas",
+      "node_id": "pandas",
+      "source": "partial_requirement",
+      "priority": 0.476,
+      "rationale": "partial match: python -> pandas (generalization, 1 hop(s)); the candidate holds something broader, not this"
+    },
+    {
+      "topic": "TensorFlow",
+      "node_id": "tensorflow",
+      "source": "partial_requirement",
+      "priority": 0.454,
+      "rationale": "partial match: tensorflow (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+    },
+    {
+      "topic": "PyTorch",
+      "node_id": "pytorch",
+      "source": "partial_requirement",
+      "priority": 0.453,
+      "rationale": "partial match: pytorch (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+    },
+    {
+      "topic": "Prompt Engineering",
+      "node_id": "prompt_engineering",
+      "source": "claimed_only",
+      "priority": 0.42,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "data visualization",
+      "node_id": "data_visualization",
+      "source": "gap_requirement",
+      "priority": 0.335,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "machine learning",
+      "node_id": "machine_learning",
+      "source": "domain_focus",
+      "priority": 0.274,
+      "rationale": "a core theme of the role"
+    },
+    {
+      "topic": "data engineering",
+      "node_id": "data_engineering",
+      "source": "domain_focus",
+      "priority": 0.186,
+      "rationale": "a core theme of the role"
+    }
+  ]
+}

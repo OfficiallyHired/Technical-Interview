@@ -1,0 +1,424 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Software Engineer with experience in backend and mobile development, specializing in Laravel microservices and Flutter integrations. Proven track record in the banking sector, delivering secure payment gateways, CDM APIs, and e-voting systems. Skilled in optimizing database performance and API latency through caching and query tuning.",
+    "skills": [
+      {
+        "name": "Docker",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Redis",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      }
+    ],
+    "projects": [
+      {
+        "name": "Watani One",
+        "description": "Banking application featuring Laravel microservices, Flutter mobile client, and Filament admin dashboard.",
+        "technologies": [
+          "Laravel",
+          "PHP",
+          "Flutter",
+          "Dart",
+          "Filament",
+          "REST APIs",
+          "Microservices",
+          "JWT",
+          "CI/CD"
+        ],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "Digital Account Opening",
+        "description": "Multi-step account opening flow with backend validation and admin review workflows.",
+        "technologies": [
+          "Laravel",
+          "React.js",
+          "Filament",
+          "REST APIs",
+          "JWT",
+          "CI/CD"
+        ],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "Card Management Platform",
+        "description": "Tool for managing bank cards and tracking ATM availability with real-time dashboards.",
+        "technologies": [
+          "Laravel",
+          "React.js",
+          "REST APIs",
+          "Maps SDK",
+          "CI/CD"
+        ],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "Kwickly App",
+        "description": "Delivery and shipment tracking application with real-time notifications and socket support.",
+        "technologies": [
+          "Flutter",
+          "Dart",
+          "Laravel",
+          "Filament",
+          "Sockets",
+          "WebSocket",
+          "Firebase",
+          "FCM",
+          "REST APIs"
+        ],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "HADERINE",
+        "description": "On-demand services marketplace connecting customers with nearby providers.",
+        "technologies": [
+          "Laravel",
+          "MySQL",
+          "React.js",
+          "Flutter",
+          "REST APIs",
+          "JWT"
+        ],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "MedTeam",
+        "description": "Medical learning application for lectures and study materials.",
+        "technologies": [
+          "Flutter",
+          "Laravel",
+          "Filament",
+          "Firebase",
+          "Figma"
+        ],
+        "role": null,
+        "outcomes": null
+      }
+    ],
+    "years_of_experience": 1.0,
+    "seniority_signal": "junior",
+    "education_highlights": [
+      "B.Eng. in Informatics Engineering, University of Damascus"
+    ],
+    "probing_points": [
+      "Docker production usage",
+      "Redis caching implementation details",
+      "Microservices architecture experience"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Junior Machine Learning Engineer",
+    "seniority_level": "junior",
+    "requirements": [
+      {
+        "text": "Solid Python engineering skills",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Comfortable writing SQL against a relational database",
+        "topic": "SQL",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+        "topic": "machine learning",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Exposure to PyTorch",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to TensorFlow",
+        "topic": "TensorFlow",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with pandas for data cleaning",
+        "topic": "pandas",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with dashboards or reporting tools",
+        "topic": "data visualization",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.2
+      }
+    ],
+    "domain_focus": [
+      "machine learning",
+      "data engineering"
+    ],
+    "summary": "This is a junior-level machine learning engineering role focused on building a strong foundation in modelling. The position offers structured mentorship and requires proficiency in Python and SQL, alongside a basic understanding of classical machine learning algorithms."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Solid Python engineering skills",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "python",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable writing SQL against a relational database",
+          "topic": "SQL",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.576,
+        "provenance": {
+          "kind": "broader_implied",
+          "requirement_node": "sql",
+          "evidence_node": "mysql",
+          "path": [
+            "mysql",
+            "relational_database",
+            "sql"
+          ],
+          "hops": 2,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "mysql -> relational_database -> sql (broader_implied, 2 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+          "topic": "machine learning",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "machine_learning",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to PyTorch",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "pytorch",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to TensorFlow",
+          "topic": "TensorFlow",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "tensorflow",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with pandas for data cleaning",
+          "topic": "pandas",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.5
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "pandas",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with dashboards or reporting tools",
+          "topic": "data visualization",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "data_visualization",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": 11.94,
+    "must_have_coverage": 0.0,
+    "nice_to_have_coverage": 0.0,
+    "strengths": [],
+    "gaps": [],
+    "recommendations": [],
+    "ontology_coverage": 1.0
+  },
+  "screening": {
+    "outcome": "reject",
+    "reason": "Based on the deterministic technical alignment against the job requirements, the profile did not meet the screening threshold. Score: 11.9/100 (Threshold: 50.0). Core requirements met: 0% (Threshold: 50%). Specifically, the following mandatory requirements were not demonstrated in the profile: Python, machine learning.",
+    "unmet_must_haves": [
+      "Python",
+      "machine learning"
+    ]
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "SQL",
+      "node_id": "sql",
+      "source": "partial_requirement",
+      "priority": 0.786,
+      "rationale": "partial match: mysql -> relational_database -> sql (broader_implied, 2 hop(s))"
+    },
+    {
+      "topic": "machine learning",
+      "node_id": "machine_learning",
+      "source": "gap_requirement",
+      "priority": 0.771,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "Python",
+      "node_id": "python",
+      "source": "gap_requirement",
+      "priority": 0.682,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "pandas",
+      "node_id": "pandas",
+      "source": "gap_requirement",
+      "priority": 0.392,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "TensorFlow",
+      "node_id": "tensorflow",
+      "source": "gap_requirement",
+      "priority": 0.374,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "PyTorch",
+      "node_id": "pytorch",
+      "source": "gap_requirement",
+      "priority": 0.373,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "data visualization",
+      "node_id": "data_visualization",
+      "source": "gap_requirement",
+      "priority": 0.335,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "data engineering",
+      "node_id": "data_engineering",
+      "source": "domain_focus",
+      "priority": 0.186,
+      "rationale": "a core theme of the role"
+    }
+  ]
+}

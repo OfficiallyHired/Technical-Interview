@@ -1,4 +1,4 @@
-from __future__ import annotations
+from __future__ import annotations  # noqa: EXE002
 
 from collections import defaultdict
 from typing import Literal
@@ -8,8 +8,10 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from retrieval.core.exceptions import EvaluationError
 
 ALPHA_GRID = (0.25, 0.50, 0.65, 0.75, 1.00)
-POOL_DEPTH = 40
-METRIC_DEPTH = 10
+# The live product surfaces 1-3 questions per skill, so quality is judged at @5.
+# Pool depth stays >= metric depth so every top-5 candidate of every system is graded.
+POOL_DEPTH = 15
+METRIC_DEPTH = 5
 BOOTSTRAP_SAMPLES = 10_000
 EVALUATION_SEED = 20260806
 
@@ -22,7 +24,7 @@ class EvaluationCase(BaseModel):
     profile_path: str = Field(min_length=1)
     focus_position: int = Field(ge=0)
     split: Literal["dev", "test"]
-    domain: str = Field(min_length=1)
+    skill: str = Field(min_length=1)
     critical_subgroups: list[str] = Field(default_factory=list)
 
 
@@ -133,11 +135,11 @@ __all__ = [
     "ALPHA_GRID",
     "BOOTSTRAP_SAMPLES",
     "EVALUATION_SEED",
+    "METRIC_DEPTH",
+    "POOL_DEPTH",
     "EncoderCases",
     "EncoderJudgments",
     "EvaluationCase",
     "JudgmentCandidate",
     "JudgmentCase",
-    "METRIC_DEPTH",
-    "POOL_DEPTH",
 ]

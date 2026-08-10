@@ -1,0 +1,460 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Muhammad Obadaa Almasri is a junior back-end developer with over one year of experience specializing in Laravel and PHP. He has a background in competitive programming and is currently pursuing a degree in Information Technology with a focus on Artificial Intelligence. His project experience includes building management systems, real-time communication features, and recommendation logic.",
+    "skills": [
+      {
+        "name": "Docker",
+        "category": "tool",
+        "evidence_snippet": "deployed the backend system on a production server with Docker configuration.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Python",
+        "category": "language",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "SQL",
+        "category": "language",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "MySQL",
+        "category": "tool",
+        "evidence_snippet": "I contributed in MySQL Database designing and system developing with Laravel framework",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "tool",
+        "evidence_snippet": "Developed using Laravel with a repository-service structure and PostgreSQL as the database.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Linux",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Bash",
+        "category": "language",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      }
+    ],
+    "projects": [
+      {
+        "name": "Norway roznama system",
+        "description": "An Islamic system providing prayer reminders, Qibla direction, and blog sharing for Muslims in Norway.",
+        "technologies": [
+          "Laravel",
+          "PostgreSQL",
+          "Swagger",
+          "Docker"
+        ],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "Classroom management system",
+        "description": "A school management system for scheduling classes, organizing teacher plans, and providing statistics.",
+        "technologies": [
+          "Laravel",
+          "MySQL",
+          "Sanctum"
+        ],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "Halim",
+        "description": "A learning management system featuring a mini recommendation system, real-time chat, and automated certificate generation.",
+        "technologies": [
+          "Laravel",
+          "WebSockets",
+          "Pusher"
+        ],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "MedHub-backend",
+        "description": "A backend system for managing orders between pharmacists and a warehouse owner with notification and analytics features.",
+        "technologies": [
+          "Laravel",
+          "php",
+          "MySQL",
+          "Firebase"
+        ],
+        "role": null,
+        "outcomes": null
+      }
+    ],
+    "years_of_experience": 1.0,
+    "seniority_signal": "junior",
+    "education_highlights": [
+      "Information Technology with a specialization in Artificial Intelligence, Damascus University",
+      "Advanced Linux certification",
+      "Lego and Arduino programming certificates"
+    ],
+    "probing_points": [
+      "Recommendation system implementation details",
+      "Docker production deployment experience",
+      "Python usage in automation tasks",
+      "Artificial Intelligence coursework relevance"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Junior Machine Learning Engineer",
+    "seniority_level": "junior",
+    "requirements": [
+      {
+        "text": "Solid Python engineering skills",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Comfortable writing SQL against a relational database",
+        "topic": "SQL",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+        "topic": "machine learning",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Exposure to PyTorch",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to TensorFlow",
+        "topic": "TensorFlow",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with pandas for data cleaning",
+        "topic": "pandas",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with dashboards or reporting tools",
+        "topic": "data visualization",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.2
+      }
+    ],
+    "domain_focus": [
+      "machine learning",
+      "data engineering"
+    ],
+    "summary": "This is a junior-level machine learning engineering role focused on building a strong foundation in modelling. The position offers structured mentorship and requires proficiency in Python and SQL, alongside a basic understanding of classical machine learning algorithms."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Solid Python engineering skills",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.6,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "python",
+          "evidence_node": "python",
+          "path": [
+            "python"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "named on the CV but no work demonstrates it",
+          "explanation": "python (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable writing SQL against a relational database",
+          "topic": "SQL",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": {
+          "name": "PostgreSQL",
+          "category": "tool",
+          "evidence_snippet": "Developed using Laravel with a repository-service structure and PostgreSQL as the database.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.576,
+        "provenance": {
+          "kind": "broader_implied",
+          "requirement_node": "sql",
+          "evidence_node": "postgresql",
+          "path": [
+            "postgresql",
+            "relational_database",
+            "sql"
+          ],
+          "hops": 2,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "postgresql -> relational_database -> sql (broader_implied, 2 hop(s))"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+          "topic": "machine learning",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "machine_learning",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to PyTorch",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.48,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "pytorch",
+          "evidence_node": "python",
+          "path": [
+            "python",
+            "pytorch"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "the candidate holds something broader, not this",
+          "explanation": "python -> pytorch (generalization, 1 hop(s)); the candidate holds something broader, not this"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to TensorFlow",
+          "topic": "TensorFlow",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.48,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "tensorflow",
+          "evidence_node": "python",
+          "path": [
+            "python",
+            "tensorflow"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "the candidate holds something broader, not this",
+          "explanation": "python -> tensorflow (generalization, 1 hop(s)); the candidate holds something broader, not this"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with pandas for data cleaning",
+          "topic": "pandas",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.5
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.48,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "pandas",
+          "evidence_node": "python",
+          "path": [
+            "python",
+            "pandas"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "the candidate holds something broader, not this",
+          "explanation": "python -> pandas (generalization, 1 hop(s)); the candidate holds something broader, not this"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with dashboards or reporting tools",
+          "topic": "data visualization",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "data_visualization",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": 35.075,
+    "must_have_coverage": 0.0,
+    "nice_to_have_coverage": 0.0,
+    "strengths": [],
+    "gaps": [],
+    "recommendations": [],
+    "ontology_coverage": 1.0
+  },
+  "screening": {
+    "outcome": "reject",
+    "reason": "Based on the deterministic technical alignment against the job requirements, the profile did not meet the screening threshold. Score: 35.1/100 (Threshold: 50.0). Core requirements met: 0% (Threshold: 50%). Specifically, the following mandatory requirements were not demonstrated in the profile: machine learning.",
+    "unmet_must_haves": [
+      "machine learning"
+    ]
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "Python",
+      "node_id": "python",
+      "source": "partial_requirement",
+      "priority": 0.827,
+      "rationale": "partial match: python (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+    },
+    {
+      "topic": "SQL",
+      "node_id": "sql",
+      "source": "partial_requirement",
+      "priority": 0.786,
+      "rationale": "partial match: postgresql -> relational_database -> sql (broader_implied, 2 hop(s))"
+    },
+    {
+      "topic": "machine learning",
+      "node_id": "machine_learning",
+      "source": "gap_requirement",
+      "priority": 0.771,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "pandas",
+      "node_id": "pandas",
+      "source": "partial_requirement",
+      "priority": 0.476,
+      "rationale": "partial match: python -> pandas (generalization, 1 hop(s)); the candidate holds something broader, not this"
+    },
+    {
+      "topic": "TensorFlow",
+      "node_id": "tensorflow",
+      "source": "partial_requirement",
+      "priority": 0.454,
+      "rationale": "partial match: python -> tensorflow (generalization, 1 hop(s)); the candidate holds something broader, not this"
+    },
+    {
+      "topic": "PyTorch",
+      "node_id": "pytorch",
+      "source": "partial_requirement",
+      "priority": 0.453,
+      "rationale": "partial match: python -> pytorch (generalization, 1 hop(s)); the candidate holds something broader, not this"
+    },
+    {
+      "topic": "data visualization",
+      "node_id": "data_visualization",
+      "source": "gap_requirement",
+      "priority": 0.335,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "data engineering",
+      "node_id": "data_engineering",
+      "source": "domain_focus",
+      "priority": 0.186,
+      "rationale": "a core theme of the role"
+    }
+  ]
+}

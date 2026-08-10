@@ -1,0 +1,528 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Abdulhafez Alkurdi is an IT Engineering student specializing in AI with over one year of professional experience in full-stack development. He demonstrates strong algorithmic foundations through competitive programming achievements and has built various machine learning and deep learning models from scratch. His technical background spans web development with Laravel and Vue.js alongside practical implementations of NLP, reinforcement learning, and neural networks.",
+    "skills": [
+      {
+        "name": "Python",
+        "category": "language",
+        "evidence_snippet": "Developed a simple neural network from scratch in Python",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "SQL",
+        "category": "language",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Laravel",
+        "category": "framework",
+        "evidence_snippet": "Developing and maintaining Gudea, a medicine tracking platform, using Laravel and Vue.js.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Vue.js",
+        "category": "framework",
+        "evidence_snippet": "Resolving front-end bugs and improving UI functionality in Vue.js components.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "NestJS",
+        "category": "framework",
+        "evidence_snippet": "Developed and maintained a private document archiving system for remittance companies using NestJS and Vue.js.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "TensorFlow",
+        "category": "framework",
+        "evidence_snippet": "Implemented the REINFORCE algorithm using TensorFlow and Keras for the CartPole-v1 environment.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Keras",
+        "category": "framework",
+        "evidence_snippet": "Implemented the REINFORCE algorithm using TensorFlow and Keras for the CartPole-v1 environment.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "PyTorch",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "scikit-learn",
+        "category": "framework",
+        "evidence_snippet": "Integrated additional algorithms including Random Forest, Naïve Bayes, and Logistic Regression, using scikit-learn equivalents for benchmarking.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Pandas",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Numpy",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Retrieval-Augmented Generation",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Fine-tuning",
+        "category": "concept",
+        "evidence_snippet": "Fine-tuned the wav2vec model to recognize Arabic letter pronunciation with diacritics.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Reinforcement Learning",
+        "category": "concept",
+        "evidence_snippet": "Implemented the REINFORCE algorithm using TensorFlow and Keras for the CartPole-v1 environment.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Neural Networks",
+        "category": "concept",
+        "evidence_snippet": "Developed a simple neural network from scratch in Python",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "Natural Language Processing",
+        "category": "domain",
+        "evidence_snippet": "Designed a preprocessing pipeline for an Arabic punctuation classification task.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Machine Learning",
+        "category": "domain",
+        "evidence_snippet": "Programmed a suite of machine-learning algorithms from first principles.",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "Nginx",
+        "category": "tool",
+        "evidence_snippet": "Deployed the application on clients' private servers and gained practical experience with Nginx deployment and configuration.",
+        "depth": "hands_on",
+        "claimed_only": false
+      }
+    ],
+    "projects": [
+      {
+        "name": "Neural-Network (Custom Micro-grad Implementation)",
+        "description": "Developed a neural network from scratch in Python, implementing automatic differentiation and backpropagation.",
+        "technologies": [
+          "Python",
+          "Graphviz"
+        ],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "Machine Learning Algorithms Implementation",
+        "description": "Programmed a suite of machine-learning algorithms from first principles including regression and decision trees.",
+        "technologies": [
+          "scikit-learn"
+        ],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "Huroof: Arabic Learning for Non-Speakers",
+        "description": "Fine-tuned a wav2vec model for Arabic pronunciation recognition and led a data collection initiative.",
+        "technologies": [],
+        "role": "lead",
+        "outcomes": "Built a high-accuracy dataset of phonetic Makharij"
+      },
+      {
+        "name": "Arabic-Punctuation-Classifier",
+        "description": "Designed a preprocessing pipeline and built base models for Arabic punctuation classification.",
+        "technologies": [
+          "Python"
+        ],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "Reinforcement Learning: Policy-Gradient Agent",
+        "description": "Implemented the REINFORCE algorithm for the CartPole-v1 environment.",
+        "technologies": [
+          "TensorFlow",
+          "Keras"
+        ],
+        "role": null,
+        "outcomes": "Achieved the environment's maximum score of 500"
+      }
+    ],
+    "years_of_experience": 1.5,
+    "seniority_signal": "junior",
+    "education_highlights": [
+      "Bachelor of Science in Information Technology Engineering (ITE), Specializing in Artificial Intelligence, Damascus University"
+    ],
+    "probing_points": [
+      "PyTorch versus TensorFlow depth",
+      "RAG implementation details",
+      "Production deployment experience",
+      "Arabic NLP dataset construction"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Junior Machine Learning Engineer",
+    "seniority_level": "junior",
+    "requirements": [
+      {
+        "text": "Solid Python engineering skills",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Comfortable writing SQL against a relational database",
+        "topic": "SQL",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+        "topic": "machine learning",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Exposure to PyTorch",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to TensorFlow",
+        "topic": "TensorFlow",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with pandas for data cleaning",
+        "topic": "pandas",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with dashboards or reporting tools",
+        "topic": "data visualization",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.2
+      }
+    ],
+    "domain_focus": [
+      "machine learning",
+      "data engineering"
+    ],
+    "summary": "This is a junior-level machine learning engineering role focused on building a strong foundation in modelling. The position offers structured mentorship and requires proficiency in Python and SQL, alongside a basic understanding of classical machine learning algorithms."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Solid Python engineering skills",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Developed a simple neural network from scratch in Python",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "python",
+          "evidence_node": "python",
+          "path": [
+            "python"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "python (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable writing SQL against a relational database",
+          "topic": "SQL",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": {
+          "name": "SQL",
+          "category": "language",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.6,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "sql",
+          "evidence_node": "sql",
+          "path": [
+            "sql"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "named on the CV but no work demonstrates it",
+          "explanation": "sql (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+          "topic": "machine learning",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Machine Learning",
+          "category": "domain",
+          "evidence_snippet": "Programmed a suite of machine-learning algorithms from first principles.",
+          "depth": "expert_signal",
+          "claimed_only": false
+        },
+        "confidence": 1.0,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "machine_learning",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "machine_learning (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to PyTorch",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "PyTorch",
+          "category": "framework",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.6,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "pytorch",
+          "evidence_node": "pytorch",
+          "path": [
+            "pytorch"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "named on the CV but no work demonstrates it",
+          "explanation": "pytorch (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to TensorFlow",
+          "topic": "TensorFlow",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "TensorFlow",
+          "category": "framework",
+          "evidence_snippet": "Implemented the REINFORCE algorithm using TensorFlow and Keras for the CartPole-v1 environment.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "tensorflow",
+          "evidence_node": "tensorflow",
+          "path": [
+            "tensorflow"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "tensorflow (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Experience with pandas for data cleaning",
+          "topic": "pandas",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.5
+        },
+        "matched_evidence": {
+          "name": "Pandas",
+          "category": "framework",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.6,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "pandas",
+          "evidence_node": "pandas",
+          "path": [
+            "pandas"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "named on the CV but no work demonstrates it",
+          "explanation": "pandas (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with dashboards or reporting tools",
+          "topic": "data visualization",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "data_visualization",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": 78.358,
+    "must_have_coverage": 0.667,
+    "nice_to_have_coverage": 0.25,
+    "strengths": [],
+    "gaps": [],
+    "recommendations": [],
+    "ontology_coverage": 1.0
+  },
+  "screening": {
+    "outcome": "proceed",
+    "reason": "Candidate meets the technical screening bar and is approved for the mock interview.",
+    "unmet_must_haves": []
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "SQL",
+      "node_id": "sql",
+      "source": "partial_requirement",
+      "priority": 0.786,
+      "rationale": "partial match: sql (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+    },
+    {
+      "topic": "pandas",
+      "node_id": "pandas",
+      "source": "partial_requirement",
+      "priority": 0.476,
+      "rationale": "partial match: pandas (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+    },
+    {
+      "topic": "PyTorch",
+      "node_id": "pytorch",
+      "source": "partial_requirement",
+      "priority": 0.453,
+      "rationale": "partial match: pytorch (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+    },
+    {
+      "topic": "Retrieval-Augmented Generation",
+      "node_id": "retrieval_augmented_generation",
+      "source": "claimed_only",
+      "priority": 0.42,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "data visualization",
+      "node_id": "data_visualization",
+      "source": "gap_requirement",
+      "priority": 0.335,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "machine learning",
+      "node_id": "machine_learning",
+      "source": "domain_focus",
+      "priority": 0.274,
+      "rationale": "a core theme of the role"
+    },
+    {
+      "topic": "data engineering",
+      "node_id": "data_engineering",
+      "source": "domain_focus",
+      "priority": 0.186,
+      "rationale": "a core theme of the role"
+    }
+  ]
+}

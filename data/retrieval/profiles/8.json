@@ -1,0 +1,433 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Software engineer with a focus on frontend development using React.js and Next.js, complemented by backend experience in Laravel. Demonstrates a strong foundation in computer science fundamentals, including algorithms and data structures, with practical exposure to AI concepts like computer vision and game AI. Currently engaged in full-stack development for hospital management systems.",
+    "skills": [
+      {
+        "name": "Computer Vision",
+        "category": "domain",
+        "evidence_snippet": "تطوير مشروع Computer Vision بلغة Python الكتشاف األجسام باستخدام تقنيات الرؤية الحاسوبية.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Python",
+        "category": "language",
+        "evidence_snippet": "تطوير مشروع Computer Vision بلغة Python الكتشاف األجسام باستخدام تقنيات الرؤية الحاسوبية.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Java",
+        "category": "language",
+        "evidence_snippet": "تطوير لعبة Ludo AI بخوارزمية ExpectiMinMax باستخدام لغة Java",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "React.js",
+        "category": "framework",
+        "evidence_snippet": "بناء مكونات React قابلة إلعادة االستخدام وقابلة للتوسع باستخدام CSS Modules وBootstrap وMaterial UI وStyled Components.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Next.js",
+        "category": "framework",
+        "evidence_snippet": "تطوير تطبيقات ويب عالية األداء ومتوافقة مع معايير SEO باستخدام تقنيات Next.js(SSR , CSR)",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Laravel",
+        "category": "framework",
+        "evidence_snippet": "تطبيق نظام مصادقة وصالحيات باستخدام Laravel",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Docker",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "SQL",
+        "category": "language",
+        "evidence_snippet": "تصميم وتنفيذ قاعدة بيانات كاملة إلدارة مستودع دوائي",
+        "depth": "hands_on",
+        "claimed_only": false
+      }
+    ],
+    "projects": [
+      {
+        "name": "Medily HR",
+        "description": "A comprehensive human resources management system for hospitals, including payroll, employee management, and role-based access control.",
+        "technologies": [],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "Career Compass",
+        "description": "A job recruitment platform allowing job seekers to apply for positions and take professional tests, with company-side management features.",
+        "technologies": [],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "Ludo AI",
+        "description": "An AI-powered Ludo game using the ExpectiMinMax algorithm to improve decision-making and move prediction.",
+        "technologies": [
+          "Java"
+        ],
+        "role": null,
+        "outcomes": null
+      }
+    ],
+    "years_of_experience": 2.5,
+    "seniority_signal": "junior",
+    "education_highlights": [
+      "Bachelor of Information Technology, Damascus University"
+    ],
+    "probing_points": [
+      "ExpectiMinMax algorithm implementation details",
+      "Docker production experience",
+      "Computer Vision project architecture",
+      "Next.js SSR vs CSR trade-offs"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Junior Machine Learning Engineer",
+    "seniority_level": "junior",
+    "requirements": [
+      {
+        "text": "Solid Python engineering skills",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Comfortable writing SQL against a relational database",
+        "topic": "SQL",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+        "topic": "machine learning",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Exposure to PyTorch",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to TensorFlow",
+        "topic": "TensorFlow",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with pandas for data cleaning",
+        "topic": "pandas",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with dashboards or reporting tools",
+        "topic": "data visualization",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.2
+      }
+    ],
+    "domain_focus": [
+      "machine learning",
+      "data engineering"
+    ],
+    "summary": "This is a junior-level machine learning engineering role focused on building a strong foundation in modelling. The position offers structured mentorship and requires proficiency in Python and SQL, alongside a basic understanding of classical machine learning algorithms."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Solid Python engineering skills",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "تطوير مشروع Computer Vision بلغة Python الكتشاف األجسام باستخدام تقنيات الرؤية الحاسوبية.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "python",
+          "evidence_node": "python",
+          "path": [
+            "python"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "python (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable writing SQL against a relational database",
+          "topic": "SQL",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": {
+          "name": "SQL",
+          "category": "language",
+          "evidence_snippet": "تصميم وتنفيذ قاعدة بيانات كاملة إلدارة مستودع دوائي",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "sql",
+          "evidence_node": "sql",
+          "path": [
+            "sql"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "sql (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+          "topic": "machine learning",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Computer Vision",
+          "category": "domain",
+          "evidence_snippet": "تطوير مشروع Computer Vision بلغة Python الكتشاف األجسام باستخدام تقنيات الرؤية الحاسوبية.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.72,
+        "provenance": {
+          "kind": "specialization",
+          "requirement_node": "machine_learning",
+          "evidence_node": "computer_vision",
+          "path": [
+            "computer_vision",
+            "machine_learning"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "computer_vision -> machine_learning (specialization, 1 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to PyTorch",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "تطوير مشروع Computer Vision بلغة Python الكتشاف األجسام باستخدام تقنيات الرؤية الحاسوبية.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.72,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "pytorch",
+          "evidence_node": "python",
+          "path": [
+            "python",
+            "pytorch"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "the candidate holds something broader, not this",
+          "explanation": "python -> pytorch (generalization, 1 hop(s)); the candidate holds something broader, not this"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to TensorFlow",
+          "topic": "TensorFlow",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "تطوير مشروع Computer Vision بلغة Python الكتشاف األجسام باستخدام تقنيات الرؤية الحاسوبية.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.72,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "tensorflow",
+          "evidence_node": "python",
+          "path": [
+            "python",
+            "tensorflow"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "the candidate holds something broader, not this",
+          "explanation": "python -> tensorflow (generalization, 1 hop(s)); the candidate holds something broader, not this"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with pandas for data cleaning",
+          "topic": "pandas",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.5
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "تطوير مشروع Computer Vision بلغة Python الكتشاف األجسام باستخدام تقنيات الرؤية الحاسوبية.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.72,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "pandas",
+          "evidence_node": "python",
+          "path": [
+            "python",
+            "pandas"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "the candidate holds something broader, not this",
+          "explanation": "python -> pandas (generalization, 1 hop(s)); the candidate holds something broader, not this"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with dashboards or reporting tools",
+          "topic": "data visualization",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "data_visualization",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": 87.313,
+    "must_have_coverage": 1.0,
+    "nice_to_have_coverage": 0.0,
+    "strengths": [],
+    "gaps": [],
+    "recommendations": [],
+    "ontology_coverage": 1.0
+  },
+  "screening": {
+    "outcome": "proceed",
+    "reason": "Candidate meets the technical screening bar and is approved for the mock interview.",
+    "unmet_must_haves": []
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "pandas",
+      "node_id": "pandas",
+      "source": "partial_requirement",
+      "priority": 0.476,
+      "rationale": "partial match: python -> pandas (generalization, 1 hop(s)); the candidate holds something broader, not this"
+    },
+    {
+      "topic": "TensorFlow",
+      "node_id": "tensorflow",
+      "source": "partial_requirement",
+      "priority": 0.454,
+      "rationale": "partial match: python -> tensorflow (generalization, 1 hop(s)); the candidate holds something broader, not this"
+    },
+    {
+      "topic": "PyTorch",
+      "node_id": "pytorch",
+      "source": "partial_requirement",
+      "priority": 0.453,
+      "rationale": "partial match: python -> pytorch (generalization, 1 hop(s)); the candidate holds something broader, not this"
+    },
+    {
+      "topic": "data visualization",
+      "node_id": "data_visualization",
+      "source": "gap_requirement",
+      "priority": 0.335,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "machine learning",
+      "node_id": "machine_learning",
+      "source": "domain_focus",
+      "priority": 0.274,
+      "rationale": "a core theme of the role"
+    },
+    {
+      "topic": "data engineering",
+      "node_id": "data_engineering",
+      "source": "domain_focus",
+      "priority": 0.186,
+      "rationale": "a core theme of the role"
+    }
+  ]
+}
