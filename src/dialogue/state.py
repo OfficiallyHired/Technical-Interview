@@ -11,6 +11,8 @@ from enum import Enum
 
 from pydantic import BaseModel, Field
 
+from evaluation.engine.models import ClaimBasedScore, RubricScore
+
 
 class FollowUpType(str, Enum):
     ADDITIONAL_FACTS = "ADDITIONAL_FACTS"  # targets completeness
@@ -53,7 +55,7 @@ class QuestionRecord(BaseModel):
     main_answer: str
     follow_ups: list[FollowUpTurn] = Field(default_factory=list)
     combined_answer: str
-    final_scores: dict[str, float]
+    final_scores: dict[str, RubricScore | ClaimBasedScore]
 
 
 class InterviewState(BaseModel):

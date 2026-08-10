@@ -3,8 +3,6 @@ from __future__ import annotations
 import asyncio
 
 from core.schemas.interview import CandidateProfile
-from evaluation.engine.evaluate import run_evaluation
-
 from dialogue import nlg, persona, policy
 from dialogue.state import (
     Action,
@@ -15,6 +13,8 @@ from dialogue.state import (
     QuestionRecord,
     TurnEvaluation,
 )
+from evaluation.engine.evaluate import run_evaluation
+from evaluation.engine.models import ClaimBasedScore, RubricScore
 
 
 def _profile_tone(profile: CandidateProfile | None) -> tuple[str, str]:
@@ -103,7 +103,7 @@ class Interviewer:
             self._pending_prompt = follow_up_question
             return
 
-        self._finalize_question(current, combined, scores, turn)
+        self._finalize_question(current, combined, report.results, turn)
         if self.state.finished and self._closing is None:
             self._closing = await asyncio.to_thread(persona.closing)
 
@@ -111,7 +111,7 @@ class Interviewer:
         self,
         current: QuestionItem,
         combined: str,
-        scores: dict[str, float],
+        results: dict[str, RubricScore | ClaimBasedScore],
         turn: TurnEvaluation,
     ) -> None:
         self.state.records.append(
@@ -122,7 +122,7 @@ class Interviewer:
                 main_answer=self.state.current_history[0],
                 follow_ups=list(self._follow_up_turns),
                 combined_answer=combined,
-                final_scores=scores,
+                final_scores=results,
             )
         )
         self.state.current_question_index += 1
