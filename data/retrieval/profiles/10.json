@@ -1,0 +1,375 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Ahmad Nour Haidar is a third-year Information Technology Engineering student at Damascus University. He is currently specializing as a Junior Flutter Developer with experience in mobile and web application development. His technical background includes state management, Firebase integration, and responsive UI design.",
+    "skills": [
+      {
+        "name": "Flutter",
+        "category": "framework",
+        "evidence_snippet": "Currently specializing as a Junior Flutter Developer",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Firebase",
+        "category": "tool",
+        "evidence_snippet": "Integration With Firebase",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Git",
+        "category": "tool",
+        "evidence_snippet": "Git | GitHub | Gitlab",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Data Structures",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Object-Oriented Programming",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      }
+    ],
+    "projects": [
+      {
+        "name": "Pharmageddon Mobile",
+        "description": "A mobile application for pharmacies.",
+        "technologies": [],
+        "role": null,
+        "outcomes": "GitHub Repository: https://github.com/ahmad-nour-haidar/pharmageddon-mobile"
+      },
+      {
+        "name": "Pharmageddon Web",
+        "description": "A web application for managing a drug warehouse.",
+        "technologies": [],
+        "role": null,
+        "outcomes": "GitHub Repository: https://github.com/ahmad-nour-haidar/pharmageddon-web"
+      },
+      {
+        "name": "Tarwika Mobile",
+        "description": "A restaurant ordering and booking application.",
+        "technologies": [],
+        "role": null,
+        "outcomes": "GitHub Repository: https://github.com/ahmad-nour-haidar/tarwika"
+      }
+    ],
+    "years_of_experience": 0.5,
+    "seniority_signal": "junior",
+    "education_highlights": [
+      "Bachelor’s Degree, Information Technology Engineering, Damascus University"
+    ],
+    "probing_points": [
+      "Data Structures application in projects",
+      "OOP implementation in Flutter",
+      "State management architecture choices"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Junior Machine Learning Engineer",
+    "seniority_level": "junior",
+    "requirements": [
+      {
+        "text": "Solid Python engineering skills",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Comfortable writing SQL against a relational database",
+        "topic": "SQL",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+        "topic": "machine learning",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Exposure to PyTorch",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to TensorFlow",
+        "topic": "TensorFlow",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with pandas for data cleaning",
+        "topic": "pandas",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with dashboards or reporting tools",
+        "topic": "data visualization",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.2
+      }
+    ],
+    "domain_focus": [
+      "machine learning",
+      "data engineering"
+    ],
+    "summary": "This is a junior-level machine learning engineering role focused on building a strong foundation in modelling. The position offers structured mentorship and requires proficiency in Python and SQL, alongside a basic understanding of classical machine learning algorithms."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Solid Python engineering skills",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "python",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable writing SQL against a relational database",
+          "topic": "SQL",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "sql",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+          "topic": "machine learning",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "machine_learning",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to PyTorch",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "pytorch",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to TensorFlow",
+          "topic": "TensorFlow",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "tensorflow",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with pandas for data cleaning",
+          "topic": "pandas",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.5
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "pandas",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with dashboards or reporting tools",
+          "topic": "data visualization",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "data_visualization",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": 0.0,
+    "must_have_coverage": 0.0,
+    "nice_to_have_coverage": 0.0,
+    "strengths": [],
+    "gaps": [],
+    "recommendations": [],
+    "ontology_coverage": 1.0
+  },
+  "screening": {
+    "outcome": "reject",
+    "reason": "Based on the deterministic technical alignment against the job requirements, the profile did not meet the screening threshold. Score: 0.0/100 (Threshold: 50.0). Core requirements met: 0% (Threshold: 50%). Specifically, the following mandatory requirements were not demonstrated in the profile: Python, SQL, machine learning.",
+    "unmet_must_haves": [
+      "Python",
+      "SQL",
+      "machine learning"
+    ]
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "machine learning",
+      "node_id": "machine_learning",
+      "source": "gap_requirement",
+      "priority": 0.771,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "Python",
+      "node_id": "python",
+      "source": "gap_requirement",
+      "priority": 0.682,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "SQL",
+      "node_id": "sql",
+      "source": "gap_requirement",
+      "priority": 0.648,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "pandas",
+      "node_id": "pandas",
+      "source": "gap_requirement",
+      "priority": 0.392,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "TensorFlow",
+      "node_id": "tensorflow",
+      "source": "gap_requirement",
+      "priority": 0.374,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "PyTorch",
+      "node_id": "pytorch",
+      "source": "gap_requirement",
+      "priority": 0.373,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "data visualization",
+      "node_id": "data_visualization",
+      "source": "gap_requirement",
+      "priority": 0.335,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "data engineering",
+      "node_id": "data_engineering",
+      "source": "domain_focus",
+      "priority": 0.186,
+      "rationale": "a core theme of the role"
+    }
+  ]
+}

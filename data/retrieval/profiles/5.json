@@ -1,0 +1,867 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Rania Khoury is a Senior Machine Learning Engineer with 7 years of experience in building and deploying deep learning systems. She has extensive expertise in end-to-end model development, including distributed training, RAG systems, and model optimization techniques like quantization and distillation. Her background spans both tabular data modeling and advanced NLP and computer vision applications.",
+    "skills": [
+      {
+        "name": "Python",
+        "category": "language",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "SQL",
+        "category": "language",
+        "evidence_snippet": "Wrote analytical SQL against a PostgreSQL warehouse and scheduled the ETL with Apache Airflow.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "PyTorch",
+        "category": "framework",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "TensorFlow",
+        "category": "framework",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Keras",
+        "category": "framework",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "scikit-learn",
+        "category": "framework",
+        "evidence_snippet": "Built gradient boosting and random forest models with scikit-learn and XGBoost for churn prediction on tabular data.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "NumPy",
+        "category": "framework",
+        "evidence_snippet": "Built word embeddings and a nearest neighbour index from scratch in NumPy",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "pandas",
+        "category": "framework",
+        "evidence_snippet": "Designed the feature engineering and data cleaning pipeline in pandas and NumPy",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "XGBoost",
+        "category": "framework",
+        "evidence_snippet": "Built gradient boosting and random forest models with scikit-learn and XGBoost for churn prediction on tabular data.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Hugging Face Transformers",
+        "category": "framework",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "BERT",
+        "category": "concept",
+        "evidence_snippet": "compared it against a BERT bi-encoder.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "large language models",
+        "category": "domain",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Retrieval-Augmented Generation",
+        "category": "concept",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "prompt engineering",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "OpenCV",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Docker",
+        "category": "tool",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Kubernetes",
+        "category": "tool",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "MLflow",
+        "category": "tool",
+        "evidence_snippet": "tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Weights & Biases",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Git",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "ONNX",
+        "category": "tool",
+        "evidence_snippet": "exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "TensorRT",
+        "category": "tool",
+        "evidence_snippet": "exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "CUDA",
+        "category": "tool",
+        "evidence_snippet": "Deployed to edge devices with CUDA.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Apache Airflow",
+        "category": "tool",
+        "evidence_snippet": "scheduled the ETL with Apache Airflow.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Apache Spark",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "FastAPI",
+        "category": "framework",
+        "evidence_snippet": "serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "tool",
+        "evidence_snippet": "Wrote analytical SQL against a PostgreSQL warehouse",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "AWS",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "vector database",
+        "category": "tool",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "linear algebra",
+        "category": "concept",
+        "evidence_snippet": "Wrote up the linear algebra derivation.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "statistics",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "probability",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "optimization",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "information theory",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "deep learning",
+        "category": "domain",
+        "evidence_snippet": "Senior machine learning engineer with 7 years building and operating deep learning systems in production.",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "machine learning",
+        "category": "domain",
+        "evidence_snippet": "Senior machine learning engineer with 7 years building and operating deep learning systems in production.",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "natural language processing",
+        "category": "domain",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "computer vision",
+        "category": "domain",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "MLOps",
+        "category": "domain",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model deployment",
+        "category": "concept",
+        "evidence_snippet": "Deployed to edge devices with CUDA.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model serving",
+        "category": "concept",
+        "evidence_snippet": "serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model monitoring",
+        "category": "concept",
+        "evidence_snippet": "Instrumented model monitoring for data drift and set up A/B testing on live traffic",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model evaluation",
+        "category": "concept",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "transfer learning",
+        "category": "concept",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "fine-tuning",
+        "category": "concept",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "backpropagation",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "gradient descent",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "regularization",
+        "category": "concept",
+        "evidence_snippet": "applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "attention mechanism",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "transformer",
+        "category": "concept",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "tokenization",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "word embeddings",
+        "category": "concept",
+        "evidence_snippet": "Built word embeddings and a nearest neighbour index from scratch in NumPy",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "named entity recognition",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "text classification",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "semantic segmentation",
+        "category": "concept",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "convolutional neural network",
+        "category": "concept",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "quantization",
+        "category": "concept",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "pruning",
+        "category": "concept",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "knowledge distillation",
+        "category": "concept",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "cross-validation",
+        "category": "concept",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "hyperparameter tuning",
+        "category": "concept",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "feature engineering",
+        "category": "concept",
+        "evidence_snippet": "Designed the feature engineering and data cleaning pipeline in pandas and NumPy",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "data augmentation",
+        "category": "concept",
+        "evidence_snippet": "applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model interpretability",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "SHAP",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "A/B testing",
+        "category": "concept",
+        "evidence_snippet": "set up A/B testing on live traffic to validate each release.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "experiment tracking",
+        "category": "concept",
+        "evidence_snippet": "tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      }
+    ],
+    "projects": [
+      {
+        "name": "Semantic search over technical documentation",
+        "description": "Built word embeddings and a nearest neighbour index from scratch in NumPy, then compared it against a BERT bi-encoder.",
+        "technologies": [
+          "NumPy"
+        ],
+        "role": null,
+        "outcomes": "Wrote up the linear algebra derivation."
+      },
+      {
+        "name": "Image defect classifier",
+        "description": "Trained a convolutional neural network for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization.",
+        "technologies": [
+          "TensorFlow",
+          "Keras",
+          "CUDA"
+        ],
+        "role": null,
+        "outcomes": "Deployed to edge devices."
+      }
+    ],
+    "years_of_experience": 7.0,
+    "seniority_signal": "senior",
+    "education_highlights": [
+      "MSc Artificial Intelligence, University of Jordan, 2018"
+    ],
+    "probing_points": [
+      "TensorFlow depth versus PyTorch projects",
+      "model distillation technique",
+      "A/B testing in production",
+      "AWS and Apache Spark experience"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Junior Machine Learning Engineer",
+    "seniority_level": "junior",
+    "requirements": [
+      {
+        "text": "Solid Python engineering skills",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Comfortable writing SQL against a relational database",
+        "topic": "SQL",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+        "topic": "machine learning",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Exposure to PyTorch",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to TensorFlow",
+        "topic": "TensorFlow",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with pandas for data cleaning",
+        "topic": "pandas",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with dashboards or reporting tools",
+        "topic": "data visualization",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.2
+      }
+    ],
+    "domain_focus": [
+      "machine learning",
+      "data engineering"
+    ],
+    "summary": "This is a junior-level machine learning engineering role focused on building a strong foundation in modelling. The position offers structured mentorship and requires proficiency in Python and SQL, alongside a basic understanding of classical machine learning algorithms."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Solid Python engineering skills",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+          "depth": "expert_signal",
+          "claimed_only": false
+        },
+        "confidence": 1.0,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "python",
+          "evidence_node": "python",
+          "path": [
+            "python"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "python (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable writing SQL against a relational database",
+          "topic": "SQL",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": {
+          "name": "SQL",
+          "category": "language",
+          "evidence_snippet": "Wrote analytical SQL against a PostgreSQL warehouse and scheduled the ETL with Apache Airflow.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "sql",
+          "evidence_node": "sql",
+          "path": [
+            "sql"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "sql (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+          "topic": "machine learning",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "machine learning",
+          "category": "domain",
+          "evidence_snippet": "Senior machine learning engineer with 7 years building and operating deep learning systems in production.",
+          "depth": "expert_signal",
+          "claimed_only": false
+        },
+        "confidence": 1.0,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "machine_learning",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "machine_learning (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to PyTorch",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "PyTorch",
+          "category": "framework",
+          "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+          "depth": "expert_signal",
+          "claimed_only": false
+        },
+        "confidence": 1.0,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "pytorch",
+          "evidence_node": "pytorch",
+          "path": [
+            "pytorch"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "pytorch (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to TensorFlow",
+          "topic": "TensorFlow",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "TensorFlow",
+          "category": "framework",
+          "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "tensorflow",
+          "evidence_node": "tensorflow",
+          "path": [
+            "tensorflow"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "tensorflow (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Experience with pandas for data cleaning",
+          "topic": "pandas",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.5
+        },
+        "matched_evidence": {
+          "name": "pandas",
+          "category": "framework",
+          "evidence_snippet": "Designed the feature engineering and data cleaning pipeline in pandas and NumPy",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "pandas",
+          "evidence_node": "pandas",
+          "path": [
+            "pandas"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "pandas (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Experience with dashboards or reporting tools",
+          "topic": "data visualization",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "data_visualization",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": 97.015,
+    "must_have_coverage": 1.0,
+    "nice_to_have_coverage": 0.75,
+    "strengths": [],
+    "gaps": [],
+    "recommendations": [],
+    "ontology_coverage": 1.0
+  },
+  "screening": {
+    "outcome": "proceed",
+    "reason": "Candidate meets the technical screening bar and is approved for the mock interview.",
+    "unmet_must_haves": []
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "probability",
+      "node_id": "probability",
+      "source": "claimed_only",
+      "priority": 0.524,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "statistics",
+      "node_id": "statistics",
+      "source": "claimed_only",
+      "priority": 0.522,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "attention mechanism",
+      "node_id": "attention_mechanism",
+      "source": "claimed_only",
+      "priority": 0.426,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "optimization",
+      "node_id": "optimization",
+      "source": "claimed_only",
+      "priority": 0.421,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "gradient descent",
+      "node_id": "gradient_descent",
+      "source": "claimed_only",
+      "priority": 0.421,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "model interpretability",
+      "node_id": "model_interpretability",
+      "source": "claimed_only",
+      "priority": 0.421,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "text classification",
+      "node_id": "text_classification",
+      "source": "claimed_only",
+      "priority": 0.421,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "backpropagation",
+      "node_id": "backpropagation",
+      "source": "claimed_only",
+      "priority": 0.42,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "information theory",
+      "node_id": "information_theory",
+      "source": "claimed_only",
+      "priority": 0.42,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "named entity recognition",
+      "node_id": "named_entity_recognition",
+      "source": "claimed_only",
+      "priority": 0.42,
+      "rationale": "listed on the CV with no supporting evidence"
+    }
+  ]
+}

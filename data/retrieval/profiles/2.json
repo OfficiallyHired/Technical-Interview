@@ -1,0 +1,474 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Leila Darwish is a Computer Vision Engineer with 6 years of experience in industrial inspection and autonomous robotics. She has a strong track record of owning the full model lifecycle, from data collection and active learning to edge deployment and optimization. Her expertise spans deep learning frameworks, real-time pipeline development, and hardware-specific model acceleration.",
+    "skills": [
+      {
+        "name": "Computer Vision",
+        "category": "domain",
+        "evidence_snippet": "Computer vision engineer with 6 years building perception systems for industrial inspection and autonomous robotics.",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "Python",
+        "category": "language",
+        "evidence_snippet": "Trained convolutional and vision-transformer models in PyTorch for defect segmentation on production lines.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "PyTorch",
+        "category": "framework",
+        "evidence_snippet": "Trained convolutional and vision-transformer models in PyTorch for defect segmentation on production lines.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "OpenCV",
+        "category": "framework",
+        "evidence_snippet": "Built a structure-from-motion pipeline from scratch in NumPy and OpenCV",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "NumPy",
+        "category": "framework",
+        "evidence_snippet": "Built a structure-from-motion pipeline from scratch in NumPy and OpenCV",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "pandas",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "SQL",
+        "category": "language",
+        "evidence_snippet": "Wrote analytical SQL over a Postgres warehouse to assemble training sets.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Docker",
+        "category": "tool",
+        "evidence_snippet": "Containerised training and serving with Docker; owned the edge deployment runbook.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "TensorRT",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Git",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "CUDA",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "scikit-image",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Kubernetes",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Model Quantization",
+        "category": "concept",
+        "evidence_snippet": "Cut inference latency 55% by quantising and pruning the detector for Jetson devices.",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "Model Pruning",
+        "category": "concept",
+        "evidence_snippet": "Cut inference latency 55% by quantising and pruning the detector for Jetson devices.",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "Active Learning",
+        "category": "concept",
+        "evidence_snippet": "Designed the annotation and active-learning loop that cut labelling cost by a third.",
+        "depth": "expert_signal",
+        "claimed_only": false
+      }
+    ],
+    "projects": [
+      {
+        "name": "Multi-view stereo reconstruction",
+        "description": "Built a structure-from-motion pipeline from scratch including bundle adjustment and an evaluation harness.",
+        "technologies": [
+          "NumPy",
+          "OpenCV"
+        ],
+        "role": null,
+        "outcomes": "Wrote up the derivation in a blog post."
+      },
+      {
+        "name": "Drone survey dataset",
+        "description": "Trained a semantic segmentation model for aerial crop imagery.",
+        "technologies": [],
+        "role": null,
+        "outcomes": "Published the dataset and evaluation scripts."
+      }
+    ],
+    "years_of_experience": 6.0,
+    "seniority_signal": "senior",
+    "education_highlights": [
+      "MSc Computer Engineering, American University of Beirut, 2019"
+    ],
+    "probing_points": [
+      "TensorRT production experience",
+      "Kubernetes deployment scale",
+      "CUDA optimization depth",
+      "Active learning loop design"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Junior Machine Learning Engineer",
+    "seniority_level": "junior",
+    "requirements": [
+      {
+        "text": "Solid Python engineering skills",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Comfortable writing SQL against a relational database",
+        "topic": "SQL",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+        "topic": "machine learning",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Exposure to PyTorch",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to TensorFlow",
+        "topic": "TensorFlow",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with pandas for data cleaning",
+        "topic": "pandas",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with dashboards or reporting tools",
+        "topic": "data visualization",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.2
+      }
+    ],
+    "domain_focus": [
+      "machine learning",
+      "data engineering"
+    ],
+    "summary": "This is a junior-level machine learning engineering role focused on building a strong foundation in modelling. The position offers structured mentorship and requires proficiency in Python and SQL, alongside a basic understanding of classical machine learning algorithms."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Solid Python engineering skills",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Trained convolutional and vision-transformer models in PyTorch for defect segmentation on production lines.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "python",
+          "evidence_node": "python",
+          "path": [
+            "python"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "python (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable writing SQL against a relational database",
+          "topic": "SQL",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": {
+          "name": "SQL",
+          "category": "language",
+          "evidence_snippet": "Wrote analytical SQL over a Postgres warehouse to assemble training sets.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "sql",
+          "evidence_node": "sql",
+          "path": [
+            "sql"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "sql (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+          "topic": "machine learning",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Computer Vision",
+          "category": "domain",
+          "evidence_snippet": "Computer vision engineer with 6 years building perception systems for industrial inspection and autonomous robotics.",
+          "depth": "expert_signal",
+          "claimed_only": false
+        },
+        "confidence": 0.8,
+        "provenance": {
+          "kind": "specialization",
+          "requirement_node": "machine_learning",
+          "evidence_node": "computer_vision",
+          "path": [
+            "computer_vision",
+            "machine_learning"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "computer_vision -> machine_learning (specialization, 1 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to PyTorch",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "PyTorch",
+          "category": "framework",
+          "evidence_snippet": "Trained convolutional and vision-transformer models in PyTorch for defect segmentation on production lines.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "pytorch",
+          "evidence_node": "pytorch",
+          "path": [
+            "pytorch"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "pytorch (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to TensorFlow",
+          "topic": "TensorFlow",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Trained convolutional and vision-transformer models in PyTorch for defect segmentation on production lines.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.72,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "tensorflow",
+          "evidence_node": "python",
+          "path": [
+            "python",
+            "tensorflow"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "the candidate holds something broader, not this",
+          "explanation": "python -> tensorflow (generalization, 1 hop(s)); the candidate holds something broader, not this"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with pandas for data cleaning",
+          "topic": "pandas",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.5
+        },
+        "matched_evidence": {
+          "name": "pandas",
+          "category": "framework",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.6,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "pandas",
+          "evidence_node": "pandas",
+          "path": [
+            "pandas"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "named on the CV but no work demonstrates it",
+          "explanation": "pandas (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with dashboards or reporting tools",
+          "topic": "data visualization",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "data_visualization",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": 90.299,
+    "must_have_coverage": 1.0,
+    "nice_to_have_coverage": 0.25,
+    "strengths": [],
+    "gaps": [],
+    "recommendations": [],
+    "ontology_coverage": 1.0
+  },
+  "screening": {
+    "outcome": "proceed",
+    "reason": "Candidate meets the technical screening bar and is approved for the mock interview.",
+    "unmet_must_haves": []
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "pandas",
+      "node_id": "pandas",
+      "source": "partial_requirement",
+      "priority": 0.476,
+      "rationale": "partial match: pandas (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+    },
+    {
+      "topic": "TensorFlow",
+      "node_id": "tensorflow",
+      "source": "partial_requirement",
+      "priority": 0.454,
+      "rationale": "partial match: python -> tensorflow (generalization, 1 hop(s)); the candidate holds something broader, not this"
+    },
+    {
+      "topic": "data visualization",
+      "node_id": "data_visualization",
+      "source": "gap_requirement",
+      "priority": 0.335,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "machine learning",
+      "node_id": "machine_learning",
+      "source": "domain_focus",
+      "priority": 0.274,
+      "rationale": "a core theme of the role"
+    },
+    {
+      "topic": "data engineering",
+      "node_id": "data_engineering",
+      "source": "domain_focus",
+      "priority": 0.186,
+      "rationale": "a core theme of the role"
+    }
+  ]
+}

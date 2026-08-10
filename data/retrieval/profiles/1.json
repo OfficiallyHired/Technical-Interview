@@ -1,0 +1,471 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Amina Saleh is a Machine Learning Engineer with 3 years of experience specializing in deep learning and natural language processing. She has a proven track record of taking models from data collection through to high-scale production deployment. Her expertise spans model training, optimization, and infrastructure management.",
+    "skills": [
+      {
+        "name": "Python",
+        "category": "language",
+        "evidence_snippet": "Served models behind a FastAPI service handling 2M documents per day.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "PyTorch",
+        "category": "framework",
+        "evidence_snippet": "Trained transformer models in PyTorch for customer-support intent classification.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Hugging Face Transformers",
+        "category": "framework",
+        "evidence_snippet": "Fine-tuned BERT on 400k in-house support tickets, reaching F1 0.91 in production.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "scikit-learn",
+        "category": "framework",
+        "evidence_snippet": "Built churn prediction models with scikit-learn and gradient boosting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "NumPy",
+        "category": "framework",
+        "evidence_snippet": "Built a collaborative filtering engine from scratch in NumPy, including the matrix factorisation and evaluation harness.",
+        "depth": "expert_signal",
+        "claimed_only": false
+      },
+      {
+        "name": "pandas",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "SQL",
+        "category": "language",
+        "evidence_snippet": "Wrote analytical SQL over a Postgres warehouse to assemble training sets.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Docker",
+        "category": "tool",
+        "evidence_snippet": "Containerised training and serving with Docker; owned the deployment runbook.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "FastAPI",
+        "category": "framework",
+        "evidence_snippet": "Served models behind a FastAPI service handling 2M documents per day.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Git",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "TensorFlow",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Kubernetes",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "machine learning",
+        "category": "domain",
+        "evidence_snippet": "Machine learning engineer with 3 years building and deploying deep learning models",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "deep learning",
+        "category": "domain",
+        "evidence_snippet": "Machine learning engineer with 3 years building and deploying deep learning models",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "natural language processing",
+        "category": "domain",
+        "evidence_snippet": "building and deploying deep learning models for natural language processing.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "MLOps",
+        "category": "domain",
+        "evidence_snippet": "Containerised training and serving with Docker; owned the deployment runbook.",
+        "depth": "hands_on",
+        "claimed_only": false
+      }
+    ],
+    "projects": [
+      {
+        "name": "Recommender system",
+        "description": "Built a collaborative filtering engine from scratch including matrix factorisation and an evaluation harness.",
+        "technologies": [
+          "NumPy"
+        ],
+        "role": null,
+        "outcomes": "Wrote up the derivation in a blog post."
+      },
+      {
+        "name": "Arabic NER tagger",
+        "description": "Fine-tuned a multilingual transformer for named entity recognition in Arabic.",
+        "technologies": [],
+        "role": null,
+        "outcomes": "Published the dataset and evaluation scripts."
+      }
+    ],
+    "years_of_experience": 3.0,
+    "seniority_signal": "mid",
+    "education_highlights": [
+      "BSc Computer Science, University of Damascus, 2021"
+    ],
+    "probing_points": [
+      "TensorFlow depth versus PyTorch projects",
+      "Kubernetes in production",
+      "model distillation technique",
+      "pandas usage context"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Junior Machine Learning Engineer",
+    "seniority_level": "junior",
+    "requirements": [
+      {
+        "text": "Solid Python engineering skills",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Comfortable writing SQL against a relational database",
+        "topic": "SQL",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+        "topic": "machine learning",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Exposure to PyTorch",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to TensorFlow",
+        "topic": "TensorFlow",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with pandas for data cleaning",
+        "topic": "pandas",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with dashboards or reporting tools",
+        "topic": "data visualization",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.2
+      }
+    ],
+    "domain_focus": [
+      "machine learning",
+      "data engineering"
+    ],
+    "summary": "This is a junior-level machine learning engineering role focused on building a strong foundation in modelling. The position offers structured mentorship and requires proficiency in Python and SQL, alongside a basic understanding of classical machine learning algorithms."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Solid Python engineering skills",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Served models behind a FastAPI service handling 2M documents per day.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "python",
+          "evidence_node": "python",
+          "path": [
+            "python"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "python (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable writing SQL against a relational database",
+          "topic": "SQL",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": {
+          "name": "SQL",
+          "category": "language",
+          "evidence_snippet": "Wrote analytical SQL over a Postgres warehouse to assemble training sets.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "sql",
+          "evidence_node": "sql",
+          "path": [
+            "sql"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "sql (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+          "topic": "machine learning",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "machine learning",
+          "category": "domain",
+          "evidence_snippet": "Machine learning engineer with 3 years building and deploying deep learning models",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "machine_learning",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "machine_learning (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to PyTorch",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "PyTorch",
+          "category": "framework",
+          "evidence_snippet": "Trained transformer models in PyTorch for customer-support intent classification.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "pytorch",
+          "evidence_node": "pytorch",
+          "path": [
+            "pytorch"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "pytorch (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to TensorFlow",
+          "topic": "TensorFlow",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "TensorFlow",
+          "category": "framework",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.6,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "tensorflow",
+          "evidence_node": "tensorflow",
+          "path": [
+            "tensorflow"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "named on the CV but no work demonstrates it",
+          "explanation": "tensorflow (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with pandas for data cleaning",
+          "topic": "pandas",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.5
+        },
+        "matched_evidence": {
+          "name": "pandas",
+          "category": "framework",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.6,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "pandas",
+          "evidence_node": "pandas",
+          "path": [
+            "pandas"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "named on the CV but no work demonstrates it",
+          "explanation": "pandas (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with dashboards or reporting tools",
+          "topic": "data visualization",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "data_visualization",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": 90.299,
+    "must_have_coverage": 1.0,
+    "nice_to_have_coverage": 0.25,
+    "strengths": [],
+    "gaps": [],
+    "recommendations": [],
+    "ontology_coverage": 1.0
+  },
+  "screening": {
+    "outcome": "proceed",
+    "reason": "Candidate meets the technical screening bar and is approved for the mock interview.",
+    "unmet_must_haves": []
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "pandas",
+      "node_id": "pandas",
+      "source": "partial_requirement",
+      "priority": 0.476,
+      "rationale": "partial match: pandas (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+    },
+    {
+      "topic": "TensorFlow",
+      "node_id": "tensorflow",
+      "source": "partial_requirement",
+      "priority": 0.454,
+      "rationale": "partial match: tensorflow (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+    },
+    {
+      "topic": "data visualization",
+      "node_id": "data_visualization",
+      "source": "gap_requirement",
+      "priority": 0.335,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "machine learning",
+      "node_id": "machine_learning",
+      "source": "domain_focus",
+      "priority": 0.274,
+      "rationale": "a core theme of the role"
+    },
+    {
+      "topic": "data engineering",
+      "node_id": "data_engineering",
+      "source": "domain_focus",
+      "priority": 0.186,
+      "rationale": "a core theme of the role"
+    }
+  ]
+}

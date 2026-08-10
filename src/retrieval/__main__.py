@@ -9,19 +9,19 @@ from typing import Any
 from pydantic import ValidationError
 
 from core import CandidateProfile, RetrievalStatus
+from retrieval.core.config import RetrievalSettings
+from retrieval.core.exceptions import EvaluationError, RetrievalError
+from retrieval.core.model_specs import get_model_spec, model_specs_fingerprint
 from retrieval.database.client import WeaviateClientManager
 from retrieval.database.collections import QuestionCollectionManager, generation_name
-from retrieval.core.config import RetrievalSettings
 from retrieval.evaluation.pipeline import (
     load_cases,
     load_judgments,
     prepare_encoder_judgments,
     run_encoder_benchmark,
 )
-from retrieval.core.exceptions import EvaluationError, RetrievalError
 from retrieval.indexing.indexer import QuestionBankIndexer
 from retrieval.indexing.loader import QuestionBankLoader
-from retrieval.core.model_specs import get_model_spec, model_specs_fingerprint
 from retrieval.runtime import RetrievalRuntime
 
 

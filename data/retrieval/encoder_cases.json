@@ -1,0 +1,546 @@
+{
+  "schema_version": "encoder-cases-v1",
+  "split_seed": 20260806,
+  "cases": [
+    {
+      "query_id": "1_q0",
+      "profile_id": "1",
+      "profile_path": "data/retrieval/profiles/1.json",
+      "focus_position": 0,
+      "split": "dev",
+      "skill": "pandas",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "1_q1",
+      "profile_id": "1",
+      "profile_path": "data/retrieval/profiles/1.json",
+      "focus_position": 1,
+      "split": "dev",
+      "skill": "TensorFlow",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "1_q2",
+      "profile_id": "1",
+      "profile_path": "data/retrieval/profiles/1.json",
+      "focus_position": 2,
+      "split": "dev",
+      "skill": "data visualization",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "1_q3",
+      "profile_id": "1",
+      "profile_path": "data/retrieval/profiles/1.json",
+      "focus_position": 3,
+      "split": "dev",
+      "skill": "machine learning",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "2_q0",
+      "profile_id": "2",
+      "profile_path": "data/retrieval/profiles/2.json",
+      "focus_position": 0,
+      "split": "dev",
+      "skill": "pandas",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "2_q1",
+      "profile_id": "2",
+      "profile_path": "data/retrieval/profiles/2.json",
+      "focus_position": 1,
+      "split": "dev",
+      "skill": "TensorFlow",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "2_q2",
+      "profile_id": "2",
+      "profile_path": "data/retrieval/profiles/2.json",
+      "focus_position": 2,
+      "split": "dev",
+      "skill": "data visualization",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "2_q3",
+      "profile_id": "2",
+      "profile_path": "data/retrieval/profiles/2.json",
+      "focus_position": 3,
+      "split": "dev",
+      "skill": "machine learning",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "3_q0",
+      "profile_id": "3",
+      "profile_path": "data/retrieval/profiles/3.json",
+      "focus_position": 0,
+      "split": "dev",
+      "skill": "machine learning",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "3_q1",
+      "profile_id": "3",
+      "profile_path": "data/retrieval/profiles/3.json",
+      "focus_position": 1,
+      "split": "dev",
+      "skill": "Python",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "3_q2",
+      "profile_id": "3",
+      "profile_path": "data/retrieval/profiles/3.json",
+      "focus_position": 2,
+      "split": "dev",
+      "skill": "SQL",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "3_q3",
+      "profile_id": "3",
+      "profile_path": "data/retrieval/profiles/3.json",
+      "focus_position": 3,
+      "split": "dev",
+      "skill": "pandas",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "4_q0",
+      "profile_id": "4",
+      "profile_path": "data/retrieval/profiles/4.json",
+      "focus_position": 0,
+      "split": "dev",
+      "skill": "TensorFlow",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "4_q1",
+      "profile_id": "4",
+      "profile_path": "data/retrieval/profiles/4.json",
+      "focus_position": 1,
+      "split": "dev",
+      "skill": "PyTorch",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "4_q2",
+      "profile_id": "4",
+      "profile_path": "data/retrieval/profiles/4.json",
+      "focus_position": 2,
+      "split": "dev",
+      "skill": "data visualization",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "4_q3",
+      "profile_id": "4",
+      "profile_path": "data/retrieval/profiles/4.json",
+      "focus_position": 3,
+      "split": "dev",
+      "skill": "machine learning",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "5_q0",
+      "profile_id": "5",
+      "profile_path": "data/retrieval/profiles/5.json",
+      "focus_position": 0,
+      "split": "dev",
+      "skill": "probability",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "5_q1",
+      "profile_id": "5",
+      "profile_path": "data/retrieval/profiles/5.json",
+      "focus_position": 1,
+      "split": "dev",
+      "skill": "statistics",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "5_q2",
+      "profile_id": "5",
+      "profile_path": "data/retrieval/profiles/5.json",
+      "focus_position": 2,
+      "split": "dev",
+      "skill": "attention mechanism",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "5_q3",
+      "profile_id": "5",
+      "profile_path": "data/retrieval/profiles/5.json",
+      "focus_position": 3,
+      "split": "dev",
+      "skill": "optimization",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "6_q0",
+      "profile_id": "6",
+      "profile_path": "data/retrieval/profiles/6.json",
+      "focus_position": 0,
+      "split": "dev",
+      "skill": "Python",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "6_q1",
+      "profile_id": "6",
+      "profile_path": "data/retrieval/profiles/6.json",
+      "focus_position": 1,
+      "split": "dev",
+      "skill": "SQL",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "6_q2",
+      "profile_id": "6",
+      "profile_path": "data/retrieval/profiles/6.json",
+      "focus_position": 2,
+      "split": "dev",
+      "skill": "pandas",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "6_q3",
+      "profile_id": "6",
+      "profile_path": "data/retrieval/profiles/6.json",
+      "focus_position": 3,
+      "split": "dev",
+      "skill": "data visualization",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "7_q0",
+      "profile_id": "7",
+      "profile_path": "data/retrieval/profiles/7.json",
+      "focus_position": 0,
+      "split": "test",
+      "skill": "SQL",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "7_q1",
+      "profile_id": "7",
+      "profile_path": "data/retrieval/profiles/7.json",
+      "focus_position": 1,
+      "split": "test",
+      "skill": "machine learning",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "7_q2",
+      "profile_id": "7",
+      "profile_path": "data/retrieval/profiles/7.json",
+      "focus_position": 2,
+      "split": "test",
+      "skill": "Python",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "7_q3",
+      "profile_id": "7",
+      "profile_path": "data/retrieval/profiles/7.json",
+      "focus_position": 3,
+      "split": "test",
+      "skill": "pandas",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "8_q0",
+      "profile_id": "8",
+      "profile_path": "data/retrieval/profiles/8.json",
+      "focus_position": 0,
+      "split": "test",
+      "skill": "pandas",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "8_q1",
+      "profile_id": "8",
+      "profile_path": "data/retrieval/profiles/8.json",
+      "focus_position": 1,
+      "split": "test",
+      "skill": "TensorFlow",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "8_q2",
+      "profile_id": "8",
+      "profile_path": "data/retrieval/profiles/8.json",
+      "focus_position": 2,
+      "split": "test",
+      "skill": "PyTorch",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "8_q3",
+      "profile_id": "8",
+      "profile_path": "data/retrieval/profiles/8.json",
+      "focus_position": 3,
+      "split": "test",
+      "skill": "data visualization",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "9_q0",
+      "profile_id": "9",
+      "profile_path": "data/retrieval/profiles/9.json",
+      "focus_position": 0,
+      "split": "test",
+      "skill": "SQL",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "9_q1",
+      "profile_id": "9",
+      "profile_path": "data/retrieval/profiles/9.json",
+      "focus_position": 1,
+      "split": "test",
+      "skill": "pandas",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "9_q2",
+      "profile_id": "9",
+      "profile_path": "data/retrieval/profiles/9.json",
+      "focus_position": 2,
+      "split": "test",
+      "skill": "TensorFlow",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "9_q3",
+      "profile_id": "9",
+      "profile_path": "data/retrieval/profiles/9.json",
+      "focus_position": 3,
+      "split": "test",
+      "skill": "PyTorch",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "10_q0",
+      "profile_id": "10",
+      "profile_path": "data/retrieval/profiles/10.json",
+      "focus_position": 0,
+      "split": "test",
+      "skill": "machine learning",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "10_q1",
+      "profile_id": "10",
+      "profile_path": "data/retrieval/profiles/10.json",
+      "focus_position": 1,
+      "split": "test",
+      "skill": "Python",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "10_q2",
+      "profile_id": "10",
+      "profile_path": "data/retrieval/profiles/10.json",
+      "focus_position": 2,
+      "split": "test",
+      "skill": "SQL",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "10_q3",
+      "profile_id": "10",
+      "profile_path": "data/retrieval/profiles/10.json",
+      "focus_position": 3,
+      "split": "test",
+      "skill": "pandas",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "11_q0",
+      "profile_id": "11",
+      "profile_path": "data/retrieval/profiles/11.json",
+      "focus_position": 0,
+      "split": "test",
+      "skill": "Python",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "11_q1",
+      "profile_id": "11",
+      "profile_path": "data/retrieval/profiles/11.json",
+      "focus_position": 1,
+      "split": "test",
+      "skill": "SQL",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "11_q2",
+      "profile_id": "11",
+      "profile_path": "data/retrieval/profiles/11.json",
+      "focus_position": 2,
+      "split": "test",
+      "skill": "machine learning",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "11_q3",
+      "profile_id": "11",
+      "profile_path": "data/retrieval/profiles/11.json",
+      "focus_position": 3,
+      "split": "test",
+      "skill": "pandas",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "12_q0",
+      "profile_id": "12",
+      "profile_path": "data/retrieval/profiles/12.json",
+      "focus_position": 0,
+      "split": "test",
+      "skill": "machine learning",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "12_q1",
+      "profile_id": "12",
+      "profile_path": "data/retrieval/profiles/12.json",
+      "focus_position": 1,
+      "split": "test",
+      "skill": "Python",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "12_q2",
+      "profile_id": "12",
+      "profile_path": "data/retrieval/profiles/12.json",
+      "focus_position": 2,
+      "split": "test",
+      "skill": "SQL",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "12_q3",
+      "profile_id": "12",
+      "profile_path": "data/retrieval/profiles/12.json",
+      "focus_position": 3,
+      "split": "test",
+      "skill": "pandas",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "13_q0",
+      "profile_id": "13",
+      "profile_path": "data/retrieval/profiles/13.json",
+      "focus_position": 0,
+      "split": "test",
+      "skill": "machine learning",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "13_q1",
+      "profile_id": "13",
+      "profile_path": "data/retrieval/profiles/13.json",
+      "focus_position": 1,
+      "split": "test",
+      "skill": "Python",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "13_q2",
+      "profile_id": "13",
+      "profile_path": "data/retrieval/profiles/13.json",
+      "focus_position": 2,
+      "split": "test",
+      "skill": "SQL",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "13_q3",
+      "profile_id": "13",
+      "profile_path": "data/retrieval/profiles/13.json",
+      "focus_position": 3,
+      "split": "test",
+      "skill": "pandas",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "14_q0",
+      "profile_id": "14",
+      "profile_path": "data/retrieval/profiles/14.json",
+      "focus_position": 0,
+      "split": "test",
+      "skill": "SQL",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "14_q1",
+      "profile_id": "14",
+      "profile_path": "data/retrieval/profiles/14.json",
+      "focus_position": 1,
+      "split": "test",
+      "skill": "pandas",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "14_q2",
+      "profile_id": "14",
+      "profile_path": "data/retrieval/profiles/14.json",
+      "focus_position": 2,
+      "split": "test",
+      "skill": "PyTorch",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "14_q3",
+      "profile_id": "14",
+      "profile_path": "data/retrieval/profiles/14.json",
+      "focus_position": 3,
+      "split": "test",
+      "skill": "Retrieval-Augmented Generation",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "15_q0",
+      "profile_id": "15",
+      "profile_path": "data/retrieval/profiles/15.json",
+      "focus_position": 0,
+      "split": "test",
+      "skill": "machine learning",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "15_q1",
+      "profile_id": "15",
+      "profile_path": "data/retrieval/profiles/15.json",
+      "focus_position": 1,
+      "split": "test",
+      "skill": "pandas",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "15_q2",
+      "profile_id": "15",
+      "profile_path": "data/retrieval/profiles/15.json",
+      "focus_position": 2,
+      "split": "test",
+      "skill": "TensorFlow",
+      "critical_subgroups": []
+    },
+    {
+      "query_id": "15_q3",
+      "profile_id": "15",
+      "profile_path": "data/retrieval/profiles/15.json",
+      "focus_position": 3,
+      "split": "test",
+      "skill": "PyTorch",
+      "critical_subgroups": []
+    }
+  ]
+}

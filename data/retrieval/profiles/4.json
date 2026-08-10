@@ -1,0 +1,416 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Omar Haddad is a recent Computer Science graduate currently working as a Data Analyst at Delta Retail. He has experience in SQL, Python, and data visualization, and is actively developing his machine learning skills through coursework.",
+    "skills": [
+      {
+        "name": "SQL",
+        "category": "language",
+        "evidence_snippet": "Wrote SQL queries against a MySQL warehouse to answer ad-hoc business questions.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Python",
+        "category": "language",
+        "evidence_snippet": "Automated a monthly reporting pipeline with Python and pandas, saving two days of manual work per month.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "pandas",
+        "category": "framework",
+        "evidence_snippet": "Automated a monthly reporting pipeline with Python and pandas, saving two days of manual work per month.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Power BI",
+        "category": "tool",
+        "evidence_snippet": "Built weekly sales dashboards in Power BI for the commercial team.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "machine learning",
+        "category": "domain",
+        "evidence_snippet": "Used scikit-learn linear regression to forecast weekly sales from historical data.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "scikit-learn",
+        "category": "framework",
+        "evidence_snippet": "Used scikit-learn linear regression to forecast weekly sales from historical data.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Excel",
+        "category": "tool",
+        "evidence_snippet": "Cleaned and validated product catalogue data with Excel and pandas.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Git",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "deep learning",
+        "category": "domain",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      }
+    ],
+    "projects": [
+      {
+        "name": "Sales forecasting notebook",
+        "description": "Used linear regression to forecast weekly sales from historical data, evaluated against a naive baseline.",
+        "technologies": [
+          "scikit-learn"
+        ],
+        "role": null,
+        "outcomes": "Evaluated with RMSE against a naive baseline."
+      }
+    ],
+    "years_of_experience": 1.0,
+    "seniority_signal": "junior",
+    "education_highlights": [
+      "BSc Computer Science, University of Aleppo, 2023"
+    ],
+    "probing_points": [
+      "Deep learning practical experience",
+      "Git workflow in professional projects",
+      "Machine learning model evaluation techniques"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Junior Machine Learning Engineer",
+    "seniority_level": "junior",
+    "requirements": [
+      {
+        "text": "Solid Python engineering skills",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Comfortable writing SQL against a relational database",
+        "topic": "SQL",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+        "topic": "machine learning",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Exposure to PyTorch",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to TensorFlow",
+        "topic": "TensorFlow",
+        "category": "framework",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with pandas for data cleaning",
+        "topic": "pandas",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with dashboards or reporting tools",
+        "topic": "data visualization",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.2
+      }
+    ],
+    "domain_focus": [
+      "machine learning",
+      "data engineering"
+    ],
+    "summary": "This is a junior-level machine learning engineering role focused on building a strong foundation in modelling. The position offers structured mentorship and requires proficiency in Python and SQL, alongside a basic understanding of classical machine learning algorithms."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Solid Python engineering skills",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Automated a monthly reporting pipeline with Python and pandas, saving two days of manual work per month.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "python",
+          "evidence_node": "python",
+          "path": [
+            "python"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "python (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable writing SQL against a relational database",
+          "topic": "SQL",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": {
+          "name": "SQL",
+          "category": "language",
+          "evidence_snippet": "Wrote SQL queries against a MySQL warehouse to answer ad-hoc business questions.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "sql",
+          "evidence_node": "sql",
+          "path": [
+            "sql"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "sql (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with classical machine learning techniques including regression and tree ensembles",
+          "topic": "machine learning",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "machine learning",
+          "category": "domain",
+          "evidence_snippet": "Used scikit-learn linear regression to forecast weekly sales from historical data.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "machine_learning",
+          "evidence_node": "machine_learning",
+          "path": [
+            "machine_learning"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "machine_learning (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to PyTorch",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Automated a monthly reporting pipeline with Python and pandas, saving two days of manual work per month.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.72,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "pytorch",
+          "evidence_node": "python",
+          "path": [
+            "python",
+            "pytorch"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "the candidate holds something broader, not this",
+          "explanation": "python -> pytorch (generalization, 1 hop(s)); the candidate holds something broader, not this"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to TensorFlow",
+          "topic": "TensorFlow",
+          "category": "framework",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Automated a monthly reporting pipeline with Python and pandas, saving two days of manual work per month.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.72,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "tensorflow",
+          "evidence_node": "python",
+          "path": [
+            "python",
+            "tensorflow"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "the candidate holds something broader, not this",
+          "explanation": "python -> tensorflow (generalization, 1 hop(s)); the candidate holds something broader, not this"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with pandas for data cleaning",
+          "topic": "pandas",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.5
+        },
+        "matched_evidence": {
+          "name": "pandas",
+          "category": "framework",
+          "evidence_snippet": "Automated a monthly reporting pipeline with Python and pandas, saving two days of manual work per month.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "pandas",
+          "evidence_node": "pandas",
+          "path": [
+            "pandas"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "pandas (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Experience with dashboards or reporting tools",
+          "topic": "data visualization",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.2
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "data_visualization",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": 91.045,
+    "must_have_coverage": 1.0,
+    "nice_to_have_coverage": 0.25,
+    "strengths": [],
+    "gaps": [],
+    "recommendations": [],
+    "ontology_coverage": 1.0
+  },
+  "screening": {
+    "outcome": "proceed",
+    "reason": "Candidate meets the technical screening bar and is approved for the mock interview.",
+    "unmet_must_haves": []
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "TensorFlow",
+      "node_id": "tensorflow",
+      "source": "partial_requirement",
+      "priority": 0.454,
+      "rationale": "partial match: python -> tensorflow (generalization, 1 hop(s)); the candidate holds something broader, not this"
+    },
+    {
+      "topic": "PyTorch",
+      "node_id": "pytorch",
+      "source": "partial_requirement",
+      "priority": 0.453,
+      "rationale": "partial match: python -> pytorch (generalization, 1 hop(s)); the candidate holds something broader, not this"
+    },
+    {
+      "topic": "data visualization",
+      "node_id": "data_visualization",
+      "source": "gap_requirement",
+      "priority": 0.335,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "machine learning",
+      "node_id": "machine_learning",
+      "source": "domain_focus",
+      "priority": 0.274,
+      "rationale": "a core theme of the role"
+    },
+    {
+      "topic": "data engineering",
+      "node_id": "data_engineering",
+      "source": "domain_focus",
+      "priority": 0.186,
+      "rationale": "a core theme of the role"
+    }
+  ]
+}

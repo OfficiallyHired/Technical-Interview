@@ -4,13 +4,13 @@ from collections.abc import Callable
 from typing import Any
 
 from core import CandidateProfile, RetrievalResult, RetrievalStatus
-from retrieval.database.client import WeaviateClientManager
-from retrieval.database.collections import QuestionCollectionManager
 from retrieval.core.config import RetrievalSettings
-from retrieval.embedding.embeddings import LocalEmbeddingProvider
 from retrieval.core.exceptions import RetrievalUnavailableError
 from retrieval.core.model_specs import EmbeddingModelSpec, get_model_spec
+from retrieval.database.client import WeaviateClientManager
+from retrieval.database.collections import QuestionCollectionManager
 from retrieval.database.repository import QuestionRepository
+from retrieval.embedding.embeddings import LocalEmbeddingProvider
 from retrieval.pipeline import RetrievalPipeline
 
 

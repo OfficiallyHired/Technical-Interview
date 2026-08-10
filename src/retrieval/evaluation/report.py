@@ -1,4 +1,4 @@
-from __future__ import annotations
+from __future__ import annotations  # noqa: EXE002
 
 import os
 import statistics
@@ -141,7 +141,10 @@ def _write_markdown_report(path: Path, report: dict[str, Any]) -> None:
         "",
         f"Outcome: **{winner}**",
         "",
-        "| Model | tuned alpha | nDCG@10 | MRR@10 | p95 latency (ms) | peak RSS (MiB) |",
+        (
+            f"| Model | tuned alpha | nDCG@{METRIC_DEPTH} | MRR@{METRIC_DEPTH} "
+            "| p95 latency (ms) | peak RSS (MiB) |"
+        ),
         "|---|---:|---:|---:|---:|---:|",
         (
             f"| Snowflake native | {report['selected_alphas']['snowflake-native']:.2f} "
@@ -158,8 +161,10 @@ def _write_markdown_report(path: Path, report: dict[str, Any]) -> None:
         "",
         f"Decision reason: {report['decision_reason']}",
         "",
-        "Recall@40 is pool-relative. The 768-dimensional diagnostic is reported "
-        "separately and is not used to substitute Qwen-native resource figures.",
+        (
+            f"Recall@{POOL_DEPTH} is pool-relative. The 768-dimensional diagnostic is "
+            "reported separately and is not used to substitute Qwen-native resources."
+        ),
         "",
     ]
     path.parent.mkdir(parents=True, exist_ok=True)

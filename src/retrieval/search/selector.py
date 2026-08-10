@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 from core import RetrievedQuestion, SeniorityLevel, TopicSource
-from retrieval.search.queries import QueryIntent
 from retrieval.database.repository import RepositoryHit
+from retrieval.search.queries import QueryIntent
 
 
 class QuestionSelector:
