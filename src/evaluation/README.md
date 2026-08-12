@@ -29,6 +29,45 @@ python scripts/run_eval.py --file examples/input.json
 
 The JSON file should have three keys: `question`, `ground_truth`, `answer`.
 
+## Candidate feedback
+
+After an interview question reaches its final answer, the dialogue orchestrator runs
+three independent LangChain calls in parallel to produce candidate-facing feedback for
+clarity, coherence, and depth. Correctness and completeness remain available as scores,
+but do not produce candidate-facing feedback. Each feedback item contains a status, a
+concise summary, and up to three improvement actions. A failed criterion call is marked
+unavailable without discarding the scores or the other feedback items.
+
+Feedback defaults to Inception's `mercury-2` model. Set the API key through the
+environment or the repository `.env` file; credentials are never stored in reports:
+
+```bash
+INCEPTION_API_KEY="your-key"
+python scripts/simulate_interviews.py --only 1 --feedback-model mercury-2
+```
+
+Feedback is stored under `feedback` in each finalized transcript record. Intermediate
+answers that trigger another follow-up are scored but do not generate feedback.
+
+To enrich an existing full-simulation JSON without rerunning retrieval or scoring:
+
+```bash
+python scripts/generate_feedback.py data/full_simulations/1.json
+```
+
+This preserves the input and writes `data/full_simulations/1_feedback.json`. Select a
+different destination or question-level concurrency with:
+
+```bash
+python scripts/generate_feedback.py data/full_simulations/1.json \
+  --output data/feedback/1.json \
+  --feedback-model mercury-2 \
+  --concurrency 2
+```
+
+Use `--overwrite` only when replacing an existing output file. The script never
+overwrites its input file.
+
 ## Running tests
 
 ```bash

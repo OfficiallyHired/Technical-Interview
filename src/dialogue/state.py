@@ -11,7 +11,7 @@ from enum import Enum
 
 from pydantic import BaseModel, Field
 
-from evaluation.engine.models import ClaimBasedScore, RubricScore
+from evaluation.engine.models import ClaimBasedScore, EvaluationFeedback, RubricScore
 
 
 class FollowUpType(str, Enum):
@@ -56,6 +56,7 @@ class QuestionRecord(BaseModel):
     follow_ups: list[FollowUpTurn] = Field(default_factory=list)
     combined_answer: str
     final_scores: dict[str, RubricScore | ClaimBasedScore]
+    feedback: EvaluationFeedback | None = None
 
 
 class InterviewState(BaseModel):

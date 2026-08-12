@@ -14,7 +14,8 @@ from dialogue.state import (
     TurnEvaluation,
 )
 from evaluation.engine.evaluate import run_evaluation
-from evaluation.engine.models import ClaimBasedScore, RubricScore
+from evaluation.engine.feedback import generate_feedback
+from evaluation.engine.models import EvaluationReport, ModelName
 
 
 def _profile_tone(profile: CandidateProfile | None) -> tuple[str, str]:
@@ -31,11 +32,13 @@ class Interviewer:
         questions: list[QuestionItem],
         profile: CandidateProfile | None = None,
         eval_model: object | None = None,
+        feedback_model: object | str | None = None,
     ) -> None:
         if not questions:
             raise ValueError("Interviewer requires at least one question")
         self.state = InterviewState(questions=questions)
         self._eval_model = eval_model
+        self._feedback_model = feedback_model or ModelName.MERCURY_2
         self._profile = profile
         self._seniority, self._summary = _profile_tone(profile)
         self._pending_follow_up: tuple[FollowUpType, str] | None = None
@@ -103,7 +106,9 @@ class Interviewer:
             self._pending_prompt = follow_up_question
             return
 
-        self._finalize_question(current, combined, report.results, turn)
+        feedback = await generate_feedback(report, self._feedback_model)
+        report.feedback = feedback
+        self._finalize_question(current, combined, report, turn)
         if self.state.finished and self._closing is None:
             self._closing = await asyncio.to_thread(persona.closing)
 
@@ -111,7 +116,7 @@ class Interviewer:
         self,
         current: QuestionItem,
         combined: str,
-        results: dict[str, RubricScore | ClaimBasedScore],
+        report: EvaluationReport,
         turn: TurnEvaluation,
     ) -> None:
         self.state.records.append(
@@ -122,7 +127,8 @@ class Interviewer:
                 main_answer=self.state.current_history[0],
                 follow_ups=list(self._follow_up_turns),
                 combined_answer=combined,
-                final_scores=results,
+                final_scores=report.results,
+                feedback=report.feedback,
             )
         )
         self.state.current_question_index += 1

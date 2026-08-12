@@ -1,7 +1,7 @@
 """Isolated LLM provider resolution & API key management.
 
 Supports seamless switching between:
-- Inception AI Models (via ChatOpenAI using INCEPTION_API_KEY / INCEPITON_API_KEY, e.g. mercury-2)
+- Inception AI Models (via ChatOpenAI using INCEPTION_API_KEY, e.g. mercury-2)
 - Google Native Models (via ChatGoogleGenerativeAI using GOOGLE_API_KEY / GEMINI_API_KEY)
 - OpenRouter & Multi-vendor Models (via ChatOpenAI using OPENROUTER_API_KEY)
 """
@@ -31,7 +31,6 @@ if load_dotenv and _env_path.exists():
 DEFAULT_OPENROUTER_KEY = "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"
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
-DEFAULT_INCEPTION_KEY = "sk_0a329b72beac37ae5c7bc324ee8bb6f0"
 INCEPTION_BASE_URL = "https://api.inceptionlabs.ai/v1"
 
 
@@ -46,22 +45,20 @@ def get_openrouter_api_key() -> str:
 
 
 def get_inception_api_key() -> str:
-    """Retrieve Inception API key from environment with fallback."""
-    return (
-        os.environ.get("INCEPTION_API_KEY")
-        or os.environ.get("INCEPITON_API_KEY")
-        or DEFAULT_INCEPTION_KEY
-    )
+    """Retrieve the Inception API key without falling back to embedded credentials."""
+    api_key = os.environ.get("INCEPTION_API_KEY")
+    if not api_key:
+        raise ValueError(
+            "INCEPTION_API_KEY is required for Inception models. "
+            "Set it in the environment or the repository .env file."
+        )
+    return api_key
 
 
 def detect_provider(model_name: str) -> str:
     """Detect whether a model string is intended for 'inception', 'google', or 'openrouter' provider."""
     # Inception AI models
-    if (
-        model_name.startswith("inception/")
-        or model_name.startswith("mercury")
-        or model_name in ("mercury-2", "mercury", "mercury-1")
-    ):
+    if model_name.startswith(("inception/", "mercury")):
         return "inception"
 
     # OpenRouter specific markers or multi-vendor prefixes
@@ -82,12 +79,7 @@ def detect_provider(model_name: str) -> str:
         return "openrouter"
 
     # Native Google models
-    if (
-        model_name.startswith("gemini")
-        or model_name.startswith("gemma")
-        or model_name.startswith("models/gemini")
-        or model_name.startswith("google/")
-    ):
+    if model_name.startswith(("gemini", "gemma", "models/gemini", "google/")):
         return "google"
 
     # Default to openrouter if vendor slash is present, otherwise inception
@@ -118,9 +110,7 @@ def resolve_llm(
     if provider == "inception":
         inception_key = get_inception_api_key()
         logger.info(f"Resolving Inception model '{model_str}'")
-        target_model = model_str
-        if target_model.startswith("inception/"):
-            target_model = target_model[len("inception/") :]
+        target_model = model_str.removeprefix("inception/")
 
         return ChatOpenAI(
             model_name=target_model,
@@ -148,9 +138,8 @@ def resolve_llm(
 
         # Handle openrouter/ prefix
         target_model = model_str
-        if target_model.startswith("openrouter/"):
-            if target_model != "openrouter/free":
-                target_model = target_model[len("openrouter/") :]
+        if target_model.startswith("openrouter/") and target_model != "openrouter/free":
+            target_model = target_model[len("openrouter/") :]
 
         return ChatOpenAI(
             model_name=target_model,

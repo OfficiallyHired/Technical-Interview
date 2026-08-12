@@ -11,13 +11,15 @@ first half of it -- withholding the rest so that, when the deterministic policy 
 a follow-up for the missing facts, we deliver the withheld half. That exercises the
 follow-up FSM without any randomness.
 
-Both LLM gateways (the eval engine and the dialogue persona/NLG via core.llm) are
-routed through one resolved model so a single set of credentials drives the whole run.
+The scoring and dialogue gateways share the evaluation model. Candidate feedback uses
+an independently configurable Inception model and the INCEPTION_API_KEY environment
+variable; when both model names match, the resolved model instance is reused.
 
 Run:  python scripts/simulate_interviews.py              # all profiles, len(topics)*2 questions each
       python scripts/simulate_interviews.py --only 1,2   # just a couple
       python scripts/simulate_interviews.py --eval-model mercury-2 --limit-questions 6
-"""  # noqa: EXE002
+      python scripts/simulate_interviews.py --feedback-model mercury-2 --only 1
+"""
 
 from __future__ import annotations
 
@@ -73,10 +75,16 @@ async def run_interview(
     n: int,
     profile: CandidateProfile,
     questions: list[QuestionItem],
-    llm,
+    eval_llm,
+    feedback_llm,
 ) -> dict:
     """Drive one interview to completion and return its transcript + strategy log."""
-    interviewer = Interviewer(questions, profile=profile, eval_model=llm)
+    interviewer = Interviewer(
+        questions,
+        profile=profile,
+        eval_model=eval_llm,
+        feedback_model=feedback_llm,
+    )
     welcome = await asyncio.to_thread(interviewer.welcome)
 
     withheld: dict[int, str] = {}
@@ -115,7 +123,14 @@ async def run_interview(
 
 
 def simulate_profile(
-    n: int, path: Path, runtime: RetrievalRuntime, llm, eval_model_name: str, cap: int
+    n: int,
+    path: Path,
+    runtime: RetrievalRuntime,
+    eval_llm,
+    feedback_llm,
+    eval_model_name: str,
+    feedback_model_name: str,
+    cap: int,
 ) -> dict:
     profile = CandidateProfile.model_validate_json(path.read_text(encoding="utf-8"))
     n_topics = len(profile.interview_focus_topics)
@@ -139,6 +154,7 @@ def simulate_profile(
         "covered_focus_topics": result.covered_focus_topics,
         "uncovered_focus_topics": result.uncovered_focus_topics,
         "eval_model": eval_model_name,
+        "feedback_model": feedback_model_name,
         "generated_at": datetime.now(UTC).isoformat(),
     }
 
@@ -146,7 +162,9 @@ def simulate_profile(
         envelope["note"] = "no questions retrieved for this profile; interview skipped"
         return envelope
 
-    envelope.update(asyncio.run(run_interview(n, profile, questions, llm)))
+    envelope.update(
+        asyncio.run(run_interview(n, profile, questions, eval_llm, feedback_llm))
+    )
     return envelope
 
 
@@ -161,6 +179,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--eval-model", default="mercury-2",
                         help="model for eval + dialogue persona/NLG (default: mercury-2)")
+    parser.add_argument(
+        "--feedback-model",
+        default="mercury-2",
+        help="Inception model for candidate feedback (default: mercury-2)",
+    )
     parser.add_argument("--only", default=None,
                         help="comma-separated profile numbers, e.g. 1,2,5 (default: all)")
     parser.add_argument("--limit-questions", type=int, default=0,
@@ -178,10 +201,18 @@ def main() -> int:
 
     # One resolved model drives BOTH gateways: eval engine (passed as eval_model) and the
     # dialogue persona/NLG, which otherwise builds from core settings (local server / gemini).
-    llm = resolve_llm(args.eval_model, temperature=0.0)
-    core_llm.build_chat_model = lambda settings=None: llm
+    eval_llm = resolve_llm(args.eval_model, temperature=0.0)
+    feedback_llm = (
+        eval_llm
+        if args.feedback_model == args.eval_model
+        else resolve_llm(args.feedback_model, temperature=0.0)
+    )
+    core_llm.build_chat_model = lambda settings=None: eval_llm
 
-    print(f"Simulating {len(numbers)} profile(s) with eval-model={args.eval_model!r}\n")
+    print(
+        f"Simulating {len(numbers)} profile(s) with eval-model={args.eval_model!r} "
+        f"and feedback-model={args.feedback_model!r}\n"
+    )
     settings = RetrievalSettings()
     started = time.perf_counter()
     with RetrievalRuntime(settings) as runtime:
@@ -189,7 +220,16 @@ def main() -> int:
             path = args.profiles_dir / f"{n}.json"
             t0 = time.perf_counter()
             try:
-                envelope = simulate_profile(n, path, runtime, llm, args.eval_model, args.limit_questions)
+                envelope = simulate_profile(
+                    n,
+                    path,
+                    runtime,
+                    eval_llm,
+                    feedback_llm,
+                    args.eval_model,
+                    args.feedback_model,
+                    args.limit_questions,
+                )
             except Exception as exc:  # isolate: one bad profile must not sink the batch  # noqa: BLE001
                 envelope = {"profile": n, "source_file": path.name,
                             "error": f"{type(exc).__name__}: {exc}"}

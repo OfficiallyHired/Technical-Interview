@@ -2,6 +2,7 @@
 
 from enum import Enum
 from typing import Any, Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -85,11 +86,24 @@ class ClaimBasedScore(BaseModel):
     details: list[AnswerClaimAssessment] | list[ClaimVerdict] | list[Any] = Field(default_factory=list)
 
 
+class CriterionFeedback(BaseModel):
+    status: Literal["available", "unavailable"] = "available"
+    summary: str = Field(min_length=1)
+    improvement_actions: list[str] = Field(default_factory=list, max_length=3)
+
+
+class EvaluationFeedback(BaseModel):
+    clarity: CriterionFeedback
+    coherence: CriterionFeedback
+    depth: CriterionFeedback
+
+
 class EvaluationReport(BaseModel):
     question: str
     ground_truth: str
     answer: str
     results: dict[str, RubricScore | ClaimBasedScore]
+    feedback: EvaluationFeedback | None = None
 
     def overall(self, weights: dict[str, float] | None = None) -> float:
         """Weighted (or simple) average of all criterion scores."""
