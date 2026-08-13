@@ -39,22 +39,15 @@ if str(SRC) not in sys.path:  # allow `python scripts/simulate_interviews.py` st
 
 import core.llm as core_llm
 from core import CandidateProfile
+from core.config import RetrievalSettings
+from core.llm import resolve_llm
 from core.schemas.retrieval import RetrievedQuestion
 from dialogue.orchestrator import Interviewer
-from dialogue.state import QuestionItem
-from evaluation.engine.llm_factory import resolve_llm
-from retrieval.core.config import RetrievalSettings
 from retrieval.runtime import RetrievalRuntime
 
 PROFILES_DIR = ROOT / "data" / "retrieval" / "profiles"
 OUT_DIR = ROOT / "data" / "full_simulations"
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
-
-
-def to_question_item(rq: RetrievedQuestion) -> QuestionItem:
-    """Retrieval speaks RetrievedQuestion; the interviewer speaks QuestionItem."""
-    node = rq.primary_topic or (rq.matched_focus_topics[0] if rq.matched_focus_topics else None)
-    return QuestionItem(question=rq.question, ground_truth=rq.answer, node_id=node, id=rq.id)
 
 
 def split_half(text: str) -> tuple[str, str]:
@@ -74,7 +67,7 @@ def question_overall(final_scores: dict) -> float:
 async def run_interview(
     n: int,
     profile: CandidateProfile,
-    questions: list[QuestionItem],
+    questions: list[RetrievedQuestion],
     eval_llm,
     feedback_llm,
 ) -> dict:
@@ -93,21 +86,25 @@ async def run_interview(
 
     while not interviewer.state.finished:
         guard += 1
-        if guard > guard_max:  # policy caps follow-ups at 2/question; this is a hard stop
+        if (
+            guard > guard_max
+        ):  # policy caps follow-ups at 2/question; this is a hard stop
             break
         qi = interviewer.state.current_question_index
         if interviewer._pending_follow_up is None:
             # Fresh main question: deterministic full-vs-half choice (reproducible, no RNG).
             strat = "full" if (n + qi) % 2 == 0 else "half"
             strategies[qi] = strat
-            gt = questions[qi].ground_truth
+            gt = questions[qi].answer
             if strat == "full":
                 answer = gt
             else:
                 answer, withheld[qi] = split_half(gt)
         else:
             # Answering a follow-up: hand over the half we held back (once), else a filler.
-            answer = withheld.pop(qi, "") or "That covers what I can recall on this one."
+            answer = (
+                withheld.pop(qi, "") or "That covers what I can recall on this one."
+            )
         await interviewer.submit_answer(answer)
 
     transcript = interviewer.transcript
@@ -138,14 +135,18 @@ def simulate_profile(
     requested = min(max(requested, 1), runtime.settings.max_limit)
 
     result = runtime.retrieve(profile, limit=requested)
-    questions = [to_question_item(q) for q in result.questions]
+    questions = list(result.questions)
 
     envelope: dict = {
         "profile": n,
         "source_file": path.name,
         "role": profile.jd_requirements.role_title,
-        "seniority_level": getattr(profile.jd_requirements.seniority_level, "value", None),
-        "seniority_signal": getattr(profile.cv_analysis.seniority_signal, "value", None),
+        "seniority_level": getattr(
+            profile.jd_requirements.seniority_level, "value", None
+        ),
+        "seniority_signal": getattr(
+            profile.cv_analysis.seniority_signal, "value", None
+        ),
         "years_of_experience": profile.cv_analysis.years_of_experience,
         "screening": profile.screening.outcome.value,
         "num_focus_topics": n_topics,
@@ -177,17 +178,27 @@ def parse_only(raw: str | None, available: list[int]) -> list[int]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--eval-model", default="mercury-2",
-                        help="model for eval + dialogue persona/NLG (default: mercury-2)")
+    parser.add_argument(
+        "--eval-model",
+        default="mercury-2",
+        help="model for eval + dialogue persona/NLG (default: mercury-2)",
+    )
     parser.add_argument(
         "--feedback-model",
         default="mercury-2",
         help="Inception model for candidate feedback (default: mercury-2)",
     )
-    parser.add_argument("--only", default=None,
-                        help="comma-separated profile numbers, e.g. 1,2,5 (default: all)")
-    parser.add_argument("--limit-questions", type=int, default=0,
-                        help="cap questions per profile (default 0 = len(focus_topics)*2)")
+    parser.add_argument(
+        "--only",
+        default=None,
+        help="comma-separated profile numbers, e.g. 1,2,5 (default: all)",
+    )
+    parser.add_argument(
+        "--limit-questions",
+        type=int,
+        default=0,
+        help="cap questions per profile (default 0 = len(focus_topics)*2)",
+    )
     parser.add_argument("--profiles-dir", type=Path, default=PROFILES_DIR)
     parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
     args = parser.parse_args()
@@ -231,16 +242,25 @@ def main() -> int:
                     args.limit_questions,
                 )
             except Exception as exc:  # isolate: one bad profile must not sink the batch  # noqa: BLE001
-                envelope = {"profile": n, "source_file": path.name,
-                            "error": f"{type(exc).__name__}: {exc}"}
-                print(f"  profile {n:>2}  ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
+                envelope = {
+                    "profile": n,
+                    "source_file": path.name,
+                    "error": f"{type(exc).__name__}: {exc}",
+                }
+                print(
+                    f"  profile {n:>2}  ERROR: {type(exc).__name__}: {exc}",
+                    file=sys.stderr,
+                )
             (args.out_dir / f"{n}.json").write_text(
-                json.dumps(envelope, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+                json.dumps(envelope, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
             )
             dt = time.perf_counter() - t0
             q = envelope.get("questions_retrieved", "-")
             ov = envelope.get("overall", "-")
-            print(f"  profile {n:>2}  questions={q}  overall={ov}  ({dt:.0f}s)  -> {n}.json")
+            print(
+                f"  profile {n:>2}  questions={q}  overall={ov}  ({dt:.0f}s)  -> {n}.json"
+            )
 
     print(f"\nDone in {time.perf_counter() - started:.0f}s. Reports in {args.out_dir}")
     return 0

@@ -3,8 +3,8 @@ from __future__ import annotations
 from pydantic import BaseModel
 
 from core.llm import structured_completion
-from dialogue.prompts import FOLLOWUP_INSTRUCTIONS, NLG_SYSTEM_PROMPT
-from dialogue.state import FollowUpType
+from core.prompts import FOLLOWUP_INSTRUCTIONS, NLG_SYSTEM_PROMPT
+from core.schemas.dialogue import FollowUpType
 
 
 class GeneratedFollowUp(BaseModel):

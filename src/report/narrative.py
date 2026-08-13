@@ -1,85 +1,74 @@
+"""Post-interview narrative: strengths / gaps / recommendations synthesised from the
+whole scored transcript (per-question scores + feedback), not from the CV-vs-JD table.
+"""
+
 from __future__ import annotations
 
 from core import (
-    NARRATIVE_SYSTEM_PROMPT,
-    NARRATIVE_USER_PREFIX,
     ChatModel,
-    MatchStatus,
     NarrativeResponse,
-    RequirementMatch,
     Settings,
     get_settings,
     structured_completion,
 )
+from core.prompts import (
+    INTERVIEW_NARRATIVE_SYSTEM_PROMPT,
+    INTERVIEW_NARRATIVE_USER_PREFIX,
+)
+from core.schemas.dialogue import QuestionRecord
 from logs.logger import get_logger
-from parsing.alignment.requirement_types import RequirementKind, requirement_kind
 
 logger = get_logger("narrative")
 
-
-def _metric(match: RequirementMatch) -> str:
-    if requirement_kind(match.requirement.text) is RequirementKind.DURATION:
-        return f"years_ratio={match.confidence:.2f}"
-    return f"evidence={match.provenance.explanation}"
+_CRITERIA = ("correctness", "completeness", "clarity", "coherence", "depth")
+_FEEDBACK_CRITERIA = ("clarity", "coherence", "depth")
 
 
-def _best_match(match: RequirementMatch) -> str:
-    if match.matched_evidence is not None:
-        claimed = ", claimed only" if match.matched_evidence.claimed_only else ""
-        return (
-            f"{match.matched_evidence.name} "
-            f"(depth={match.matched_evidence.depth.value}{claimed})"
-        )
-    if requirement_kind(match.requirement.text) is RequirementKind.DURATION:
-        return "the years of experience stated in the CV"
-    if match.status is MatchStatus.GAP:
-        return "none"
-    return "a project or education entry (not a listed skill)"
-
-
-def render_score_table(matches: list[RequirementMatch]) -> str:
-    lines: list[str] = []
-    for index, match in enumerate(matches, start=1):
-        kind = "must-have" if match.requirement.must_have else "nice-to-have"
-        block = (
-            f"{index}. [{kind}] status={match.status.value} "
-            f"{_metric(match)} best_match={_best_match(match)}\n"
-            f"   requirement: {match.requirement.text}"
-        )
-        if match.provenance.note and match.status is not MatchStatus.MATCHED:
-            block += (
-                f"\n   why not a full match: {match.provenance.note}\n"
-                f"   -> this is the reason for the status. Use it. Do not invent another."
-            )
-        lines.append(block)
+def _render_question(index: int, record: QuestionRecord) -> str:
+    lines = [f"Q{index}. {record.question}", f"   Answer: {record.combined_answer}"]
+    score_bits = [
+        f"{criterion} {record.final_scores[criterion].score:.1f}/5"
+        for criterion in _CRITERIA
+        if criterion in record.final_scores
+    ]
+    if score_bits:
+        lines.append("   Scores: " + ", ".join(score_bits))
+    if record.feedback is not None:
+        for criterion in _FEEDBACK_CRITERIA:
+            item = getattr(record.feedback, criterion)
+            if item.status == "available":
+                lines.append(f"   {criterion} feedback: {item.summary}")
     return "\n".join(lines)
 
 
-def explain(
-    matches: list[RequirementMatch],
+def render_transcript(records: list[QuestionRecord]) -> str:
+    return "\n\n".join(_render_question(i, r) for i, r in enumerate(records, start=1))
+
+
+def summarize_interview(
+    records: list[QuestionRecord],
     settings: Settings | None = None,
     chat_model: ChatModel | None = None,
-    seniority_note: str | None = None,
 ) -> NarrativeResponse:
+    """Turn a finished interview transcript into strengths/gaps/recommendations.
+
+    The scores are authoritative; the LLM only explains them (see the prompt). It
+    never sees or produces a total score.
+    """
     settings = settings or get_settings()
-    if not matches:
-        logger.warning("empty score table; skipping the narrative call")
+    if not records:
+        logger.warning("empty transcript; skipping the interview narrative call")
         return NarrativeResponse()
-    logger.info(
-        "explaining score table: rows=%d seniority_note=%s",
-        len(matches),
-        seniority_note is not None,
-    )
-    rendered = render_score_table(matches)
-    context = f"{seniority_note}\n\n" if seniority_note else ""
+    logger.info("summarising interview transcript: questions=%d", len(records))
+    rendered = render_transcript(records)
     return structured_completion(
-        system=NARRATIVE_SYSTEM_PROMPT,
-        user_content=f"{NARRATIVE_USER_PREFIX}\n\n{context}{rendered}",
+        system=INTERVIEW_NARRATIVE_SYSTEM_PROMPT,
+        user_content=f"{INTERVIEW_NARRATIVE_USER_PREFIX}\n\n{rendered}",
         response_model=NarrativeResponse,
-        call_name="alignment_narrative",
+        call_name="interview_narrative",
         settings=settings,
         chat_model=chat_model,
     )
 
 
-__all__ = ["explain", "render_score_table"]
+__all__ = ["render_transcript", "summarize_interview"]

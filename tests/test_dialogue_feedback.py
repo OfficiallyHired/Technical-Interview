@@ -4,14 +4,25 @@ import asyncio
 
 from dialogue import orchestrator
 from dialogue.orchestrator import Interviewer
-from dialogue.state import QuestionItem
-from evaluation.engine.models import (
+from core.schemas.evaluation_models import (
     ClaimBasedScore,
     CriterionFeedback,
     EvaluationFeedback,
     EvaluationReport,
     RubricScore,
 )
+from core.schemas.retrieval import RetrievedQuestion
+
+
+def _question() -> RetrievedQuestion:
+    return RetrievedQuestion(
+        rank=1,
+        id="q1",
+        question="Question",
+        answer="Reference",
+        primary_topic="topic",
+        selection_reason="test",
+    )
 
 
 def _report(*, completeness: float = 5.0) -> EvaluationReport:
@@ -57,15 +68,17 @@ def test_feedback_is_generated_once_when_question_is_finalized(monkeypatch) -> N
     monkeypatch.setattr(orchestrator.persona, "closing", lambda: "Goodbye")
 
     interviewer = Interviewer(
-        [QuestionItem(question="Question", ground_truth="Reference")],
+        [_question()],
         feedback_model=object(),
     )
     asyncio.run(interviewer.submit_answer("Answer"))
 
+    # One feedback call for the finalized question, attached to its record (feedback
+    # runs in the background and is collected at the end of the interview).
     assert generated_for == [report]
-    assert report.feedback is not None
-    assert interviewer.transcript[0].feedback == report.feedback
-    assert interviewer.transcript[0].final_scores == report.results
+    record = interviewer.transcript[0]
+    assert record.feedback is not None
+    assert record.final_scores == report.results
 
 
 def test_feedback_is_skipped_until_follow_up_sequence_finishes(monkeypatch) -> None:
@@ -90,7 +103,7 @@ def test_feedback_is_skipped_until_follow_up_sequence_finishes(monkeypatch) -> N
     monkeypatch.setattr(orchestrator.persona, "closing", lambda: "Goodbye")
 
     interviewer = Interviewer(
-        [QuestionItem(question="Question", ground_truth="Reference")],
+        [_question()],
         feedback_model=object(),
     )
     asyncio.run(interviewer.submit_answer("Partial answer"))

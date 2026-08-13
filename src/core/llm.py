@@ -1,18 +1,33 @@
 from __future__ import annotations
 
+import os
 import time
 from typing import Any, TypeVar
 
 from langchain.chat_models import init_chat_model
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
-from pydantic import BaseModel
+from langchain_core.runnables import Runnable
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
+from pydantic import BaseModel, SecretStr
 
 from core import Settings, get_settings
-from core.schemas.constants import SUPPORTED_PROVIDERS, VISION_PROVIDERS
+from core.schemas.constants import REPO_ROOT, SUPPORTED_PROVIDERS, VISION_PROVIDERS
+from core.schemas.evaluation_models import ModelName
 from logs.logger import get_logger
 
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    load_dotenv = None
+
 logger = get_logger("llm")
+
+# Load repo-root .env so the Inception/OpenRouter/Google keys resolve() reads are present.
+_ENV_PATH = REPO_ROOT / ".env"
+if load_dotenv is not None and _ENV_PATH.exists():
+    load_dotenv(_ENV_PATH)
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -80,7 +95,7 @@ def _content_length(user_content: UserContent) -> int:
     return sum(len(p.get("text", "")) for p in user_content if p.get("type") == "text")
 
 
-def structured_completion(
+def structured_completion[T: BaseModel](
     *,
     system: str,
     user_content: UserContent,
@@ -114,7 +129,7 @@ def structured_completion(
     for attempt in range(1, settings.max_retries + 1):
         try:
             result: Any = structured.invoke(messages)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             last_error = exc
             logger.warning(
                 "call=%s attempt=%d/%d provider error: %s",
@@ -171,3 +186,124 @@ def _backoff(settings: Settings, attempt: int) -> None:
     if attempt >= settings.max_retries:
         return
     time.sleep(settings.retry_base_delay * (2 ** (attempt - 1)))
+
+
+# ---------------------------------------------------------------------------
+# Isolated LLM provider resolution (formerly evaluation.engine.llm_factory).
+#
+# Coexists with structured_completion/build_chat_model above: those build the
+# Settings-driven parsing gateway; resolve_llm below builds an ad-hoc chat model
+# for the evaluation/feedback path from a bare model name, with its own keys.
+# ---------------------------------------------------------------------------
+
+DEFAULT_OPENROUTER_KEY = (
+    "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"
+)
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+INCEPTION_BASE_URL = "https://api.inceptionlabs.ai/v1"
+
+
+def get_google_api_key() -> str | None:
+    """Retrieve Google API key from environment."""
+    return os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")
+
+
+def get_openrouter_api_key() -> str:
+    """Retrieve OpenRouter API key from environment with fallback."""
+    return os.environ.get("OPENROUTER_API_KEY") or DEFAULT_OPENROUTER_KEY
+
+
+def get_inception_api_key() -> str:
+    """Retrieve the Inception API key without falling back to embedded credentials."""
+    api_key = os.environ.get("INCEPTION_API_KEY")
+    if not api_key:
+        raise ValueError(
+            "INCEPTION_API_KEY is required for Inception models. "
+            "Set it in the environment or the repository .env file."
+        )
+    return api_key
+
+
+def detect_provider(model_name: str) -> str:
+    """Detect whether a model string targets 'inception', 'google', or 'openrouter'."""
+    if model_name.startswith(("inception/", "mercury")):
+        return "inception"
+    if (
+        model_name.startswith("openrouter/")
+        or ":free" in model_name
+        or "openai/" in model_name
+        or "anthropic/" in model_name
+        or "deepseek/" in model_name
+        or "meta-llama/" in model_name
+        or "mistralai/" in model_name
+        or "cohere/" in model_name
+        or "nvidia/" in model_name
+        or "poolside/" in model_name
+        or "inclusionai/" in model_name
+        or (model_name.startswith("google/") and ":free" in model_name)
+    ):
+        return "openrouter"
+    if model_name.startswith(("gemini", "gemma", "models/gemini", "google/")):
+        return "google"
+    if "/" in model_name:
+        return "openrouter"
+    return "inception"
+
+
+def resolve_llm(
+    model: ModelName | str | Any = ModelName.INCEPTION_MERCURY_2,
+    temperature: float = 0.0,
+    max_retries: int = 6,
+) -> Any:
+    """Resolve a ModelName, string, or existing chat-model instance to a chat model."""
+    if model is None:
+        model = ModelName.INCEPTION_MERCURY_2
+
+    if isinstance(model, Runnable) or (
+        hasattr(model, "invoke") and hasattr(model, "with_structured_output")
+    ):
+        return model
+
+    model_str = model.value if isinstance(model, ModelName) else str(model)
+    provider = detect_provider(model_str)
+
+    if provider == "inception":
+        inception_key = get_inception_api_key()
+        logger.info("Resolving Inception model '%s'", model_str)
+        target_model = model_str.removeprefix("inception/")
+        return ChatOpenAI(
+            model=target_model,
+            api_key=SecretStr(inception_key),
+            base_url=INCEPTION_BASE_URL,
+            temperature=temperature,
+            max_retries=max_retries,
+        )
+
+    if provider == "google":
+        google_key = get_google_api_key()
+        logger.info("Resolving Google model '%s'", model_str)
+        kwargs: dict[str, Any] = {
+            "model": model_str,
+            "temperature": temperature,
+            "max_retries": max_retries,
+        }
+        if google_key:
+            kwargs["google_api_key"] = google_key
+        return ChatGoogleGenerativeAI(**kwargs)
+
+    if provider == "openrouter":
+        openrouter_key = get_openrouter_api_key()
+        logger.info("Resolving OpenRouter model '%s'", model_str)
+        target_model = model_str
+        if target_model.startswith("openrouter/") and target_model != "openrouter/free":
+            target_model = target_model[len("openrouter/") :]
+        return ChatOpenAI(
+            model=target_model,
+            api_key=SecretStr(openrouter_key),
+            base_url=OPENROUTER_BASE_URL,
+            temperature=temperature,
+            max_retries=max_retries,
+            model_kwargs={"response_format": {"type": "json_object"}},
+        )
+
+    raise ValueError(f"Unknown provider '{provider}' for model '{model_str}'")
