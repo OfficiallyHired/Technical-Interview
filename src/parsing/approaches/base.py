@@ -5,6 +5,7 @@ from typing import Protocol, runtime_checkable
 
 from core import CVAnalysis, JDRequirements, MatchStatus
 
+
 class Approach(Protocol):
     name: str
     """
@@ -17,6 +18,7 @@ class Approach(Protocol):
     6. "llm_judge": LLMJudgeApproach(),
     7. "ontology": OntologyApproach(),
     """
+
     def run(
         self, cv: CVAnalysis, jd: JDRequirements, cv_text: str = ""
     ) -> ApproachResult: ...
@@ -34,6 +36,7 @@ class ApproachResult:
     ....
     }
     """
+
     @property
     def scores_requirements(self) -> bool:
         """Approach has details(statuses) or not"""
@@ -49,6 +52,7 @@ class ScoredApproach(Protocol):
     def raw_scores(
         self, cv: CVAnalysis, jd: JDRequirements, cv_text: str = ""
     ) -> dict[str, float]: ...
+
     """
     Get Scores To Align it with Match & Partial Thresholds for numerical approaches.
     """

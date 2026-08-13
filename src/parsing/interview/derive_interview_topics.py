@@ -117,7 +117,10 @@ def _resolve_node(resolver: Resolver | None, text: str) -> str | None:
 def _rank_and_dedupe(
     topics: list[InterviewTopic], settings: Settings
 ) -> list[InterviewTopic]:
-    ordered = sorted(topics, key=lambda interviewTopic: (-interviewTopic.priority, interviewTopic.topic))
+    ordered = sorted(
+        topics,
+        key=lambda interviewTopic: (-interviewTopic.priority, interviewTopic.topic),
+    )
     keptInterviewTopics: list[InterviewTopic] = []
     seen_node_ids: set[str] = set()
     for candidate in ordered:
@@ -127,7 +130,10 @@ def _rank_and_dedupe(
             continue
         if candidate.node_id in seen_node_ids:
             continue
-        if _restates_a_kept_topic(candidate.topic, [interviewTopic.topic for interviewTopic in keptInterviewTopics]):
+        if _restates_a_kept_topic(
+            candidate.topic,
+            [interviewTopic.topic for interviewTopic in keptInterviewTopics],
+        ):
             continue
         keptInterviewTopics.append(candidate)
         seen_node_ids.add(candidate.node_id)

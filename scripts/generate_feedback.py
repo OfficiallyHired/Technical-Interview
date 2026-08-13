@@ -22,9 +22,9 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from evaluation.engine.feedback import generate_feedback
-from evaluation.engine.llm_factory import resolve_llm
-from evaluation.engine.models import EvaluationFeedback, EvaluationReport
+from core.llm import resolve_llm
+from core.schemas.evaluation_models import EvaluationFeedback, EvaluationReport
+from report.feedback import generate_feedback
 
 DEFAULT_FEEDBACK_MODEL = "mercury-2"
 
@@ -121,11 +121,15 @@ async def enrich_simulation(
     if not isinstance(transcript, list) or not transcript:
         raise ValueError("Input JSON must contain a non-empty 'transcript' array.")
 
-    reports = [_report_from_record(record, index) for index, record in enumerate(transcript)]
+    reports = [
+        _report_from_record(record, index) for index, record in enumerate(transcript)
+    ]
     enriched = copy.deepcopy(payload)
     semaphore = asyncio.Semaphore(concurrency)
 
-    async def process(index: int, report: EvaluationReport) -> tuple[int, EvaluationFeedback]:
+    async def process(
+        index: int, report: EvaluationReport
+    ) -> tuple[int, EvaluationFeedback]:
         async with semaphore:
             feedback = await generate_feedback(report, llm)
             return index, feedback
@@ -159,7 +163,10 @@ def main(argv: list[str] | None = None) -> int:
     input_path = args.input.resolve()
     output_path = (args.output or default_output_path(args.input)).resolve()
     if input_path == output_path:
-        print("Error: output must differ from input; the source file is preserved.", file=sys.stderr)
+        print(
+            "Error: output must differ from input; the source file is preserved.",
+            file=sys.stderr,
+        )
         return 2
     if output_path.exists() and not args.overwrite:
         print(

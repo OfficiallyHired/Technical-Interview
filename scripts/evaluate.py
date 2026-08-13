@@ -38,6 +38,7 @@ from check_matrix import (
     load_expectation,
     paired,
 )
+
 from core import (
     CandidateProfile,
     CVAnalysis,
@@ -229,7 +230,7 @@ def collect(outcomes: list[PairOutcome]) -> Metrics:
 
 def bind_graph(approach: Approach, settings: Settings) -> Approach:
     if hasattr(approach, "graph"):
-        approach.graph = load_ontology(tuple(settings.ontology_packs)) # type:ignore
+        approach.graph = load_ontology(tuple(settings.ontology_packs))  # type:ignore
     return approach
 
 
@@ -422,14 +423,18 @@ def report(name: str, metrics: Metrics) -> dict:
     )
     total_errors = sum(len(outcome.errors) for outcome in metrics.outcomes)
 
-    print(f"\nFALSE-MATCHED RATE   {false_matched}/{predicted_matched} = "
-          f"{false_matched / predicted_matched:.1%}   <- headline"
-          if predicted_matched
-          else "\nFALSE-MATCHED RATE   n/a (nothing predicted MATCHED)")
-    print(f"missed MATCHED       {missed_matched}/{metrics.labeled(MatchStatus.MATCHED)}"
-          f" = {missed_matched / metrics.labeled(MatchStatus.MATCHED):.1%}"
-          if metrics.labeled(MatchStatus.MATCHED)
-          else "")
+    print(
+        f"\nFALSE-MATCHED RATE   {false_matched}/{predicted_matched} = "
+        f"{false_matched / predicted_matched:.1%}   <- headline"
+        if predicted_matched
+        else "\nFALSE-MATCHED RATE   n/a (nothing predicted MATCHED)"
+    )
+    print(
+        f"missed MATCHED       {missed_matched}/{metrics.labeled(MatchStatus.MATCHED)}"
+        f" = {missed_matched / metrics.labeled(MatchStatus.MATCHED):.1%}"
+        if metrics.labeled(MatchStatus.MATCHED)
+        else ""
+    )
     print(f"exact accuracy       {metrics.correct}/{metrics.total} = {accuracy:.1%}")
 
     binary_correct = sum(
@@ -437,14 +442,22 @@ def report(name: str, metrics: Metrics) -> dict:
         for (want, got), n in metrics.matrix.items()
         if (want == "matched") == (got == "matched")
     )
-    print(f"binary (matched/not) {binary_correct}/{metrics.total} = "
-          f"{binary_correct / metrics.total:.1%}" if metrics.total else "")
-    print(f"errors               {total_errors}, of which {residue_errors} are known "
-          f"extraction residue (engine-attributable: {total_errors - residue_errors})")
+    print(
+        f"binary (matched/not) {binary_correct}/{metrics.total} = "
+        f"{binary_correct / metrics.total:.1%}"
+        if metrics.total
+        else ""
+    )
+    print(
+        f"errors               {total_errors}, of which {residue_errors} are known "
+        f"extraction residue (engine-attributable: {total_errors - residue_errors})"
+    )
 
     print("\nper-pair scores and ranking")
-    print(f"{'pair':<22}{'system':>9}{'gold':>9}{'delta':>9}{'errors':>9}"
-          f"{'unpinned':>10}{'false-MATCHED':>15}")
+    print(
+        f"{'pair':<22}{'system':>9}{'gold':>9}{'delta':>9}{'errors':>9}"
+        f"{'unpinned':>10}{'false-MATCHED':>15}"
+    )
     for outcome in metrics.outcomes:
         system = outcome.system_score or 0.0
         wrong = sum(
@@ -473,14 +486,13 @@ def report(name: str, metrics: Metrics) -> dict:
             if got is MatchStatus.MATCHED and want is not MatchStatus.MATCHED
         )
         claimed = sum(
-            1
-            for o in in_scope
-            for _t, _w, got in o.rows
-            if got is MatchStatus.MATCHED
+            1 for o in in_scope for _t, _w, got in o.rows if got is MatchStatus.MATCHED
         )
         if claimed:
-            print(f"\n  false-MATCHED excluding the out-of-scope pastry JD: "
-                  f"{wrong}/{claimed} = {wrong / claimed:.1%}")
+            print(
+                f"\n  false-MATCHED excluding the out-of-scope pastry JD: "
+                f"{wrong}/{claimed} = {wrong / claimed:.1%}"
+            )
 
     taus = {}
     for jd in sorted({outcome.jd for outcome in metrics.outcomes}):
@@ -496,8 +508,10 @@ def report(name: str, metrics: Metrics) -> dict:
         [o.gold_score for o in metrics.outcomes],
     )
     taus["pooled"] = pooled
-    print(f"  kendall tau-b  {'pooled':<12} n={len(metrics.outcomes)}  "
-          f"{'n/a' if pooled is None else f'{pooled:+.3f}'}")
+    print(
+        f"  kendall tau-b  {'pooled':<12} n={len(metrics.outcomes)}  "
+        f"{'n/a' if pooled is None else f'{pooled:+.3f}'}"
+    )
 
     return {
         "approach": name,
@@ -518,7 +532,11 @@ def report(name: str, metrics: Metrics) -> dict:
                 "system_score": o.system_score,
                 "gold_score": o.gold_score,
                 "errors": [
-                    {"topic": t, "labeled": w.value, "predicted": g.value if g else None}
+                    {
+                        "topic": t,
+                        "labeled": w.value,
+                        "predicted": g.value if g else None,
+                    }
                     for t, w, g in o.errors
                 ],
             }
@@ -552,7 +570,9 @@ def report_ranking_only(name: str, settings: Settings) -> dict:
     print(f"\n=== {name} ===\n")
     print("RANKING ONLY -- produces no per-requirement verdicts, so it cannot enter a")
     print("confusion matrix. This is a property of the technique, not a gap in the")
-    print("harness: one document-level number cannot be decomposed into per-row calls.\n")
+    print(
+        "harness: one document-level number cannot be decomposed into per-row calls.\n"
+    )
     print(f"{'pair':<22}{'score':>9}{'gold':>9}")
     for pair, score, gold in rows:
         shown = "n/a" if score is None else f"{score:.1f}"
@@ -561,8 +581,10 @@ def report_ranking_only(name: str, settings: Settings) -> dict:
         [score or 0.0 for _pair, score, _gold in rows],
         [gold for _pair, _score, gold in rows],
     )
-    print(f"\n  kendall tau-b vs gold   n={len(rows)}  "
-          f"{'n/a' if tau is None else f'{tau:+.3f}'}")
+    print(
+        f"\n  kendall tau-b vs gold   n={len(rows)}  "
+        f"{'n/a' if tau is None else f'{tau:+.3f}'}"
+    )
     print("  false-MATCHED rate      n/a -- predicts no MATCHED rows at all")
 
     # Discrimination, which is the thing a ranking-only score has to be good at if it is
@@ -574,8 +596,10 @@ def report_ranking_only(name: str, settings: Settings) -> dict:
         low = min(scored, key=lambda row: row[1])
         high = max(scored, key=lambda row: row[1])
         span = high[1] - low[1]
-        print(f"\n  score range             {low[1]:.1f} ({low[0]}) .. "
-              f"{high[1]:.1f} ({high[0]})   span {span:.1f} points")
+        print(
+            f"\n  score range             {low[1]:.1f} ({low[0]}) .. "
+            f"{high[1]:.1f} ({high[0]})   span {span:.1f} points"
+        )
         best_gold = max(rows, key=lambda row: row[2])
         inversions = [
             pair
@@ -583,17 +607,19 @@ def report_ranking_only(name: str, settings: Settings) -> dict:
             if score is not None and score > (best_gold[1] or 0.0)
         ]
         if inversions:
-            print(f"  INVERTED: {inversions} outrank {best_gold[0]}, the pair the "
-                  f"labels rate highest.")
-            print("  A document-level score cannot tell an unqualified candidate from a")
+            print(
+                f"  INVERTED: {inversions} outrank {best_gold[0]}, the pair the "
+                f"labels rate highest."
+            )
+            print(
+                "  A document-level score cannot tell an unqualified candidate from a"
+            )
             print("  qualified one when both write like professionals.")
     return {
         "approach": name,
         "ranking_only": True,
         "kendall_tau_b": {"pooled": tau},
-        "pairs": [
-            {"pair": p, "system_score": s, "gold_score": g} for p, s, g in rows
-        ],
+        "pairs": [{"pair": p, "system_score": s, "gold_score": g} for p, s, g in rows],
     }
 
 
@@ -604,13 +630,17 @@ def report_sweep(name: str, settings: Settings) -> dict:
     best, parity, tried = sweep(approach, settings)
     print(f"\n--- {name}: threshold sweep ({tried} candidate cut points) ---")
     if best is None:
-        print("  no viable operating point: every threshold predicted zero MATCHED rows")
+        print(
+            "  no viable operating point: every threshold predicted zero MATCHED rows"
+        )
         return {"approach": name, "sweep": None}
     print("  objective: minimise false-MATCHED, then maximise accuracy")
-    print(f"  best        matched>={best.matched_at:.4g} partial>={best.partial_at:.4g}"
-          f"  false-MATCHED {best.false_matched}/{best.predicted_matched}"
-          f" = {(best.false_matched_rate or 0.0):.1%}"
-          f"  accuracy {best.accuracy:.1%}  matched-recall {best.matched_recall:.0%}")
+    print(
+        f"  best        matched>={best.matched_at:.4g} partial>={best.partial_at:.4g}"
+        f"  false-MATCHED {best.false_matched}/{best.predicted_matched}"
+        f" = {(best.false_matched_rate or 0.0):.1%}"
+        f"  accuracy {best.accuracy:.1%}  matched-recall {best.matched_recall:.0%}"
+    )
     if best.matched_recall < NEAR_ABSTENTION_RECALL:
         # The zero-guard rejects predicting NO matches; it cannot reject predicting
         # almost none. Under a lexicographic objective a scorer can still buy a low
@@ -618,19 +648,25 @@ def report_sweep(name: str, settings: Settings) -> dict:
         # it is certain. Reported without this line, such a row would read as though the
         # baseline had tied the engine on the headline metric, when it has really
         # declined most of the questions. The parity row below is the meaningful number.
-        print(f"              ^ NEAR-ABSTAINING: buys that rate by matching only "
-              f"{best.predicted_matched} of {LABELED_MATCHED} labeled MATCHED "
-              f"rows. Not comparable to the engine; read the parity row.")
+        print(
+            f"              ^ NEAR-ABSTAINING: buys that rate by matching only "
+            f"{best.predicted_matched} of {LABELED_MATCHED} labeled MATCHED "
+            f"rows. Not comparable to the engine; read the parity row."
+        )
     if parity is None:
-        print(f"  at recall parity: UNREACHABLE -- this approach never attains the "
-              f"engine's {ONTOLOGY_MATCHED_RECALL:.0%} MATCHED recall at any threshold")
+        print(
+            f"  at recall parity: UNREACHABLE -- this approach never attains the "
+            f"engine's {ONTOLOGY_MATCHED_RECALL:.0%} MATCHED recall at any threshold"
+        )
     else:
-        print(f"  at parity   matched>={parity.matched_at:.4g} "
-              f"partial>={parity.partial_at:.4g}"
-              f"  false-MATCHED {parity.false_matched}/{parity.predicted_matched}"
-              f" = {(parity.false_matched_rate or 0.0):.1%}"
-              f"  accuracy {parity.accuracy:.1%}"
-              f"  matched-recall {parity.matched_recall:.0%}")
+        print(
+            f"  at parity   matched>={parity.matched_at:.4g} "
+            f"partial>={parity.partial_at:.4g}"
+            f"  false-MATCHED {parity.false_matched}/{parity.predicted_matched}"
+            f" = {(parity.false_matched_rate or 0.0):.1%}"
+            f"  accuracy {parity.accuracy:.1%}"
+            f"  matched-recall {parity.matched_recall:.0%}"
+        )
     # Adopt the tuned thresholds so the confusion matrix that follows shows this
     # approach at its own optimum rather than at an arbitrary default.
     approach.matched_at = best.matched_at
@@ -675,8 +711,10 @@ def instability(name: str, settings: Settings, runs: int) -> dict:
                     compared += 1
                     flips += status is not first[topic]
     rate = flips / compared if compared else 0.0
-    print(f"  {name:<20} {runs} runs, {compared} repeated verdicts, "
-          f"{flips} flips = {rate:.2%}")
+    print(
+        f"  {name:<20} {runs} runs, {compared} repeated verdicts, "
+        f"{flips} flips = {rate:.2%}"
+    )
     return {"approach": name, "runs": runs, "compared": compared, "flips": flips}
 
 

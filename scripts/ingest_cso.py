@@ -53,8 +53,12 @@ OUT_PATH = ONTOLOGY_DATA_DIR / "ontology.cso.yaml"
 # Branches that pull in physical-world or off-domain noise (water craft, human
 # walking, retail price, ...). Their entire subtrees are dropped before emit.
 BLOCKLIST_ROOTS = (
-    "intelligent_robots", "man_machine_systems", "ambient_intelligence",
-    "game_theory", "intelligent_systems", "cognitive_systems",
+    "intelligent_robots",
+    "man_machine_systems",
+    "ambient_intelligence",
+    "game_theory",
+    "intelligent_systems",
+    "cognitive_systems",
 )
 
 # Cap broader parents per node: CSO's dense poly-hierarchy is what blows up the
@@ -209,8 +213,12 @@ def _load_existing():
                 surfaces.update(variants(surface))
         for edge in data.get("edges", []):
             if edge["kind"] in ("broader", "prereq"):
-                hard.append((edge.get("from") or edge["from_id"],
-                             edge.get("to") or edge["to_id"]))
+                hard.append(
+                    (
+                        edge.get("from") or edge["from_id"],
+                        edge.get("to") or edge["to_id"],
+                    )
+                )
     return ids, surfaces, hard
 
 
@@ -262,7 +270,8 @@ def _extracts_from_response(data, labels):
     redir = {d["from"]: d["to"] for d in q.get("redirects", [])}
     by_title = {
         p["title"]: _WS.sub(" ", (p.get("extract") or "").strip())
-        for p in q.get("pages", {}).values() if "title" in p
+        for p in q.get("pages", {}).values()
+        if "title" in p
     }
     out: dict[str, str] = {}
     for label in labels:
@@ -285,9 +294,14 @@ def _batch_extracts(session, labels, tries=3):
             resp = session.get(
                 WIKI_API,
                 params={
-                    "action": "query", "prop": "extracts", "exsentences": "2",
-                    "exlimit": str(len(labels)), "redirects": "1",
-                    "titles": "|".join(labels), "explaintext": "1", "format": "json",
+                    "action": "query",
+                    "prop": "extracts",
+                    "exsentences": "2",
+                    "exlimit": str(len(labels)),
+                    "redirects": "1",
+                    "titles": "|".join(labels),
+                    "explaintext": "1",
+                    "format": "json",
                 },
                 timeout=20,
             )
@@ -346,9 +360,11 @@ def _wiki_definitions(labels_needed, cache_path, batch_size=20):
     if todo:
         session = requests.Session()
         session.headers["User-Agent"] = WIKI_UA
-        print(f"fetching {len(todo)} Wikipedia extracts in batches ({len(cache)} cached) ...")
+        print(
+            f"fetching {len(todo)} Wikipedia extracts in batches ({len(cache)} cached) ..."
+        )
         for start in range(0, len(todo), batch_size):
-            got = _batch_extracts(session, todo[start:start + batch_size])
+            got = _batch_extracts(session, todo[start : start + batch_size])
             if got is not None:
                 cache.update(got)
                 cache_path.write_text(json.dumps(cache), encoding="utf-8")
@@ -367,7 +383,10 @@ def _llm_one(client, label):
         resp = client.chat.completions.create(
             model=LLM_MODEL,
             messages=[
-                {"role": "system", "content": LLM_SYSTEM_PROMPT.format(node_label=label)},
+                {
+                    "role": "system",
+                    "content": LLM_SYSTEM_PROMPT.format(node_label=label),
+                },
                 {"role": "user", "content": label},
             ],
             temperature=0.3,
@@ -425,7 +444,7 @@ def build(source, seeds, max_nodes) -> str:
     existing_ids, existing_surfaces, existing_hard = _load_existing()
 
     # Which collected topics we actually emit as NEW nodes.
-    emitted: dict[str, str] = {}          # id -> label
+    emitted: dict[str, str] = {}  # id -> label
     claimed_surfaces: set[str] = set()
     for slug in sorted(collected):
         if not NODE_ID_PATTERN.match(slug) or slug in existing_ids:
@@ -440,7 +459,9 @@ def build(source, seeds, max_nodes) -> str:
     valid = set(emitted) | existing_ids
 
     def keep(a: str, b: str) -> bool:
-        return a in collected and b in collected and a in valid and b in valid and a != b
+        return (
+            a in collected and b in collected and a in valid and b in valid and a != b
+        )
 
     # broader: child -> parent (flip CSO's parent->child), pruned to <=2 parents.
     existing_edge_set = set(existing_hard)
@@ -471,7 +492,9 @@ def build(source, seeds, max_nodes) -> str:
     missing = sorted({lab for lab in emitted.values() if not defs.get(lab)})
     llm_defs = _llm_definitions(missing, LLM_CACHE)
     wiki_hits = sum(1 for lab in emitted.values() if defs.get(lab))
-    llm_hits = sum(1 for lab in emitted.values() if not defs.get(lab) and llm_defs.get(lab))
+    llm_hits = sum(
+        1 for lab in emitted.values() if not defs.get(lab) and llm_defs.get(lab)
+    )
     text = _render(emitted, broader, enhances, labels, defs, llm_defs, primary_parent)
     print(
         f"collected={len(collected)} excluded_subtree={len(excluded)} "
@@ -508,12 +531,22 @@ def _render(emitted, broader, enhances, labels, defs, llm_defs, primary_parent) 
     lines.append("edges:")
     for child, parent in broader:
         note = f'CSO hierarchy: "{_label_for(child, labels)}" is a sub-topic of "{_label_for(parent, labels)}".'
-        lines += [f"  - from: {child}", f"    to: {parent}", "    kind: broader",
-                  f"    note: {_q(note)}"]
+        lines += [
+            f"  - from: {child}",
+            f"    to: {parent}",
+            "    kind: broader",
+            f"    note: {_q(note)}",
+        ]
     for a, b in enhances:
-        note = f'CSO: "{_label_for(a, labels)}" contributes to "{_label_for(b, labels)}".'
-        lines += [f"  - from: {a}", f"    to: {b}", "    kind: enhances",
-                  f"    note: {_q(note)}"]
+        note = (
+            f'CSO: "{_label_for(a, labels)}" contributes to "{_label_for(b, labels)}".'
+        )
+        lines += [
+            f"  - from: {a}",
+            f"    to: {b}",
+            "    kind: enhances",
+            f"    note: {_q(note)}",
+        ]
     return "\n".join(lines) + "\n"
 
 
@@ -527,13 +560,19 @@ def _self_check() -> None:
     edges = _prune_parents({"x": ["p1", "p2", "p3"]}, {"p1": 1, "p2": 3, "p3": 2})
     assert edges == [("x", "p2"), ("x", "p3")], edges
     # wikipedia batch back-mapping: normalize -> redirect -> page extract
-    resp = {"query": {
-        "normalized": [{"from": "genetic algorithms", "to": "Genetic algorithms"},
-                       {"from": "foo", "to": "Foo"}],
-        "redirects": [{"from": "Genetic algorithms", "to": "Genetic algorithm"}],
-        "pages": {"1": {"title": "Genetic algorithm", "extract": "A GA is a method."},
-                  "2": {"title": "Foo", "extract": "Foo may refer to: bar."}},
-    }}
+    resp = {
+        "query": {
+            "normalized": [
+                {"from": "genetic algorithms", "to": "Genetic algorithms"},
+                {"from": "foo", "to": "Foo"},
+            ],
+            "redirects": [{"from": "Genetic algorithms", "to": "Genetic algorithm"}],
+            "pages": {
+                "1": {"title": "Genetic algorithm", "extract": "A GA is a method."},
+                "2": {"title": "Foo", "extract": "Foo may refer to: bar."},
+            },
+        }
+    }
     got = _extracts_from_response(resp, ["genetic algorithms", "foo", "missing"])
     assert got["genetic algorithms"] == "A GA is a method.", got
     assert got["foo"] == "" and got["missing"] == "", got  # disambig + absent
@@ -550,7 +589,8 @@ def _self_check() -> None:
     base_chain = [("b0", "b1"), ("b1", "b2"), ("b2", "b3")]  # b0 closure = 3
     kept3, removed3 = _enforce_closure(base_chain, [("x", "b0")], {}, limit=3)
     assert kept3 == [] and removed3 == [("x", "b0")], (kept3, removed3)
-    g = nx.DiGraph(); g.add_edges_from(base_chain + kept3)
+    g = nx.DiGraph()
+    g.add_edges_from(base_chain + kept3)
     assert all(len(nx.descendants(g, c)) <= 3 for c, _ in kept3)
     print("self-check ok")
 
@@ -560,7 +600,9 @@ def main() -> int:
     parser.add_argument("--source", help="local CSO .csv or .csv.zip (else downloads)")
     parser.add_argument("--seeds", nargs="+", default=list(DEFAULT_SEEDS))
     parser.add_argument("--max-nodes", type=int, default=250)
-    parser.add_argument("--self-check", action="store_true", help="run offline logic test and exit")
+    parser.add_argument(
+        "--self-check", action="store_true", help="run offline logic test and exit"
+    )
     args = parser.parse_args()
     if args.self_check:
         _self_check()

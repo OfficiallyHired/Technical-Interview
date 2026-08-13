@@ -1,10 +1,5 @@
 from __future__ import annotations
 
-
-from core.schemas.constants import (
-    CLAIMED_ONLY_CONFIDENCE,
-    DEPTH_CONFIDENCE,
-)
 from core import (
     HeldSkill,
     HeldSkills,
@@ -16,6 +11,10 @@ from core import (
     Settings,
     SkillClaim,
     get_settings,
+)
+from core.schemas.constants import (
+    CLAIMED_ONLY_CONFIDENCE,
+    DEPTH_CONFIDENCE,
 )
 from knowledge.graph import SkillGraph
 from logs.logger import get_logger
@@ -164,16 +163,15 @@ def _classify_entailed(
 ) -> RequirementVerdict:
     kind = entailed.evidence_kind
     status = MatchStatus.MATCHED
-    if not entailed.demonstrated:
-        status = MatchStatus.PARTIAL
-    elif entailed.hops > settings.inference_matched_max_hops:
-        status = MatchStatus.PARTIAL
-    elif kind is MatchEvidenceKind.BROADER_IMPLIED:
-        status = MatchStatus.PARTIAL
-    elif (
-        kind is MatchEvidenceKind.PREREQ_IMPLIED
-        and must_have
-        and settings.must_have_requires_explicit
+    if (
+        not entailed.demonstrated
+        or entailed.hops > settings.inference_matched_max_hops
+        or kind is MatchEvidenceKind.BROADER_IMPLIED
+        or (
+            kind is MatchEvidenceKind.PREREQ_IMPLIED
+            and must_have
+            and settings.must_have_requires_explicit
+        )
     ):
         status = MatchStatus.PARTIAL
     return RequirementVerdict(

@@ -12,6 +12,7 @@ from parsing.approaches.scoring import statuses_to_result, threshold_status
 def _ratio(query: str, candidate: str) -> float:
     return SequenceMatcher(None, query, candidate).ratio()
 
+
 @dataclass
 class FuzzyApproach:
     name: str = "fuzzy"
@@ -36,7 +37,7 @@ class FuzzyApproach:
             query = requirement_text(requirement).casefold()
             scores[requirement_text(requirement)] = max(
                 (_ratio(query, candidate) for candidate in haystack), default=0.0
-            ) # looking for needle inside haystack
+            )  # looking for needle inside haystack
         return scores
 
     def run(

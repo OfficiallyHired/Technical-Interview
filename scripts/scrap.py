@@ -10,7 +10,10 @@ import requests
 import yaml
 from bs4 import BeautifulSoup
 
-ONTOLOGY_PATHS = ["src/knowledge/data/ontology.core.yaml", "src/knowledge/data/ontology.mldl.yaml"]
+ONTOLOGY_PATHS = [
+    "src/knowledge/data/ontology.core.yaml",
+    "src/knowledge/data/ontology.mldl.yaml",
+]
 
 INTERN = "intern"
 JUNIOR = "junior"
@@ -29,88 +32,321 @@ LEADERSHIP_LEVELS = [SENIOR, STAFF, LEAD, PRINCIPAL]
 DEVINTERVIEW_README = "https://raw.githubusercontent.com/Devinterview-io/{}-interview-questions/main/README.md"
 
 DEVINTERVIEW_FOUNDATION = [
-    "linear-algebra", "probability", "statistics", "numpy", "pandas", "python",
+    "linear-algebra",
+    "probability",
+    "statistics",
+    "numpy",
+    "pandas",
+    "python",
     "python-ml",
-    "sql", "nosql", "git", "linear-regression", "logistic-regression", "naive-bayes",
-    "k-nearest-neighbors", "k-means-clustering", "cluster-analysis",
-    "classification-algorithms", "supervised-learning", "unsupervised-learning",
-    "cost-function", "gradient-descent", "model-evaluation", "bias-and-variance",
-    "curse-of-dimensionality", "dimensionality-reduction", "pca",
-    "feature-engineering", "data-processing", "data-analyst",
+    "sql",
+    "nosql",
+    "git",
+    "linear-regression",
+    "logistic-regression",
+    "naive-bayes",
+    "k-nearest-neighbors",
+    "k-means-clustering",
+    "cluster-analysis",
+    "classification-algorithms",
+    "supervised-learning",
+    "unsupervised-learning",
+    "cost-function",
+    "gradient-descent",
+    "model-evaluation",
+    "bias-and-variance",
+    "curse-of-dimensionality",
+    "dimensionality-reduction",
+    "pca",
+    "feature-engineering",
+    "data-processing",
+    "data-analyst",
 ]
 
 DEVINTERVIEW_CORE = [
-    "random-forest", "xgboost", "svm", "ensemble-learning", "neural-networks",
-    "deep-learning", "cnn", "rnn", "autoencoders", "gans", "keras", "tensorflow",
-    "pytorch", "scikit-learn", "nlp", "computer-vision", "time-series",
-    "recommendation-systems", "anomaly-detection", "data-mining",
-    "transfer-learning", "optimization", "data-scientist", "data-engineer",
-    "apache-spark", "hadoop", "mongodb", "genetic-algorithms",
+    "random-forest",
+    "xgboost",
+    "svm",
+    "ensemble-learning",
+    "neural-networks",
+    "deep-learning",
+    "cnn",
+    "rnn",
+    "autoencoders",
+    "gans",
+    "keras",
+    "tensorflow",
+    "pytorch",
+    "scikit-learn",
+    "nlp",
+    "computer-vision",
+    "time-series",
+    "recommendation-systems",
+    "anomaly-detection",
+    "data-mining",
+    "transfer-learning",
+    "optimization",
+    "data-scientist",
+    "data-engineer",
+    "apache-spark",
+    "hadoop",
+    "mongodb",
+    "genetic-algorithms",
     "api-design",
 ]
 
 DEVINTERVIEW_ADVANCED = [
-    "mlops", "llmops", "llms", "chatgpt", "ml-design-patterns", "explainable-ai",
-    "reinforcement-learning", "q-learning", "docker", "kubernetes", "aws", "azure",
+    "mlops",
+    "llmops",
+    "llms",
+    "chatgpt",
+    "ml-design-patterns",
+    "explainable-ai",
+    "reinforcement-learning",
+    "q-learning",
+    "docker",
+    "kubernetes",
+    "aws",
+    "azure",
     "devops",
 ]
 
 HTML_SOURCES = [
-    ("https://www.geeksforgeeks.org/machine-learning/10-basic-machine-learning-interview-questions/", [INTERN, JUNIOR], "machine learning basics"),
-    ("https://www.geeksforgeeks.org/machine-learning/machine-learning-interview-questions/", ENTRY_LEVELS, "machine learning"),
-    ("https://www.geeksforgeeks.org/machine-learning/top-25-machine-learning-system-design-interview-questions/", LEADERSHIP_LEVELS, "ml system design"),
-    ("https://www.geeksforgeeks.org/machine-learning/comprehensive-mlops-interview-questions-from-basic-to-advanced/", ADVANCED_LEVELS, "mlops"),
-    ("https://www.geeksforgeeks.org/deep-learning/deep-learning-interview-questions/", WORKING_LEVELS, "deep learning"),
-    ("https://www.geeksforgeeks.org/nlp/nlp-interview-questions/", [JUNIOR, MID], "nlp"),
-    ("https://www.geeksforgeeks.org/nlp/advanced-natural-language-processing-interview-question/", ADVANCED_LEVELS, "advanced nlp"),
-    ("https://www.geeksforgeeks.org/computer-vision/computer-vision-interview-questions/", WORKING_LEVELS, "computer vision"),
-    ("https://www.geeksforgeeks.org/artificial-intelligence/artificial-intelligenceai-interview-questions-and-answers/", ENTRY_LEVELS, "artificial intelligence"),
-    ("https://www.geeksforgeeks.org/artificial-intelligence/generative-ai-interview-question-with-answer/", ADVANCED_LEVELS, "generative ai and llm"),
-    ("https://www.geeksforgeeks.org/data-science/data-science-interview-questions-and-answers/", ENTRY_LEVELS, "data science"),
-    ("https://www.geeksforgeeks.org/data-science/statistics-interview-questions/", ENTRY_LEVELS, "statistics"),
-    ("https://www.geeksforgeeks.org/data-science/top-probabilty-interview-questions-updated-2025/", [INTERN, JUNIOR], "probability"),
-    ("https://www.geeksforgeeks.org/data-analysis/data-analyst-interview-questions-and-answers/", [INTERN, JUNIOR], "data analysis"),
-    ("https://www.geeksforgeeks.org/data-visualization/data-visualization-interview-questions/", ENTRY_LEVELS, "data visualization"),
-    ("https://www.geeksforgeeks.org/data-engineering/data-engineer-interview-questions/", WORKING_LEVELS, "data engineering"),
-    ("https://www.geeksforgeeks.org/data-engineering/top-50-data-engineering-interview-questions-and-answers/", ADVANCED_LEVELS, "data engineering"),
-    ("https://www.geeksforgeeks.org/devops/docker-interview-questions/", WORKING_LEVELS, "docker"),
-    ("https://www.geeksforgeeks.org/devops/kubernetes-interview-questions/", ADVANCED_LEVELS, "kubernetes"),
-    ("https://www.geeksforgeeks.org/devops/terraform-interview-questions/", ADVANCED_LEVELS, "infrastructure as code"),
-    ("https://www.geeksforgeeks.org/devops/devops-interview-questions/", WORKING_LEVELS, "devops and ci cd"),
-    ("https://www.geeksforgeeks.org/apache-kafka/kafka-interview-questions/", ADVANCED_LEVELS, "stream processing"),
-    ("https://www.geeksforgeeks.org/mongodb/mongodb-interview-questions/", [JUNIOR, MID], "nosql databases"),
-    ("https://www.geeksforgeeks.org/postgresql-interview-questions/", WORKING_LEVELS, "relational databases"),
-    ("https://www.geeksforgeeks.org/interview-experiences/ai-ml-ds-interview/", [MID], "ai ml ds hub"),
-    ("https://www.analyticsvidhya.com/blog/2022/03/common-a-b-testing-questions-asked-during-interviews/", ADVANCED_LEVELS, "ab testing and experiment design"),
-    ("https://letsdatascience.com/blog/statistics-hypothesis-testing-interview-questions-data-science", WORKING_LEVELS, "hypothesis testing"),
-    ("https://www.interviews.chat/questions/federated-learning-engineer", [SENIOR, STAFF], "federated learning"),
-    ("https://www.interviewnode.com/post/reinforcement-learning-interview-questions-concepts-and-example-answers", LEADERSHIP_LEVELS, "reinforcement learning"),
+    (
+        "https://www.geeksforgeeks.org/machine-learning/10-basic-machine-learning-interview-questions/",
+        [INTERN, JUNIOR],
+        "machine learning basics",
+    ),
+    (
+        "https://www.geeksforgeeks.org/machine-learning/machine-learning-interview-questions/",
+        ENTRY_LEVELS,
+        "machine learning",
+    ),
+    (
+        "https://www.geeksforgeeks.org/machine-learning/top-25-machine-learning-system-design-interview-questions/",
+        LEADERSHIP_LEVELS,
+        "ml system design",
+    ),
+    (
+        "https://www.geeksforgeeks.org/machine-learning/comprehensive-mlops-interview-questions-from-basic-to-advanced/",
+        ADVANCED_LEVELS,
+        "mlops",
+    ),
+    (
+        "https://www.geeksforgeeks.org/deep-learning/deep-learning-interview-questions/",
+        WORKING_LEVELS,
+        "deep learning",
+    ),
+    (
+        "https://www.geeksforgeeks.org/nlp/nlp-interview-questions/",
+        [JUNIOR, MID],
+        "nlp",
+    ),
+    (
+        "https://www.geeksforgeeks.org/nlp/advanced-natural-language-processing-interview-question/",
+        ADVANCED_LEVELS,
+        "advanced nlp",
+    ),
+    (
+        "https://www.geeksforgeeks.org/computer-vision/computer-vision-interview-questions/",
+        WORKING_LEVELS,
+        "computer vision",
+    ),
+    (
+        "https://www.geeksforgeeks.org/artificial-intelligence/artificial-intelligenceai-interview-questions-and-answers/",
+        ENTRY_LEVELS,
+        "artificial intelligence",
+    ),
+    (
+        "https://www.geeksforgeeks.org/artificial-intelligence/generative-ai-interview-question-with-answer/",
+        ADVANCED_LEVELS,
+        "generative ai and llm",
+    ),
+    (
+        "https://www.geeksforgeeks.org/data-science/data-science-interview-questions-and-answers/",
+        ENTRY_LEVELS,
+        "data science",
+    ),
+    (
+        "https://www.geeksforgeeks.org/data-science/statistics-interview-questions/",
+        ENTRY_LEVELS,
+        "statistics",
+    ),
+    (
+        "https://www.geeksforgeeks.org/data-science/top-probabilty-interview-questions-updated-2025/",
+        [INTERN, JUNIOR],
+        "probability",
+    ),
+    (
+        "https://www.geeksforgeeks.org/data-analysis/data-analyst-interview-questions-and-answers/",
+        [INTERN, JUNIOR],
+        "data analysis",
+    ),
+    (
+        "https://www.geeksforgeeks.org/data-visualization/data-visualization-interview-questions/",
+        ENTRY_LEVELS,
+        "data visualization",
+    ),
+    (
+        "https://www.geeksforgeeks.org/data-engineering/data-engineer-interview-questions/",
+        WORKING_LEVELS,
+        "data engineering",
+    ),
+    (
+        "https://www.geeksforgeeks.org/data-engineering/top-50-data-engineering-interview-questions-and-answers/",
+        ADVANCED_LEVELS,
+        "data engineering",
+    ),
+    (
+        "https://www.geeksforgeeks.org/devops/docker-interview-questions/",
+        WORKING_LEVELS,
+        "docker",
+    ),
+    (
+        "https://www.geeksforgeeks.org/devops/kubernetes-interview-questions/",
+        ADVANCED_LEVELS,
+        "kubernetes",
+    ),
+    (
+        "https://www.geeksforgeeks.org/devops/terraform-interview-questions/",
+        ADVANCED_LEVELS,
+        "infrastructure as code",
+    ),
+    (
+        "https://www.geeksforgeeks.org/devops/devops-interview-questions/",
+        WORKING_LEVELS,
+        "devops and ci cd",
+    ),
+    (
+        "https://www.geeksforgeeks.org/apache-kafka/kafka-interview-questions/",
+        ADVANCED_LEVELS,
+        "stream processing",
+    ),
+    (
+        "https://www.geeksforgeeks.org/mongodb/mongodb-interview-questions/",
+        [JUNIOR, MID],
+        "nosql databases",
+    ),
+    (
+        "https://www.geeksforgeeks.org/postgresql-interview-questions/",
+        WORKING_LEVELS,
+        "relational databases",
+    ),
+    (
+        "https://www.geeksforgeeks.org/interview-experiences/ai-ml-ds-interview/",
+        [MID],
+        "ai ml ds hub",
+    ),
+    (
+        "https://www.analyticsvidhya.com/blog/2022/03/common-a-b-testing-questions-asked-during-interviews/",
+        ADVANCED_LEVELS,
+        "ab testing and experiment design",
+    ),
+    (
+        "https://letsdatascience.com/blog/statistics-hypothesis-testing-interview-questions-data-science",
+        WORKING_LEVELS,
+        "hypothesis testing",
+    ),
+    (
+        "https://www.interviews.chat/questions/federated-learning-engineer",
+        [SENIOR, STAFF],
+        "federated learning",
+    ),
+    (
+        "https://www.interviewnode.com/post/reinforcement-learning-interview-questions-concepts-and-example-answers",
+        LEADERSHIP_LEVELS,
+        "reinforcement learning",
+    ),
     # Additional hosts beyond GeeksforGeeks. Each was checked to parse and tag on the
     # current ontology before being added; question counts in the trailing comment are
     # what one pass extracted at verification time. projectpro/interviewprep/roadmap.sh
     # structure their Q&A as headings, which the same extractor handles as root pages.
-    ("https://www.projectpro.io/article/machine-learning-interview-questions-and-answers-for-2021/357", ENTRY_LEVELS, "machine learning"),  # ~87
-    ("https://www.projectpro.io/article/100-deep-learning-interview-questions-and-answers-for-2021/419", WORKING_LEVELS, "deep learning"),  # ~61
-    ("https://www.projectpro.io/article/convolutional-neural-network-interview-questions-and-answers/727", WORKING_LEVELS, "convolutional neural networks"),
-    ("https://www.projectpro.io/article/airflow-interview-questions-and-answers/685", WORKING_LEVELS, "apache airflow"),  # ~48
+    (
+        "https://www.projectpro.io/article/machine-learning-interview-questions-and-answers-for-2021/357",
+        ENTRY_LEVELS,
+        "machine learning",
+    ),  # ~87
+    (
+        "https://www.projectpro.io/article/100-deep-learning-interview-questions-and-answers-for-2021/419",
+        WORKING_LEVELS,
+        "deep learning",
+    ),  # ~61
+    (
+        "https://www.projectpro.io/article/convolutional-neural-network-interview-questions-and-answers/727",
+        WORKING_LEVELS,
+        "convolutional neural networks",
+    ),
+    (
+        "https://www.projectpro.io/article/airflow-interview-questions-and-answers/685",
+        WORKING_LEVELS,
+        "apache airflow",
+    ),  # ~48
     # ProjectPro cluster pages: one page tags many thin sub-topics at once. Each was run
     # through the parser and its thin-node lift measured before inclusion.
-    ("https://www.projectpro.io/article/100-data-science-interview-questions-and-answers-for-2021/184", ENTRY_LEVELS, "data science"),  # ~77, lifts 24 thin nodes
-    ("https://www.projectpro.io/article/nlp-interview-questions-and-answers/439", WORKING_LEVELS, "nlp"),  # tokenization, ner, translation, summarization
-    ("https://www.projectpro.io/article/computer-vision-engineer-interview-questions/450", WORKING_LEVELS, "computer vision"),  # opencv, yolo, ocr
-    ("https://www.projectpro.io/article/llm-interview-questions-and-answers/1025", ADVANCED_LEVELS, "large language models"),  # fine-tuning, rag, prompting
-    ("https://www.projectpro.io/article/rag-interview-questions-and-answers/1065", ADVANCED_LEVELS, "retrieval augmented generation"),  # +30 to rag
-    ("https://www.projectpro.io/article/generative-ai-interview-questions-and-answers/1051", ADVANCED_LEVELS, "generative ai"),  # gpt, prompting, diffusion
-    ("https://www.projectpro.io/article/agentic-ai-interview-questions-and-answers/1127", ADVANCED_LEVELS, "agentic ai and llm agents"),  # lifts 16 thin nodes
-    ("https://www.projectpro.io/article/mlops-interview-questions-and-answers/971", ADVANCED_LEVELS, "mlops"),  # mlflow, drift, registry, azure
-    ("https://www.projectpro.io/article/time-series-interview-questions/968", WORKING_LEVELS, "time series"),
-    ("https://www.razorops.com/blog/top-100-mlops-interview-questions-and-answers", ADVANCED_LEVELS, "mlops"),  # ~97
+    (
+        "https://www.projectpro.io/article/100-data-science-interview-questions-and-answers-for-2021/184",
+        ENTRY_LEVELS,
+        "data science",
+    ),  # ~77, lifts 24 thin nodes
+    (
+        "https://www.projectpro.io/article/nlp-interview-questions-and-answers/439",
+        WORKING_LEVELS,
+        "nlp",
+    ),  # tokenization, ner, translation, summarization
+    (
+        "https://www.projectpro.io/article/computer-vision-engineer-interview-questions/450",
+        WORKING_LEVELS,
+        "computer vision",
+    ),  # opencv, yolo, ocr
+    (
+        "https://www.projectpro.io/article/llm-interview-questions-and-answers/1025",
+        ADVANCED_LEVELS,
+        "large language models",
+    ),  # fine-tuning, rag, prompting
+    (
+        "https://www.projectpro.io/article/rag-interview-questions-and-answers/1065",
+        ADVANCED_LEVELS,
+        "retrieval augmented generation",
+    ),  # +30 to rag
+    (
+        "https://www.projectpro.io/article/generative-ai-interview-questions-and-answers/1051",
+        ADVANCED_LEVELS,
+        "generative ai",
+    ),  # gpt, prompting, diffusion
+    (
+        "https://www.projectpro.io/article/agentic-ai-interview-questions-and-answers/1127",
+        ADVANCED_LEVELS,
+        "agentic ai and llm agents",
+    ),  # lifts 16 thin nodes
+    (
+        "https://www.projectpro.io/article/mlops-interview-questions-and-answers/971",
+        ADVANCED_LEVELS,
+        "mlops",
+    ),  # mlflow, drift, registry, azure
+    (
+        "https://www.projectpro.io/article/time-series-interview-questions/968",
+        WORKING_LEVELS,
+        "time series",
+    ),
+    (
+        "https://www.razorops.com/blog/top-100-mlops-interview-questions-and-answers",
+        ADVANCED_LEVELS,
+        "mlops",
+    ),  # ~97
     # Previously-uncovered ontology nodes, each backed by a probe-verified dedicated Q&A
     # page (counts from one pass). SQLite is on GeeksforGeeks (a FOLLOW_HOST, so it also
     # crawls sibling DB pages); Plotly is on climbtheladder, which is not a FOLLOW_HOST, so
     # only the single page is taken. customer_segmentation is covered via INTERVIEWPREP_STATIC.
-    ("https://www.geeksforgeeks.org/sqlite/sqlite-interview-questions-for-2024/", ENTRY_LEVELS, "sqlite"),  # ~40
-    ("https://climbtheladder.com/plotly-interview-questions/", ENTRY_LEVELS, "plotly"),  # ~18
+    (
+        "https://www.geeksforgeeks.org/sqlite/sqlite-interview-questions-for-2024/",
+        ENTRY_LEVELS,
+        "sqlite",
+    ),  # ~40
+    (
+        "https://climbtheladder.com/plotly-interview-questions/",
+        ENTRY_LEVELS,
+        "plotly",
+    ),  # ~18
     ("https://roadmap.sh/questions/rest-api", WORKING_LEVELS, "rest api design"),  # ~37
     ("https://roadmap.sh/questions/python", ENTRY_LEVELS, "python"),
     ("https://roadmap.sh/questions/sql", ENTRY_LEVELS, "sql"),
@@ -124,16 +360,37 @@ HTML_SOURCES = [
 ]
 
 SOURCE_NODE_HINTS = {
-    "https://www.analyticsvidhya.com/blog/2022/03/common-a-b-testing-questions-asked-during-interviews/": ["ab_testing", "experimental_design"],
-    "https://letsdatascience.com/blog/statistics-hypothesis-testing-interview-questions-data-science": ["hypothesis_testing", "experimental_design"],
-    "https://www.interviews.chat/questions/federated-learning-engineer": ["federated_learning", "privacy_preserving_ml"],
-    "https://www.projectpro.io/article/airflow-interview-questions-and-answers/685": ["apache_airflow"],
-    "https://www.projectpro.io/article/convolutional-neural-network-interview-questions-and-answers/727": ["convolutional_neural_network"],
-    "https://www.projectpro.io/article/rag-interview-questions-and-answers/1065": ["retrieval_augmented_generation"],
-    "https://www.projectpro.io/article/llm-interview-questions-and-answers/1025": ["large_language_model"],
-    "https://www.razorops.com/blog/top-100-mlops-interview-questions-and-answers": ["mlops"],
+    "https://www.analyticsvidhya.com/blog/2022/03/common-a-b-testing-questions-asked-during-interviews/": [
+        "ab_testing",
+        "experimental_design",
+    ],
+    "https://letsdatascience.com/blog/statistics-hypothesis-testing-interview-questions-data-science": [
+        "hypothesis_testing",
+        "experimental_design",
+    ],
+    "https://www.interviews.chat/questions/federated-learning-engineer": [
+        "federated_learning",
+        "privacy_preserving_ml",
+    ],
+    "https://www.projectpro.io/article/airflow-interview-questions-and-answers/685": [
+        "apache_airflow"
+    ],
+    "https://www.projectpro.io/article/convolutional-neural-network-interview-questions-and-answers/727": [
+        "convolutional_neural_network"
+    ],
+    "https://www.projectpro.io/article/rag-interview-questions-and-answers/1065": [
+        "retrieval_augmented_generation"
+    ],
+    "https://www.projectpro.io/article/llm-interview-questions-and-answers/1025": [
+        "large_language_model"
+    ],
+    "https://www.razorops.com/blog/top-100-mlops-interview-questions-and-answers": [
+        "mlops"
+    ],
     "https://roadmap.sh/questions/rest-api": ["rest_api", "api_design"],
-    "https://www.geeksforgeeks.org/sqlite/sqlite-interview-questions-for-2024/": ["sqlite"],
+    "https://www.geeksforgeeks.org/sqlite/sqlite-interview-questions-for-2024/": [
+        "sqlite"
+    ],
     "https://climbtheladder.com/plotly-interview-questions/": ["plotly"],
 }
 
@@ -170,13 +427,15 @@ INTERVIEWPREP_STATIC = {
 def build_sources():
     sources = []
     for url, levels, focus in HTML_SOURCES:
-        sources.append({
-            "url": url,
-            "levels": list(levels),
-            "focus": focus,
-            "format": "html",
-            "nodes": SOURCE_NODE_HINTS.get(url, []),
-        })
+        sources.append(
+            {
+                "url": url,
+                "levels": list(levels),
+                "focus": focus,
+                "format": "html",
+                "nodes": SOURCE_NODE_HINTS.get(url, []),
+            }
+        )
     groups = [
         (DEVINTERVIEW_FOUNDATION, ENTRY_LEVELS),
         (DEVINTERVIEW_CORE, WORKING_LEVELS),
@@ -184,21 +443,25 @@ def build_sources():
     ]
     for topics, levels in groups:
         for topic in topics:
-            sources.append({
-                "url": DEVINTERVIEW_README.format(topic),
-                "levels": list(levels),
-                "focus": topic.replace("-", " "),
-                "format": "markdown",
-                "nodes": DEVINTERVIEW_NODE_HINTS.get(topic, []),
-            })
+            sources.append(
+                {
+                    "url": DEVINTERVIEW_README.format(topic),
+                    "levels": list(levels),
+                    "focus": topic.replace("-", " "),
+                    "format": "markdown",
+                    "nodes": DEVINTERVIEW_NODE_HINTS.get(topic, []),
+                }
+            )
     for slug, node_hints in INTERVIEWPREP_STATIC.items():
-        sources.append({
-            "url": INTERVIEWPREP.format(slug),
-            "levels": list(WORKING_LEVELS),
-            "focus": slug.replace("-", " "),
-            "format": "html",
-            "nodes": node_hints,
-        })
+        sources.append(
+            {
+                "url": INTERVIEWPREP.format(slug),
+                "levels": list(WORKING_LEVELS),
+                "focus": slug.replace("-", " "),
+                "format": "html",
+                "nodes": node_hints,
+            }
+        )
     return sources
 
 
@@ -261,7 +524,18 @@ HEADERS = {
 HEADING_LEVELS = {"h2": 2, "h3": 3, "h4": 4}
 CONTENT_TAGS = ["p", "li", "pre", "blockquote", "table"]
 CODE_TAGS = {"pre"}
-STRIP_TAGS = ["script", "style", "nav", "header", "footer", "aside", "form", "noscript", "svg", "iframe"]
+STRIP_TAGS = [
+    "script",
+    "style",
+    "nav",
+    "header",
+    "footer",
+    "aside",
+    "form",
+    "noscript",
+    "svg",
+    "iframe",
+]
 
 LINK_SLUG_MARKERS = ("interview-question", "interview-answer")
 
@@ -274,27 +548,89 @@ FOLLOW_HOSTS = {"www.geeksforgeeks.org", "www.projectpro.io", "roadmap.sh"}
 # tagged onto AI nodes; anything missed here still has to clear the topic threshold at
 # scoring time, so a stray page yields no forced label -- it simply produces no records.
 ROADMAP_QUESTION_DENY = {
-    "angular", "react", "vue", "svelte", "javascript", "typescript",
-    "nodejs", "java", "spring-boot", "golang", "go", "cpp", "c", "csharp",
-    "dotnet", "php", "rust", "ruby", "kotlin", "swift",
-    "frontend", "backend", "full-stack", "html", "css", "tailwind",
+    "angular",
+    "react",
+    "vue",
+    "svelte",
+    "javascript",
+    "typescript",
+    "nodejs",
+    "java",
+    "spring-boot",
+    "golang",
+    "go",
+    "cpp",
+    "c",
+    "csharp",
+    "dotnet",
+    "php",
+    "rust",
+    "ruby",
+    "kotlin",
+    "swift",
+    "frontend",
+    "backend",
+    "full-stack",
+    "html",
+    "css",
+    "tailwind",
 }
 
 MAX_CONTAINER_CANDIDATES = 6
 
 EXCLUDED_PATH_MARKERS = {
-    "tag", "author", "wp-content", "wp-login", "category", "explore",
-    "premium", "courses", "batch", "videos", "quiz", "user", "profile",
+    "tag",
+    "author",
+    "wp-content",
+    "wp-login",
+    "category",
+    "explore",
+    "premium",
+    "courses",
+    "batch",
+    "videos",
+    "quiz",
+    "user",
+    "profile",
 }
 
 EXCLUDED_SLUG_MARKERS = ("coding", "puzzle", "aptitude", "dsa", "sql-query")
 
 QUESTION_STARTERS = {
-    "what", "why", "how", "when", "where", "which", "who", "whose",
-    "explain", "define", "describe", "compare", "contrast", "differentiate",
-    "discuss", "list", "name", "state", "mention", "give", "outline",
-    "walk", "design", "imagine", "suppose",
-    "is", "are", "can", "do", "does", "should", "would", "could", "will",
+    "what",
+    "why",
+    "how",
+    "when",
+    "where",
+    "which",
+    "who",
+    "whose",
+    "explain",
+    "define",
+    "describe",
+    "compare",
+    "contrast",
+    "differentiate",
+    "discuss",
+    "list",
+    "name",
+    "state",
+    "mention",
+    "give",
+    "outline",
+    "walk",
+    "design",
+    "imagine",
+    "suppose",
+    "is",
+    "are",
+    "can",
+    "do",
+    "does",
+    "should",
+    "would",
+    "could",
+    "will",
 }
 
 CODING_QUESTION_PATTERNS = [
@@ -310,20 +646,45 @@ CODING_QUESTION_PATTERNS = [
 ]
 
 DEPTH_PATTERNS = [
-    r"\bdesign\b", r"\barchitect", r"\bat\s+scale\b", r"\bscal(?:e|ing|ability)\b",
-    r"\btrade[\s\-]?offs?\b", r"\bproduction\b", r"\bpost[\s\-]?mortem\b",
-    r"\bincident\b", r"\broot\s+cause\b", r"\bmigrat", r"\bcost\b",
-    r"\blatency\s+budget\b", r"\bsla\b", r"\bgovernance\b", r"\bcompliance\b",
-    r"\bstrategy\b", r"\broadmap\b", r"\bmentor", r"\bstakeholder",
-    r"\bteam\b", r"\borganis|organiz\w*\s+(?:wide|level)\b", r"\bend[\s\-]to[\s\-]end\b",
+    r"\bdesign\b",
+    r"\barchitect",
+    r"\bat\s+scale\b",
+    r"\bscal(?:e|ing|ability)\b",
+    r"\btrade[\s\-]?offs?\b",
+    r"\bproduction\b",
+    r"\bpost[\s\-]?mortem\b",
+    r"\bincident\b",
+    r"\broot\s+cause\b",
+    r"\bmigrat",
+    r"\bcost\b",
+    r"\blatency\s+budget\b",
+    r"\bsla\b",
+    r"\bgovernance\b",
+    r"\bcompliance\b",
+    r"\bstrategy\b",
+    r"\broadmap\b",
+    r"\bmentor",
+    r"\bstakeholder",
+    r"\bteam\b",
+    r"\borganis|organiz\w*\s+(?:wide|level)\b",
+    r"\bend[\s\-]to[\s\-]end\b",
     r"\bhow\s+would\s+you\s+(?:build|approach|handle|decide|choose)\b",
     r"\bwhen\s+would\s+you\s+(?:choose|prefer|avoid)\b",
-    r"\bfailure\s+modes?\b", r"\bbottleneck", r"\bthroughput\b", r"\bhigh[\s\-]availability\b",
+    r"\bfailure\s+modes?\b",
+    r"\bbottleneck",
+    r"\bthroughput\b",
+    r"\bhigh[\s\-]availability\b",
 ]
 
 FOUNDATION_PATTERNS = [
-    r"^what\s+is\b", r"^what\s+are\b", r"^define\b", r"^name\b", r"^list\b",
-    r"^which\b", r"\bdifference\s+between\b", r"^explain\s+the\s+(?:term|concept)\b",
+    r"^what\s+is\b",
+    r"^what\s+are\b",
+    r"^define\b",
+    r"^name\b",
+    r"^list\b",
+    r"^which\b",
+    r"\bdifference\s+between\b",
+    r"^explain\s+the\s+(?:term|concept)\b",
 ]
 
 CONTAINER_CANDIDATES = [
@@ -353,7 +714,7 @@ def slugify(url):
 
 def normalize_url(url):
     parsed = urlparse(url)
-    return "{}://{}{}".format(parsed.scheme, parsed.netloc, parsed.path)
+    return f"{parsed.scheme}://{parsed.netloc}{parsed.path}"
 
 
 def clean_text(value):
@@ -426,7 +787,9 @@ def count_surfaces(text, matchers):
     for pattern, node_id, probe in matchers:
         if probe not in buffer:
             continue
-        buffer, hits = pattern.subn(lambda item: " " * (item.end() - item.start()), buffer)
+        buffer, hits = pattern.subn(
+            lambda item: " " * (item.end() - item.start()), buffer
+        )
         if hits:
             counts[node_id] = counts.get(node_id, 0) + hits
     return counts
@@ -457,7 +820,9 @@ def lexical_scores(question, answer, matchers):
     if not raw:
         return {}, set()
     ceiling = max(raw.values())
-    return {node_id: value / ceiling for node_id, value in raw.items()}, set(question_hits)
+    return {node_id: value / ceiling for node_id, value in raw.items()}, set(
+        question_hits
+    )
 
 
 def build_node_documents(nodes):
@@ -467,7 +832,9 @@ def build_node_documents(nodes):
         if node["definition"]:
             parts.append(node["definition"])
         if node["aliases"]:
-            parts.append("Also known as " + ", ".join(str(alias) for alias in node["aliases"]))
+            parts.append(
+                "Also known as " + ", ".join(str(alias) for alias in node["aliases"])
+            )
         parts.append("Topic category " + node["category"])
         documents[node_id] = ". ".join(parts)
     return documents
@@ -475,9 +842,11 @@ def build_node_documents(nodes):
 
 def load_encoder():
     try:
-        from sentence_transformers import SentenceTransformer # type: ignore
+        from sentence_transformers import SentenceTransformer  # type: ignore
     except Exception as error:
-        print("semantic topics disabled, sentence-transformers unavailable: " + str(error))
+        print(
+            "semantic topics disabled, sentence-transformers unavailable: " + str(error)
+        )
         return None
     try:
         encoder = SentenceTransformer(EMBEDDING_MODEL_NAME)
@@ -506,7 +875,9 @@ def semantic_similarity(encoder, candidates, node_documents):
     import numpy
 
     node_ids = sorted(node_documents)
-    node_vectors = encode_texts(encoder, [node_documents[node_id] for node_id in node_ids])
+    node_vectors = encode_texts(
+        encoder, [node_documents[node_id] for node_id in node_ids]
+    )
     query_vectors = encode_texts(
         encoder, [query_text(item["question"], item["answer"]) for item in candidates]
     )
@@ -514,7 +885,12 @@ def semantic_similarity(encoder, candidates, node_documents):
     rows = []
     for index in range(len(candidates)):
         row = similarity[index]
-        rows.append({node_ids[position]: float(row[position]) for position in range(len(node_ids))})
+        rows.append(
+            {
+                node_ids[position]: float(row[position])
+                for position in range(len(node_ids))
+            }
+        )
     return rows
 
 
@@ -542,7 +918,9 @@ def coherence_scores(candidate_ids, base_scores, adjacency, seed_pool):
     eligible = [node_id for node_id in candidate_ids if node_id in seed_pool]
     if not eligible:
         eligible = list(candidate_ids)
-    ranked = sorted(eligible, key=lambda node_id: base_scores.get(node_id, 0.0), reverse=True)
+    ranked = sorted(
+        eligible, key=lambda node_id: base_scores.get(node_id, 0.0), reverse=True
+    )
     seeds = ranked[:COHERENCE_SEED_COUNT]
     distances = graph_distances(adjacency, seeds, COHERENCE_MAX_DISTANCE)
     scores = {}
@@ -555,13 +933,19 @@ def coherence_scores(candidate_ids, base_scores, adjacency, seed_pool):
     return scores
 
 
-def score_topics(candidate, similarity_row, matchers, adjacency, nodes, weights, threshold):
-    lexical, anchored = lexical_scores(candidate["question"], candidate["answer"], matchers)
+def score_topics(
+    candidate, similarity_row, matchers, adjacency, nodes, weights, threshold
+):
+    lexical, anchored = lexical_scores(
+        candidate["question"], candidate["answer"], matchers
+    )
     hints = [node_id for node_id in candidate.get("hints") or [] if node_id in nodes]
     candidate_ids = set(lexical)
     candidate_ids.update(hints)
     if similarity_row:
-        ordered = sorted(similarity_row, key=lambda node_id: similarity_row[node_id], reverse=True)
+        ordered = sorted(
+            similarity_row, key=lambda node_id: similarity_row[node_id], reverse=True
+        )
         candidate_ids.update(ordered[:SEMANTIC_CANDIDATE_COUNT])
     if not candidate_ids:
         return [], {}, {}
@@ -569,7 +953,9 @@ def score_topics(candidate, similarity_row, matchers, adjacency, nodes, weights,
     base = {}
     for node_id in candidate_ids:
         semantic = max(0.0, similarity_row.get(node_id, 0.0)) if similarity_row else 0.0
-        base[node_id] = weights["semantic"] * semantic + weights["lexical"] * lexical.get(node_id, 0.0)
+        base[node_id] = weights["semantic"] * semantic + weights[
+            "lexical"
+        ] * lexical.get(node_id, 0.0)
 
     seed_pool = anchored or set(candidate_ids)
     coherence = coherence_scores(candidate_ids, base, adjacency, seed_pool)
@@ -581,13 +967,17 @@ def score_topics(candidate, similarity_row, matchers, adjacency, nodes, weights,
         final[node_id] = value
 
     ranked = sorted(candidate_ids, key=lambda node_id: final[node_id], reverse=True)
-    kept = [node_id for node_id in ranked if final[node_id] >= threshold][:MAX_TOPICS_PER_QUESTION]
+    kept = [node_id for node_id in ranked if final[node_id] >= threshold][
+        :MAX_TOPICS_PER_QUESTION
+    ]
     # No forced fallback. A question whose best topic scores below threshold has no genuine
     # ontology match, so it is dropped (finalize_records skips a candidate with no topics)
     # rather than pinned to the nearest AI node. Pinning ranked[:1] here is what tagged
     # off-domain questions -- React as actor_critic, Angular as model_monitoring, JavaScript
     # as object_detection -- and forced 600+ software-dev questions into an AI/CS dataset.
-    rejected = [node_id for node_id in ranked if node_id not in kept][:MAX_TOPICS_PER_QUESTION]
+    rejected = [node_id for node_id in ranked if node_id not in kept][
+        :MAX_TOPICS_PER_QUESTION
+    ]
     scores = {node_id: round(final[node_id], 4) for node_id in kept}
     rejected_scores = {node_id: round(final[node_id], 4) for node_id in rejected}
     return kept, scores, rejected_scores
@@ -625,7 +1015,10 @@ def assign_seniority(question, answer, base_levels):
     lowered = question.lower()
     if any(re.search(pattern, lowered) for pattern in DEPTH_PATTERNS):
         levels.update(LEADERSHIP_LEVELS)
-    if any(re.search(pattern, lowered) for pattern in FOUNDATION_PATTERNS) and len(answer) < 1200:
+    if (
+        any(re.search(pattern, lowered) for pattern in FOUNDATION_PATTERNS)
+        and len(answer) < 1200
+    ):
         levels.update([INTERN, JUNIOR])
     if len(answer) > 3500:
         levels.add(SENIOR)
@@ -669,7 +1062,10 @@ def find_article_container(soup):
 def table_to_text(table):
     rows = []
     for row in table.find_all("tr"):
-        cells = [clean_text(cell.get_text(" ", strip=True)) for cell in row.find_all(["td", "th"])]
+        cells = [
+            clean_text(cell.get_text(" ", strip=True))
+            for cell in row.find_all(["td", "th"])
+        ]
         cells = [cell for cell in cells if cell]
         if cells:
             rows.append(" | ".join(cells))
@@ -677,7 +1073,12 @@ def table_to_text(table):
 
 
 def strip_question_number(text):
-    text = re.sub(r"^\s*(?:q(?:uestion)?\s*[\.\)\:\-]?\s*)?\d+\s*[\.\)\:\-]\s*", "", text, flags=re.IGNORECASE)
+    text = re.sub(
+        r"^\s*(?:q(?:uestion)?\s*[\.\)\:\-]?\s*)?\d+\s*[\.\)\:\-]\s*",
+        "",
+        text,
+        flags=re.IGNORECASE,
+    )
     return text.strip().strip("*_").strip()
 
 
@@ -714,7 +1115,7 @@ def leading_bold_text(element):
     whole = clean_text(element.get_text(" ", strip=True))
     if not whole.startswith(bold[:20]):
         return None
-    remainder = whole[len(bold):].strip(" :-")
+    remainder = whole[len(bold) :].strip(" :-")
     return bold, remainder
 
 
@@ -779,7 +1180,9 @@ def collect_markdown_blocks(source, bold_as_heading=False):
                 blocks.append(("heading", level, text))
             continue
         if stripped.startswith("|") and stripped.endswith("|"):
-            cells = [clean_markdown_inline(cell) for cell in stripped.strip("|").split("|")]
+            cells = [
+                clean_markdown_inline(cell) for cell in stripped.strip("|").split("|")
+            ]
             cells = [cell for cell in cells if cell and not set(cell) <= set("-: ")]
             if cells:
                 blocks.append(("content", "table", " | ".join(cells)))
@@ -832,7 +1235,9 @@ def build_candidate(question, buffer, section, source):
     if not MIN_ANSWER_CHARS <= len(answer) <= MAX_ANSWER_CHARS:
         return None
     return {
-        "id": hashlib.sha1(re.sub(r"[^a-z0-9]+", "", question.lower()).encode("utf-8")).hexdigest()[:16],
+        "id": hashlib.sha1(
+            re.sub(r"[^a-z0-9]+", "", question.lower()).encode("utf-8")
+        ).hexdigest()[:16],
         "question": question,
         "answer": answer,
         "section": section,
@@ -993,7 +1398,9 @@ def get_with_retry(target):
     last_error = None
     for attempt in range(REQUEST_RETRIES):
         try:
-            response = requests.get(target, headers=HEADERS, timeout=REQUEST_TIMEOUT_SECONDS)
+            response = requests.get(
+                target, headers=HEADERS, timeout=REQUEST_TIMEOUT_SECONDS
+            )
         except (requests.ConnectionError, requests.Timeout) as error:
             last_error = error
         else:
@@ -1003,7 +1410,7 @@ def get_with_retry(target):
             last_error = requests.HTTPError(f"{response.status_code} from {target}")
         if attempt + 1 < REQUEST_RETRIES:
             time.sleep(RETRY_BACKOFF_SECONDS * (attempt + 1))
-    raise last_error # type: ignore
+    raise last_error  # type: ignore
 
 
 def fetch_page(url, page_format):
@@ -1087,8 +1494,12 @@ def build_coverage(records, nodes):
         "topics_per_question": round(
             sum(len(record["topics"]) for record in records) / max(len(records), 1), 2
         ),
-        "primary_topic_counts": dict(sorted(primary.items(), key=lambda item: item[1], reverse=True)),
-        "questions_by_seniority": {level: levels.get(level, 0) for level in SENIORITY_ORDER},
+        "primary_topic_counts": dict(
+            sorted(primary.items(), key=lambda item: item[1], reverse=True)
+        ),
+        "questions_by_seniority": {
+            level: levels.get(level, 0) for level in SENIORITY_ORDER
+        },
         "questions_by_category": categories,
         "question_count_by_node": {node_id: counts[node_id] for node_id in covered},
         "uncovered": uncovered,
@@ -1137,7 +1548,12 @@ def run(sources=None, output_dir=OUTPUT_DIR, max_links=MAX_LINKS_PER_PAGE):
     candidates = []
     seen_ids = set()
     visited = set()
-    manifest = {"pages": [], "record_count": 0, "ontology_nodes": len(nodes), "source_count": len(sources)}
+    manifest = {
+        "pages": [],
+        "record_count": 0,
+        "ontology_nodes": len(nodes),
+        "source_count": len(sources),
+    }
 
     def absorb(new_records):
         added = 0
@@ -1154,7 +1570,13 @@ def run(sources=None, output_dir=OUTPUT_DIR, max_links=MAX_LINKS_PER_PAGE):
         if target in visited:
             continue
         visited.add(target)
-        entry = {"url": target, "role": "root", "focus": source.get("focus"), "status": "ok", "records": 0}
+        entry = {
+            "url": target,
+            "role": "root",
+            "focus": source.get("focus"),
+            "status": "ok",
+            "records": 0,
+        }
         print("root: " + target)
         try:
             page_records, links = scrape_source(source)
@@ -1181,7 +1603,13 @@ def run(sources=None, output_dir=OUTPUT_DIR, max_links=MAX_LINKS_PER_PAGE):
             # its own URL, if any -- and let its topics otherwise be earned lexically.
             child_source["nodes"] = SOURCE_NODE_HINTS.get(link_url, [])
             child_source["focus"] = None
-            child = {"url": link_url, "role": "linked", "parent": target, "status": "ok", "records": 0}
+            child = {
+                "url": link_url,
+                "role": "linked",
+                "parent": target,
+                "status": "ok",
+                "records": 0,
+            }
             print("  link: " + link_url)
             try:
                 link_records, _ = scrape_source(child_source)
@@ -1194,12 +1622,16 @@ def run(sources=None, output_dir=OUTPUT_DIR, max_links=MAX_LINKS_PER_PAGE):
             manifest["pages"].append(child)
             print("    kept {} questions".format(child["records"]))
 
-    print("collected {} candidate questions, assigning topics".format(len(candidates)))
-    records, method = finalize_records(candidates, nodes, matchers, broader, adjacency, load_encoder())
+    print(f"collected {len(candidates)} candidate questions, assigning topics")
+    records, method = finalize_records(
+        candidates, nodes, matchers, broader, adjacency, load_encoder()
+    )
 
     kept_by_source = {}
     for record in records:
-        kept_by_source[record["source_url"]] = kept_by_source.get(record["source_url"], 0) + 1
+        kept_by_source[record["source_url"]] = (
+            kept_by_source.get(record["source_url"], 0) + 1
+        )
     for entry in manifest["pages"]:
         entry["candidates"] = entry.pop("records", 0)
         entry["records"] = kept_by_source.get(entry["url"], 0)
@@ -1211,8 +1643,11 @@ def run(sources=None, output_dir=OUTPUT_DIR, max_links=MAX_LINKS_PER_PAGE):
     write_outputs(records, manifest, coverage, output_dir)
     print(
         "done: {} questions ({} candidates), {}/{} nodes covered, topics via {}".format(
-            len(records), len(candidates), coverage["covered_nodes"],
-            coverage["ontology_nodes"], method
+            len(records),
+            len(candidates),
+            coverage["covered_nodes"],
+            coverage["ontology_nodes"],
+            method,
         )
     )
     for level in SENIORITY_ORDER:

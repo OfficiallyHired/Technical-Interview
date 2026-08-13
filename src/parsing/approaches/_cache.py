@@ -3,8 +3,8 @@ from __future__ import annotations
 import hashlib
 import os
 import zipfile
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 import numpy as np
 
@@ -43,13 +43,17 @@ class VectorCache:
                 keys = [str(key) for key in payload["keys"]]
                 rows = np.asarray(payload["vectors"], dtype=np.float64)
         except (OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
-            logger.warning("vector cache %s unreadable (%s); rebuilding", self._path, exc)
+            logger.warning(
+                "vector cache %s unreadable (%s); rebuilding", self._path, exc
+            )
             return
         if len(keys) != rows.shape[0]:
             logger.warning("vector cache %s is misaligned; rebuilding", self._path)
             return
         self._vectors = dict(zip(keys, rows, strict=True))
-        logger.info("vector cache: %d vectors from %s", len(self._vectors), self._path.name)
+        logger.info(
+            "vector cache: %d vectors from %s", len(self._vectors), self._path.name
+        )
 
     def save(self) -> None:
         if not self._dirty or not self._vectors:
@@ -100,7 +104,8 @@ class VectorCache:
                 self._dirty = True
                 self.save()
                 logger.info(
-                    "vector cache: %d/%d embedded", min(start + size, len(items)),
+                    "vector cache: %d/%d embedded",
+                    min(start + size, len(items)),
                     len(items),
                 )
         return np.vstack([self._vectors[key] for key in keys])

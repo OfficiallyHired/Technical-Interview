@@ -72,4 +72,5 @@ class EmbeddingApproach(_CachedEmbedder):
         }
         return statuses_to_result(statuses, jd)
 
+
 __all__ = ["EmbeddingApproach"]

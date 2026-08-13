@@ -44,7 +44,9 @@ def welcome(profile: CandidateProfile | None) -> str:
     role, seniority = "AI Interview", "mid"
     if profile is not None:
         role = profile.jd_requirements.role_title or role
-        seniority = getattr(profile.cv_analysis.seniority_signal, "value", "") or seniority
+        seniority = (
+            getattr(profile.cv_analysis.seniority_signal, "value", "") or seniority
+        )
     return _say(
         "Greet the candidate, introduce yourself by name in one short sentence, tell them "
         "there are a few technical questions and to answer conversationally, then invite "

@@ -26,6 +26,7 @@ When b = 1.0, long documents are heavily penalized so they do not win just becau
 When b = 0.0, length is completely ignored.Typical value: Usually set to 0.75
 """
 
+
 @dataclass
 class BM25Approach:
     name: str = "bm25"

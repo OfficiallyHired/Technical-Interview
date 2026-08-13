@@ -7,13 +7,13 @@ from pathlib import Path
 import networkx as nx
 import yaml
 
-from knowledge.graph import SkillGraph
-from knowledge.normalization import variants
+from core import EdgeKind, NodeId, OntologyEdge, OntologyNode, OntologyPack
 from core.schemas.constants import (
     MAX_IMPLICATION_CLOSURE,
     ONTOLOGY_DATA_DIR,
 )
-from core import EdgeKind, NodeId, OntologyEdge, OntologyNode, OntologyPack
+from knowledge.graph import SkillGraph
+from knowledge.normalization import variants
 from logs.logger import get_logger
 
 logger = get_logger("ontology_loader")

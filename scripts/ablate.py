@@ -31,8 +31,9 @@ import sys
 from dataclasses import dataclass
 
 import yaml
-
 from check_matrix import REPO_ROOT
+from evaluate import Metrics, PairOutcome, bind_graph, collect, fixtures, score_pair
+
 from core import (
     CVAnalysis,
     JDRequirements,
@@ -43,7 +44,6 @@ from core import (
     SkillEvidence,
     get_settings,
 )
-from evaluate import Metrics, PairOutcome, bind_graph, collect, fixtures, score_pair
 from parsing.approaches import APPROACHES
 
 ORACLE_DIR = REPO_ROOT / "data" / "eval" / "oracle"
@@ -138,7 +138,9 @@ def run_variant(
             oracle = load_oracle_cv(expectation.cv)
             if oracle is None:
                 warnings.append(
-                    OracleWarning(expectation.pair, f"no CV oracle for {expectation.cv}")
+                    OracleWarning(
+                        expectation.pair, f"no CV oracle for {expectation.cv}"
+                    )
                 )
             else:
                 cv = oracle
@@ -204,13 +206,17 @@ def main() -> int:
         per_variant[variant] = metrics
         rows.append(summarise(variant, metrics))
         for warning in warnings:
-            print(f"  note [{variant}] {warning.pair}: {warning.message}",
-                  file=sys.stderr)
+            print(
+                f"  note [{variant}] {warning.pair}: {warning.message}", file=sys.stderr
+            )
 
     out = sys.stderr if args.json else sys.stdout
     print("\n=== error budget: LLM stages vs deterministic engine ===\n", file=out)
-    print(f"{'variant':<14}{'rows':>6}{'errors':>8}{'false-MATCHED':>16}"
-          f"{'accuracy':>10}{'mean |score err|':>18}", file=out)
+    print(
+        f"{'variant':<14}{'rows':>6}{'errors':>8}{'false-MATCHED':>16}"
+        f"{'accuracy':>10}{'mean |score err|':>18}",
+        file=out,
+    )
     for row in rows:
         rate = (
             "n/a"
@@ -218,8 +224,11 @@ def main() -> int:
             else f"{row['false_matched']}/{row['predicted_matched']} "
             f"{row['false_matched_rate']:.1%}"
         )
-        print(f"{row['variant']:<14}{row['rows']:>6}{row['errors']:>8}{rate:>16}"
-              f"{row['accuracy']:>9.1%}{row['mean_abs_score_error']:>18.1f}", file=out)
+        print(
+            f"{row['variant']:<14}{row['rows']:>6}{row['errors']:>8}{rate:>16}"
+            f"{row['accuracy']:>9.1%}{row['mean_abs_score_error']:>18.1f}",
+            file=out,
+        )
 
     by_variant = {row["variant"]: row for row in rows}
     shipped = by_variant["shipped"]
@@ -231,10 +240,12 @@ def main() -> int:
     engine = by_variant.get("oracle-both", {}).get("errors", 0)
 
     print(f"\nof {shipped['errors']} shipped errors:", file=out)
-    print(f"  {budget.get('oracle-cv', 0):>3} removed by a perfect CV extractor",
-          file=out)
-    print(f"  {budget.get('oracle-jd', 0):>3} removed by a perfect JD analyzer",
-          file=out)
+    print(
+        f"  {budget.get('oracle-cv', 0):>3} removed by a perfect CV extractor", file=out
+    )
+    print(
+        f"  {budget.get('oracle-jd', 0):>3} removed by a perfect JD analyzer", file=out
+    )
     print(f"  {engine:>3} survive both oracles -- attributable to the engine", file=out)
 
     print("\nper-variant surviving errors", file=out)

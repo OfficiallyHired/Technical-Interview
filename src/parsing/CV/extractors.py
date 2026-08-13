@@ -8,15 +8,15 @@ from docx import Document as DocxDocument
 from pydantic import BaseModel, ConfigDict, Field
 
 from core import (
-    get_settings,
-    structured_completion,
     TRANSCRIPTION_SYSTEM_PROMPT,
     TRANSCRIPTION_USER_INSTRUCTION,
-    Settings,
     ChatModel,
     ExtractedDocument,
     ExtractionMethod,
     FileType,
+    Settings,
+    get_settings,
+    structured_completion,
 )
 from core.schemas.constants import PDF_MIME_TYPE, SUFFIX_TO_FILE_TYPE
 from logs.logger import get_logger
@@ -128,7 +128,7 @@ def _extract_pdf(path: Path) -> tuple[str, int | None]:
     except Exception as exc:
         msg = f"Could not read PDF {path.name!r}: {exc}"
         raise ExtractionError(msg) from exc
-    return "\n".join(pages), page_count
+    return "\n".join(pages), page_count # type: ignore
 
 
 def _extract_docx(path: Path) -> str:

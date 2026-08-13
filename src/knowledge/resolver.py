@@ -5,22 +5,22 @@ from functools import cached_property
 
 import numpy as np
 
+from core import (
+    EmbeddingBackend,
+    EmbeddingError,
+    NodeId,
+    Resolution,
+    ResolutionMethod,
+    Settings,
+    SkillCategory,
+    get_settings,
+)
 from core.schemas.constants import (
     FRAMING_PATTERN,
     FRAMING_WORDS,
     MIN_CONTAINMENT_LENGTH,
     NON_ALNUM_PATTERN,
     TRAILING_PATTERN,
-)
-from core import (
-    NodeId,
-    Resolution,
-    EmbeddingBackend,
-    EmbeddingError,
-    ResolutionMethod,
-    Settings,
-    SkillCategory,
-    get_settings,
 )
 from knowledge.graph import SkillGraph
 from knowledge.node_embeddings import build_node_vectors

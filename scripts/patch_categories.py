@@ -91,13 +91,15 @@ def main() -> int:
     for line in CSO.read_text(encoding="utf-8").splitlines():
         stripped = line.strip()
         if stripped.startswith("- id: "):
-            current = stripped[len("- id: "):].strip()
+            current = stripped[len("- id: ") :].strip()
         if current and line.startswith("    category: ") and current in CATEGORIES:
             line = f"    category: {CATEGORIES[current]}"
             changed += 1
         out.append(line)
     CSO.write_text("\n".join(out) + "\n", encoding="utf-8")
-    assert changed == len(CATEGORIES), f"changed {changed} lines, expected {len(CATEGORIES)}"
+    assert changed == len(CATEGORIES), (
+        f"changed {changed} lines, expected {len(CATEGORIES)}"
+    )
     print(f"re-categorized {changed} nodes ({len(ids) - changed} remain concept)")
     return 0
 

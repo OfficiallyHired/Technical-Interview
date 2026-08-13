@@ -150,7 +150,9 @@ class CachingJudge:
 
     def flush(self) -> None:
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = self.cache_path.with_name(f".{self.cache_path.name}.{os.getpid()}.tmp")
+        temporary = self.cache_path.with_name(
+            f".{self.cache_path.name}.{os.getpid()}.tmp"
+        )
         temporary.write_text(json.dumps(self._cache, indent=2), encoding="utf-8")
         os.replace(temporary, self.cache_path)
 
@@ -319,7 +321,11 @@ def main() -> int:
         )
     except (LLMGatewayError, KeyboardInterrupt) as exc:
         judge.flush()  # persist every grade earned so far; re-run resumes from here
-        reason = "interrupted" if isinstance(exc, KeyboardInterrupt) else f"quota/gateway wall: {exc}"
+        reason = (
+            "interrupted"
+            if isinstance(exc, KeyboardInterrupt)
+            else f"quota/gateway wall: {exc}"
+        )
         print(
             f"\nStopped ({reason}).\n"
             f"Progress saved to {cache_path} ({judge.cached_count} verdicts cached). "

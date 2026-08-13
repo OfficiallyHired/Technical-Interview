@@ -32,7 +32,7 @@ def decide_screening(
             reason=_UNASSESSABLE.format(scope_note=alignment.scope_note),
             unmet_must_haves=[],
         )
-    
+
     must_have_matches = [m for m in alignment.matches if m.requirement.must_have]
     has_must_haves = bool(must_have_matches)
     unmet_must_haves = [

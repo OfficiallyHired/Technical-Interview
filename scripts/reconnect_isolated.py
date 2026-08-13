@@ -61,7 +61,9 @@ def _q(text: str) -> str:
 
 
 def main() -> int:
-    ids = re.findall(r"id:\s*([a-z0-9_]+),\s*category:", CSV.read_text(encoding="utf-8"))
+    ids = re.findall(
+        r"id:\s*([a-z0-9_]+),\s*category:", CSV.read_text(encoding="utf-8")
+    )
     assert len(ids) == 24, f"expected 24 isolated ids, parsed {len(ids)}: {ids}"
     assert set(ids) == set(PARENTS), f"CSV/mapping mismatch: {set(ids) ^ set(PARENTS)}"
 
@@ -72,10 +74,16 @@ def main() -> int:
     lines: list[str] = []
     for cid in ids:
         parent = PARENTS[cid]
-        note = (f"Reconnects isolated CSO node: {labels[cid]} is a specific topic "
-                f"within {PARENT_LABEL[parent]}.")
-        lines += [f"  - from: {cid}", f"    to: {parent}", "    kind: broader",
-                  f"    note: {_q(note)}"]
+        note = (
+            f"Reconnects isolated CSO node: {labels[cid]} is a specific topic "
+            f"within {PARENT_LABEL[parent]}."
+        )
+        lines += [
+            f"  - from: {cid}",
+            f"    to: {parent}",
+            "    kind: broader",
+            f"    note: {_q(note)}",
+        ]
     with CSO.open("a", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print(f"appended {len(ids)} broader edges reconnecting isolated nodes to {CSO}")

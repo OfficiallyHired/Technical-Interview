@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from core.schemas.constants import STATUS_CREDIT
 from core import JDRequirement, MatchStatus, RequirementMatch, Settings
+from core.schemas.constants import STATUS_CREDIT
 
 
 def overall_score(matches: list[RequirementMatch], settings: Settings) -> float:

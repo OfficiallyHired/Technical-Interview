@@ -1,7 +1,7 @@
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Mapping
 
 from pydantic import (
     Field,
@@ -156,18 +156,6 @@ class AlignmentAnalysis(Schema):
         ge=0.0,
         le=1.0,
         description="Fraction (0..1) of nice-to-have requirements classified as matched.",
-    )
-    strengths: list[str] = Field(
-        default_factory=list,
-        description="Where the candidate strongly meets the role, in plain language.",
-    )
-    gaps: list[str] = Field(
-        default_factory=list,
-        description="Where the candidate falls short of the role's requirements.",
-    )
-    recommendations: list[str] = Field(
-        default_factory=list,
-        description="Concrete suggestions for where the interview should focus.",
     )
     seniority_note: str | None = Field(
         default=None,

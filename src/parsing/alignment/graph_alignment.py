@@ -1,24 +1,24 @@
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Mapping
 
 from core import (
     CVAnalysis,
     EmbeddingBackend,
     GraphAlignment,
-    RequirementVerdict,
-    Resolution,
     JDRequirement,
     JDRequirements,
     MatchEvidenceKind,
     MatchProvenance,
     MatchStatus,
     RequirementMatch,
+    RequirementVerdict,
+    Resolution,
     ScoreTable,
-    SkillClaim,
     Settings,
     SkillCategory,
+    SkillClaim,
     SkillEvidence,
     get_settings,
 )

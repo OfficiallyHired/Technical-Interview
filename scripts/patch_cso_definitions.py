@@ -257,7 +257,7 @@ def main() -> int:
     for line in CSO.read_text(encoding="utf-8").splitlines():
         stripped = line.strip()
         if stripped.startswith("- id: "):
-            current = stripped[len("- id: "):].strip()
+            current = stripped[len("- id: ") :].strip()
         if current and line.startswith("    definition:"):
             line = f"    definition: {_q(DEFINITIONS[current])}"
             current = None  # one definition per node; don't touch anything else

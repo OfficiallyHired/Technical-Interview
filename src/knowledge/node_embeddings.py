@@ -5,8 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
-from core.schemas.constants import UNSAFE_IN_FILENAME_PATTERN
 from core import EmbeddingBackend, Settings, get_settings
+from core.schemas.constants import UNSAFE_IN_FILENAME_PATTERN
 from knowledge.graph import SkillGraph
 from logs.logger import get_logger
 

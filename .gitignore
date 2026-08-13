@@ -258,10 +258,6 @@ data/AI_QA_DS/
 .weaviate/
 
 tests/*
-!tests/test_dialogue_feedback.py
-!tests/test_evaluation_feedback.py
-!tests/test_generate_feedback_script.py
-!tests/test_inception_feedback_integration.py
 papers/
 
 .agents/

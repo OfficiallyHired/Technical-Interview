@@ -61,8 +61,8 @@ def apply_cv_guards(analysis: CVAnalysis, cv_text: str) -> CVAnalysis:
 
 
 __all__ = [
-    "apply_cv_guards",
     "_flag_suspect_claims",
     "_reconcile_years",
     "_stated_years",
+    "apply_cv_guards",
 ]

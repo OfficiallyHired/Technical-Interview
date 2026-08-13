@@ -207,16 +207,14 @@ def symmetry_violations(
         if not one or not other:
             continue
         checked += 1
-        differing += abs(
-            next(iter(one.values())) - next(iter(other.values()))
-        ) > 1e-9
+        differing += abs(next(iter(one.values())) - next(iter(other.values()))) > 1e-9
     return differing, checked
 
 
 def evaluate(name: str, graph: SkillGraph, cases: list[Probe]) -> dict:
     approach = APPROACHES[name]
     if hasattr(approach, "graph"):
-        approach.graph = graph # type: ignore
+        approach.graph = graph  # type: ignore
 
     correct = 0
     forward_matched = reverse_matched = 0
@@ -280,15 +278,25 @@ def main() -> int:
         names = [name for name in names if name not in NETWORKED]
 
     out = sys.stderr if args.json else sys.stdout
-    print(f"\n=== asymmetry probe: {len(cases)} directed cases from "
-          f"{len(cases) // 2} hard edges ===\n", file=out)
-    print("  forward  CV holds the descendant, JD wants the ancestor  -> should MATCH",
-          file=out)
-    print("  reverse  CV holds the ancestor, JD wants the descendant  -> should NOT",
-          file=out)
+    print(
+        f"\n=== asymmetry probe: {len(cases)} directed cases from "
+        f"{len(cases) // 2} hard edges ===\n",
+        file=out,
+    )
+    print(
+        "  forward  CV holds the descendant, JD wants the ancestor  -> should MATCH",
+        file=out,
+    )
+    print(
+        "  reverse  CV holds the ancestor, JD wants the descendant  -> should NOT",
+        file=out,
+    )
     print(file=out)
-    print(f"{'approach':<20}{'accuracy':>10}{'fwd match':>11}{'rev match':>11}"
-          f"{'separated':>11}{'asym scores':>13}", file=out)
+    print(
+        f"{'approach':<20}{'accuracy':>10}{'fwd match':>11}{'rev match':>11}"
+        f"{'separated':>11}{'asym scores':>13}",
+        file=out,
+    )
 
     rows = []
     for name in names:
@@ -299,47 +307,81 @@ def main() -> int:
             if "asymmetric_scores" in row
             else "n/a"
         )
-        print(f"{name:<20}{row['accuracy']:>9.1%}"
-              f"{row['forward_matched']:>7}/{row['pairs']:<3}"
-              f"{row['reverse_matched']:>7}/{row['pairs']:<3}"
-              f"{row['separated']:>11}{asym:>13}", file=out)
+        print(
+            f"{name:<20}{row['accuracy']:>9.1%}"
+            f"{row['forward_matched']:>7}/{row['pairs']:<3}"
+            f"{row['reverse_matched']:>7}/{row['pairs']:<3}"
+            f"{row['separated']:>11}{asym:>13}",
+            file=out,
+        )
 
     ceiling = lexical_ceiling(graph)
-    print("\n  separated   = forward matches minus reverse matches: how many pairs the",
-          file=out)
+    print(
+        "\n  separated   = forward matches minus reverse matches: how many pairs the",
+        file=out,
+    )
     print("                approach actually told apart.", file=out)
-    print("  asym scores = pairs whose RAW score differed between the two directions.",
-          file=out)
-    print("                A HIGH count is not evidence of understanding. Cosine scores",
-          file=out)
-    print("                differ on 302/302 here purely because the CV side carries an",
-          file=out)
-    print("                evidence sentence the JD side does not -- by ~0.001, often",
-          file=out)
-    print("                favouring the wrong direction. Read it next to 'separated':",
-          file=out)
-    print("                many differing scores and few separated pairs means the",
-          file=out)
+    print(
+        "  asym scores = pairs whose RAW score differed between the two directions.",
+        file=out,
+    )
+    print(
+        "                A HIGH count is not evidence of understanding. Cosine scores",
+        file=out,
+    )
+    print(
+        "                differ on 302/302 here purely because the CV side carries an",
+        file=out,
+    )
+    print(
+        "                evidence sentence the JD side does not -- by ~0.001, often",
+        file=out,
+    )
+    print(
+        "                favouring the wrong direction. Read it next to 'separated':",
+        file=out,
+    )
+    print(
+        "                many differing scores and few separated pairs means the",
+        file=out,
+    )
     print("                asymmetry is template noise, not the relation.", file=out)
-    print(f"\n  LEXICAL CEILING: {ceiling}/{len(cases) // 2} "
-          f"({ceiling / (len(cases) // 2):.1%}) of these edges have the parent label",
-          file=out)
-    print("  spelled out inside the child label (Neural Network inside Convolutional",
-          file=out)
-    print("  Neural Network). That is the most ANY surface-form method can separate,",
-          file=out)
-    print("  computed from the graph. The other "
-          f"{len(cases) // 2 - ceiling} are semantic relations with no", file=out)
-    print("  shared tokens -- PyTorch to Python, SHAP to interpretability -- and no",
-          file=out)
-    print("  amount of string processing recovers what the surface form omits.",
-          file=out)
-    print("\n  NOTE: ground truth is the ontology's own edge set, so its score is",
-          file=out)
-    print("  near-tautological and is NOT the finding. The finding is that the",
-          file=out)
-    print("  baselines are capped at the lexical ceiling while the graph is not.",
-          file=out)
+    print(
+        f"\n  LEXICAL CEILING: {ceiling}/{len(cases) // 2} "
+        f"({ceiling / (len(cases) // 2):.1%}) of these edges have the parent label",
+        file=out,
+    )
+    print(
+        "  spelled out inside the child label (Neural Network inside Convolutional",
+        file=out,
+    )
+    print(
+        "  Neural Network). That is the most ANY surface-form method can separate,",
+        file=out,
+    )
+    print(
+        "  computed from the graph. The other "
+        f"{len(cases) // 2 - ceiling} are semantic relations with no",
+        file=out,
+    )
+    print(
+        "  shared tokens -- PyTorch to Python, SHAP to interpretability -- and no",
+        file=out,
+    )
+    print(
+        "  amount of string processing recovers what the surface form omits.", file=out
+    )
+    print(
+        "\n  NOTE: ground truth is the ontology's own edge set, so its score is",
+        file=out,
+    )
+    print(
+        "  near-tautological and is NOT the finding. The finding is that the", file=out
+    )
+    print(
+        "  baselines are capped at the lexical ceiling while the graph is not.",
+        file=out,
+    )
 
     if args.json:
         print(json.dumps(rows, indent=2))

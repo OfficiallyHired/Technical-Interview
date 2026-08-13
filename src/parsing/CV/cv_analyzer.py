@@ -1,17 +1,16 @@
 from __future__ import annotations
 
-from parsing.CV.cv_guards import apply_cv_guards
-
 from core import (
-    Settings,
+    CV_ANALYSIS_USER_PREFIX,
     ChatModel,
     CVAnalysis,
+    Settings,
     get_settings,
-    structured_completion,
     render_cv_analysis_prompt,
-    CV_ANALYSIS_USER_PREFIX,
+    structured_completion,
 )
 from logs.logger import get_logger
+from parsing.CV.cv_guards import apply_cv_guards
 
 logger = get_logger("cv_analyzer")
 

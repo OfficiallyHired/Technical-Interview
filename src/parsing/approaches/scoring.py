@@ -40,9 +40,7 @@ def statuses_to_result(
     )
 
 
-def threshold_status(
-    score: float, matched_at: float, partial_at: float
-) -> MatchStatus:
+def threshold_status(score: float, matched_at: float, partial_at: float) -> MatchStatus:
     if score >= matched_at:
         return MatchStatus.MATCHED
     if score >= partial_at:

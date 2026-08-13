@@ -30,7 +30,7 @@ def seniority_note(
 
 
 __all__ = [
-    "is_under_levelled",
     "_levels_below",
+    "is_under_levelled",
     "seniority_note",
 ]

@@ -52,12 +52,12 @@ from core import (
     get_settings,
 )
 from knowledge import load_ontology
-from parsing.CV.cv_analyzer import analyze_cv
-from parsing.CV.extractors import ExtractionError, extract_with_fallback
-from parsing.JD.jd_analyzer import analyze_jd
 from parsing.alignment.graph_alignment import compute_graph_alignment
 from parsing.approaches import APPROACHES, NETWORKED
 from parsing.approaches.base import ScoredApproach
+from parsing.CV.cv_analyzer import analyze_cv
+from parsing.CV.extractors import ExtractionError, extract_with_fallback
+from parsing.JD.jd_analyzer import analyze_jd
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CV_DIR = REPO_ROOT / "data" / "real_world_cvs"
@@ -123,7 +123,7 @@ def tune_thresholds(
         if name in EMBED_APPROACHE and not live:
             continue
         if hasattr(approach, "embeddings"):
-            approach.embeddings = embeddings # type: ignore
+            approach.embeddings = embeddings  # type: ignore
         best, parity, _ = sweep(approach, settings)
         point = parity or best
         if point is not None:
@@ -137,7 +137,9 @@ def tune_thresholds(
     return tuned
 
 
-def ontology_detail(cv: CVAnalysis, jd: JDRequirements, cv_text, settings, graph) -> dict:
+def ontology_detail(
+    cv: CVAnalysis, jd: JDRequirements, cv_text, settings, graph
+) -> dict:
     """The engine's full result: coverage, the out-of-scope gate, and per-row provenance.
 
     embeddings=None on purpose -- this matches the deterministic OntologyApproach and the
@@ -255,9 +257,9 @@ def main() -> int:
     embeddings = build_embeddings(settings)
     for approach in APPROACHES.values():
         if hasattr(approach, "graph"):
-            approach.graph = graph # type: ignore
+            approach.graph = graph  # type: ignore
         if hasattr(approach, "chat_model"):
-            approach.chat_model = chat # type: ignore
+            approach.chat_model = chat  # type: ignore
 
     live = False if args.offline else embeddings_live(embeddings)
     print(f"cvs={len(pdfs)} approaches={names} embeddings_available={live}", flush=True)
