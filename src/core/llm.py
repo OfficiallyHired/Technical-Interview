@@ -13,7 +13,7 @@ from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, SecretStr
 
 from core import Settings, get_settings
-from core.schemas.constants import REPO_ROOT, SUPPORTED_PROVIDERS, VISION_PROVIDERS
+from core.schemas.constants import REPO_ROOT, SUPPORTED_PROVIDERS
 from core.schemas.evaluation_models import ModelName
 from logs.logger import get_logger
 
@@ -218,16 +218,18 @@ def structured_completion[T: BaseModel](
     chat_model: BaseChatModel | None = None,
 ) -> T:
     settings = settings or get_settings()
-    if _is_multimodal(user_content) and settings.llm_provider not in VISION_PROVIDERS:
-        # Auto-route vision tasks (e.g. scanned CVs) to a vision-capable provider
-        # instead of failing when the primary provider has no vision support.
+    if (
+        _is_multimodal(user_content)
+        and settings.llm_provider != settings.vision_llm_provider
+    ):
+        # Multimodal tasks (e.g. scanned CVs) always go to the vision provider unless the
+        # primary already is it -- the local openai/qwen model has no vision support.
         logger.warning(
-            "call=%s multimodal content but primary provider %r has no vision support; "
-            "routing to %s/%s",
+            "call=%s routing multimodal content to vision provider %s/%s (primary %r)",
             call_name,
-            settings.llm_provider,
             settings.vision_llm_provider,
             settings.vision_llm_model,
+            settings.llm_provider,
         )
         return _invoke_structured(
             build_vision_chat_model(settings),
