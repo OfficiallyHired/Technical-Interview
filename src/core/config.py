@@ -26,20 +26,34 @@ class Settings(BaseSettings):
         "fully local, so it is unset by default.",
     )
     llm_provider: str = Field(
-        default="google_genai",
-        description="LangChain provider id. 'openai' routes to a local "
-        "OpenAI-compatible server (llama.cpp) at llm_base_url; 'google_genai' uses the "
-        "hosted Gemini API.",
+        default="inception",
+        description="Primary chat provider id. 'inception' routes to the hosted "
+        "Inception API (mercury-2), 'openai' to a local OpenAI-compatible server "
+        "(llama.cpp) at llm_base_url, 'google_genai' to the hosted Gemini API.",
     )
     llm_model: str = Field(
-        default="gemini-3.1-flash-lite",
-        description="Chat model used for every structured call. For the 'openai' "
-        "provider this is the model id the local server advertises.",
+        default="mercury-2",
+        description="Primary chat model used for every structured call. Defaults to "
+        "mercury-2 on the Inception provider; on 'openai' it is the model id the local "
+        "server advertises.",
     )
     llm_base_url: str = Field(
         default="",
         description="Base URL of the OpenAI-compatible chat server. Used only when "
         "llm_provider is 'openai'.",
+    )
+    fallback_llm_provider: str = Field(
+        default="openai",
+        description="Provider for the local fallback model, used automatically when the "
+        "primary chat model fails. Empty string disables the fallback.",
+    )
+    fallback_llm_model: str = Field(
+        default="qwen2.5-7b-instruct",
+        description="Fallback chat model id served by the local OpenAI-compatible server.",
+    )
+    fallback_llm_base_url: str = Field(
+        default="http://127.0.0.1:8080/v1",
+        description="Base URL of the local OpenAI-compatible fallback server (llama.cpp).",
     )
     embedding_provider: str = Field(
         default="google_genai",

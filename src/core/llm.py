@@ -48,16 +48,18 @@ class UnsupportedCapabilityError(LLMGatewayError):
     pass
 
 
-def _provider_kwargs(settings: Settings) -> dict[str, Any]:
-    if settings.llm_provider == "google_genai":
+def _provider_kwargs(
+    provider: str, base_url: str, settings: Settings
+) -> dict[str, Any]:
+    if provider == "google_genai":
         return {
             "api_key": settings.gemini_api_key,
             "temperature": settings.temperature,
             "max_retries": 0,
         }
-    if settings.llm_provider == "openai":
+    if provider == "openai":
         return {
-            "base_url": settings.llm_base_url,
+            "base_url": base_url,
             "api_key": "local",
             "temperature": settings.temperature,
             "max_retries": 0,
@@ -65,21 +67,44 @@ def _provider_kwargs(settings: Settings) -> dict[str, Any]:
     return {"temperature": settings.temperature}
 
 
-def build_chat_model(settings: Settings | None = None) -> BaseChatModel:
-    settings = settings or get_settings()
-    provider = settings.llm_provider
+def _build_model(
+    provider: str, model: str, base_url: str, settings: Settings
+) -> BaseChatModel:
+    if provider == "inception":
+        # Inception (e.g. mercury-2) is an OpenAI-compatible endpoint with its own key,
+        # built through resolve_llm rather than init_chat_model.
+        return resolve_llm(model, temperature=settings.temperature)
     if provider not in SUPPORTED_PROVIDERS:
         msg = (
             f"llm_provider={provider!r} is not implemented. Supported: "
-            f"{sorted(SUPPORTED_PROVIDERS)}. To add one, install its LangChain "
-            f"package and extend SUPPORTED_PROVIDERS and _provider_kwargs in "
-            f"{__name__}."
+            f"{sorted(SUPPORTED_PROVIDERS)} plus 'inception'. To add one, install its "
+            f"LangChain package and extend _provider_kwargs in {__name__}."
         )
         raise UnsupportedProviderError(msg)
     return init_chat_model(
-        model=settings.llm_model,
+        model=model,
         model_provider=provider,
-        **_provider_kwargs(settings),
+        **_provider_kwargs(provider, base_url, settings),
+    )
+
+
+def build_chat_model(settings: Settings | None = None) -> BaseChatModel:
+    settings = settings or get_settings()
+    return _build_model(
+        settings.llm_provider, settings.llm_model, settings.llm_base_url, settings
+    )
+
+
+def build_fallback_chat_model(settings: Settings | None = None) -> BaseChatModel | None:
+    """Build the local fallback chat model, or None when no fallback is configured."""
+    settings = settings or get_settings()
+    if not settings.fallback_llm_provider:
+        return None
+    return _build_model(
+        settings.fallback_llm_provider,
+        settings.fallback_llm_model,
+        settings.fallback_llm_base_url,
+        settings,
     )
 
 
@@ -95,24 +120,16 @@ def _content_length(user_content: UserContent) -> int:
     return sum(len(p.get("text", "")) for p in user_content if p.get("type") == "text")
 
 
-def structured_completion[T: BaseModel](
+def _invoke_structured[T: BaseModel](
+    chat: BaseChatModel,
     *,
     system: str,
     user_content: UserContent,
     response_model: type[T],
     call_name: str,
-    settings: Settings | None = None,
-    chat_model: BaseChatModel | None = None,
+    settings: Settings,
 ) -> T:
-    settings = settings or get_settings()
-    if _is_multimodal(user_content) and settings.llm_provider not in VISION_PROVIDERS:
-        msg = (
-            f"Provider {settings.llm_provider!r} has no vision support, but "
-            f"{call_name!r} passed multimodal content. Use a vision-capable "
-            f"provider or extract the text first."
-        )
-        raise UnsupportedCapabilityError(msg)
-    chat = chat_model if chat_model is not None else build_chat_model(settings)
+    """Run one chat model through the retry/repair loop. Raises LLMGatewayError."""
     structured = chat.with_structured_output(response_model, include_raw=True)
     content: str | list[str | dict[Any, Any]]
     if isinstance(user_content, str):
@@ -144,9 +161,8 @@ def structured_completion[T: BaseModel](
         parsing_error = result.get("parsing_error")
         if parsed is not None and parsing_error is None:
             logger.info(
-                "call=%s model=%s attempts=%d latency=%.2fs chars=%d",
+                "call=%s attempts=%d latency=%.2fs chars=%d",
                 call_name,
-                settings.llm_model,
                 attempt,
                 time.perf_counter() - started,
                 _content_length(user_content),
@@ -175,11 +191,62 @@ def structured_completion[T: BaseModel](
         )
         _backoff(settings, attempt)
     msg = (
-        f"call={call_name!r} failed after {settings.max_retries} attempts "
-        f"(model={settings.llm_model!r}, provider={settings.llm_provider!r}). "
+        f"call={call_name!r} failed after {settings.max_retries} attempts. "
         f"Last error: {last_error}"
     )
     raise LLMGatewayError(msg) from last_error
+
+
+def structured_completion[T: BaseModel](
+    *,
+    system: str,
+    user_content: UserContent,
+    response_model: type[T],
+    call_name: str,
+    settings: Settings | None = None,
+    chat_model: BaseChatModel | None = None,
+) -> T:
+    settings = settings or get_settings()
+    if _is_multimodal(user_content) and settings.llm_provider not in VISION_PROVIDERS:
+        msg = (
+            f"Provider {settings.llm_provider!r} has no vision support, but "
+            f"{call_name!r} passed multimodal content. Use a vision-capable "
+            f"provider or extract the text first."
+        )
+        raise UnsupportedCapabilityError(msg)
+    try:
+        primary = chat_model if chat_model is not None else build_chat_model(settings)
+        return _invoke_structured(
+            primary,
+            system=system,
+            user_content=user_content,
+            response_model=response_model,
+            call_name=call_name,
+            settings=settings,
+        )
+    except (
+        Exception
+    ) as primary_error:  # resilience boundary: fall back on ANY primary failure
+        fallback = build_fallback_chat_model(settings)
+        if fallback is None:
+            raise
+        logger.warning(
+            "call=%s primary model failed (%s: %s); falling back to local %s/%s at %s",
+            call_name,
+            type(primary_error).__name__,
+            primary_error,
+            settings.fallback_llm_provider,
+            settings.fallback_llm_model,
+            settings.fallback_llm_base_url,
+        )
+        return _invoke_structured(
+            fallback,
+            system=system,
+            user_content=user_content,
+            response_model=response_model,
+            call_name=f"{call_name}[fallback]",
+            settings=settings,
+        )
 
 
 def _backoff(settings: Settings, attempt: int) -> None:
