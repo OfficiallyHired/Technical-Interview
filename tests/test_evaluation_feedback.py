@@ -7,10 +7,10 @@ import pytest
 from langchain_core.runnables import RunnableLambda
 from pydantic import ValidationError
 
-from dialogue.state import QuestionRecord
-from evaluation.engine.feedback import FEEDBACK_CRITERIA, generate_feedback
-from evaluation.engine.llm_factory import get_inception_api_key
-from evaluation.engine.models import (
+from core.schemas.dialogue import QuestionRecord
+from report.feedback import FEEDBACK_CRITERIA, generate_feedback
+from core.llm import get_inception_api_key
+from core.schemas.evaluation_models import (
     ClaimBasedScore,
     CriterionFeedback,
     EvaluationReport,

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from statistics import fmean
 
-from dialogue.state import Action, FollowUpType, TurnEvaluation
+from core.schemas.dialogue import Action, FollowUpType, TurnEvaluation
 
 SATISFACTORY_THRESHOLD = 3.5
 CLUELESS_FLOOR = 1.0
@@ -38,7 +38,9 @@ def decide_next_action(
 
     if not mapped or max(mapped.values()) < CLUELESS_FLOOR:
         return verdict(
-            Action.MOVE_TO_NEXT_QUESTION, None, "candidate clueless -- no signal to extract"
+            Action.MOVE_TO_NEXT_QUESTION,
+            None,
+            "candidate clueless -- no signal to extract",
         )
 
     for criterion, follow_up_type in CRITERION_TO_FOLLOWUP.items():

@@ -1,7 +1,7 @@
 """Context-managed local interview-question retrieval."""
 
 from core import RetrievalResult, RetrievalStatus, RetrievedQuestion
-from retrieval.core.exceptions import (
+from core.exceptions import (
     CorpusValidationError,
     EmbeddingError,
     EvaluationError,

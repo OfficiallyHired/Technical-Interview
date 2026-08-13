@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from retrieval.core.exceptions import EvaluationError
+from core.exceptions import EvaluationError
 
 ALPHA_GRID = (0.25, 0.50, 0.65, 0.75, 1.00)
 # The live product surfaces 1-3 questions per skill, so quality is judged at @5.

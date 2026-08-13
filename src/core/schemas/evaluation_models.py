@@ -8,15 +8,14 @@ from pydantic import BaseModel, Field
 
 class ModelName(str, Enum):
     """Supported LLM model names for evaluation engine components."""
+
     # Inception AI models
-    MERCURY_2 = "mercury-2"
     INCEPTION_MERCURY_2 = "mercury-2"
 
     # Native Google models
-    GEMINI_FLASH = "gemini-2.0-flash"
     GEMINI_1_5_FLASH = "gemini-1.5-flash"
     GEMINI_1_5_PRO = "gemini-1.5-pro"
-    GEMINI_2_0_FLASH = "gemini-2.0-flash"
+    GEMINI_2_0_FLASH = "gemini-2.0-flash" 
     GEMINI_PRO = "gemini-pro"
     GEMMA_4_31B = "gemma-4-31b-it"
     GEMINI_3_5_FLASH = "gemini-3.5-flash"
@@ -31,7 +30,9 @@ class ModelName(str, Enum):
     OPENROUTER_NORTH_MINI_CODE_FREE = "cohere/north-mini-code:free"
     OPENROUTER_NEMOTRON_3_5_SAFETY_FREE = "nvidia/nemotron-3.5-content-safety:free"
     OPENROUTER_NEMOTRON_3_ULTRA_FREE = "nvidia/nemotron-3-ultra-550b-a55b:free"
-    OPENROUTER_NEMOTRON_3_NANO_OMNI_FREE = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+    OPENROUTER_NEMOTRON_3_NANO_OMNI_FREE = (
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+    )
     OPENROUTER_GEMMA_4_26B_FREE = "google/gemma-4-26b-a4b-it:free"
     OPENROUTER_GEMMA_4_31B_FREE = "google/gemma-4-31b-it:free"
     OPENROUTER_LYRIA_3_PRO_PREVIEW = "google/lyria-3-pro-preview"
@@ -72,18 +73,24 @@ class ClaimIntersection(BaseModel):
 
 
 class RubricScore(BaseModel):
-    reasoning: str = Field(description="step-by-step justification written before the score")
+    reasoning: str = Field(
+        description="step-by-step justification written before the score"
+    )
     score: float = Field(description="score from 0 to 5 per the rubric anchors")
+
 
 class CombinedRubricScore(BaseModel):
     clarity: RubricScore
     coherence: RubricScore
     depth: RubricScore
 
+
 class ClaimBasedScore(BaseModel):
     score: float
     reasoning: str
-    details: list[AnswerClaimAssessment] | list[ClaimVerdict] | list[Any] = Field(default_factory=list)
+    details: list[AnswerClaimAssessment] | list[ClaimVerdict] | list[Any] = Field(
+        default_factory=list
+    )
 
 
 class CriterionFeedback(BaseModel):
@@ -114,7 +121,7 @@ class EvaluationReport(BaseModel):
         total_weight = sum(weights.get(k, 0.0) for k in self.results)
         if total_weight == 0:
             return 0.0
-        return sum(
-            self.results[k].score * weights.get(k, 0.0)
-            for k in self.results
-        ) / total_weight
+        return (
+            sum(self.results[k].score * weights.get(k, 0.0) for k in self.results)
+            / total_weight
+        )

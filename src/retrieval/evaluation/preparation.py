@@ -11,9 +11,9 @@ from typing import Any, Literal
 import numpy as np
 
 from core import CandidateProfile
-from retrieval.core.config import RetrievalSettings
-from retrieval.core.exceptions import EvaluationError
-from retrieval.core.model_specs import (
+from core.config import RetrievalSettings
+from core.exceptions import EvaluationError
+from core.model_specs import (
     QWEN_NATIVE,
     SNOWFLAKE_NATIVE,
     get_model_spec,

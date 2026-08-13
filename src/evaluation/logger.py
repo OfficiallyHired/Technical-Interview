@@ -5,15 +5,16 @@ import sys
 from pathlib import Path
 from typing import Any
 
-# Default log file location inside logs/ directory
-PACKAGE_DIR = Path(__file__).resolve().parent
-REPOS_DIR = PACKAGE_DIR.parents[1]
-DEFAULT_LOG_FILE = REPOS_DIR / "logs" / "eval_engine.log"
+# src/evaluation/logger.py -> repo root is two parents up; all logs go to <root>/logs/
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_LOG_FILE = REPO_ROOT / "logs" / "eval_engine.log"
 
 _BASE_LOGGER_NAME = "eval_engine"
 
 
-def _configure_shared_logger(log_file: Path, console: bool = True, level: int = logging.INFO) -> logging.Logger:
+def _configure_shared_logger(
+    log_file: Path, console: bool = True, level: int = logging.INFO
+) -> logging.Logger:
     """Configure shared base logger with FileHandler and StreamHandler."""
     base_logger = logging.getLogger(_BASE_LOGGER_NAME)
     base_logger.setLevel(level)

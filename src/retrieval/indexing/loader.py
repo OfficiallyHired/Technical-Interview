@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from core import SeniorityLevel
-from retrieval.core.exceptions import CorpusValidationError
+from core.exceptions import CorpusValidationError
 
 VALID_SENIORITY = frozenset(level.value for level in SeniorityLevel)
 REQUIRED_TEXT_FIELDS = ("id", "question", "answer", "primary_topic")

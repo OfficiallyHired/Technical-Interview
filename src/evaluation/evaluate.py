@@ -1,22 +1,19 @@
 """Top-level evaluator -- knows all five criteria and orchestrates them."""
-from evaluation.engine.llm_factory import resolve_llm
 
 import asyncio
-
 from typing import Any
 
-from evaluation.engine import claims
-from evaluation.engine.chains import (
+from core.llm import resolve_llm
+from core.schemas.evaluation_models import Claim, EvaluationReport, ModelName
+from evaluation import claims
+from evaluation.chains import (
     build_combined_rubric_chain,
     score_completeness_from_intersection,
     score_correctness_from_intersection,
 )
-from evaluation.engine.logger import get_logger
-from evaluation.engine.models import Claim, EvaluationReport, ModelName
+from evaluation.logger import get_logger
 
 logger = get_logger(__name__)
-
-
 
 
 async def run_evaluation(
@@ -33,11 +30,27 @@ async def run_evaluation(
     """Score a candidate answer against ground truth on all five criteria."""
     logger.step("run_evaluation", f"Question: {question[:60]}")
 
-    default_llm = resolve_llm(llm, temperature=temperature) if llm is not None else resolve_llm(ModelName.MERCURY_2, temperature=temperature)
+    default_llm = (
+        resolve_llm(llm, temperature=temperature)
+        if llm is not None
+        else resolve_llm(ModelName.INCEPTION_MERCURY_2, temperature=temperature)
+    )
 
-    llm_decomposing = resolve_llm(model_decomposing, temperature=temperature) if model_decomposing is not None else default_llm
-    llm_claim_verify = resolve_llm(model_correctness_completeness, temperature=temperature) if model_correctness_completeness is not None else default_llm
-    llm_rubrics = resolve_llm(model_rubrics, temperature=temperature) if model_rubrics is not None else default_llm
+    llm_decomposing = (
+        resolve_llm(model_decomposing, temperature=temperature)
+        if model_decomposing is not None
+        else default_llm
+    )
+    llm_claim_verify = (
+        resolve_llm(model_correctness_completeness, temperature=temperature)
+        if model_correctness_completeness is not None
+        else default_llm
+    )
+    llm_rubrics = (
+        resolve_llm(model_rubrics, temperature=temperature)
+        if model_rubrics is not None
+        else default_llm
+    )
 
     invoke_input = {
         "question": question,

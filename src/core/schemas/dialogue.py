@@ -11,7 +11,12 @@ from enum import Enum
 
 from pydantic import BaseModel, Field
 
-from evaluation.engine.models import ClaimBasedScore, EvaluationFeedback, RubricScore
+from core.schemas.evaluation_models import (
+    ClaimBasedScore,
+    EvaluationFeedback,
+    RubricScore,
+)
+from core.schemas.retrieval import RetrievedQuestion
 
 
 class FollowUpType(str, Enum):
@@ -24,13 +29,6 @@ class FollowUpType(str, Enum):
 class Action(str, Enum):
     MOVE_TO_NEXT_QUESTION = "MOVE_TO_NEXT_QUESTION"
     ASK_FOLLOW_UP = "ASK_FOLLOW_UP"
-
-
-class QuestionItem(BaseModel):
-    question: str
-    ground_truth: str
-    node_id: str | None = None
-    id: str | None = None
 
 
 class TurnEvaluation(BaseModel):
@@ -60,7 +58,7 @@ class QuestionRecord(BaseModel):
 
 
 class InterviewState(BaseModel):
-    questions: list[QuestionItem]
+    questions: list[RetrievedQuestion]
     current_question_index: int = 0
     current_history: list[str] = Field(default_factory=list)
     follow_ups_asked_for_current: int = 0

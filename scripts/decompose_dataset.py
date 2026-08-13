@@ -15,8 +15,8 @@ from pathlib import Path
 # Ensure the package is importable when running from the repo root
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from eval_engine.claims import decompose_dataset
-from eval_engine.llm_factory import resolve_llm
+from core.llm import resolve_llm
+from evaluation.claims import decompose_dataset
 
 
 def parse_args() -> argparse.Namespace:
@@ -87,7 +87,7 @@ def load_dataset(input_path: Path) -> list[dict]:
             f"Input dataset file not found: '{input_path}'.\n"
             f"Please check the file path or try using the dummy dataset at 'data/dummy_dataset.json'."
         )
-    
+
     with open(input_path, encoding="utf-8") as f:
         data = json.load(f)
 
@@ -97,7 +97,9 @@ def load_dataset(input_path: Path) -> list[dict]:
         for key in ("questions", "items", "data"):
             if key in data and isinstance(data[key], list):
                 return data[key]
-        raise ValueError("Input JSON object must contain an array under 'questions', 'items', or 'data'.")
+        raise ValueError(
+            "Input JSON object must contain an array under 'questions', 'items', or 'data'."
+        )
     else:
         raise ValueError("Input JSON file must contain a JSON array or object.")
 
@@ -118,12 +120,16 @@ async def main() -> None:
     total_items = len(dataset)
     start_idx = max(0, args.offset)
     remaining_items = max(0, total_items - start_idx)
-    target_count = min(args.limit, remaining_items) if args.limit is not None else remaining_items
+    target_count = (
+        min(args.limit, remaining_items) if args.limit is not None else remaining_items
+    )
 
     print(f"Dataset total size: {total_items} items.")
     print(f"Processing window: offset={start_idx}, target_count={target_count} items.")
     if args.batch_size:
-        print(f"Batch settings: {args.batch_size} items per batch, {args.delay}s delay between batches.")
+        print(
+            f"Batch settings: {args.batch_size} items per batch, {args.delay}s delay between batches."
+        )
     print(f"Concurrency limit per batch: {args.concurrency}.")
 
     llm = resolve_llm(args.model)
@@ -140,7 +146,7 @@ async def main() -> None:
 
     if output_path.parent:
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        
+
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
 

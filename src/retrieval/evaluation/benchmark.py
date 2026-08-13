@@ -9,9 +9,9 @@ from typing import Any
 
 import numpy as np
 
-from retrieval.core.config import RetrievalSettings
-from retrieval.core.exceptions import EvaluationError
-from retrieval.core.model_specs import (
+from core.config import RetrievalSettings
+from core.exceptions import EvaluationError
+from core.model_specs import (
     QWEN_NATIVE,
     SNOWFLAKE_NATIVE,
     get_model_spec,
@@ -173,7 +173,7 @@ def _cached_model_size_bytes(model_id: str, revision: str) -> float:
         from huggingface_hub import scan_cache_dir
 
         cache = scan_cache_dir()
-    except Exception:
+    except Exception:  # noqa: BLE001
         return 0.0
     for repository in cache.repos:
         if repository.repo_type != "model" or repository.repo_id != model_id:

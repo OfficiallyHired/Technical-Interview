@@ -3,10 +3,10 @@ from __future__ import annotations
 import fcntl
 import os
 from collections.abc import Callable
-from typing import Any
+from typing import Any, Self
 
-from retrieval.core.config import RetrievalSettings
-from retrieval.core.exceptions import RetrievalUnavailableError
+from core.config import RetrievalSettings
+from core.exceptions import RetrievalUnavailableError
 
 
 class WeaviateClientManager:
@@ -27,11 +27,11 @@ class WeaviateClientManager:
             raise RetrievalUnavailableError("Weaviate client manager is not open")
         return self._client
 
-    def __enter__(self) -> WeaviateClientManager:
+    def __enter__(self) -> Self:
         self.open()
         return self
 
-    def __exit__(self, _type: Any, _value: Any, _traceback: Any) -> None:
+    def __exit__(self, _type , _value, _traceback) -> None: 
         self.close()
 
     def open(self) -> None:

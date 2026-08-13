@@ -9,9 +9,9 @@ from typing import Any
 from pydantic import ValidationError
 
 from core import CandidateProfile, RetrievalStatus
-from retrieval.core.config import RetrievalSettings
-from retrieval.core.exceptions import EvaluationError, RetrievalError
-from retrieval.core.model_specs import get_model_spec, model_specs_fingerprint
+from core.config import RetrievalSettings
+from core.exceptions import EvaluationError, RetrievalError
+from core.model_specs import get_model_spec, model_specs_fingerprint
 from retrieval.database.client import WeaviateClientManager
 from retrieval.database.collections import QuestionCollectionManager, generation_name
 from retrieval.evaluation.pipeline import (

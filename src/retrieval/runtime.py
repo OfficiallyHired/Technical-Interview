@@ -1,12 +1,12 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Any
+from typing import Self
 
 from core import CandidateProfile, RetrievalResult, RetrievalStatus
-from retrieval.core.config import RetrievalSettings
-from retrieval.core.exceptions import RetrievalUnavailableError
-from retrieval.core.model_specs import EmbeddingModelSpec, get_model_spec
+from core.config import RetrievalSettings
+from core.exceptions import RetrievalUnavailableError
+from core.model_specs import EmbeddingModelSpec, get_model_spec
 from retrieval.database.client import WeaviateClientManager
 from retrieval.database.collections import QuestionCollectionManager
 from retrieval.database.repository import QuestionRepository
@@ -32,7 +32,7 @@ class RetrievalRuntime:
         self._closed = False
         self._health_error = ""
 
-    def __enter__(self) -> RetrievalRuntime:
+    def __enter__(self) -> Self:
         if self._closed:
             raise RetrievalUnavailableError("RetrievalRuntime cannot be reopened")
         if self._service is not None:
@@ -73,7 +73,7 @@ class RetrievalRuntime:
             self.close()
             raise
 
-    def __exit__(self, _type: Any, _value: Any, _traceback: Any) -> None:
+    def __exit__(self, _type, _value, _traceback) -> None:
         self.close()
 
     def close(self) -> None:

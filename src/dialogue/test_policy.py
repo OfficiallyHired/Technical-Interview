@@ -1,19 +1,22 @@
 """Deterministic-policy unit tests. No LLM, no API key -- imports only policy + state."""
 
+from core.schemas.dialogue import Action, FollowUpType
 from dialogue.policy import (
     CLUELESS_FLOOR,
     FOLLOWUP_CAP,
     SATISFACTORY_THRESHOLD,
     decide_next_action,
 )
-from dialogue.state import Action, FollowUpType
 
 GOOD = 5.0
 BAD = SATISFACTORY_THRESHOLD - 1.0  # comfortably below threshold
 
 
 def scores(**overrides: float) -> dict[str, float]:
-    base = {c: GOOD for c in ("correctness", "completeness", "clarity", "coherence", "depth")}
+    base = {
+        c: GOOD
+        for c in ("correctness", "completeness", "clarity", "coherence", "depth")
+    }
     base.update(overrides)
     return base
 
@@ -46,7 +49,10 @@ def test_clarity_alone_triggers_clarification():
 
 def test_coherence_never_triggers_a_followup():
     # coherence is scored but unmapped -> it must never cause a probe.
-    assert decide_next_action(scores(coherence=0.0), 0).action == Action.MOVE_TO_NEXT_QUESTION
+    assert (
+        decide_next_action(scores(coherence=0.0), 0).action
+        == Action.MOVE_TO_NEXT_QUESTION
+    )
 
 
 def test_cap_forces_move_on():
@@ -58,7 +64,13 @@ def test_cap_forces_move_on():
 def test_clueless_candidate_moves_on():
     floor = CLUELESS_FLOOR - 0.5
     turn = decide_next_action(
-        scores(correctness=floor, completeness=floor, clarity=floor, coherence=floor, depth=floor),
+        scores(
+            correctness=floor,
+            completeness=floor,
+            clarity=floor,
+            coherence=floor,
+            depth=floor,
+        ),
         0,
     )
     assert turn.action == Action.MOVE_TO_NEXT_QUESTION

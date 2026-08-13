@@ -10,14 +10,14 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import Runnable
 from pydantic import BaseModel, Field
 
-from evaluation.engine.llm_factory import resolve_llm
-from evaluation.engine.logger import get_logger
-from evaluation.engine.models import (
+from core.llm import resolve_llm
+from core.schemas.evaluation_models import (
     CriterionFeedback,
     EvaluationFeedback,
     EvaluationReport,
     ModelName,
 )
+from logs.logger import get_logger
 
 logger = get_logger(__name__)
 
@@ -111,7 +111,7 @@ def _feedback_payload(report: EvaluationReport, criterion: str) -> dict[str, str
 
 async def generate_feedback(
     report: EvaluationReport,
-    llm: ModelName | str | Any = ModelName.MERCURY_2,
+    llm: ModelName | str | Any = ModelName.INCEPTION_MERCURY_2,
 ) -> EvaluationFeedback:
     """Generate three independent feedback items while isolating call failures."""
     resolved_llm = resolve_llm(llm, temperature=0.0)
@@ -124,7 +124,6 @@ async def generate_feedback(
         *(_generate_one(criterion) for criterion in FEEDBACK_CRITERIA),
         return_exceptions=True,
     )
-    
 
     feedback_by_criterion: dict[str, CriterionFeedback] = {}
     for criterion, result in zip(FEEDBACK_CRITERIA, generated, strict=True):

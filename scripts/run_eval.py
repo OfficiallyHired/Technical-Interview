@@ -18,7 +18,7 @@ from pathlib import Path
 # Ensure the package is importable when running from the repo root
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from eval_engine.evaluate import run_evaluation
+from evaluation.evaluate import run_evaluation
 
 
 def parse_args() -> argparse.Namespace:
@@ -98,19 +98,19 @@ async def main() -> None:
     )
 
     # ── Pretty-print results ────────────────────────────────────────────
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print(f"Question:     {report.question[:80]}")
     print(f"Ground truth: {report.ground_truth[:80]}")
     print(f"Answer:       {report.answer[:80]}")
-    print(f"{'='*60}\n")
+    print(f"{'=' * 60}\n")
 
     for criterion, result in report.results.items():
         print(f"-- {criterion} -- score: {result.score:.2f}")
         print(f"   {result.reasoning}\n")
 
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
     print(f"Overall score: {report.overall():.2f}")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
 
 
 if __name__ == "__main__":

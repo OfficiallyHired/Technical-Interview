@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 
-from evaluation.engine.models import CriterionFeedback, EvaluationFeedback
+from core.schemas.evaluation_models import CriterionFeedback, EvaluationFeedback
 from scripts import generate_feedback as script
 
 

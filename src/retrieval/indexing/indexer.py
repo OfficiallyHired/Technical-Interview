@@ -3,9 +3,9 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from retrieval.core.config import RetrievalSettings
-from retrieval.core.exceptions import IndexVerificationError
-from retrieval.core.model_specs import EmbeddingModelSpec, get_model_spec
+from core.config import RetrievalSettings
+from core.exceptions import IndexVerificationError
+from core.model_specs import EmbeddingModelSpec, get_model_spec
 from retrieval.database.collections import (
     QuestionCollectionManager,
     build_manifest,

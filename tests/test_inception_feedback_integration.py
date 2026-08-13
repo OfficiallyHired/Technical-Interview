@@ -5,8 +5,8 @@ import os
 
 import pytest
 
-from evaluation.engine.feedback import generate_feedback
-from evaluation.engine.models import ClaimBasedScore, EvaluationReport, RubricScore
+from report.feedback import generate_feedback
+from core.schemas.evaluation_models import ClaimBasedScore, EvaluationReport, RubricScore
 
 
 @pytest.mark.integration

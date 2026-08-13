@@ -7,9 +7,9 @@ from typing import Any, Protocol
 
 import numpy as np
 
-from retrieval.core.config import RetrievalSettings
-from retrieval.core.exceptions import EmbeddingError
-from retrieval.core.model_specs import EmbeddingModelSpec
+from core.config import RetrievalSettings
+from core.exceptions import EmbeddingError
+from core.model_specs import EmbeddingModelSpec
 
 
 class SentenceModel(Protocol):
@@ -60,7 +60,7 @@ class LocalEmbeddingProvider:
                 model.max_seq_length = self.settings.max_sequence_length
                 if hasattr(model, "eval"):
                     model.eval()
-                self._model = model # type: ignore
+                self._model = model  # type: ignore
             except EmbeddingError:
                 raise
             except Exception as exc:
