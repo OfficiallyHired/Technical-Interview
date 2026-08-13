@@ -10,7 +10,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import Runnable
 from pydantic import BaseModel, Field
 
-from core.llm import resolve_llm
+from core.llm import resolve_resilient_llm
 from core.schemas.evaluation_models import (
     CriterionFeedback,
     EvaluationFeedback,
@@ -114,7 +114,7 @@ async def generate_feedback(
     llm: ModelName | str | Any = ModelName.INCEPTION_MERCURY_2,
 ) -> EvaluationFeedback:
     """Generate three independent feedback items while isolating call failures."""
-    resolved_llm = resolve_llm(llm, temperature=0.0)
+    resolved_llm = resolve_resilient_llm(llm, temperature=0.0)
 
     async def _generate_one(criterion: str) -> _GeneratedCriterionFeedback:
         chain = build_feedback_chain(criterion, resolved_llm)

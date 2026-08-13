@@ -3,7 +3,7 @@
 import asyncio
 from typing import Any
 
-from core.llm import resolve_llm
+from core.llm import resolve_resilient_llm
 from core.schemas.evaluation_models import Claim, EvaluationReport, ModelName
 from evaluation import claims
 from evaluation.chains import (
@@ -31,23 +31,25 @@ async def run_evaluation(
     logger.step("run_evaluation", f"Question: {question[:60]}")
 
     default_llm = (
-        resolve_llm(llm, temperature=temperature)
+        resolve_resilient_llm(llm, temperature=temperature)
         if llm is not None
-        else resolve_llm(ModelName.INCEPTION_MERCURY_2, temperature=temperature)
+        else resolve_resilient_llm(
+            ModelName.INCEPTION_MERCURY_2, temperature=temperature
+        )
     )
 
     llm_decomposing = (
-        resolve_llm(model_decomposing, temperature=temperature)
+        resolve_resilient_llm(model_decomposing, temperature=temperature)
         if model_decomposing is not None
         else default_llm
     )
     llm_claim_verify = (
-        resolve_llm(model_correctness_completeness, temperature=temperature)
+        resolve_resilient_llm(model_correctness_completeness, temperature=temperature)
         if model_correctness_completeness is not None
         else default_llm
     )
     llm_rubrics = (
-        resolve_llm(model_rubrics, temperature=temperature)
+        resolve_resilient_llm(model_rubrics, temperature=temperature)
         if model_rubrics is not None
         else default_llm
     )

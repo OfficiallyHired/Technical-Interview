@@ -18,9 +18,9 @@ logger = get_logger(__name__)
 
 
 def _resolve_llm(model):
-    from evaluation.evaluate import resolve_llm
+    from core.llm import resolve_resilient_llm
 
-    return resolve_llm(model)
+    return resolve_resilient_llm(model)
 
 
 # -- Inline wrapper schemas for structured output ----------------------------
@@ -55,10 +55,12 @@ async def decompose(
         [
             (
                 "system",
-                ("You are a precise fact extractor. Break the following reference answer "
-                "into atomic, independently-checkable factual claims. Each claim should "
-                "be a single, self-contained statement. Give each claim a short unique id "
-                "(c1, c2, ...)."),
+                (
+                    "You are a precise fact extractor. Break the following reference answer "
+                    "into atomic, independently-checkable factual claims. Each claim should "
+                    "be a single, self-contained statement. Give each claim a short unique id "
+                    "(c1, c2, ...)."
+                ),
             ),
             ("human", "{ground_truth}"),
         ]
@@ -98,30 +100,32 @@ async def intersect(
         [
             (
                 "system",
-                ("You are a factual claim evaluator. Your task is to classify EVERY candidate answer claim "
-                "into EXACTLY ONE of four mutually exclusive and exhaustive categories relative to the question "
-                "and the ground-truth reference claims:\n\n"
-                "1. matched: Semantically supported by or equivalent to a specific reference claim. "
-                "Must set `matched_reference_claim_id` to that reference claim's id.\n"
-                "2. contradicted: Directly conflicts with or contradicts a specific reference claim. "
-                "Should set `matched_reference_claim_id` to indicate which reference claim it contradicts.\n"
-                "3. irrelevant: Off-topic to the question being asked. Not a factual claim about the question's subject.\n"
-                "4. unverified: Relevant/on-topic to the question, but the ground truth reference claims neither "
-                "confirm nor contradict it (the reference ground truth is simply silent on this point).\n\n"
-                "CRITICAL DISTINCTIONS:\n"
-                "- SEMANTIC MATCHING: Focus on underlying semantic meaning rather than exact word overlap. "
-                "Informal, conversational, or spoken rephrasings (e.g. 'cutting it in half' or 'throw away half' vs "
-                "'dividing array in half', 'check the middle element' vs 'comparing target to midpoint') MUST be "
-                "classified as 'matched' if they express the same factual concept as a reference claim.\n"
-                "- 'irrelevant' vs 'unverified':\n"
-                "  * Example 1 (irrelevant): Question: 'What are the health benefits of turmeric?' "
-                "Answer claim: 'Turmeric is a common spice in Indian cuisine.' -> This is off-topic to the question about health benefits, so category is 'irrelevant'.\n"
-                "  * Example 2 (unverified): Question: 'What are the health benefits of turmeric?' "
-                "Answer claim: 'Turmeric boosts brain function.' (Ground truth only mentions anti-inflammatory and liver health) -> This is on-topic regarding health benefits, but the reference ground truth doesn't address brain function, so category is 'unverified'.\n\n"
-                "CONSTRAINTS:\n"
-                "- Every answer claim gets exactly one category assessment.\n"
-                "- One reference claim MUST NOT be the `matched_reference_claim_id` for more than one 'matched' answer claim (if multiple answer claims match the same reference claim, pick the strongest match and classify others as unverified or irrelevant as appropriate).\n"
-                "- Set `matched_reference_claim_id` ONLY when category is 'matched' or 'contradicted'."),
+                (
+                    "You are a factual claim evaluator. Your task is to classify EVERY candidate answer claim "
+                    "into EXACTLY ONE of four mutually exclusive and exhaustive categories relative to the question "
+                    "and the ground-truth reference claims:\n\n"
+                    "1. matched: Semantically supported by or equivalent to a specific reference claim. "
+                    "Must set `matched_reference_claim_id` to that reference claim's id.\n"
+                    "2. contradicted: Directly conflicts with or contradicts a specific reference claim. "
+                    "Should set `matched_reference_claim_id` to indicate which reference claim it contradicts.\n"
+                    "3. irrelevant: Off-topic to the question being asked. Not a factual claim about the question's subject.\n"
+                    "4. unverified: Relevant/on-topic to the question, but the ground truth reference claims neither "
+                    "confirm nor contradict it (the reference ground truth is simply silent on this point).\n\n"
+                    "CRITICAL DISTINCTIONS:\n"
+                    "- SEMANTIC MATCHING: Focus on underlying semantic meaning rather than exact word overlap. "
+                    "Informal, conversational, or spoken rephrasings (e.g. 'cutting it in half' or 'throw away half' vs "
+                    "'dividing array in half', 'check the middle element' vs 'comparing target to midpoint') MUST be "
+                    "classified as 'matched' if they express the same factual concept as a reference claim.\n"
+                    "- 'irrelevant' vs 'unverified':\n"
+                    "  * Example 1 (irrelevant): Question: 'What are the health benefits of turmeric?' "
+                    "Answer claim: 'Turmeric is a common spice in Indian cuisine.' -> This is off-topic to the question about health benefits, so category is 'irrelevant'.\n"
+                    "  * Example 2 (unverified): Question: 'What are the health benefits of turmeric?' "
+                    "Answer claim: 'Turmeric boosts brain function.' (Ground truth only mentions anti-inflammatory and liver health) -> This is on-topic regarding health benefits, but the reference ground truth doesn't address brain function, so category is 'unverified'.\n\n"
+                    "CONSTRAINTS:\n"
+                    "- Every answer claim gets exactly one category assessment.\n"
+                    "- One reference claim MUST NOT be the `matched_reference_claim_id` for more than one 'matched' answer claim (if multiple answer claims match the same reference claim, pick the strongest match and classify others as unverified or irrelevant as appropriate).\n"
+                    "- Set `matched_reference_claim_id` ONLY when category is 'matched' or 'contradicted'."
+                ),
             ),
             (
                 "human",

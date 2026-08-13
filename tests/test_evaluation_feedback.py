@@ -7,15 +7,16 @@ import pytest
 from langchain_core.runnables import RunnableLambda
 from pydantic import ValidationError
 
-from core.schemas.dialogue import QuestionRecord
-from report.feedback import FEEDBACK_CRITERIA, generate_feedback
 from core.llm import get_inception_api_key
+from core.schemas.dialogue import QuestionRecord
 from core.schemas.evaluation_models import (
     ClaimBasedScore,
     CriterionFeedback,
+    EvaluationFeedback,
     EvaluationReport,
     RubricScore,
 )
+from report.feedback import FEEDBACK_CRITERIA, generate_feedback
 
 
 def _report() -> EvaluationReport:
@@ -107,13 +108,14 @@ def test_feedback_serializes_only_requested_rubrics() -> None:
     assert set(feedback.model_dump(mode="json")) == {"clarity", "coherence", "depth"}
 
 
-def test_feedback_models_are_bounded_and_old_records_remain_valid() -> None:
+def test_feedback_models_are_bounded_and_feedback_is_required() -> None:
     with pytest.raises(ValidationError):
         CriterionFeedback(
             summary="Too many actions.",
             improvement_actions=["one", "two", "three", "four"],
         )
 
+    item = CriterionFeedback(summary="Concise feedback.")
     record = QuestionRecord(
         question="Question",
         ground_truth="Reference",
@@ -123,9 +125,21 @@ def test_feedback_models_are_bounded_and_old_records_remain_valid() -> None:
         final_scores={
             "clarity": RubricScore(reasoning="Clear.", score=5.0),
         },
+        feedback=EvaluationFeedback(clarity=item, coherence=item, depth=item),
     )
-    assert record.feedback is None
+    assert record.feedback is not None
     assert "feedback" in record.model_dump(mode="json")
+
+    # feedback is now strictly required -- a record without it is invalid.
+    with pytest.raises(ValidationError):
+        QuestionRecord(
+            question="Question",
+            ground_truth="Reference",
+            node_id=None,
+            main_answer="Answer",
+            combined_answer="Answer",
+            final_scores={"clarity": RubricScore(reasoning="Clear.", score=5.0)},
+        )
 
 
 def test_inception_key_has_no_embedded_fallback(monkeypatch) -> None:

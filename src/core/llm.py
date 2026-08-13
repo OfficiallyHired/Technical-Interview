@@ -108,6 +108,17 @@ def build_fallback_chat_model(settings: Settings | None = None) -> BaseChatModel
     )
 
 
+def build_vision_chat_model(settings: Settings | None = None) -> BaseChatModel:
+    """Build the vision-capable model that multimodal tasks are auto-routed to."""
+    settings = settings or get_settings()
+    return _build_model(
+        settings.vision_llm_provider,
+        settings.vision_llm_model,
+        settings.llm_base_url,
+        settings,
+    )
+
+
 def _is_multimodal(user_content: UserContent) -> bool:
     if isinstance(user_content, str):
         return False
@@ -208,12 +219,24 @@ def structured_completion[T: BaseModel](
 ) -> T:
     settings = settings or get_settings()
     if _is_multimodal(user_content) and settings.llm_provider not in VISION_PROVIDERS:
-        msg = (
-            f"Provider {settings.llm_provider!r} has no vision support, but "
-            f"{call_name!r} passed multimodal content. Use a vision-capable "
-            f"provider or extract the text first."
+        # Auto-route vision tasks (e.g. scanned CVs) to a vision-capable provider
+        # instead of failing when the primary provider has no vision support.
+        logger.warning(
+            "call=%s multimodal content but primary provider %r has no vision support; "
+            "routing to %s/%s",
+            call_name,
+            settings.llm_provider,
+            settings.vision_llm_provider,
+            settings.vision_llm_model,
         )
-        raise UnsupportedCapabilityError(msg)
+        return _invoke_structured(
+            build_vision_chat_model(settings),
+            system=system,
+            user_content=user_content,
+            response_model=response_model,
+            call_name=f"{call_name}[vision]",
+            settings=settings,
+        )
     try:
         primary = chat_model if chat_model is not None else build_chat_model(settings)
         return _invoke_structured(
@@ -374,3 +397,44 @@ def resolve_llm(
         )
 
     raise ValueError(f"Unknown provider '{provider}' for model '{model_str}'")
+
+
+class _StructuredFallback:
+    """Wrap a primary chat model so every structured-output chain built from it gains a
+    local-model fallback (LangChain ``with_fallbacks``). Used by the evaluation and
+    feedback pipelines so a mercury-2 outage degrades to the local qwen model instead of
+    failing the interview."""
+
+    def __init__(self, primary: Any, fallback: Any) -> None:
+        self._primary = primary
+        self._fallback = fallback
+
+    def with_structured_output(self, schema: Any, **kwargs: Any) -> Any:
+        return self._primary.with_structured_output(schema, **kwargs).with_fallbacks(
+            [self._fallback.with_structured_output(schema, **kwargs)]
+        )
+
+    def __getattr__(self, name: str) -> Any:
+        if name in ("_primary", "_fallback"):
+            raise AttributeError(name)
+        return getattr(self._primary, name)
+
+
+def resolve_resilient_llm(
+    model: ModelName | str | Any = ModelName.INCEPTION_MERCURY_2,
+    temperature: float = 0.0,
+) -> Any:
+    """Resolve a model and bake in the local fallback for its structured-output chains.
+
+    An already-built model instance (tests, explicit injection) is returned untouched, so
+    only the default mercury-2 resolution path picks up the automatic fallback.
+    """
+    if isinstance(model, Runnable) or (
+        hasattr(model, "invoke") and hasattr(model, "with_structured_output")
+    ):
+        return model
+    primary = resolve_llm(model, temperature=temperature)
+    fallback = build_fallback_chat_model()
+    if fallback is None:
+        return primary
+    return _StructuredFallback(primary, fallback)

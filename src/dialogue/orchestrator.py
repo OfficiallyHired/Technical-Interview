@@ -11,6 +11,7 @@ from core.schemas.dialogue import (
     TurnEvaluation,
 )
 from core.schemas.evaluation_models import (
+    CriterionFeedback,
     EvaluationFeedback,
     EvaluationReport,
     ModelName,
@@ -35,6 +36,15 @@ def _node_id(question: RetrievedQuestion) -> str | None:
     if question.primary_topic:
         return question.primary_topic
     return question.matched_focus_topics[0] if question.matched_focus_topics else None
+
+
+def _pending_feedback() -> EvaluationFeedback:
+    """Required-but-not-yet-computed placeholder; _collect_feedback replaces it at the
+    end of the interview once the background feedback task resolves."""
+    pending = CriterionFeedback(
+        status="unavailable", summary="Feedback is being generated."
+    )
+    return EvaluationFeedback(clarity=pending, coherence=pending, depth=pending)
 
 
 class Interviewer:
@@ -152,7 +162,7 @@ class Interviewer:
             follow_ups=list(self._follow_up_turns),
             combined_answer=combined,
             final_scores=report.results,
-            feedback=None,  # attached later by _collect_feedback
+            feedback=_pending_feedback(),  # replaced by _collect_feedback at interview end
         )
         self.state.records.append(record)
         self.state.current_question_index += 1

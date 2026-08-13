@@ -54,7 +54,7 @@ class QuestionRecord(BaseModel):
     follow_ups: list[FollowUpTurn] = Field(default_factory=list)
     combined_answer: str
     final_scores: dict[str, RubricScore | ClaimBasedScore]
-    feedback: EvaluationFeedback | None = None
+    feedback: EvaluationFeedback
 
 
 class InterviewState(BaseModel):

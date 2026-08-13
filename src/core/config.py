@@ -55,6 +55,15 @@ class Settings(BaseSettings):
         default="http://127.0.0.1:8080/v1",
         description="Base URL of the local OpenAI-compatible fallback server (llama.cpp).",
     )
+    vision_llm_provider: str = Field(
+        default="google_genai",
+        description="Provider used to auto-route multimodal/vision tasks (e.g. scanned "
+        "CVs) when the primary chat provider has no vision support.",
+    )
+    vision_llm_model: str = Field(
+        default="gemini-1.5-flash",
+        description="Vision-capable chat model used for multimodal auto-routing.",
+    )
     embedding_provider: str = Field(
         default="google_genai",
         description="Provider backing the resolver's embeddings: 'openai' for a local "

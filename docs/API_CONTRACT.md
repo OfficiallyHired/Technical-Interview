@@ -304,7 +304,7 @@ Takes the **finished, already-scored interview transcript** and produces the com
 | `follow_ups` | `FollowUpTurn[]` | ❌ (default `[]`) | Any follow-up exchanges (max 2 per question). |
 | `combined_answer` | string | ✅ | Main answer + all follow-up answers joined — the text that was scored. |
 | `final_scores` | object → `RubricScore` \| `ClaimBasedScore` | ✅ | Keyed by the 5 criteria (see below). |
-| `feedback` | `EvaluationFeedback` \| null | ❌ (default `null`) | Candidate-facing feedback (clarity/coherence/depth). |
+| `feedback` | `EvaluationFeedback` | ✅ Required | Candidate-facing feedback (clarity/coherence/depth). Strictly required and non-null — a record without it is rejected with `422`. |
 
 **`final_scores`** always has five keys. The value shape differs by criterion:
 
@@ -504,4 +504,4 @@ Exact string values (all lowercase except the dialogue enums, which are uppercas
 **Two accuracy notes for the integrating teams:**
 
 - **Score object shape is not uniform.** `correctness`/`completeness` (claim-based) put `score` first with a `details[]` array; `clarity`/`coherence`/`depth` (rubric) are `{reasoning, score}` with no `details`. Parse by key, not by position.
-- **`/finalize` expects already-scored records.** Since the interview runs client-side, each `QuestionRecord` in the transcript must already carry its `final_scores` (and optionally `feedback`) before it's sent — the endpoint synthesizes the narrative but does not re-score answers.
+- **`/finalize` expects already-scored records with feedback.** Since the interview runs client-side, each `QuestionRecord` in the transcript must already carry both its `final_scores` **and** its `feedback` before it's sent (`feedback` is now strictly required — a missing/null value is rejected with `422`). The endpoint synthesizes the narrative but does not re-score answers or generate feedback.
