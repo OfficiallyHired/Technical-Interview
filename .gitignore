@@ -257,7 +257,7 @@ data/AI_QA_DS/
 *.whl
 .weaviate/
 
-tests/*
+tests/
 papers/
 
 .agents/
