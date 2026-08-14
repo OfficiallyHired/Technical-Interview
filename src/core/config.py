@@ -256,6 +256,14 @@ class Settings(BaseSettings):
         ge=2,
         description="Maximum number of interview topics handed to Phase 2.",
     )
+    interview_question_count: int = Field(
+        default=3,
+        ge=1,
+        description="How many questions to randomly sample from the retrieved pool for a "
+        "live interview session. Kept small (3) for the timed demo/defense; the full "
+        "retrieved set is still delivered to the webhook/frontend, only the session is "
+        "capped. If the pool holds fewer, every retrieved question is used.",
+    )
     short_text_min_chars: int = Field(
         default=600,
         ge=0,

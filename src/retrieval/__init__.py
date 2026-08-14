@@ -9,7 +9,7 @@ from core.exceptions import (
     RetrievalError,
     RetrievalUnavailableError,
 )
-from retrieval.pipeline import RetrievalPipeline
+from retrieval.pipeline import RetrievalPipeline, select_interview_questions
 from retrieval.runtime import RetrievalRuntime
 
 __all__ = [
@@ -24,4 +24,5 @@ __all__ = [
     "RetrievalStatus",
     "RetrievalUnavailableError",
     "RetrievedQuestion",
+    "select_interview_questions",
 ]
