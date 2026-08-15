@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    image: interview-ai-prod
+    container_name: interview-ai-prod
+    ports:
+      - "8000:8000"
+    env_file: .env                      # INCEPTION_API_KEY, GEMINI_API_KEY, ...
+    environment:
+      HF_HOME: /app/.cache/huggingface  # also set in the image; explicit here for clarity
+    volumes:
+      - weaviate-data:/app/.weaviate        # embedded Weaviate DB + binary + instance lock
+      - hf-cache:/app/.cache/huggingface    # SentenceTransformer / HF model weights
+    restart: unless-stopped
+
+volumes:
+  weaviate-data:
+  hf-cache:

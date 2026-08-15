@@ -30,16 +30,21 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # --------------------------- Runtime stage ---------------------------
 FROM python:3.12-slim AS runtime
 
-# Dedicated non-root system user + group (Debian)
-RUN groupadd -r appuser && useradd -r -g appuser appuser
+# Dedicated non-root system user + group (Debian). UID/GID pinned to 10001 so
+# mounted named volumes can be chown-ed deterministically (see scripts/seed_volumes.sh).
+RUN groupadd -r -g 10001 appuser && useradd -r -u 10001 -g appuser appuser
 
 # --no-install-project means the app is NOT installed into the venv, so both
 # src/ (api, core, ...) and the repo root (the `logs` namespace package) must
-# be importable via PYTHONPATH.
+# be importable via PYTHONPATH. HF_HOME points the SentenceTransformer/HF cache at
+# an appuser-writable path under a persistent volume (default ~/.cache is unwritable
+# for this system user).
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PATH="/app/.venv/bin:$PATH" \
-    PYTHONPATH="/app/src:/app"
+    PYTHONPATH="/app/src:/app" \
+    HF_HOME="/app/.cache/huggingface" \
+    HF_HUB_DISABLE_TELEMETRY=1
 
 WORKDIR /app
 
