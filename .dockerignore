@@ -1,0 +1,58 @@
+# =====================================================================
+# Docker build context isolation.
+# Only src/ + logs/logger.py + pyproject.toml + uv.lock are needed to run
+# the FastAPI server; everything below is excluded. Prune items mirror
+# plan.md §2 (Non-Operational Files).
+# =====================================================================
+
+# ---- Version control & repo meta ----
+.git/
+.gitignore
+.dockerignore
+.github/
+*.md
+!README.md
+plan.md
+
+# ---- Secrets & environments (provided at runtime via --env-file) ----
+.env
+.env.*
+.venv/
+venv/
+
+# ---- Python caches & build artifacts ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# ---- Tests (plan.md: [Test]) ----
+tests/
+**/test_*.py
+src/dialogue/test_policy.py
+
+# ---- Offline eval / benchmark / simulation harnesses (plan.md PRUNE) ----
+scripts/
+src/parsing/approaches/
+src/retrieval/evaluation/
+src/retrieval/indexing/indexer.py
+src/retrieval/__main__.py
+
+# ---- Datasets & dev artifacts (plan.md PRUNE) ----
+# Nothing under data/ is read at request time (question bank is index-time only;
+# runtime ontologies+embeddings live under src/knowledge/data/).
+data/
+main.py
+
+# ---- Local runtime outputs, logs, embedded-weaviate state, temp ----
+# NOTE: logs/ is ALSO a source package (logs/logger.py) -- keep it, drop only
+# rotated .log output files.
+*.log
+.weaviate/
+*.tmp
