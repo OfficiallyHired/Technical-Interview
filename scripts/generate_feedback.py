@@ -94,14 +94,20 @@ def load_simulation(path: Path) -> dict[str, Any]:
 def _report_from_record(record: Any, index: int) -> EvaluationReport:
     if not isinstance(record, dict):
         raise TypeError(f"transcript[{index}] must be a JSON object.")
-    answer = record.get("combined_answer") or record.get("main_answer")
+    # "main_answer"/"final_scores" are the pre-rename names, still found in older
+    # simulation dumps under data/.
+    answer = (
+        record.get("combined_answer")
+        or record.get("answer")
+        or record.get("main_answer")
+    )
     try:
         return EvaluationReport.model_validate(
             {
                 "question": record.get("question"),
                 "ground_truth": record.get("ground_truth"),
                 "answer": answer,
-                "results": record.get("final_scores"),
+                "results": record.get("evaluation") or record.get("final_scores"),
             }
         )
     except ValidationError as exc:

@@ -27,9 +27,9 @@ _FEEDBACK_CRITERIA = ("clarity", "coherence", "depth")
 def _render_question(index: int, record: QuestionRecord) -> str:
     lines = [f"Q{index}. {record.question}", f"   Answer: {record.combined_answer}"]
     score_bits = [
-        f"{criterion} {record.final_scores[criterion].score:.1f}/5"
+        f"{criterion} {record.evaluation[criterion].score:.1f}/5"
         for criterion in _CRITERIA
-        if criterion in record.final_scores
+        if criterion in record.evaluation
     ]
     if score_bits:
         lines.append("   Scores: " + ", ".join(score_bits))

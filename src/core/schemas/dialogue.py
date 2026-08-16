@@ -16,7 +16,6 @@ from core.schemas.evaluation_models import (
     EvaluationFeedback,
     RubricScore,
 )
-from core.schemas.retrieval import RetrievedQuestion
 
 
 class FollowUpType(str, Enum):
@@ -46,21 +45,41 @@ class FollowUpTurn(BaseModel):
     evaluation: TurnEvaluation
 
 
+class PendingFollowUp(BaseModel):
+    follow_up_type: FollowUpType
+    question: str
+
+
+class InterviewQuestion(BaseModel):
+    id: str
+    text: str
+    ground_truth: str
+    node_id: str | None = None
+
+
 class QuestionRecord(BaseModel):
     question: str
     ground_truth: str
-    node_id: str | None
-    main_answer: str
+    node_id: str | None = None
+    answer: str
     follow_ups: list[FollowUpTurn] = Field(default_factory=list)
     combined_answer: str
-    final_scores: dict[str, RubricScore | ClaimBasedScore]
+    evaluation: dict[str, RubricScore | ClaimBasedScore]
     feedback: EvaluationFeedback
 
 
 class InterviewState(BaseModel):
-    questions: list[RetrievedQuestion]
+    questions: list[InterviewQuestion]
     current_question_index: int = 0
     current_history: list[str] = Field(default_factory=list)
     follow_ups_asked_for_current: int = 0
     records: list[QuestionRecord] = Field(default_factory=list)
     finished: bool = False
+    pending_follow_up: PendingFollowUp | None = None
+    follow_up_turns: list[FollowUpTurn] = Field(default_factory=list)
+    pending_prompt: str | None = None
+    closing: str | None = None
+    turn_index: int = 0
+    seniority: str = "mid-level"
+    summary: str = ""
+    user_name: str = ""
