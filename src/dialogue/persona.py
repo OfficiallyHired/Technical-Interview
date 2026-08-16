@@ -40,7 +40,10 @@ def _say(instruction: str, context: str, call_name: str) -> str:
     ).message
 
 
-def welcome(profile: CandidateProfile | None) -> str:
+_NO_NAME = "unknown -- address them without using a name"
+
+
+def welcome(profile: CandidateProfile | None, user_name: str = "") -> str:
     role, seniority = "AI Interview", "mid"
     if profile is not None:
         role = profile.jd_requirements.role_title or role
@@ -48,20 +51,21 @@ def welcome(profile: CandidateProfile | None) -> str:
             getattr(profile.cv_analysis.seniority_signal, "value", "") or seniority
         )
     return _say(
-        "Greet the candidate, introduce yourself by name in one short sentence, tell them "
-        "there are a few technical questions and to answer conversationally, then invite "
-        "them to begin. Keep it to 2-3 sentences.",
+        "Greet the candidate by their first name when one is given, introduce yourself by "
+        "name in one short sentence, tell them there are a few technical questions and to "
+        "answer conversationally, then invite them to begin. Keep it to 2-3 sentences.",
+        f"Candidate name: {user_name or _NO_NAME}.\n"
         f"Candidate is interviewing for: {role} (level: {seniority}).",
         "persona_welcome",
     )
 
 
-def closing() -> str:
+def closing(user_name: str = "") -> str:
     return _say(
-        "The interview is over. Thank the candidate warmly, tell them their responses have "
-        "been recorded and a report will follow. Do NOT reveal any scores or judgements. "
-        "Keep it to 1-2 sentences.",
-        "The interview has just ended.",
+        "The interview is over. Thank the candidate warmly by their first name when one is "
+        "given, tell them their responses have been recorded and a report will follow. "
+        "Do NOT reveal any scores or judgements. Keep it to 1-2 sentences.",
+        f"The interview has just ended.\nCandidate name: {user_name or _NO_NAME}.",
         "persona_closing",
     )
 
