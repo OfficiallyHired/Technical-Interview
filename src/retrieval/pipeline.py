@@ -5,6 +5,7 @@ import time
 
 from core import CandidateProfile, RetrievalResult, RetrievalStatus, RetrievedQuestion
 from core.config import RetrievalSettings, Settings
+from core.schemas.dialogue import InterviewQuestion
 from retrieval.database.collections import GenerationManifest
 from retrieval.database.repository import QuestionRepository
 from retrieval.embedding.embeddings import LocalEmbeddingProvider
@@ -16,30 +17,26 @@ def select_interview_questions(
     candidate_skills_with_questions: list[RetrievedQuestion]
     | list[list[RetrievedQuestion]],
     k: int | None = None,
-) -> list[RetrievedQuestion]:
-    """Pool every retrieved question across all skills and randomly pick ``k`` of them.
+) -> list[InterviewQuestion]:
 
-    Accepts either the flat retrieval payload (``list[RetrievedQuestion]``) or a per-skill
-    grouping (``list[list[RetrievedQuestion]]``) and flattens it either way. Whole
-    ``RetrievedQuestion`` objects are sampled, so every attached field (topics, seniority,
-    matched_focus_topics, score, ...) rides along untouched.
-
-    ``k`` defaults to ``Settings().interview_question_count`` (3). Sampling is
-    non-deterministic (``random.sample``) for high variability across runs; if the pool
-    holds fewer than ``k``, all of it is returned.
-    """
     pool: list[RetrievedQuestion] = []
     for item in candidate_skills_with_questions:
         pool.extend(item) if isinstance(item, list) else pool.append(item)
 
     if k is None:
         k = Settings().interview_question_count
-    return random.sample(pool, min(k, len(pool)))
+    return [
+        InterviewQuestion(
+            id=q.id,
+            text=q.question,
+            ground_truth=q.answer,
+            node_id=q.primary_topic or None,
+        )
+        for q in random.sample(pool, min(k, len(pool)))
+    ]
 
 
 class RetrievalPipeline:
-    """Coordinates borrowed retrieval dependencies; it owns no process resources."""
-
     def __init__(
         self,
         settings: RetrievalSettings,

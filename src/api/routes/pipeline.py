@@ -1,10 +1,3 @@
-"""API 1 -- Parsing & Retrieval, run in the background, result delivered by webhook.
-
-POST a CV file + JD text + webhook URL. The endpoint returns {"status": "processing"}
-immediately and, in a FastAPI BackgroundTask, parses the CV into a CandidateProfile,
-retrieves questions for it, and POSTs the combined payload to the webhook URL.
-"""
-
 from __future__ import annotations
 
 import json
@@ -60,16 +53,14 @@ def _run_pipeline(
             cv_path, jd_text, settings, chat_model, embeddings
         )
 
-        # ponytail: opens Weaviate + loads the encoder per request; hoist to a shared
-        # runtime if this endpoint ever runs hot.
         n_topics = len(profile.interview_focus_topics)
         with RetrievalRuntime(RetrievalSettings()) as runtime:
             limit = min(max(n_topics * 2, 1), runtime.settings.max_limit)
             result = runtime.retrieve(profile, limit=limit)
 
-        # Cap the timed demo interview: randomly sample the retrieved pool (default 3)
-        # so only the questions the session will actually use are sent downstream.
-        session_questions = select_interview_questions(result.questions , settings.interview_question_count)
+        session_questions = select_interview_questions(
+            result.questions, settings.interview_question_count
+        )
 
         _post_webhook(
             webhook_url,
@@ -77,9 +68,7 @@ def _run_pipeline(
                 "status": "completed",
                 "user_profile": profile.model_dump(mode="json"),
                 "retrieved_questions": {
-                    "questions": [
-                        q.model_dump(mode="json") for q in session_questions
-                    ],
+                    "questions": [q.model_dump(mode="json") for q in session_questions],
                     "covered_focus_topics": result.covered_focus_topics,
                     "uncovered_focus_topics": result.uncovered_focus_topics,
                 },
