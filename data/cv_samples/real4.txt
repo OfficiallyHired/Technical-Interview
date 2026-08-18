@@ -1,0 +1,64 @@
+RESTful APls
+Integration Waith APls
+_
+Ahmad Nour Haidar
+Education
+Flutter Developer
+ahmadnourhaidar@gmail.com
++963 988 855 727
+https://github.com/ahmad-nour-haidar
+Bachelor’s Degree, Information Technology Engineering
+State Management
+https://gitlab.com/ahmad-nour-haidar
+https://www.linkedin.com/in/ahmad-nour-haidar/
+https://codeforces.com/profile/ahmad-nour-haidar/
+Facebook : Ahmad Nour Haidar
+Damascus University
+Cubit - GetX
+2021
+16 - 08 - 2001
+I am a student at Damascus University in the third year of 
+my five-year study.
+I am on a continuous journey of learning and exploring the vast world 
+of programming. Currently specializing as a Junior Flutter Developer, 
+I find joy in turning ideas into elegant and efficient code.
+Skills
+_
+Firebase
+Integration With Firebase
+_
+Local Storage
+Hive - Shared Preferences
+_
+
+Responsiv UI
+Mobile - Tablet - Desktop
+_
+Git
+GitHub | Gitlab
+_
+Data Structures
+Problem-Solving Skills
+_
+It is a mobile appliction for pharmacies
+GitHub Repository: https://github.com/ahmad-nour-haidar/pharmageddon-mobile
+Pharmageddon Mobile
+_
+9/2023 - 1/ 2024
+It is a web appliction for managing a drug werehouse
+GitHub Repository: https://github.com/ahmad-nour-haidar/pharmageddon-web
+Pharmageddon Web
+_
+9/2023 - 1/ 2024
+Arabic : Native
+English : Limited working proficiency
+Restaurant - Ordering - Booking
+GitHub Repository: https://github.com/ahmad-nour-haidar/tarwika
+Tarwika Mobile
+_
+9/2023 - 10/ 2023
+Projects
+Languages
+OOP
+Object-Oriented Programming
+_

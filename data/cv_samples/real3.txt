@@ -1,0 +1,73 @@
+Khalid Sinan Al-Nashi AI Engineer 
+Syria - Daraa | +963 981 637 481 | KhalidSinan01@gmail.com | Linkedin: www.linkedin.com/in/khalid-al-nashi 
+ 
+ 
+Education 
+ 
+5th Year Student at Damascus University​
+Sep 2022 - Now 
+ 
+  Skills 
+ 
+Programming Languages: Python - Java - Javascript - HTML - 
+CSS 
+Frameworks & Technologies: Huggingface - Tensorflow - Ray 
+Distributed Framework - PyTorch - Unsloth for finetuning - Graph 
+Datastore - LangFuse Integrations - RAGAS Framework - Vector 
+Datastore - Langchain - LangGraph - LlamaIndex - Prompt 
+Engineering - Flutter - React.js - RESTful APIs - WebSockets - 
+Firebase - Paypal Third Party Service 
+Development Practices: Agile methodology - Clean Code - Clean 
+Architecture - SOLID Principles - OOP - MVVM - MVC - Standalone 
+Microservices Architecture 
+Tools: Git - GitHub - VS Code - Intellij - Neo4j - Chroma - Intellij 
+YouTrack - Android Studio 
+Another: Problems Solving - Data Structures - Algorithms - Fast Typing (~95 WPM) 
+ 
+Projects 
+ 
+Meetly -  AI-Powered Meeting Analysis Platform​
+May 2025 - Sep 2025 
+AI Engineer 
+Developed a scalable, AI-driven meeting assistant platform for Google Meet using microservices 
+architecture, enabling real-time transcription, summarization, and knowledge retrieval. 
+●​ Real-time Caption Ingestion: Built a web scraping pipeline with a custom URL-based 
+detection add-on to capture and sync live captions from Google Meet across multiple users. 
+●​ Distributed Session Merging: Engineered logic to consolidate parallel user data streams into 
+a unified meeting instance for robust transcript preservation and accessibility. 
+●​ AI-as-a-Service Architecture: Deployed AI components (summarization, Q&A, knowledge 
+graph, scheduling) as independent microservices for scalability, isolation, and reusability. 
+●​ AI Chatbot Integration: Implemented a conversational agent for querying previous meetings, 
+
+using FAISS for efficient vector indexing and similarity search over meeting transcripts. 
+●​ Meeting Summarization: Built a summarization pipeline combining a custom encoder-decoder 
+attention model with a fine-tuned Facebook/BART model trained on the QMSum dataset. 
+●​ Knowledge Graph Construction: Designed and maintained a Neo4j-backed graph system 
+that maps factual relationships across meetings for advanced semantic querying. 
+●​ AI Calendar Agent: Created an agent using LangGraph and ReAct to extract appointments 
+from speaker dialogue and schedule them in Google Calendar with user confirmation. 
+Tech Stack: Python, LangGraph, ReAct, FAISS, Neo4j, Facebook/BART, QMSum, Google Meet API, 
+Web Scraping, Microservices, Docker, REST APIs, NLP. 
+JourneyJoy - Travel App​
+Mar 2024 - Aug 2024 
+Flutter Mobile Developer 
+●​ Utilized Firebase exclusively for a robust notification system, delivering 
+real-time updates to users about trip information, reminders, and messages, 
+thus enhancing user engagement. 
+●​ Employed WebSockets to create a dynamic real-time chat system within 
+group trips, enabling effective communication between users and tour guides, 
+fostering collaboration and improving overall satisfaction. 
+●​ Integrated PayPal as a third-party payment service, facilitating secure and 
+quick transactions for users, ensuring a smooth payment process within the app. 
+Medist - Warehouse Management App​
+Sep 2023 - Dec 2023 
+Flutter Mobile Developer 
+●​ Developed Medist, a comprehensive web and mobile application that 
+streamlines pharmacy management by enabling efficient ordering and delivery 
+of medications. The app enhances the experience for both pharmacies and 
+warehouse managers through its user-friendly interface and robust functionalities. 
+●​ Developed a dynamic shopping cart using Bloc Provider for robust state management. 
+●​
+Implemented Localization functionalities to support both Arabic and English languages, 
+ensuring an inclusive user experience for a diverse audience in the pharmaceutical 
+sector.

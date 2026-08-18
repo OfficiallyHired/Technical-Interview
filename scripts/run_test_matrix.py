@@ -6,6 +6,8 @@ import sys
 import time
 from pathlib import Path
 
+from corpus import is_cv
+
 from core import (
     CandidateProfile,
     EmbeddingError,
@@ -21,7 +23,8 @@ from parsing.pipeline import build_candidate_profile
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = REPO_ROOT / "data" / "test_samples"
 
-PDF_DIR = REPO_ROOT / "data" / "pdfs"
+PDF_DIR = REPO_ROOT / "data" / "generated_cvs"
+REAL_DIR = REPO_ROOT / "data" / "real_world_cvs"
 JD_DIR = REPO_ROOT / "data" / "jd_samples"
 
 # The three graded pairs keep their short keys: the expected/*.yaml fixtures are named
@@ -36,15 +39,32 @@ GRADED_JDS = {
     "half": JD_DIR / "ml_mobile_product_engineer.txt",
     "none": JD_DIR / "executive_pastry_chef.txt",
 }
+
+
+def _discover(directory: Path, suffix: str, prefix: str = "") -> dict[str, Path]:
+    """Every document in a directory, keyed by stem, minus the graded ones.
+
+    Discovered rather than listed so dropping a new CV into data/real_world_cvs/
+    puts it in the matrix without editing this file. `prefix` keeps the
+    real-world stems ('1', '2', ...) from colliding with anything else and keeps
+    the printed pair names readable.
+    """
+    graded = {p.name for p in (*GRADED_CVS.values(), *GRADED_JDS.values())}
+    return {
+        f"{prefix}{path.stem}": path
+        for path in sorted(directory.glob(f"*{suffix}"))
+        if path.name not in graded and is_cv(path)
+    }
+
+
+# Everything else in the corpus. The generated CVs the graded set does not use, the
+# eight usable real-world CVs, and the two extra JDs -- so `--all` means the whole
+# of data/, 14 CVs x 5 JDs = 70 pairs, not a hand-maintained subset that goes stale.
 EXTRA_CVS = {
-    "amina": PDF_DIR / "amina_saleh_ml_engineer.pdf",
-    "leila": PDF_DIR / "leila_darwish_cv_engineer.pdf",
-    "omar": PDF_DIR / "omar_haddad_junior_analyst.pdf",
+    **_discover(PDF_DIR, ".pdf"),
+    **(_discover(REAL_DIR, ".pdf", prefix="real") if REAL_DIR.is_dir() else {}),
 }
-EXTRA_JDS = {
-    "junior": JD_DIR / "junior_ml_engineer.txt",
-    "nlp": JD_DIR / "senior_nlp_engineer.txt",
-}
+EXTRA_JDS = _discover(JD_DIR, ".txt")
 CVS = {**GRADED_CVS, **EXTRA_CVS}
 JDS = {**GRADED_JDS, **EXTRA_JDS}
 

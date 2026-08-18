@@ -1,0 +1,156 @@
+Abdulhafez Alkurdi 
+Software Developer | AI Specialist | Competitive Programmer 
+Address: Damascus, Syria | Phone: 0997074759 | Email: abdulhafezalkurdi@gmail.com | 
+ GitHub: https://github.com/AbdulHafez-Alkrudi  
+ 
+Professional Summary 
+Aspiring Software Developer and 5th-year IT Engineering student specializing in Artificial Intelligence. 
+Possesses over one year of professional experience in Full-Stack development using Laravel framework 
+and Vue.js. Proven competitive programmer with two Silver Medals and a 2nd Place finish in the 
+Damascus Collegiate Programming Contest (DCPC). Combines strong back-end engineering skills with a 
+deep conceptual understanding of advanced AI. 
+Technical Skills 
+• 
+Back-End Development: Laravel, PHP, NestJS, RESTful APIs, Database Design (ERD, 
+Normalization, Indexing), Modular Architecture. 
+• 
+Front-End & Tools: Vue.js, JavaScript, Python, SQL, Git. 
+• 
+Practical AI Implementation: Retrieval-Augmented Generation (RAG), Semantic Search, 
+Re-ranking, wav2vec Fine-tuning, Decision Trees, Random Forests, Regressions (Linear, 
+Polynomial). 
+• 
+Conceptual AI Knowledge: Large Language Models (LLMs), Autonomous Agents, 
+Attention Mechanisms, RNNs, CNNs. 
+• 
+Machine Learning Frameworks: TensorFlow, Keras, PyTorch, NLP Preprocessing, 
+Reinforcement Learning (REINFORCE), Pandas, Numpy. 
+ 
+COMPETITIVE PROGRAMMING & ACHIEVEMENTS 
+• 
+DCPC Qualification Round: 1st Place Overall in DCPC 2025. 
+• 
+Damascus University Collegiate Programming Contest 2026(DCPC): 2nd Place Overall | Silver 
+Medalist. 
+• 
+Damascus University Collegiate Programming Contest 2025(DCPC): 4th Place Overall | Silver 
+Medalist.  
+• 
+Syrian Collegiate Programming Contest 2025(SCPC): 17th Place. 
+• 
+Codeforces: "Expert" Rating (Handle: Lord_Wrongmort). 
+• 
+Leadership: ACM Coach at Damascus University, mentoring and teaching students’ algorithms 
+and advanced data structures. 
+ 
+ 
+
+Professional Experience 
+Full-Stack Developer 
+Transforat Company – Remote | Dec 2024 – Present 
+• 
+Developing and maintaining Gudea, a medicine tracking platform, using Laravel and 
+Vue.js. 
+• 
+Collaborating with front-end developers to implement scalable and efficient APIs. 
+• 
+Resolving front-end bugs and improving UI functionality in Vue.js components. 
+• 
+Writing clean, maintainable code. 
+Freelance Full-Stack Developer | RegiRemit 
+Remote | Apr 2026 – Jun 2026 
+• 
+Developed and maintained a private document archiving system for remittance 
+companies using NestJS and Vue.js. 
+• 
+Built front-end features and contributed to the back-end implementation. 
+• 
+Designed parts of the application's modular architecture and participated in database 
+schema design. 
+• 
+Fixed production bugs and implemented enhancements across the system. 
+• 
+Deployed the application on clients' private servers and gained practical experience with 
+Nginx deployment and configuration. 
+• 
+Developed secure archiving workflows for remittance receipts, government books, and 
+other official business documents. 
+Freelance Back-End Developer | Quick Sale Application  
+Remote | May 2025 – Oct 2025 
+• 
+Developed the back-end for Quick Sale, a classified advertisements platform 
+successfully launched on Google Play and the Apple Store. 
+• 
+Designed and developed RESTful APIs using Laravel to handle core features, including 
+ad creation, user authentication, and secure data management. 
+• 
+Implemented Advanced Filtering and comprehensive Categories to enhance search 
+functionality and user experience for mobile applications. 
+• 
+Optimized performance and ensured secure API endpoints to provide robust integration 
+for mobile platforms. 
+ 
+ARTIFICIAL INTELLIGENCE PROJECTS 
+Neural-Network (Custom Micro-grad Implementation) 
+• 
+Developed a simple neural network from scratch in Python  
+• 
+Implemented a Value class to represent nodes in a computational graph with 
+forward/backward operations, enabling automatic differentiation and backpropagation.  
+
+• 
+Built a small multi-layer perceptron (MLP), trained it via gradient descent, and visualized the 
+computation graph using Graphviz to aid debugging 
+Link: Neural Networks 
+Machine Learning Algorithms Implementation (Foundational ML Library) 
+• 
+Programmed a suite of machine-learning algorithms from first principles. 
+• 
+Implemented single, multiple, and polynomial linear regression, including functions for 
+computing cost, performing gradient descent, and generating predictions. 
+• 
+Developed a binary decision-tree classifier that calculates entropy and information gain, 
+selects optimal splits, and builds the tree recursively. 
+• 
+Integrated additional algorithms including Random Forest, Naïve Bayes, and Logistic 
+Regression, using scikit-learn equivalents for benchmarking. 
+ 
+Link: Machine Learning 
+Huroof: Arabic Learning for Non-Speakers 
+• 
+Fine-tuned the wav2vec model to recognize Arabic letter pronunciation with diacritics. 
+• 
+Led a data collection initiative involving 40 specialized students to build a high-accuracy 
+dataset of phonetic "Makharij". 
+Arabic-Punctuation-Classifier (Data Preprocessing for NLP and building Base-Models) 
+• 
+Designed a preprocessing pipeline for an Arabic punctuation classification task. 
+• 
+Developed Python utilities to assemble vocabularies of Arabic letters, numerals, 
+punctuation, and diacritics. 
+• 
+Implemented classes to analyze character frequencies, remove unwanted characters, 
+and clean the dataset to produce tokenized training/validation splits. 
+• 
+Building base model starting from very-simple ones like predicting the punctuation only 
+at the end of the sentence, to more advanced one which is BiLSTM model  
+Reinforcement Learning: Policy-Gradient Agent 
+• 
+Implemented the REINFORCE algorithm using TensorFlow and Keras for the CartPole-v1 
+environment. 
+• 
+Achieved the environment's maximum score of 500 through optimized reward 
+discounting. 
+ 
+ 
+Education 
+Bachelor of Science in Information Technology Engineering (ITE), Specializing in Artificial Intelligence 
+Damascus University, Damascus, Syria 
+Expected Graduation: 2026/June  
+
+Relevant Coursework: Database Systems, Algorithms, Artificial Intelligence, Machine Learning, Software 
+Engineering 
+ 
+Languages 
+- Arabic: Native 
+- English: Proficient

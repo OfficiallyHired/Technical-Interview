@@ -1,0 +1,134 @@
+Eng. Muhammad Obadaa Almasri 
+Mobile: +963-993484732 
+Address: Damascus | Syria 
+E-mail: obadaa.masri@gmail.com 
+Github: github.com/MuhammdObadaa 
+Gitlab: gitlab.com/MuhammadObadaa 
+Linkedin: linkedin.com/in/muhammad-obadaa-almasri 
+___________________________________________________________________________ 
+About me: 
+Enthusiastic junior back-end developer with over one year of experience in Laravel and PHP. Skilled in 
+problem-solving and critical thinking, with a strong commitment to learning and growth in information 
+technology. 
+Education: 
+ Information Technology with a specialization in Artificial Intelligence, Damascus University (Active since 2021). 
+ English language in Golden Milestone Institute. 5A (9th) Active. 
+Work experience: 
+ Junior back-end developer Point.  
+ 
+            Part time | Active Since: Sep 2024 
+Contributed to system development and refactoring using the Laravel framework. 
+Projects: 
+ Norway roznama system:  
+ 
+ 
+ 
+ 
+   
+  Active: Dec 2024 
+An Islamic system designed to provide many during-day muslim services in Norway; prayer 
+reminder, Al Qibla direction compass and blogs and advice sharing. Developed using Laravel with a 
+repository-service structure and PostgreSQL as the database. Integrated Swagger for API documentation and 
+deployed the backend system on a production server with Docker configuration. Contributed to backend 
+system design and implementation. 
+ Classroom management system:  
+ 
+ 
+ 
+    
+              Jun 2024 
+A real project for “Ayen mnen” high school that schedules classes, organizes teachers’ yearly plans, 
+provides statistics, and integrates with an existing pure php system for school management. I 
+contributed in MySQL Database designing and system developing with Laravel framework using 
+Sanctum for authenticate both teachers and classes, designed and implementing the logic for the 
+lessons plan and latency check, providing the main statistics about teachers, periods and plans. 
+ Halim: 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    
+              Jan 2024 
+Learning management system to sell and publish courses online, with 3 main roles: mentor, student 
+and admin, supporting real-time chatting and notifications with websockets and pusher provided by 
+Laravel, it has a mini recommendation system based on interests and a store to sell discounts and 
+many “Halim” items by in-app-gained points, Contributed to authentication and authorization modules, 
+implemented real-time chat and notifications using WebSockets and Pusher, and developed automated 
+certificate generation. 
+
+ School-link system refactor: 
+ 
+ 
+ 
+ 
+   
+  Active: Nov 2024  
+Refactor a real school management system into different structure, I am contributing in system 
+building and feature and unit testing providing. 
+ MedHub-backend: 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  Nov 2023 
+A backend system which handles orders between pharmacists and a warehouse owner, It provides 
+notifications, statistics and charts for both pharmacists and the warehouse owner, Arabic-English 
+language support and many other features. Developed with Laravel framework on php language 
+and MySQL database technology, With the help of Firebase as a third party system. 
+Languages: 
+ English: Professional working proficiency. 
+ Arabic: Native Proficiency. 
+Training and certificates: 
+ DCPC participating (Damascuse Colligate Programming Contest) for over 2 years.  
+ 2022-2024 
+ Advanced Linux  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+           2023 
+ WRO (World Robot Olympiad) participating certificate. 
+ 
+ 
+ 
+    
+           2022 
+ Lego and Arduino programming certificates.  
+ 
+ 
+ 
+ 
+  
+ 2017-2022 
+Skills: 
+ Good Team-Working and Communication abilities. 
+ Desktop application languages: Java, Lua, C and C++, Server-side language: PHP (Laravel). 
+ 
+Proficient in RESTful API development, design and integration. 
+ Good knowledge of front-end technologies: HTML5, CSS3, JavaScript. 
+ Database designing and query languages for database technologies: SQL, MySQL, PostgreSQL. 
+ Version control and collaboration using Git, GitHub and GitLab. 
+ Some virtualization practice using docker. 
+ Good understanding of many design patterns and system architectures. 
+ Bug tracking with Debugging, troubleshooting and automating tools (Python, bash, PowerShell, ...). 
+ Problem-solving as a competitive programmer in many platforms and sites for over 2 years. 
+ Good understanding of code’s and query’s time and space efficiency. 
+ Advanced algorithms and data structure knowledge and practicing. 
+ Good Knowledge in server operating systems for many Linux distributions (Ubuntu, Fedora,...). 
+ Interested in information security concepts with basic Network knowledge.  
+ 
+References 
+ available upon request

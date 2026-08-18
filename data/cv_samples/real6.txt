@@ -1,0 +1,73 @@
+AbdAlrahman Alhamod 
+jadat bakla, 208 
+Syria, Damascus, kafarsousa  
+Cell: 09xxxxxx 
+Tel: (011)21xxxxx 
+E-Mail: abd.alrrahman.alhamod@gmail.com 
+ 
+Senior Front-End Web Developer 
+Developing responsive web pages with high performance, experienced with many js and css 
+frameworks, excellent communications skills and negotiating with clients, affective in working with 
+teammates 
+Summary: 
+• 
+ Extensive knowledge with semantic HTML5, CSS3/4 and preprocessors like LESS or 
+SASS. 
+• 
+Relevant work experience (Minimum 2-3 years) in modern JavaScript 
+frameworks/libraries like Angular 2 - latest / React / Vue.js. 
+• 
+Great knowledge of Javascript ES6+, TypeScript, Babel, Node.js, Webpack, State 
+management: Redux / Flux, Server-Side Rendering (SSR), Single Page Apps (SPAs). 
+• 
+Experience with frontend monorepo arch. with Yarn workspaces & Lerna. 
+• 
+Ability to write Unit and Integration tests (Jest, Mocha, Karma etc.). Better 
+understanding of CI/CD, Git and command line tools. 
+• 
+Proficient understanding of E2E test frameworks (WebdriverIO, Cypress, Protractor) 
+• 
+Good understanding of front-end development and integration with CMS (headless) like 
+Drupal, Tridion, Adobe Experience Manager (AEM) etc. 
+• 
+Experience in building Mobile Native apps / Hybrid apps 
+• 
+The ability to quickly understand and work with complex enterprise environments. 
+• 
+Familiarity with UX principles and best practices. UI designs in Adobe Photoshop, 
+Adobe Experience Design, Sketch or Zeplin  
+
+ Experience: 
+ 
+• 
+Team Leader, Meta cooperation, Web Development Department, 2028-present 
+• 
+Managing a team consist of 12 front-end developers  
+• 
+Supervising on the hall process on all Current projects  
+• 
+Train temporary workers in web pages developing procedures 
+• 
+Junior front-end developer, Meta cooperation, Web Development Department, 2025-
+2028 
+• 
+Creating html and css templates 
+• 
+Coding js for developed pages 
+• 
+Editing other teammates work  
+• 
+Freelance Developer, toptal and stepstone website,2022-2025 
+• 
+Creating full responsive web pages 
+• 
+Negotiating with clients  
+• 
+Developing a brand-new web pages styles 
+ 
+ 
+Education:  
+• 
+M.S in Software Engineering, Damascus University, Damascus, 2028 
+• 
+B.S in information Technology, Damascus University, Damascus, 2026

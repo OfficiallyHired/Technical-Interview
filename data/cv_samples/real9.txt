@@ -1,0 +1,119 @@
+Mohamad Sami Yaseen 
+Back-End Developer | AI Engineering Student
+Back-End developer and AI engineering student specializing in educational technology and 
+scalable system architecture. Former ACM DCPC competitor with strong algorithmic 
+foundations. Expertise in Laravel, API design, clean architecture, building robust database 
+schemas that balance normalization and denormalization for performance and AI integration 
+for impactful real-world solutions.
+Professional Experience
+Back-End Developer Intern | Point Company, Damascus
+September 2024 – December 2024
+Implemented a file management system (Drive clone) using Laravel following API 
+design best practices.
+Applied clean architecture principles, Action design pattern, query optimization, and 
+database design improvements.
+Projects
+Rafid — Classroom Management System
+Project Manager & Back-End Developer & Operations Lead
+Overview: an enterprise-grade classroom management platform for Damascus schools that 
+operates on local and central networks, offering an interactive teacher interface for real-time 
+student tracking (points, behavior, commendations). Key features include a complex test 
+nomination algorithm, lesson tracking with automated performance analytics and reports, an 
+integrated communication system via Telegram API, and advanced data analysis dashboards 
+for management insights.
+Technical Architecture:
+API & Architecture: Redesigned RESTful API following best API design 
+conventions using Action/Service pattern; enforced Single-Responsibility Principle 
+across actions.
+Performance & Abstraction: Engineered multi-layered Redis caching and 
+abstraction using observers, filters, and loaders to accelerate queries and separation 
+of concerns.
+Data & Business Logic: Implemented complex business rules, high-level analytics 
+and automated report generation; developed robust database schema balancing 
+normalization and targeted denormalization for performance.
+UX & Ops: Led UX design to improve user experience; managed local network 
+installation and server configuration for on-prem deployments.
+Halim — Learning Management System
+Back-End Developer 
+Overview: E-learning platform for publishing and selling online courses, featuring a multi-
+tiered course structure (categories, sections, lessons with videos, quizzes, and readings), 
+integrated file management, and gamification elements including points, badges, avatars, 
+and leaderboards. The system supports points redemption for rewards, automated certificate 
+generation, and personalized course recommendations based on user interests.
+Contact
+yasmohammad9989@gmail.com
+(+963 951 882 358) 
+mohammad-yassen
+github.com/MhdYa9
+Education
+Damascus University | Bachelor of 
+Science in Artificial Intelligence | 2022 
+– Present
+Technical Aspects
+Languages & Frameworks: PHP 
+(Laravel), Python (TensorFlow, Keras, 
+Seaborn, NumPy, Pandas), Java, C, SQL 
+(MySQL), Redis
+Development Expertise: RESTful API 
+Design, Database Design & 
+Optimization, Clean Architecture, 
+Design Patterns (Action/Service, 
+Observer), Query Optimization, 
+Caching Strategies
+Tools & Platforms: Git (GitHub, 
+GitLab), Google Cloud (Entry Level)
+AI & ML: Deep Learning, Dataset 
+Design and Labeling, Unsupervised 
+Learning, Data Analysis
+Professional Skill
+Communication | Presentation | 
+Stakeholder Management | Marketing | 
+Copywriting (Expert Level) | Project 
+Management | Leadership | Public 
+Speaking | Teaching | Algorithmic 
+Problem Solving
+Certificates
+Machine Learning Specialization Cert | 
+deepLearning.ai 
+Mohamad Sami Yaseen
+1
+
+Technical Architecture:
+Database & Relationships: Designed robust database models to handle complex 
+many-to-many relationships among courses, lessons, and user interactions.
+Content Organization & Search: Implemented hierarchical folder system and 
+advanced search/filtering functionalities for efficient content management.
+Recommendation Engine: Developed a basic recommendation system to personalize 
+course suggestions.
+Zakat Al-Muslim — Intelligent Zakat Determination System
+Knowledge Engineer & Inference Engine Developer
+Overview: A cross-platform mobile application (Flutter + Python) designed to automate the 
+determination and calculation of Zakat obligations according to Shafi‘i jurisprudence. The 
+system integrates a rule-based expert engine with a user-friendly interface to provide 
+accurate, personalized religious guidance grounded in classical Fiqh sources.
+Knowledge Engineering:
+Conducted extensive Fiqh research across multiple authoritative Shafi‘i references to 
+extract and formalize zakat rules and conditions.
+Translated intricate jurisprudential rulings into structured computational flowcharts and 
+decision trees for machine reasoning.
+Technical Architecture:
+Inference Engine: Developed a forward-chaining reasoning engine with Python, 
+enabling dynamic rule evaluation across diverse zakat types.
+Huroof — Arabic Letters Pronunciation Training Application
+Dataset Engineer & Project Coordinator
+Overview: An AI-assisted pronunciation learning platform designed for non-Arabic 
+speakers, combining auditory discrimination exercises and imitative learning to enhance 
+Arabic phoneme articulation. The system integrates a custom phonology dataset, a speech-
+recognition model (fine-tuned wav2vec2) , and an intuitive mobile interface for interactive 
+language training, I am currently
+Managing collaboration with Suhba Islamic Center (Venice) for future partnership
+Dataset Engineering:
+Designed and curated Arabic phonology datasets; supervised recording and annotation 
+for model training.
+Ensured dataset quality and alignment with speech-recognition model requirements, 
+processed noise removal.
+Languages
+•   Arabic - native
+•   English - C2 (EF Test)
+Mohamad Sami Yaseen
+2
