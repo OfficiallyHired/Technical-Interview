@@ -34,7 +34,7 @@ def main() -> int:
     parser.add_argument(
         "--packs",
         nargs="+",
-        default=["core", "mldl"],
+        default=["core", "mldl" , "cso", "genai"],
         help="named packs from src/knowledge/data/",
     )
     parser.add_argument(

@@ -371,7 +371,7 @@ nodes:
   - id: llm_fine_tuning
     label: LLM Fine-Tuning
     category: concept
-    aliases: [lora, qlora, peft, instruction tuning, rlhf]
+    aliases: [instruction tuning]
     definition: "Adapting a pretrained large language model to a domain or instruction-following style."
 
   - id: prompt_engineering

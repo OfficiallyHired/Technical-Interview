@@ -127,7 +127,7 @@ class Settings(BaseSettings):
         return cleaned
 
     ontology_packs: list[str] = Field(
-        default_factory=lambda: ["core", "mldl"],
+        default_factory=lambda: ["core", "mldl", "cso", "genai"],
         description="Ontology packs to load from src/knowledge/data/, merged into one "
         "graph. Should move in lockstep with target_topics.",
     )
