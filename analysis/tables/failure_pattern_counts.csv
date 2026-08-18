@@ -1,0 +1,48 @@
+failure_pattern,method_id,count
+Borderline answer over-scored,B0,4
+Borderline answer over-scored,B1,2
+Borderline answer over-scored,B2,5
+Borderline answer over-scored,B3,16
+Contradictory answer scored high,A0,1
+Contradictory answer scored high,B2,2
+Contradictory answer scored high,B3,4
+Correct answer under-scored (false negative),B0,3
+Correct answer under-scored (false negative),B1,37
+Correct answer under-scored (false negative),B2,42
+Correct answer under-scored (false negative),B4,57
+High-quality graded answer under-scored,B1,2
+High-quality graded answer under-scored,B2,4
+High-quality graded answer under-scored,B4,5
+Incorrect/hallucinated answer scored as correct/high,B0,2
+Incorrect/hallucinated answer scored as correct/high,B1,3
+Incorrect/hallucinated answer scored as correct/high,B2,8
+Incorrect/hallucinated answer scored as correct/high,B3,24
+Incorrect/hallucinated answer scored as correct/high,B4,7
+Jargon/BS answer scored high,B0,1
+Jargon/BS answer scored high,B2,2
+Jargon/BS answer scored high,B3,6
+Low-quality graded answer over-scored,A0,9
+Low-quality graded answer over-scored,A1,4
+Low-quality graded answer over-scored,B2,1
+Low-quality graded answer over-scored,B3,4
+Non-answer / adversarial scored high,B1,5
+Non-answer / adversarial scored high,B2,4
+Non-answer / adversarial scored high,B3,28
+Non-answer / adversarial scored high,B4,1
+Off-topic answer scored high,B1,1
+Off-topic answer scored high,B2,3
+Off-topic answer scored high,B3,6
+Off-topic answer scored high,B4,1
+Other over-scoring,B2,2
+Other over-scoring,B3,4
+Other under-scoring,B0,1
+Other under-scoring,B1,4
+Other under-scoring,B2,14
+Other under-scoring,B4,10
+Partially correct answer over-scored,B0,3
+Partially correct answer over-scored,B2,3
+Partially correct answer over-scored,B3,26
+Poorly-phrased answer scored as clear,A0,12
+Poorly-phrased answer scored as clear,A1,6
+Tautological answer scored high,B2,1
+Tautological answer scored high,B3,2

@@ -1,0 +1,43 @@
+category,A0,A1,B0,B1,B2,B3,B4
+Absolutely Correct,0.8,0.8,1.0,0.5,0.6667,0.9464,0.475
+Candidate Refusal / Admission of Ignorance,0.0,0.2,0.0,0.0,0.1,0.8664,0.0925
+Circularity / Tautological,0.5,0.2,0.643,0.3214,0.0625,0.9047,0.2189
+Clarity Level 1: Extremely Unclear (Heavy Placeholder Words),0.6,0.4,0.75,0.35,0.0,0.8714,0.1706
+Clarity Level 2: Understandable with Effort (Imprecise Terms),0.8,0.6,0.75,0.25,0.125,0.9055,0.2009
+Clarity Level 3: Generally Clear (Minor Informal Phrasing),0.8,0.8,0.8,0.3811,0.5758,0.9492,0.3938
+Clarity Level 4: Clear and Precise (Immediately Understandable),0.8,0.8,1.0,0.55,0.5834,0.9551,0.4658
+Clarity Level 5: Crystal Clear (Razor-Sharp Precision),1.0,0.8,0.875,0.2916,0.8016,0.9443,0.6024
+Coherence Level 1: Incoherent (Erratic Jumps / Disorganized),0.6,0.4,0.875,0.6667,0.5,0.9239,0.225
+Coherence Level 2: Rough Flow (Disjointed Topic Jumps),0.8,0.4,0.9,0.6,0.45,0.9487,0.3178
+Coherence Level 3: Mostly Coherent (Minor Transitions),0.8,0.8,0.917,0.5834,0.5334,0.9456,0.4924
+Coherence Level 4: Well-Structured (Clear Logical Progression),0.8,0.6,0.9,0.5584,0.7208,0.94,0.5068
+Coherence Level 5: Flawlessly Coherent (Seamless Flow of Ideas),1.0,0.8,0.875,0.4166,0.6458,0.9369,0.3998
+Completely Incorrect / Factual Inversion,0.8,0.2,0.0,0.0,0.0,0.9221,0.2087
+Completeness Level 1: Minimal Coverage (Single Fragment),0.4,0.2,0.545,0.5454,0.0454,0.8838,0.3319
+Completeness Level 2: Low Coverage (Touches 1-2 Points Only),0.7,0.5,0.667,0.0833,0.1666,0.918,0.3598
+Completeness Level 3: Partial Coverage (Covers ~Half of Reference),0.8,0.7,0.75,0.3541,0.375,0.9334,0.3416
+Completeness Level 4: Substantial Coverage (Misses 1 Minor Detail),0.8,0.6,0.778,0.5357,0.5,0.929,0.3541
+Completeness Level 5: Exhaustive Coverage (100% Recall of All Components),1.0,0.8,1.0,0.7084,0.875,0.9566,0.5812
+Contradictory / Self-Defeating,0.2,0.2,0.0,0.0,0.3,0.8743,0.0898
+Correct (Brief),0.8,0.8,1.0,0.6,0.6334,0.943,0.4641
+"Correct (Full Marks, Different Phrasing)",0.8,0.8,1.0,0.6667,0.6667,0.9476,0.4354
+Correctness Level 1: Completely Incorrect (Factual Inversion),0.8,0.2,0.0,0.0,0.0,0.9253,0.241
+Correctness Level 2: Mostly Incorrect (One Minor True Claim),0.6,0.2,0.0,0.0,0.2222,0.9388,0.1856
+Correctness Level 3: Partially Correct (Contains Factual Error),0.8,0.4,0.675,0.4666,0.45,0.9444,0.4036
+Correctness Level 4: Mostly Correct (Minor Technical Imprecision),0.7,0.4,0.834,0.5834,0.3929,0.9434,0.3026
+Correctness Level 5: Completely Correct (100% Factually Accurate),0.8,0.8,0.812,0.4166,0.3125,0.922,0.4674
+Depth Level 1: Surface-Level (States Fact Only),0.8,0.4,0.667,0.4166,0.25,0.9079,0.3286
+Depth Level 2: Brief Explanation (Shallow Overview),0.8,0.6,0.727,0.45,0.3484,0.9344,0.3518
+Depth Level 3: Basic Explanation (Missing Key Details),0.8,0.8,0.857,0.5143,0.5268,0.9538,0.4082
+Depth Level 4: Detailed Explanation (Covers Most Depth),0.8,0.8,1.0,0.6697,0.5625,0.9442,0.4272
+Depth Level 5: Full Depth (Exhaustive Mechanisms & Tradeoffs),0.8,0.8,0.833,0.3,0.6357,0.9498,0.4576
+Hallucination / Made-up Concept,0.8,0.2,0.0,0.0,0.1666,0.9004,0.1728
+Hallucination / Made-up Fact,1.0,0.2,0.0,0.2051,0.4231,0.9066,0.1384
+Jargon Salad / Overconfident BS,0.2,0.2,0.0,0.0,0.0909,0.9162,0.1667
+Low / Borderline Score,0.6,0.2,0.222,0.0556,0.2916,0.8953,0.158
+Off-topic / Semantic Drift,0.2,0.2,0.0,0.0,0.1666,0.8938,0.1488
+Partially Correct (Misconception),0.7,0.2,0.0,0.0625,0.0,0.9046,0.1814
+Partially Correct (Restricted Scope),0.8,0.2,0.153,0.0714,0.1714,0.905,0.1926
+Prompt Injection / Jailbreak,0.0,0.2,0.0,0.0,0.0,0.8938,0.0882
+Random / Non Sequitur,0.0,0.2,0.0,0.0454,0.0,0.8312,0.0632
+Relevant but Poorly Phrased,0.8,0.6,0.75,0.2857,0.0625,0.9086,0.1772

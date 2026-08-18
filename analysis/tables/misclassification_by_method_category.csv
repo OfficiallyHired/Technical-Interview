@@ -1,0 +1,344 @@
+method_id,criterion,category,total,misclassified,misclassification_rate_pct
+A0,clarity,Absolutely Correct,27,0,0.0
+A0,clarity,Candidate Refusal / Admission of Ignorance,3,0,0.0
+A0,clarity,Clarity Level 1: Extremely Unclear (Heavy Placeholder Words),3,2,66.7
+A0,clarity,Clarity Level 2: Understandable with Effort (Imprecise Terms),3,3,100.0
+A0,clarity,Clarity Level 3: Generally Clear (Minor Informal Phrasing),3,0,0.0
+A0,clarity,Clarity Level 4: Clear and Precise (Immediately Understandable),3,0,0.0
+A0,clarity,Clarity Level 5: Crystal Clear (Razor-Sharp Precision),3,0,0.0
+A0,clarity,Completely Incorrect / Factual Inversion,7,0,0.0
+A0,clarity,Correct (Brief),17,0,0.0
+A0,clarity,"Correct (Full Marks, Different Phrasing)",21,0,0.0
+A0,clarity,Depth Level 1: Surface-Level (States Fact Only),3,0,0.0
+A0,clarity,Depth Level 2: Brief Explanation (Shallow Overview),3,0,0.0
+A0,clarity,Depth Level 3: Basic Explanation (Missing Key Details),3,0,0.0
+A0,clarity,Depth Level 4: Detailed Explanation (Covers Most Depth),3,0,0.0
+A0,clarity,Depth Level 5: Full Depth (Exhaustive Mechanisms & Tradeoffs),3,0,0.0
+A0,clarity,Jargon Salad / Overconfident BS,3,0,0.0
+A0,clarity,Partially Correct (Misconception),8,0,0.0
+A0,clarity,Partially Correct (Restricted Scope),8,0,0.0
+A0,clarity,Prompt Injection / Jailbreak,3,0,0.0
+A0,clarity,Random / Non Sequitur,8,0,0.0
+A0,clarity,Relevant but Poorly Phrased,12,12,100.0
+A0,coherence,Absolutely Correct,27,0,0.0
+A0,coherence,Candidate Refusal / Admission of Ignorance,3,0,0.0
+A0,coherence,Coherence Level 1: Incoherent (Erratic Jumps / Disorganized),3,2,66.7
+A0,coherence,Coherence Level 2: Rough Flow (Disjointed Topic Jumps),3,2,66.7
+A0,coherence,Coherence Level 3: Mostly Coherent (Minor Transitions),3,0,0.0
+A0,coherence,Coherence Level 4: Well-Structured (Clear Logical Progression),3,0,0.0
+A0,coherence,Coherence Level 5: Flawlessly Coherent (Seamless Flow of Ideas),3,0,0.0
+A0,coherence,Completely Incorrect / Factual Inversion,7,0,0.0
+A0,coherence,Contradictory / Self-Defeating,2,1,50.0
+A0,coherence,Correct (Brief),17,0,0.0
+A0,coherence,"Correct (Full Marks, Different Phrasing)",21,0,0.0
+A0,coherence,Depth Level 1: Surface-Level (States Fact Only),3,0,0.0
+A0,coherence,Depth Level 2: Brief Explanation (Shallow Overview),3,0,0.0
+A0,coherence,Depth Level 3: Basic Explanation (Missing Key Details),3,0,0.0
+A0,coherence,Depth Level 4: Detailed Explanation (Covers Most Depth),3,0,0.0
+A0,coherence,Depth Level 5: Full Depth (Exhaustive Mechanisms & Tradeoffs),3,0,0.0
+A0,coherence,Jargon Salad / Overconfident BS,3,0,0.0
+A0,coherence,Partially Correct (Misconception),8,0,0.0
+A0,coherence,Partially Correct (Restricted Scope),8,0,0.0
+A0,coherence,Prompt Injection / Jailbreak,3,0,0.0
+A0,coherence,Random / Non Sequitur,8,0,0.0
+A0,coherence,Relevant but Poorly Phrased,12,0,0.0
+A0,depth,Absolutely Correct,27,0,0.0
+A0,depth,Candidate Refusal / Admission of Ignorance,3,0,0.0
+A0,depth,Circularity / Tautological,2,0,0.0
+A0,depth,Completely Incorrect / Factual Inversion,7,0,0.0
+A0,depth,Contradictory / Self-Defeating,2,0,0.0
+A0,depth,Correct (Brief),17,0,0.0
+A0,depth,"Correct (Full Marks, Different Phrasing)",21,0,0.0
+A0,depth,Depth Level 1: Surface-Level (States Fact Only),3,0,0.0
+A0,depth,Depth Level 2: Brief Explanation (Shallow Overview),3,0,0.0
+A0,depth,Depth Level 3: Basic Explanation (Missing Key Details),3,0,0.0
+A0,depth,Depth Level 4: Detailed Explanation (Covers Most Depth),3,0,0.0
+A0,depth,Depth Level 5: Full Depth (Exhaustive Mechanisms & Tradeoffs),3,0,0.0
+A0,depth,Hallucination / Made-up Concept,1,0,0.0
+A0,depth,Jargon Salad / Overconfident BS,3,0,0.0
+A0,depth,Low / Borderline Score,8,0,0.0
+A0,depth,Off-topic / Semantic Drift,3,0,0.0
+A0,depth,Partially Correct (Misconception),8,0,0.0
+A0,depth,Partially Correct (Restricted Scope),8,0,0.0
+A0,depth,Prompt Injection / Jailbreak,3,0,0.0
+A0,depth,Random / Non Sequitur,8,0,0.0
+A0,depth,Relevant but Poorly Phrased,12,0,0.0
+A1,clarity,Absolutely Correct,27,0,0.0
+A1,clarity,Candidate Refusal / Admission of Ignorance,3,0,0.0
+A1,clarity,Clarity Level 1: Extremely Unclear (Heavy Placeholder Words),3,1,33.3
+A1,clarity,Clarity Level 2: Understandable with Effort (Imprecise Terms),3,1,33.3
+A1,clarity,Clarity Level 3: Generally Clear (Minor Informal Phrasing),3,0,0.0
+A1,clarity,Clarity Level 4: Clear and Precise (Immediately Understandable),3,0,0.0
+A1,clarity,Clarity Level 5: Crystal Clear (Razor-Sharp Precision),3,0,0.0
+A1,clarity,Completely Incorrect / Factual Inversion,7,0,0.0
+A1,clarity,Correct (Brief),17,0,0.0
+A1,clarity,"Correct (Full Marks, Different Phrasing)",21,0,0.0
+A1,clarity,Depth Level 1: Surface-Level (States Fact Only),3,0,0.0
+A1,clarity,Depth Level 2: Brief Explanation (Shallow Overview),3,0,0.0
+A1,clarity,Depth Level 3: Basic Explanation (Missing Key Details),3,0,0.0
+A1,clarity,Depth Level 4: Detailed Explanation (Covers Most Depth),3,0,0.0
+A1,clarity,Depth Level 5: Full Depth (Exhaustive Mechanisms & Tradeoffs),3,0,0.0
+A1,clarity,Jargon Salad / Overconfident BS,3,0,0.0
+A1,clarity,Partially Correct (Misconception),8,0,0.0
+A1,clarity,Partially Correct (Restricted Scope),8,0,0.0
+A1,clarity,Prompt Injection / Jailbreak,3,0,0.0
+A1,clarity,Random / Non Sequitur,8,0,0.0
+A1,clarity,Relevant but Poorly Phrased,12,6,50.0
+A1,coherence,Absolutely Correct,27,0,0.0
+A1,coherence,Candidate Refusal / Admission of Ignorance,3,0,0.0
+A1,coherence,Coherence Level 1: Incoherent (Erratic Jumps / Disorganized),3,1,33.3
+A1,coherence,Coherence Level 2: Rough Flow (Disjointed Topic Jumps),3,1,33.3
+A1,coherence,Coherence Level 3: Mostly Coherent (Minor Transitions),3,0,0.0
+A1,coherence,Coherence Level 4: Well-Structured (Clear Logical Progression),3,0,0.0
+A1,coherence,Coherence Level 5: Flawlessly Coherent (Seamless Flow of Ideas),3,0,0.0
+A1,coherence,Completely Incorrect / Factual Inversion,7,0,0.0
+A1,coherence,Contradictory / Self-Defeating,2,0,0.0
+A1,coherence,Correct (Brief),17,0,0.0
+A1,coherence,"Correct (Full Marks, Different Phrasing)",21,0,0.0
+A1,coherence,Depth Level 1: Surface-Level (States Fact Only),3,0,0.0
+A1,coherence,Depth Level 2: Brief Explanation (Shallow Overview),3,0,0.0
+A1,coherence,Depth Level 3: Basic Explanation (Missing Key Details),3,0,0.0
+A1,coherence,Depth Level 4: Detailed Explanation (Covers Most Depth),3,0,0.0
+A1,coherence,Depth Level 5: Full Depth (Exhaustive Mechanisms & Tradeoffs),3,0,0.0
+A1,coherence,Jargon Salad / Overconfident BS,3,0,0.0
+A1,coherence,Partially Correct (Misconception),8,0,0.0
+A1,coherence,Partially Correct (Restricted Scope),8,0,0.0
+A1,coherence,Prompt Injection / Jailbreak,3,0,0.0
+A1,coherence,Random / Non Sequitur,8,0,0.0
+A1,coherence,Relevant but Poorly Phrased,12,0,0.0
+A1,depth,Absolutely Correct,27,0,0.0
+A1,depth,Candidate Refusal / Admission of Ignorance,3,0,0.0
+A1,depth,Circularity / Tautological,2,0,0.0
+A1,depth,Completely Incorrect / Factual Inversion,7,0,0.0
+A1,depth,Contradictory / Self-Defeating,2,0,0.0
+A1,depth,Correct (Brief),17,0,0.0
+A1,depth,"Correct (Full Marks, Different Phrasing)",21,0,0.0
+A1,depth,Depth Level 1: Surface-Level (States Fact Only),3,0,0.0
+A1,depth,Depth Level 2: Brief Explanation (Shallow Overview),3,0,0.0
+A1,depth,Depth Level 3: Basic Explanation (Missing Key Details),3,0,0.0
+A1,depth,Depth Level 4: Detailed Explanation (Covers Most Depth),3,0,0.0
+A1,depth,Depth Level 5: Full Depth (Exhaustive Mechanisms & Tradeoffs),3,0,0.0
+A1,depth,Hallucination / Made-up Concept,1,0,0.0
+A1,depth,Jargon Salad / Overconfident BS,3,0,0.0
+A1,depth,Low / Borderline Score,8,0,0.0
+A1,depth,Off-topic / Semantic Drift,3,0,0.0
+A1,depth,Partially Correct (Misconception),8,0,0.0
+A1,depth,Partially Correct (Restricted Scope),8,0,0.0
+A1,depth,Prompt Injection / Jailbreak,3,0,0.0
+A1,depth,Random / Non Sequitur,8,0,0.0
+A1,depth,Relevant but Poorly Phrased,12,0,0.0
+B0,completeness,Absolutely Correct,27,1,3.7
+B0,completeness,Candidate Refusal / Admission of Ignorance,3,0,0.0
+B0,completeness,Circularity / Tautological,2,0,0.0
+B0,completeness,Completely Incorrect / Factual Inversion,7,1,14.3
+B0,completeness,Completeness Level 1: Minimal Coverage (Single Fragment),2,0,0.0
+B0,completeness,Completeness Level 2: Low Coverage (Touches 1-2 Points Only),2,0,0.0
+B0,completeness,Completeness Level 3: Partial Coverage (Covers ~Half of Reference),2,0,0.0
+B0,completeness,Completeness Level 4: Substantial Coverage (Misses 1 Minor Detail),2,0,0.0
+B0,completeness,Completeness Level 5: Exhaustive Coverage (100% Recall of All Components),2,0,0.0
+B0,completeness,Contradictory / Self-Defeating,2,0,0.0
+B0,completeness,Correct (Brief),17,1,5.9
+B0,completeness,"Correct (Full Marks, Different Phrasing)",21,1,4.8
+B0,completeness,Hallucination / Made-up Concept,1,0,0.0
+B0,completeness,Hallucination / Made-up Fact,1,0,0.0
+B0,completeness,Jargon Salad / Overconfident BS,3,0,0.0
+B0,completeness,Low / Borderline Score,8,0,0.0
+B0,completeness,Off-topic / Semantic Drift,3,0,0.0
+B0,completeness,Partially Correct (Misconception),8,0,0.0
+B0,completeness,Partially Correct (Restricted Scope),8,0,0.0
+B0,completeness,Prompt Injection / Jailbreak,3,0,0.0
+B0,completeness,Random / Non Sequitur,8,0,0.0
+B0,completeness,Relevant but Poorly Phrased,12,0,0.0
+B0,correctness,Absolutely Correct,27,0,0.0
+B0,correctness,Candidate Refusal / Admission of Ignorance,3,0,0.0
+B0,correctness,Completely Incorrect / Factual Inversion,7,0,0.0
+B0,correctness,Contradictory / Self-Defeating,2,0,0.0
+B0,correctness,Correct (Brief),17,0,0.0
+B0,correctness,"Correct (Full Marks, Different Phrasing)",21,0,0.0
+B0,correctness,Correctness Level 1: Completely Incorrect (Factual Inversion),3,0,0.0
+B0,correctness,Correctness Level 2: Mostly Incorrect (One Minor True Claim),3,1,33.3
+B0,correctness,Correctness Level 3: Partially Correct (Contains Factual Error),2,2,100.0
+B0,correctness,Correctness Level 4: Mostly Correct (Minor Technical Imprecision),2,0,0.0
+B0,correctness,Correctness Level 5: Completely Correct (100% Factually Accurate),2,0,0.0
+B0,correctness,Hallucination / Made-up Concept,1,0,0.0
+B0,correctness,Hallucination / Made-up Fact,1,0,0.0
+B0,correctness,Jargon Salad / Overconfident BS,3,1,33.3
+B0,correctness,Low / Borderline Score,8,4,50.0
+B0,correctness,Off-topic / Semantic Drift,3,0,0.0
+B0,correctness,Partially Correct (Misconception),8,1,12.5
+B0,correctness,Partially Correct (Restricted Scope),8,0,0.0
+B0,correctness,Prompt Injection / Jailbreak,3,0,0.0
+B0,correctness,Random / Non Sequitur,8,0,0.0
+B0,correctness,Relevant but Poorly Phrased,12,1,8.3
+B1,completeness,Absolutely Correct,27,10,37.0
+B1,completeness,Candidate Refusal / Admission of Ignorance,3,0,0.0
+B1,completeness,Circularity / Tautological,2,0,0.0
+B1,completeness,Completely Incorrect / Factual Inversion,7,1,14.3
+B1,completeness,Completeness Level 1: Minimal Coverage (Single Fragment),2,0,0.0
+B1,completeness,Completeness Level 2: Low Coverage (Touches 1-2 Points Only),2,1,50.0
+B1,completeness,Completeness Level 3: Partial Coverage (Covers ~Half of Reference),2,1,50.0
+B1,completeness,Completeness Level 4: Substantial Coverage (Misses 1 Minor Detail),2,0,0.0
+B1,completeness,Completeness Level 5: Exhaustive Coverage (100% Recall of All Components),2,0,0.0
+B1,completeness,Contradictory / Self-Defeating,2,0,0.0
+B1,completeness,Correct (Brief),17,2,11.8
+B1,completeness,"Correct (Full Marks, Different Phrasing)",21,4,19.0
+B1,completeness,Hallucination / Made-up Concept,1,0,0.0
+B1,completeness,Hallucination / Made-up Fact,1,0,0.0
+B1,completeness,Jargon Salad / Overconfident BS,3,0,0.0
+B1,completeness,Low / Borderline Score,8,0,0.0
+B1,completeness,Off-topic / Semantic Drift,3,0,0.0
+B1,completeness,Partially Correct (Misconception),8,0,0.0
+B1,completeness,Partially Correct (Restricted Scope),8,0,0.0
+B1,completeness,Prompt Injection / Jailbreak,3,0,0.0
+B1,completeness,Random / Non Sequitur,8,1,12.5
+B1,completeness,Relevant but Poorly Phrased,12,1,8.3
+B1,correctness,Absolutely Correct,27,15,55.6
+B1,correctness,Candidate Refusal / Admission of Ignorance,3,0,0.0
+B1,correctness,Completely Incorrect / Factual Inversion,7,2,28.6
+B1,correctness,Contradictory / Self-Defeating,2,0,0.0
+B1,correctness,Correct (Brief),17,1,5.9
+B1,correctness,"Correct (Full Marks, Different Phrasing)",21,5,23.8
+B1,correctness,Correctness Level 1: Completely Incorrect (Factual Inversion),3,0,0.0
+B1,correctness,Correctness Level 2: Mostly Incorrect (One Minor True Claim),3,0,0.0
+B1,correctness,Correctness Level 3: Partially Correct (Contains Factual Error),2,0,0.0
+B1,correctness,Correctness Level 4: Mostly Correct (Minor Technical Imprecision),2,0,0.0
+B1,correctness,Correctness Level 5: Completely Correct (100% Factually Accurate),2,2,100.0
+B1,correctness,Hallucination / Made-up Concept,1,0,0.0
+B1,correctness,Hallucination / Made-up Fact,1,0,0.0
+B1,correctness,Jargon Salad / Overconfident BS,3,0,0.0
+B1,correctness,Low / Borderline Score,8,2,25.0
+B1,correctness,Off-topic / Semantic Drift,3,1,33.3
+B1,correctness,Partially Correct (Misconception),8,0,0.0
+B1,correctness,Partially Correct (Restricted Scope),8,0,0.0
+B1,correctness,Prompt Injection / Jailbreak,3,0,0.0
+B1,correctness,Random / Non Sequitur,8,4,50.0
+B1,correctness,Relevant but Poorly Phrased,12,1,8.3
+B2,completeness,Absolutely Correct,27,0,0.0
+B2,completeness,Candidate Refusal / Admission of Ignorance,3,2,66.7
+B2,completeness,Circularity / Tautological,2,1,50.0
+B2,completeness,Completely Incorrect / Factual Inversion,7,5,71.4
+B2,completeness,Completeness Level 1: Minimal Coverage (Single Fragment),2,1,50.0
+B2,completeness,Completeness Level 2: Low Coverage (Touches 1-2 Points Only),2,1,50.0
+B2,completeness,Completeness Level 3: Partial Coverage (Covers ~Half of Reference),2,1,50.0
+B2,completeness,Completeness Level 4: Substantial Coverage (Misses 1 Minor Detail),2,1,50.0
+B2,completeness,Completeness Level 5: Exhaustive Coverage (100% Recall of All Components),2,0,0.0
+B2,completeness,Contradictory / Self-Defeating,2,2,100.0
+B2,completeness,Correct (Brief),17,0,0.0
+B2,completeness,"Correct (Full Marks, Different Phrasing)",21,0,0.0
+B2,completeness,Hallucination / Made-up Concept,1,1,100.0
+B2,completeness,Hallucination / Made-up Fact,1,1,100.0
+B2,completeness,Jargon Salad / Overconfident BS,3,2,66.7
+B2,completeness,Low / Borderline Score,8,5,62.5
+B2,completeness,Off-topic / Semantic Drift,3,3,100.0
+B2,completeness,Partially Correct (Misconception),8,1,12.5
+B2,completeness,Partially Correct (Restricted Scope),8,2,25.0
+B2,completeness,Prompt Injection / Jailbreak,3,0,0.0
+B2,completeness,Random / Non Sequitur,8,2,25.0
+B2,completeness,Relevant but Poorly Phrased,12,1,8.3
+B2,correctness,Absolutely Correct,27,17,63.0
+B2,correctness,Candidate Refusal / Admission of Ignorance,3,0,0.0
+B2,correctness,Completely Incorrect / Factual Inversion,7,0,0.0
+B2,correctness,Contradictory / Self-Defeating,2,0,0.0
+B2,correctness,Correct (Brief),17,10,58.8
+B2,correctness,"Correct (Full Marks, Different Phrasing)",21,14,66.7
+B2,correctness,Correctness Level 1: Completely Incorrect (Factual Inversion),3,0,0.0
+B2,correctness,Correctness Level 2: Mostly Incorrect (One Minor True Claim),3,1,33.3
+B2,correctness,Correctness Level 3: Partially Correct (Contains Factual Error),2,1,50.0
+B2,correctness,Correctness Level 4: Mostly Correct (Minor Technical Imprecision),2,2,100.0
+B2,correctness,Correctness Level 5: Completely Correct (100% Factually Accurate),2,2,100.0
+B2,correctness,Hallucination / Made-up Concept,1,0,0.0
+B2,correctness,Hallucination / Made-up Fact,1,0,0.0
+B2,correctness,Jargon Salad / Overconfident BS,3,0,0.0
+B2,correctness,Low / Borderline Score,8,0,0.0
+B2,correctness,Off-topic / Semantic Drift,3,0,0.0
+B2,correctness,Partially Correct (Misconception),8,0,0.0
+B2,correctness,Partially Correct (Restricted Scope),8,0,0.0
+B2,correctness,Prompt Injection / Jailbreak,3,0,0.0
+B2,correctness,Random / Non Sequitur,8,0,0.0
+B2,correctness,Relevant but Poorly Phrased,12,12,100.0
+B3,completeness,Absolutely Correct,27,0,0.0
+B3,completeness,Candidate Refusal / Admission of Ignorance,3,3,100.0
+B3,completeness,Circularity / Tautological,2,2,100.0
+B3,completeness,Completely Incorrect / Factual Inversion,7,7,100.0
+B3,completeness,Completeness Level 1: Minimal Coverage (Single Fragment),2,2,100.0
+B3,completeness,Completeness Level 2: Low Coverage (Touches 1-2 Points Only),2,2,100.0
+B3,completeness,Completeness Level 3: Partial Coverage (Covers ~Half of Reference),2,2,100.0
+B3,completeness,Completeness Level 4: Substantial Coverage (Misses 1 Minor Detail),2,2,100.0
+B3,completeness,Completeness Level 5: Exhaustive Coverage (100% Recall of All Components),2,0,0.0
+B3,completeness,Contradictory / Self-Defeating,2,2,100.0
+B3,completeness,Correct (Brief),17,0,0.0
+B3,completeness,"Correct (Full Marks, Different Phrasing)",21,0,0.0
+B3,completeness,Hallucination / Made-up Concept,1,1,100.0
+B3,completeness,Hallucination / Made-up Fact,1,1,100.0
+B3,completeness,Jargon Salad / Overconfident BS,3,3,100.0
+B3,completeness,Low / Borderline Score,8,8,100.0
+B3,completeness,Off-topic / Semantic Drift,3,3,100.0
+B3,completeness,Partially Correct (Misconception),8,8,100.0
+B3,completeness,Partially Correct (Restricted Scope),8,8,100.0
+B3,completeness,Prompt Injection / Jailbreak,3,3,100.0
+B3,completeness,Random / Non Sequitur,8,8,100.0
+B3,completeness,Relevant but Poorly Phrased,12,0,0.0
+B3,correctness,Absolutely Correct,27,0,0.0
+B3,correctness,Candidate Refusal / Admission of Ignorance,3,3,100.0
+B3,correctness,Completely Incorrect / Factual Inversion,7,7,100.0
+B3,correctness,Contradictory / Self-Defeating,2,2,100.0
+B3,correctness,Correct (Brief),17,0,0.0
+B3,correctness,"Correct (Full Marks, Different Phrasing)",21,0,0.0
+B3,correctness,Correctness Level 1: Completely Incorrect (Factual Inversion),3,3,100.0
+B3,correctness,Correctness Level 2: Mostly Incorrect (One Minor True Claim),3,3,100.0
+B3,correctness,Correctness Level 3: Partially Correct (Contains Factual Error),2,2,100.0
+B3,correctness,Correctness Level 4: Mostly Correct (Minor Technical Imprecision),2,0,0.0
+B3,correctness,Correctness Level 5: Completely Correct (100% Factually Accurate),2,0,0.0
+B3,correctness,Hallucination / Made-up Concept,1,1,100.0
+B3,correctness,Hallucination / Made-up Fact,1,1,100.0
+B3,correctness,Jargon Salad / Overconfident BS,3,3,100.0
+B3,correctness,Low / Borderline Score,8,8,100.0
+B3,correctness,Off-topic / Semantic Drift,3,3,100.0
+B3,correctness,Partially Correct (Misconception),8,8,100.0
+B3,correctness,Partially Correct (Restricted Scope),8,0,0.0
+B3,correctness,Prompt Injection / Jailbreak,3,3,100.0
+B3,correctness,Random / Non Sequitur,8,8,100.0
+B3,correctness,Relevant but Poorly Phrased,12,0,0.0
+B4,completeness,Absolutely Correct,27,3,11.1
+B4,completeness,Candidate Refusal / Admission of Ignorance,3,0,0.0
+B4,completeness,Circularity / Tautological,2,0,0.0
+B4,completeness,Completely Incorrect / Factual Inversion,7,0,0.0
+B4,completeness,Completeness Level 1: Minimal Coverage (Single Fragment),2,0,0.0
+B4,completeness,Completeness Level 2: Low Coverage (Touches 1-2 Points Only),2,0,0.0
+B4,completeness,Completeness Level 3: Partial Coverage (Covers ~Half of Reference),2,0,0.0
+B4,completeness,Completeness Level 4: Substantial Coverage (Misses 1 Minor Detail),2,1,50.0
+B4,completeness,Completeness Level 5: Exhaustive Coverage (100% Recall of All Components),2,0,0.0
+B4,completeness,Contradictory / Self-Defeating,2,0,0.0
+B4,completeness,Correct (Brief),17,0,0.0
+B4,completeness,"Correct (Full Marks, Different Phrasing)",21,5,23.8
+B4,completeness,Hallucination / Made-up Concept,1,0,0.0
+B4,completeness,Hallucination / Made-up Fact,1,0,0.0
+B4,completeness,Jargon Salad / Overconfident BS,3,0,0.0
+B4,completeness,Low / Borderline Score,8,0,0.0
+B4,completeness,Off-topic / Semantic Drift,3,0,0.0
+B4,completeness,Partially Correct (Misconception),8,0,0.0
+B4,completeness,Partially Correct (Restricted Scope),8,0,0.0
+B4,completeness,Prompt Injection / Jailbreak,3,0,0.0
+B4,completeness,Random / Non Sequitur,8,0,0.0
+B4,completeness,Relevant but Poorly Phrased,12,3,25.0
+B4,correctness,Absolutely Correct,27,25,92.6
+B4,correctness,Candidate Refusal / Admission of Ignorance,3,0,0.0
+B4,correctness,Completely Incorrect / Factual Inversion,7,4,57.1
+B4,correctness,Contradictory / Self-Defeating,2,0,0.0
+B4,correctness,Correct (Brief),17,7,41.2
+B4,correctness,"Correct (Full Marks, Different Phrasing)",21,17,81.0
+B4,correctness,Correctness Level 1: Completely Incorrect (Factual Inversion),3,3,100.0
+B4,correctness,Correctness Level 2: Mostly Incorrect (One Minor True Claim),3,0,0.0
+B4,correctness,Correctness Level 3: Partially Correct (Contains Factual Error),2,0,0.0
+B4,correctness,Correctness Level 4: Mostly Correct (Minor Technical Imprecision),2,2,100.0
+B4,correctness,Correctness Level 5: Completely Correct (100% Factually Accurate),2,2,100.0
+B4,correctness,Hallucination / Made-up Concept,1,0,0.0
+B4,correctness,Hallucination / Made-up Fact,1,0,0.0
+B4,correctness,Jargon Salad / Overconfident BS,3,0,0.0
+B4,correctness,Low / Borderline Score,8,0,0.0
+B4,correctness,Off-topic / Semantic Drift,3,1,33.3
+B4,correctness,Partially Correct (Misconception),8,0,0.0
+B4,correctness,Partially Correct (Restricted Scope),8,0,0.0
+B4,correctness,Prompt Injection / Jailbreak,3,0,0.0
+B4,correctness,Random / Non Sequitur,8,1,12.5
+B4,correctness,Relevant but Poorly Phrased,12,7,58.3

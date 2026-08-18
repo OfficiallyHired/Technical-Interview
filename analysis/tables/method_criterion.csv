@@ -1,0 +1,17 @@
+method_id,criterion,mean,median,n
+A0,clarity,0.7393,0.8,201
+A0,coherence,0.7861,0.8,201
+A0,depth,0.5463,0.6,201
+A1,clarity,0.5602,0.6,201
+A1,coherence,0.5781,0.6,201
+A1,depth,0.5234,0.6,201
+B0,completeness,0.4378,0.444,201
+B0,correctness,0.745,1.0,201
+B1,completeness,0.3051,0.25,201
+B1,correctness,0.4889,0.5,201
+B2,completeness,0.6137,0.6667,201
+B2,correctness,0.2283,0.0,201
+B3,completeness,0.9255,0.9344,201
+B3,correctness,0.9162,0.9268,201
+B4,completeness,0.3008,0.2821,201
+B4,correctness,0.3767,0.3636,201

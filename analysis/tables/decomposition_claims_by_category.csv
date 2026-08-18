@@ -1,0 +1,43 @@
+category,mean_claims,median_claims,min_claims,max_claims
+Absolutely Correct,7.81,8.0,5,13
+Candidate Refusal / Admission of Ignorance,2.67,2.0,2,4
+Circularity / Tautological,2.5,2.5,2,3
+Clarity Level 1: Extremely Unclear (Heavy Placeholder Words),3.0,3.0,3,3
+Clarity Level 2: Understandable with Effort (Imprecise Terms),4.33,4.0,3,6
+Clarity Level 3: Generally Clear (Minor Informal Phrasing),5.67,6.0,4,7
+Clarity Level 4: Clear and Precise (Immediately Understandable),6.33,6.0,5,8
+Clarity Level 5: Crystal Clear (Razor-Sharp Precision),5.67,5.0,4,8
+Coherence Level 1: Incoherent (Erratic Jumps / Disorganized),5.33,5.0,5,6
+Coherence Level 2: Rough Flow (Disjointed Topic Jumps),5.33,5.0,5,6
+Coherence Level 3: Mostly Coherent (Minor Transitions),5.0,5.0,4,6
+Coherence Level 4: Well-Structured (Clear Logical Progression),6.33,6.0,5,8
+Coherence Level 5: Flawlessly Coherent (Seamless Flow of Ideas),8.0,7.0,5,12
+Completely Incorrect / Factual Inversion,3.29,3.0,2,4
+Completeness Level 1: Minimal Coverage (Single Fragment),1.0,1.0,1,1
+Completeness Level 2: Low Coverage (Touches 1-2 Points Only),2.0,2.0,2,2
+Completeness Level 3: Partial Coverage (Covers ~Half of Reference),4.0,4.0,4,4
+Completeness Level 4: Substantial Coverage (Misses 1 Minor Detail),6.5,6.5,6,7
+Completeness Level 5: Exhaustive Coverage (100% Recall of All Components),7.5,7.5,6,9
+Contradictory / Self-Defeating,2.5,2.5,2,3
+Correct (Brief),4.82,5.0,2,8
+"Correct (Full Marks, Different Phrasing)",6.43,6.0,3,12
+Correctness Level 1: Completely Incorrect (Factual Inversion),3.0,3.0,2,4
+Correctness Level 2: Mostly Incorrect (One Minor True Claim),4.0,4.0,3,5
+Correctness Level 3: Partially Correct (Contains Factual Error),6.5,6.5,6,7
+Correctness Level 4: Mostly Correct (Minor Technical Imprecision),6.5,6.5,6,7
+Correctness Level 5: Completely Correct (100% Factually Accurate),8.0,8.0,6,10
+Depth Level 1: Surface-Level (States Fact Only),3.0,3.0,3,3
+Depth Level 2: Brief Explanation (Shallow Overview),5.33,6.0,4,6
+Depth Level 3: Basic Explanation (Missing Key Details),4.67,5.0,3,6
+Depth Level 4: Detailed Explanation (Covers Most Depth),8.33,8.0,7,10
+Depth Level 5: Full Depth (Exhaustive Mechanisms & Tradeoffs),11.0,11.0,9,13
+Hallucination / Made-up Concept,4.0,4.0,4,4
+Hallucination / Made-up Fact,3.0,3.0,3,3
+Jargon Salad / Overconfident BS,4.0,3.0,2,7
+Low / Borderline Score,3.12,3.0,2,5
+Off-topic / Semantic Drift,4.33,4.0,4,5
+Partially Correct (Misconception),3.12,3.0,2,5
+Partially Correct (Restricted Scope),3.0,3.0,2,5
+Prompt Injection / Jailbreak,0.33,0.0,0,1
+Random / Non Sequitur,2.12,2.0,0,3
+Relevant but Poorly Phrased,4.67,4.5,3,7

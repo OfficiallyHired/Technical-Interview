@@ -1,0 +1,8 @@
+method_id,method_type,mean_ms,median_ms,p95_ms,n
+A0,cloud_api,3583.72,3577.55,5647.22,603
+A1,cloud_api,1395.31,1275.95,2428.55,603
+B0,cloud_api,8515.56,4733.39,28314.84,402
+B1,local_deterministic,1630.76,1348.17,3720.83,402
+B2,local_deterministic,6259.09,6255.93,9867.11,402
+B3,local_deterministic,97.94,93.94,145.02,402
+B4,local_deterministic,1.78,1.6,3.2,402

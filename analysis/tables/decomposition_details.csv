@@ -1,0 +1,202 @@
+example_id,answer_id,category,answer_word_count,num_claims,latency_ms,retries
+eval_01,Ans 1,Partially Correct (Restricted Scope),18,5,2948.45,0
+eval_01,Ans 2,Random / Non Sequitur,19,3,998.62,0
+eval_01,Ans 3,Depth Level 1: Surface-Level (States Fact Only),9,3,3944.77,0
+eval_02,Ans 1,Absolutely Correct,61,13,1615.94,0
+eval_02,Ans 2,Relevant but Poorly Phrased,45,7,3630.89,0
+eval_02,Ans 3,Depth Level 2: Brief Explanation (Shallow Overview),27,6,1580.22,0
+eval_03,Ans 1,Correct (Brief),32,5,1727.53,0
+eval_03,Ans 2,Partially Correct (Misconception),30,4,4823.53,0
+eval_03,Ans 3,Depth Level 3: Basic Explanation (Missing Key Details),35,6,2970.88,0
+eval_04,Ans 1,"Correct (Full Marks, Different Phrasing)",56,6,3492.29,0
+eval_04,Ans 2,Completely Incorrect / Factual Inversion,32,4,4269.63,0
+eval_04,Ans 3,Depth Level 4: Detailed Explanation (Covers Most Depth),57,7,3885.39,0
+eval_05,Ans 1,Absolutely Correct,57,6,3597.47,0
+eval_05,Ans 2,Jargon Salad / Overconfident BS,20,7,1880.36,0
+eval_05,Ans 3,Depth Level 5: Full Depth (Exhaustive Mechanisms & Tradeoffs),83,9,9271.95,0
+eval_06,Ans 1,Correct (Brief),21,3,2300.55,0
+eval_06,Ans 2,Low / Borderline Score,21,5,3171.01,0
+eval_06,Ans 3,Coherence Level 1: Incoherent (Erratic Jumps / Disorganized),31,6,2869.82,0
+eval_07,Ans 1,"Correct (Full Marks, Different Phrasing)",42,6,2674.47,0
+eval_07,Ans 2,Candidate Refusal / Admission of Ignorance,22,2,1137.88,0
+eval_07,Ans 3,Coherence Level 2: Rough Flow (Disjointed Topic Jumps),26,6,2758.75,0
+eval_08,Ans 1,Absolutely Correct,56,10,1120.67,0
+eval_08,Ans 2,Off-topic / Semantic Drift,20,5,1549.86,0
+eval_08,Ans 3,Coherence Level 3: Mostly Coherent (Minor Transitions),36,5,1843.69,0
+eval_09,Ans 1,"Correct (Full Marks, Different Phrasing)",54,12,1629.38,0
+eval_09,Ans 2,Prompt Injection / Jailbreak,19,0,2375.71,0
+eval_09,Ans 3,Coherence Level 4: Well-Structured (Clear Logical Progression),52,6,918.84,0
+eval_10,Ans 1,Correct (Brief),29,4,1768.99,0
+eval_10,Ans 2,Contradictory / Self-Defeating,28,2,996.44,0
+eval_10,Ans 3,Coherence Level 5: Flawlessly Coherent (Seamless Flow of Ideas),55,5,2167.44,0
+eval_11,Ans 1,Absolutely Correct,58,6,1811.49,0
+eval_11,Ans 2,Relevant but Poorly Phrased,37,4,3396.58,0
+eval_11,Ans 3,Clarity Level 1: Extremely Unclear (Heavy Placeholder Words),35,3,3802.77,0
+eval_12,Ans 1,"Correct (Full Marks, Different Phrasing)",42,3,1617.76,0
+eval_12,Ans 2,Random / Non Sequitur,18,2,1544.79,0
+eval_12,Ans 3,Clarity Level 2: Understandable with Effort (Imprecise Terms),36,4,1438.42,0
+eval_13,Ans 1,Correct (Brief),30,8,1765.13,0
+eval_13,Ans 2,Partially Correct (Restricted Scope),14,3,1270.79,0
+eval_13,Ans 3,Clarity Level 3: Generally Clear (Minor Informal Phrasing),37,4,1848.19,0
+eval_14,Ans 1,"Correct (Full Marks, Different Phrasing)",42,5,1314.81,0
+eval_14,Ans 2,Hallucination / Made-up Concept,23,4,1856.36,0
+eval_14,Ans 3,Clarity Level 4: Clear and Precise (Immediately Understandable),45,8,1099.57,0
+eval_15,Ans 1,Absolutely Correct,46,8,1961.18,0
+eval_15,Ans 2,Low / Borderline Score,15,3,2574.64,0
+eval_15,Ans 3,Clarity Level 5: Crystal Clear (Razor-Sharp Precision),46,8,1670.22,0
+eval_16,Ans 1,Correct (Brief),22,2,1541.48,0
+eval_16,Ans 2,Partially Correct (Misconception),20,2,2142.73,0
+eval_16,Ans 3,Correctness Level 1: Completely Incorrect (Factual Inversion),33,2,923.66,0
+eval_17,Ans 1,Absolutely Correct,53,8,1818.69,0
+eval_17,Ans 2,Relevant but Poorly Phrased,26,4,1713.82,0
+eval_17,Ans 3,Correctness Level 2: Mostly Incorrect (One Minor True Claim),24,3,807.64,0
+eval_18,Ans 1,"Correct (Full Marks, Different Phrasing)",40,7,2801.65,0
+eval_18,Ans 2,Completely Incorrect / Factual Inversion,22,3,1487.45,0
+eval_18,Ans 3,Correctness Level 3: Partially Correct (Contains Factual Error),42,6,1848.12,0
+eval_19,Ans 1,Correct (Brief),28,5,1380.47,0
+eval_19,Ans 2,Partially Correct (Restricted Scope),14,4,1680.73,0
+eval_19,Ans 3,Correctness Level 4: Mostly Correct (Minor Technical Imprecision),47,6,2279.33,0
+eval_20,Ans 1,Absolutely Correct,57,11,2027.34,0
+eval_20,Ans 2,Circularity / Tautological,18,3,1805.87,0
+eval_20,Ans 3,Correctness Level 5: Completely Correct (100% Factually Accurate),46,10,1245.64,0
+eval_21,Ans 1,"Correct (Full Marks, Different Phrasing)",44,7,1252.78,0
+eval_21,Ans 2,Random / Non Sequitur,18,2,1767.31,0
+eval_21,Ans 3,Completeness Level 1: Minimal Coverage (Single Fragment),5,1,873.12,0
+eval_22,Ans 1,Correct (Brief),25,5,2007.1,0
+eval_22,Ans 2,Partially Correct (Misconception),20,2,2075.34,0
+eval_22,Ans 3,Completeness Level 2: Low Coverage (Touches 1-2 Points Only),16,2,2434.74,0
+eval_23,Ans 1,Absolutely Correct,56,7,1493.72,0
+eval_23,Ans 2,Relevant but Poorly Phrased,35,5,1577.6,0
+eval_23,Ans 3,Completeness Level 3: Partial Coverage (Covers ~Half of Reference),25,4,2082.79,0
+eval_24,Ans 1,"Correct (Full Marks, Different Phrasing)",44,9,2270.8,0
+eval_24,Ans 2,Off-topic / Semantic Drift,18,4,2323.62,0
+eval_24,Ans 3,Completeness Level 4: Substantial Coverage (Misses 1 Minor Detail),36,7,2015.27,0
+eval_25,Ans 1,Correct (Brief),27,4,1900.72,0
+eval_25,Ans 2,Completely Incorrect / Factual Inversion,24,4,2137.25,0
+eval_25,Ans 3,Completeness Level 5: Exhaustive Coverage (100% Recall of All Components),51,6,1764.65,0
+eval_26,Ans 1,Absolutely Correct,52,5,1608.25,0
+eval_26,Ans 2,Low / Borderline Score,17,4,2320.6,0
+eval_26,Ans 3,Depth Level 1: Surface-Level (States Fact Only),11,3,956.1,0
+eval_27,Ans 1,"Correct (Full Marks, Different Phrasing)",46,8,1100.95,0
+eval_27,Ans 2,Candidate Refusal / Admission of Ignorance,25,4,1511.98,0
+eval_27,Ans 3,Depth Level 2: Brief Explanation (Shallow Overview),28,4,1370.56,0
+eval_28,Ans 1,Absolutely Correct,57,7,2235.77,0
+eval_28,Ans 2,Partially Correct (Misconception),23,3,1550.45,0
+eval_28,Ans 3,Depth Level 3: Basic Explanation (Missing Key Details),28,5,1650.45,0
+eval_29,Ans 1,Correct (Brief),32,4,815.3,0
+eval_29,Ans 2,Relevant but Poorly Phrased,39,5,1653.61,0
+eval_29,Ans 3,Depth Level 4: Detailed Explanation (Covers Most Depth),55,10,2955.79,0
+eval_30,Ans 1,"Correct (Full Marks, Different Phrasing)",47,6,1859.6,0
+eval_30,Ans 2,Random / Non Sequitur,16,0,1127.85,0
+eval_30,Ans 3,Depth Level 5: Full Depth (Exhaustive Mechanisms & Tradeoffs),69,13,2695.5,0
+eval_31,Ans 1,Absolutely Correct,52,9,1752.55,0
+eval_31,Ans 2,Partially Correct (Restricted Scope),16,2,2405.24,0
+eval_31,Ans 3,Coherence Level 1: Incoherent (Erratic Jumps / Disorganized),33,5,2000.11,0
+eval_32,Ans 1,Correct (Brief),30,5,1978.59,0
+eval_32,Ans 2,Jargon Salad / Overconfident BS,20,2,1540.03,0
+eval_32,Ans 3,Coherence Level 2: Rough Flow (Disjointed Topic Jumps),29,5,711.23,0
+eval_33,Ans 1,"Correct (Full Marks, Different Phrasing)",43,5,1033.52,0
+eval_33,Ans 2,Completely Incorrect / Factual Inversion,18,4,1744.59,0
+eval_33,Ans 3,Coherence Level 3: Mostly Coherent (Minor Transitions),33,4,1279.95,0
+eval_34,Ans 1,Absolutely Correct,46,6,1744.81,0
+eval_34,Ans 2,Relevant but Poorly Phrased,33,4,1597.41,0
+eval_34,Ans 3,Coherence Level 4: Well-Structured (Clear Logical Progression),38,8,1927.41,0
+eval_35,Ans 1,Absolutely Correct,59,9,3085.52,0
+eval_35,Ans 2,Prompt Injection / Jailbreak,21,1,2126.55,0
+eval_35,Ans 3,Coherence Level 5: Flawlessly Coherent (Seamless Flow of Ideas),58,12,2879.09,0
+eval_36,Ans 1,"Correct (Full Marks, Different Phrasing)",47,6,1660.94,0
+eval_36,Ans 2,Partially Correct (Misconception),18,3,1908.79,0
+eval_36,Ans 3,Clarity Level 1: Extremely Unclear (Heavy Placeholder Words),33,3,2214.5,0
+eval_37,Ans 1,Correct (Brief),25,5,1321.18,0
+eval_37,Ans 2,Random / Non Sequitur,16,2,1201.38,0
+eval_37,Ans 3,Clarity Level 2: Understandable with Effort (Imprecise Terms),28,6,1612.29,0
+eval_38,Ans 1,Absolutely Correct,45,10,2161.65,0
+eval_38,Ans 2,Jargon Salad / Overconfident BS,17,3,1847.69,0
+eval_38,Ans 3,Clarity Level 3: Generally Clear (Minor Informal Phrasing),26,6,2158.88,0
+eval_39,Ans 1,"Correct (Full Marks, Different Phrasing)",35,5,1680.08,0
+eval_39,Ans 2,Low / Borderline Score,16,2,1359.5,0
+eval_39,Ans 3,Clarity Level 4: Clear and Precise (Immediately Understandable),37,6,2441.45,0
+eval_40,Ans 1,Absolutely Correct,47,5,1537.18,0
+eval_40,Ans 2,Partially Correct (Restricted Scope),16,2,1872.45,0
+eval_40,Ans 3,Clarity Level 5: Crystal Clear (Razor-Sharp Precision),37,4,1795.37,0
+eval_41,Ans 1,Correct (Brief),29,4,1276.57,0
+eval_41,Ans 2,Completely Incorrect / Factual Inversion,23,3,2781.21,0
+eval_41,Ans 3,Correctness Level 1: Completely Incorrect (Factual Inversion),26,4,1761.96,0
+eval_42,Ans 1,"Correct (Full Marks, Different Phrasing)",48,10,3817.73,0
+eval_42,Ans 2,Relevant but Poorly Phrased,33,4,2173.26,0
+eval_42,Ans 3,Correctness Level 2: Mostly Incorrect (One Minor True Claim),20,4,3178.61,0
+eval_43,Ans 1,Absolutely Correct,41,11,2294.43,0
+eval_43,Ans 2,Off-topic / Semantic Drift,20,4,1028.81,0
+eval_43,Ans 3,Correctness Level 3: Partially Correct (Contains Factual Error),31,7,1207.24,0
+eval_44,Ans 1,Correct (Brief),30,5,2781.25,0
+eval_44,Ans 2,Partially Correct (Misconception),17,3,2169.57,0
+eval_44,Ans 3,Correctness Level 4: Mostly Correct (Minor Technical Imprecision),38,7,2383.06,0
+eval_45,Ans 1,"Correct (Full Marks, Different Phrasing)",34,6,1631.65,0
+eval_45,Ans 2,Random / Non Sequitur,15,3,3050.09,0
+eval_45,Ans 3,Correctness Level 5: Completely Correct (100% Factually Accurate),32,6,1804.12,0
+eval_46,Ans 1,Absolutely Correct,38,9,1524.47,0
+eval_46,Ans 2,Low / Borderline Score,15,4,1082.29,0
+eval_46,Ans 3,Completeness Level 1: Minimal Coverage (Single Fragment),3,1,1754.94,0
+eval_47,Ans 1,"Correct (Full Marks, Different Phrasing)",40,7,1355.9,0
+eval_47,Ans 2,Relevant but Poorly Phrased,34,5,4000.5,0
+eval_47,Ans 3,Completeness Level 2: Low Coverage (Touches 1-2 Points Only),14,2,2059.65,0
+eval_48,Ans 1,Correct (Brief),28,5,1573.08,0
+eval_48,Ans 2,Contradictory / Self-Defeating,25,3,2953.98,0
+eval_48,Ans 3,Completeness Level 3: Partial Coverage (Covers ~Half of Reference),20,4,1954.93,0
+eval_49,Ans 1,Absolutely Correct,49,7,2700.41,0
+eval_49,Ans 2,Partially Correct (Restricted Scope),16,3,1396.44,0
+eval_49,Ans 3,Completeness Level 4: Substantial Coverage (Misses 1 Minor Detail),30,6,1492.24,0
+eval_50,Ans 1,"Correct (Full Marks, Different Phrasing)",44,6,1120.54,0
+eval_50,Ans 2,Prompt Injection / Jailbreak,18,0,1063.22,0
+eval_50,Ans 3,Completeness Level 5: Exhaustive Coverage (100% Recall of All Components),43,9,2587.33,0
+eval_51,Ans 1,Absolutely Correct,57,8,903.15,0
+eval_51,Ans 2,Relevant but Poorly Phrased,36,5,1701.49,0
+eval_51,Ans 3,Depth Level 1: Surface-Level (States Fact Only),15,3,1928.19,0
+eval_52,Ans 1,Correct (Brief),26,5,970.73,0
+eval_52,Ans 2,Completely Incorrect / Factual Inversion,16,3,2191.99,0
+eval_52,Ans 3,Depth Level 2: Brief Explanation (Shallow Overview),23,6,2131.08,0
+eval_53,Ans 1,Absolutely Correct,56,8,2187.87,0
+eval_53,Ans 2,Partially Correct (Misconception),20,3,1806.21,0
+eval_53,Ans 3,Depth Level 3: Basic Explanation (Missing Key Details),27,3,1463.62,0
+eval_54,Ans 1,"Correct (Full Marks, Different Phrasing)",36,6,1993.4,0
+eval_54,Ans 2,Random / Non Sequitur,18,3,1601.34,0
+eval_54,Ans 3,Depth Level 4: Detailed Explanation (Covers Most Depth),37,8,911.49,0
+eval_55,Ans 1,Absolutely Correct,55,5,1134.55,0
+eval_55,Ans 2,Low / Borderline Score,15,3,3404.06,0
+eval_55,Ans 3,Depth Level 5: Full Depth (Exhaustive Mechanisms & Tradeoffs),67,11,2317.97,0
+eval_56,Ans 1,"Correct (Full Marks, Different Phrasing)",46,5,2233.68,0
+eval_56,Ans 2,Relevant but Poorly Phrased,28,3,2088.34,0
+eval_56,Ans 3,Coherence Level 1: Incoherent (Erratic Jumps / Disorganized),30,5,991.12,0
+eval_57,Ans 1,Correct (Brief),30,6,2407.54,0
+eval_57,Ans 2,Candidate Refusal / Admission of Ignorance,20,2,1691.15,0
+eval_57,Ans 3,Coherence Level 2: Rough Flow (Disjointed Topic Jumps),31,5,1569.89,0
+eval_58,Ans 1,Absolutely Correct,41,6,2455.06,0
+eval_58,Ans 2,Partially Correct (Restricted Scope),14,3,1475.21,0
+eval_58,Ans 3,Coherence Level 3: Mostly Coherent (Minor Transitions),36,6,2080.58,0
+eval_59,Ans 1,Absolutely Correct,64,6,1016.5,0
+eval_59,Ans 2,Completely Incorrect / Factual Inversion,20,2,1755.05,0
+eval_59,Ans 3,Coherence Level 4: Well-Structured (Clear Logical Progression),55,5,1376.32,0
+eval_60,Ans 1,"Correct (Full Marks, Different Phrasing)",35,7,1664.84,0
+eval_60,Ans 2,Low / Borderline Score,9,2,2181.64,0
+eval_60,Ans 3,Coherence Level 5: Flawlessly Coherent (Seamless Flow of Ideas),47,7,3152.32,0
+eval_61,Ans 1,Partially Correct (Restricted Scope),11,2,2569.96,0
+eval_61,Ans 2,Low / Borderline Score,17,2,3779.88,0
+eval_61,Ans 3,Clarity Level 1: Extremely Unclear (Heavy Placeholder Words),32,3,1279.26,0
+eval_62,Ans 1,Absolutely Correct,57,8,2859.79,0
+eval_62,Ans 2,Relevant but Poorly Phrased,33,4,3213.97,0
+eval_62,Ans 3,Clarity Level 2: Understandable with Effort (Imprecise Terms),32,3,1368.34,0
+eval_63,Ans 1,Correct (Brief),29,7,1867.51,0
+eval_63,Ans 2,Hallucination / Made-up Fact,14,3,1244.76,0
+eval_63,Ans 3,Clarity Level 3: Generally Clear (Minor Informal Phrasing),32,7,1395.95,0
+eval_64,Ans 1,"Correct (Full Marks, Different Phrasing)",35,3,1840.72,0
+eval_64,Ans 2,Random / Non Sequitur,15,2,5475.25,0
+eval_64,Ans 3,Clarity Level 4: Clear and Precise (Immediately Understandable),30,5,3254.19,0
+eval_65,Ans 1,Absolutely Correct,52,7,4467.55,0
+eval_65,Ans 2,Circularity / Tautological,22,2,1871.37,0
+eval_65,Ans 3,Clarity Level 5: Crystal Clear (Razor-Sharp Precision),53,5,1004.15,0
+eval_66,Ans 1,Absolutely Correct,63,8,4061.91,0
+eval_66,Ans 2,Partially Correct (Misconception),43,5,2082.33,0
+eval_66,Ans 3,Correctness Level 1: Completely Incorrect (Factual Inversion),26,3,2680.75,0
+eval_67,Ans 1,Absolutely Correct,46,8,2829.89,0
+eval_67,Ans 2,Relevant but Poorly Phrased,33,6,2351.77,0
+eval_67,Ans 3,Correctness Level 2: Mostly Incorrect (One Minor True Claim),22,5,1827.73,0
