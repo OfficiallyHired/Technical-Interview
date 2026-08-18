@@ -7,7 +7,10 @@ services:
     # gets a clean shutdown instead of being killed with the container.
     init: true
     ports:
-      - "8000:8000"
+      # Host port is overridable: this machine also runs sibling services, and a
+      # fixed 8000 collides with whatever claimed it first. The container port
+      # stays 8000, so nothing inside the image or its healthcheck changes.
+      - "${API_PORT:-8000}:8000"
     env_file: .env                          # INCEPTION_API_KEY, GEMINI_API_KEY, ...
     volumes:
       # Mutable state only. The encoder weights and the Weaviate server binary
