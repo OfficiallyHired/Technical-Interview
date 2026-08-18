@@ -1,8 +1,0 @@
-method_id,track,total,misclassified,misclassification_rate_pct
-A1,A,444,10,2.3
-A0,A,444,22,5.0
-B0,B,288,14,4.9
-B1,B,288,54,18.8
-B4,B,288,81,28.1
-B2,B,288,91,31.6
-B3,B,288,120,41.7

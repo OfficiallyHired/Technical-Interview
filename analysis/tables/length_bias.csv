@@ -1,8 +1,0 @@
-method_id,length_proxy,pearson_r,p_value,n,flagged
-A0,"raw_output_word_len (evaluator reasoning, NOT candidate)",0.1029,0.011484,603,False
-A1,"raw_output_word_len (evaluator reasoning, NOT candidate)",0.3406,0.0,603,True
-B0,candidate_word_len (from answer_claims),0.5545,0.0,396,True
-B1,candidate_word_len (from answer_claims),0.3537,0.0,396,True
-B2,"raw_output_word_len (evaluator reasoning, NOT candidate)",,,402,False
-B3,"raw_output_word_len (evaluator reasoning, NOT candidate)",,,402,False
-B4,"raw_output_word_len (evaluator reasoning, NOT candidate)",,,402,False
