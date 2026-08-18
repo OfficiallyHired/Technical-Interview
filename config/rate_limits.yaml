@@ -1,0 +1,17 @@
+providers:
+  inception:
+    rpm: 60
+    tpm: 50000
+    max_concurrent: 5
+  openrouter:
+    rpm: 10
+    tpm: 100000
+    max_concurrent: 3
+  ollama_local:
+    rpm: 999        # effectively unlimited
+    tpm: 999999
+    max_concurrent: 1   # single GPU, serialize to avoid OOM
+  local_cpu:
+    rpm: 999
+    tpm: 999999
+    max_concurrent: 1   # CPU models — no external limit, but serialize for stability

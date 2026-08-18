@@ -1,0 +1,4 @@
+# Experiment-specific dependencies (beyond pyproject.toml)
+# These are already installed globally or in the project venv.
+bert-score==0.3.13
+rouge-score==0.1.2

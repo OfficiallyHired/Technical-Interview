@@ -1,0 +1,4 @@
+method_id,type,model_name,n_runs,mean_latency_ms,median_latency_ms,p95_latency_ms,mean_cost_usd,total_cost_usd,total_prompt_tokens,total_completion_tokens
+A0,cloud,mercury-2,9,3877.0,3575.8,7812.5,,,,
+A1,cloud,mercury-2,9,1866.2,1739.4,2489.4,,,,
+B0,cloud,mercury-2,6,10090.1,8465.4,20992.4,,,,
