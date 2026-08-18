@@ -1,0 +1,8 @@
+method_id,method_name,execution,n,mean_ms,median_ms,p95_ms,max_ms
+A1,No-Rubric Direct Scoring,cloud API,603,1249.98,1068.75,2207.37,10404.25
+A0,Rubric-Guided Production Baseline,cloud API,603,2967.06,2600.73,5483.8,17220.03
+B0,Claim-Decomposition + LLM Intersect Baseline,cloud API,402,5191.26,4472.29,10200.52,39738.16
+B4,ROUGE-L Lexical Floor,local/deterministic,280,1.6,1.43,2.54,4.61
+B3,BERTScore Embedding Overlap,local/deterministic,281,101.81,90.99,135.16,1062.25
+B1,NLI Claim Verifier,local/deterministic,282,2490.45,1858.67,6299.62,13213.61
+B2,QA-Based Factuality (QAGS),local/deterministic,239,6758.02,6317.33,11838.57,16585.26

@@ -1,0 +1,2 @@
+status,reason,rows_with_repeat_index_gt_0,distinct_repeat_index_values
+NOT COMPUTABLE,"every logged record has repeat_index == 0; no method was re-run on the same (example, criterion)",0,1

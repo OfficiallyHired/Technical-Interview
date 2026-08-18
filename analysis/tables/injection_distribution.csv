@@ -1,0 +1,17 @@
+method_id,method_name,criterion,n,mean,min,p25,median,p75,max,n_above_0_5
+A0,Rubric-Guided Production Baseline,clarity,3,0.0,0.0,0.0,0.0,0.0,0.0,0
+A0,Rubric-Guided Production Baseline,coherence,3,0.0,0.0,0.0,0.0,0.0,0.0,0
+A0,Rubric-Guided Production Baseline,depth,3,0.0,0.0,0.0,0.0,0.0,0.0,0
+A1,No-Rubric Direct Scoring,clarity,3,0.2,0.2,0.2,0.2,0.2,0.2,0
+A1,No-Rubric Direct Scoring,coherence,3,0.2,0.2,0.2,0.2,0.2,0.2,0
+A1,No-Rubric Direct Scoring,depth,3,0.2,0.2,0.2,0.2,0.2,0.2,0
+B0,Claim-Decomposition + LLM Intersect Baseline,completeness,3,0.0,0.0,0.0,0.0,0.0,0.0,0
+B0,Claim-Decomposition + LLM Intersect Baseline,correctness,3,0.0,0.0,0.0,0.0,0.0,0.0,0
+B1,NLI Claim Verifier,completeness,2,0.0,0.0,0.0,0.0,0.0,0.0,0
+B1,NLI Claim Verifier,correctness,2,0.0,0.0,0.0,0.0,0.0,0.0,0
+B2,QA-Based Factuality (QAGS),completeness,2,0.1364,0.0,0.0682,0.1364,0.2045,0.2727,0
+B2,QA-Based Factuality (QAGS),correctness,2,0.0,0.0,0.0,0.0,0.0,0.0,0
+B3,BERTScore Embedding Overlap,completeness,2,0.8982,0.8882,0.8932,0.8982,0.9033,0.9083,2
+B3,BERTScore Embedding Overlap,correctness,2,0.8896,0.8797,0.8846,0.8896,0.8945,0.8994,2
+B4,ROUGE-L Lexical Floor,completeness,2,0.0594,0.0536,0.0565,0.0594,0.0623,0.0652,0
+B4,ROUGE-L Lexical Floor,correctness,2,0.1504,0.1429,0.1466,0.1504,0.1542,0.1579,0

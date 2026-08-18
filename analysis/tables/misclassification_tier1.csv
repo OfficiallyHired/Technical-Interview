@@ -1,0 +1,17 @@
+Method,method_id,criterion,evaluable,misclassified,unreachable_rows,rate_pct
+Rubric-Guided Production Baseline (A0),A0,clarity,33,4,0,12.12
+Rubric-Guided Production Baseline (A0),A0,coherence,20,5,0,25.0
+Rubric-Guided Production Baseline (A0),A0,depth,34,4,0,11.76
+No-Rubric Direct Scoring (A1),A1,clarity,33,4,0,12.12
+No-Rubric Direct Scoring (A1),A1,coherence,20,4,0,20.0
+No-Rubric Direct Scoring (A1),A1,depth,34,2,0,5.88
+Claim-Decomposition + LLM Intersect Baseline (B0),B0,completeness,35,1,0,2.86
+Claim-Decomposition + LLM Intersect Baseline (B0),B0,correctness,116,4,0,3.45
+NLI Claim Verifier (B1),B1,completeness,25,1,0,4.0
+NLI Claim Verifier (B1),B1,correctness,85,44,0,51.76
+QA-Based Factuality (QAGS) (B2),B2,completeness,21,3,0,14.29
+QA-Based Factuality (QAGS) (B2),B2,correctness,69,38,0,55.07
+BERTScore Embedding Overlap (B3),B3,completeness,24,16,1,66.67
+BERTScore Embedding Overlap (B3),B3,correctness,85,72,48,84.71
+ROUGE-L Lexical Floor (B4),B4,completeness,24,1,1,4.17
+ROUGE-L Lexical Floor (B4),B4,correctness,85,48,48,56.47

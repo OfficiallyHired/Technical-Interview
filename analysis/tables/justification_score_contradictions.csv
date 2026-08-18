@@ -1,0 +1,5 @@
+method_id,example_id,criterion,category,score_raw,raw_output
+A1,eval_07/Ans 2,clarity,Candidate Refusal / Admission of Ignorance,3.0,"The response clearly states a lack of knowledge, but fails to address the question."
+A0,eval_16/Ans 2,coherence,Partially Correct (Misconception),4.0,"The response consists of one statement with no logical jumps or contradictions. It presents a single idea in a straightforward way, making it coherent and well‑structured."
+A0,eval_21/Ans 3,coherence,Completeness Level 1: Minimal Coverage (Single Fragment),3.0,"The response consists of a single statement with no logical progression needed; it is not disorganized, but also not elaborate. It is generally coherent."
+A0,eval_28/Ans 2,clarity,Partially Correct (Misconception),4.0,"The candidate sentence is understandable and conveys a single idea without ambiguity, even though the content is incorrect. It is clearly phrased and easy to grasp."
