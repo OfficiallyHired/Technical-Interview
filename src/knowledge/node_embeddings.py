@@ -32,10 +32,17 @@ def fingerprint(graph: SkillGraph) -> str:
     return digest.hexdigest()
 
 
-def cache_path(graph: SkillGraph, settings: Settings) -> Path:
-    model_slug = UNSAFE_IN_FILENAME_PATTERN.sub("-", settings.embedding_model).strip(
-        "-"
-    )
+def cache_path(graph: SkillGraph, settings: Settings, model: str | None = None) -> Path:
+    """Path for this graph's node vectors under `model`.
+
+    `model` defaults to the configured one but must be the model that actually produced
+    the vectors whenever a fallback can intervene: the hosted and local models return
+    different dimensions, and the id/row guards below both pass on a mismatched cache,
+    so keying by the setting alone would let one model's vectors load as the other's.
+    """
+    model_slug = UNSAFE_IN_FILENAME_PATTERN.sub(
+        "-", model or settings.embedding_model
+    ).strip("-")
     return (
         settings.node_embedding_cache_dir
         / f"nodes.{model_slug}.{fingerprint(graph)[:12]}.npz"
@@ -74,7 +81,8 @@ def build_node_vectors(
     refresh: bool = False,
 ) -> np.ndarray:
     settings = settings or get_settings()
-    path = cache_path(graph, settings)
+    model = getattr(embeddings, "active_model", None) or settings.embedding_model
+    path = cache_path(graph, settings, model)
     if not refresh:
         cached = _load_cached(path, graph)
         if cached is not None:
@@ -82,6 +90,12 @@ def build_node_vectors(
     texts = [embedding_text(graph, node_id) for node_id in graph.node_ids]
     logger.info("embedding %d ontology nodes (cache miss: %s)", len(texts), path.name)
     vectors = np.asarray(embeddings.embed_texts(texts), dtype=np.float64)
+    # Re-read the model: a fallback may have switched backends during that call, and
+    # writing the standby's vectors under the primary's slug is exactly the corruption
+    # this keying exists to prevent.
+    produced_by = getattr(embeddings, "active_model", None) or model
+    if produced_by != model:
+        path = cache_path(graph, settings, produced_by)
     if vectors.shape[0] != len(graph):
         msg = (
             f"embedding backend returned {vectors.shape[0]} vectors for "

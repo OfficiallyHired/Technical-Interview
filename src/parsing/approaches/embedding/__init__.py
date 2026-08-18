@@ -35,13 +35,19 @@ class _CachedEmbedder:
     settings: Settings = field(default_factory=get_settings)
     embeddings: EmbeddingBackend | None = None
     _cache: VectorCache | None = field(default=None, init=False, repr=False)
+    _backend: EmbeddingBackend | None = field(default=None, init=False, repr=False)
 
     def vectors(self, texts: list[str]) -> np.ndarray:
         if self._cache is None:
             self._cache = VectorCache(self.settings)
-        return self._cache.embed(
-            texts, lambda: self.embeddings or build_embeddings(self.settings)
-        )
+        if self._backend is None:
+            # Resolved once and reused: a backend that falls back to a standby records
+            # that switch in itself, so rebuilding it per call would let one call be
+            # served by the standby and the next by the primary, and their vectors do
+            # not share a space.
+            self._backend = self.embeddings or build_embeddings(self.settings)
+        backend = self._backend
+        return self._cache.embed(texts, lambda: backend)
 
 
 @dataclass
@@ -58,8 +64,19 @@ class EmbeddingApproach(_CachedEmbedder):
         if not skills:
             return dict.fromkeys(topics, 0.0)
         # Vectors arrive L2-normalised from the backend, so the inner product is cosine.
-        query = self.vectors(topics)
-        index = self.vectors(skills)
+        # Both sides are embedded in ONE call so they cannot come from different models:
+        # a cached side can be served from a model that is no longer live (the backend
+        # is never called, so a dead primary is never discovered) while the uncached
+        # side falls back to the standby, and cosine across two spaces is meaningless.
+        both = self.vectors([*topics, *skills])
+        query, index = both[: len(topics)], both[len(topics) :]
+        if query.shape[1] != index.shape[1]:
+            msg = (
+                f"requirement vectors are {query.shape[1]}-d but skill vectors are "
+                f"{index.shape[1]}-d: the two sides came from different embedding "
+                f"models and cosine between them is meaningless"
+            )
+            raise ValueError(msg)
         best = (query @ index.T).max(axis=1)
         return {topic: float(score) for topic, score in zip(topics, best, strict=True)}
 

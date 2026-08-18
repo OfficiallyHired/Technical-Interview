@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import time
+from collections.abc import Callable
 from typing import Protocol, runtime_checkable
 
 import numpy as np
@@ -20,6 +21,13 @@ class EmbeddingError(RuntimeError):
 @runtime_checkable
 class EmbeddingBackend(Protocol):
     def embed_texts(self, texts: list[str]) -> np.ndarray: ...
+
+    @property
+    def active_model(self) -> str:
+        """Model that actually produced the vectors, which is not always the configured
+        one once a fallback is in play. Callers that persist vectors must key their
+        cache on this, never on the setting."""
+        ...
 
 
 class _DocumentEmbedder(Protocol):
@@ -40,6 +48,10 @@ class _CachingEmbeddings:
         self._settings = settings
         self._client = client
         self._cache: dict[str, np.ndarray] = {}
+
+    @property
+    def active_model(self) -> str:
+        return self._settings.embedding_model
 
     def embed_texts(self, texts: list[str]) -> np.ndarray:
         if not texts:
@@ -135,8 +147,72 @@ def _build_openai_client(settings: Settings) -> _DocumentEmbedder:
     )
 
 
+class FallbackEmbeddings:
+    """A hosted backend with a local standby, mirroring the chat gateway's fallback.
+
+    The switch is sticky and covers the whole backend, because the two models do not
+    share a vector space: the hosted model returns 3072 dimensions and the local one
+    1024, so a vector from either is meaningless against the other. Each backend keeps
+    its own cache, and `active_model` reports which one is live so that anything
+    persisting vectors keys them by their real producer. The differing dimensions mean
+    an accidental mix raises rather than quietly returning nonsense similarities.
+
+    Sticky matters for cost as well as correctness: the primary only fails after
+    exhausting its retries, so re-attempting it on every call would pay that latency
+    repeatedly for an outage that is almost never transient within one run.
+    """
+
+    def __init__(
+        self, primary: EmbeddingBackend, build_standby: Callable[[], EmbeddingBackend]
+    ) -> None:
+        self._primary = primary
+        self._build_standby = build_standby
+        self._standby: EmbeddingBackend | None = None
+
+    @property
+    def active_model(self) -> str:
+        backend = self._standby or self._primary
+        return backend.active_model
+
+    def embed_texts(self, texts: list[str]) -> np.ndarray:
+        if self._standby is not None:
+            return self._standby.embed_texts(texts)
+        try:
+            return self._primary.embed_texts(texts)
+        except EmbeddingError as exc:
+            logger.warning(
+                "primary embeddings (%s) failed: %s -- switching to the local standby "
+                "for the rest of this process",
+                self._primary.active_model,
+                exc,
+            )
+            self._standby = self._build_standby()
+            logger.warning(
+                "embeddings now served by %s; vectors from this point are in a "
+                "different space and are cached separately",
+                self._standby.active_model,
+            )
+            return self._standby.embed_texts(texts)
+
+
+def _build_standby(settings: Settings) -> EmbeddingBackend:
+    local = settings.model_copy(
+        update={
+            "embedding_provider": "openai",
+            "embedding_model": settings.embedding_fallback_model,
+            "embedding_base_url": settings.embedding_fallback_base_url,
+            # the standby is local: no per-minute quota to pace against
+            "embedding_batch_pause": 0.0,
+        }
+    )
+    return OpenAILocalEmbeddings(local)
+
+
 def build_embeddings(settings: Settings | None = None) -> EmbeddingBackend:
     settings = settings or get_settings()
     if settings.embedding_provider == "openai":
         return OpenAILocalEmbeddings(settings)
-    return GoogleEmbeddings(settings)
+    primary = GoogleEmbeddings(settings)
+    if not settings.embedding_fallback_base_url:
+        return primary
+    return FallbackEmbeddings(primary, lambda: _build_standby(settings))

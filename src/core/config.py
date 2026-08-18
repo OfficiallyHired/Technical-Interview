@@ -78,6 +78,18 @@ class Settings(BaseSettings):
         description="Base URL of the OpenAI-compatible embedding server. Used only "
         "when embedding_provider is 'openai'.",
     )
+    embedding_fallback_base_url: str = Field(
+        default="http://127.0.0.1:8081/v1",
+        description="OpenAI-compatible embedding server used as a standby when the "
+        "hosted provider fails (quota, outage, network). Empty disables the fallback "
+        "and lets the failure propagate.",
+    )
+    embedding_fallback_model: str = Field(
+        default="qwen3-embedding",
+        description="Model id for the standby server. Also the cache slug for vectors "
+        "it produces, which is what keeps them out of the hosted model's cache: the "
+        "two live in different vector spaces and must never be compared.",
+    )
     embedding_batch_size: int = Field(
         default=100,
         ge=1,
