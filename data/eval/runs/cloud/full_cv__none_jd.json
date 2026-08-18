@@ -1,0 +1,1427 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Senior machine learning engineer with 7 years building and operating deep learning systems in production. Owns models end to end, from data preparation and feature engineering through distributed training, evaluation and low-latency serving.",
+    "skills": [
+      {
+        "name": "deep learning",
+        "category": "domain",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "machine learning",
+        "category": "domain",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "natural language processing",
+        "category": "domain",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "computer vision",
+        "category": "domain",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "MLOps",
+        "category": "domain",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "model deployment",
+        "category": "concept",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model serving",
+        "category": "concept",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model monitoring",
+        "category": "concept",
+        "evidence_snippet": "Instrumented model monitoring for data drift and set up A/B testing on live traffic to validate each release.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model evaluation",
+        "category": "concept",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "transfer learning",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "fine-tuning",
+        "category": "concept",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "backpropagation",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "gradient descent",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "regularization",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "attention mechanism",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "tokenization",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "word embeddings",
+        "category": "concept",
+        "evidence_snippet": "Built word embeddings and a nearest neighbour index from scratch in NumPy, then compared it against a BERT bi-encoder.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "named entity recognition",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "text classification",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "semantic segmentation",
+        "category": "concept",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "convolutional neural network",
+        "category": "concept",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "quantization",
+        "category": "concept",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "pruning",
+        "category": "concept",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "knowledge distillation",
+        "category": "concept",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "cross-validation",
+        "category": "concept",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "hyperparameter tuning",
+        "category": "concept",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "feature engineering",
+        "category": "concept",
+        "evidence_snippet": "Designed the feature engineering and data cleaning pipeline in pandas and NumPy, handling imbalanced data with resampling.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "data augmentation",
+        "category": "concept",
+        "evidence_snippet": "applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model interpretability",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "SHAP",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "A/B testing",
+        "category": "concept",
+        "evidence_snippet": "Instrumented model monitoring for data drift and set up A/B testing on live traffic to validate each release.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "experiment tracking",
+        "category": "concept",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "linear algebra",
+        "category": "concept",
+        "evidence_snippet": "Wrote up the linear algebra derivation.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "statistics",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "probability",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "optimization",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "information theory",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "large language models",
+        "category": "concept",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "prompt engineering",
+        "category": "concept",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "RAG",
+        "category": "concept",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Retrieval-Augmented Generation",
+        "category": "concept",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Hugging Face Transformers",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "BERT",
+        "category": "concept",
+        "evidence_snippet": "Built word embeddings and a nearest neighbour index from scratch in NumPy, then compared it against a BERT bi-encoder.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "PyTorch",
+        "category": "framework",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "TensorFlow",
+        "category": "framework",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Keras",
+        "category": "framework",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "scikit-learn",
+        "category": "framework",
+        "evidence_snippet": "Built gradient boosting and random forest models with scikit-learn and XGBoost for churn prediction on tabular data.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "XGBoost",
+        "category": "framework",
+        "evidence_snippet": "Built gradient boosting and random forest models with scikit-learn and XGBoost for churn prediction on tabular data.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Apache Spark",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "OpenCV",
+        "category": "framework",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Docker",
+        "category": "tool",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Kubernetes",
+        "category": "tool",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "MLflow",
+        "category": "tool",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Weights & Biases",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "Git",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "ONNX",
+        "category": "tool",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "TensorRT",
+        "category": "tool",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "CUDA",
+        "category": "tool",
+        "evidence_snippet": "Deployed to edge devices with CUDA.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Apache Airflow",
+        "category": "tool",
+        "evidence_snippet": "Wrote analytical SQL against a PostgreSQL warehouse and scheduled the ETL with Apache Airflow.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "tool",
+        "evidence_snippet": "Wrote analytical SQL against a PostgreSQL warehouse and scheduled the ETL with Apache Airflow.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "FastAPI",
+        "category": "tool",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "vector database",
+        "category": "tool",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "AWS",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "NumPy",
+        "category": "tool",
+        "evidence_snippet": "Designed the feature engineering and data cleaning pipeline in pandas and NumPy, handling imbalanced data with resampling.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "pandas",
+        "category": "tool",
+        "evidence_snippet": "Designed the feature engineering and data cleaning pipeline in pandas and NumPy, handling imbalanced data with resampling.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "SQL",
+        "category": "language",
+        "evidence_snippet": "Wrote analytical SQL against a PostgreSQL warehouse and scheduled the ETL with Apache Airflow.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Python",
+        "category": "language",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      }
+    ],
+    "projects": [
+      {
+        "name": "Semantic search over technical documentation",
+        "description": "Built word embeddings and a nearest neighbour index from scratch in NumPy, then compared it against a BERT bi-encoder. Wrote up the linear algebra derivation.",
+        "technologies": [
+          "NumPy",
+          "BERT"
+        ],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "Image defect classifier",
+        "description": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting. Deployed to edge devices with CUDA.",
+        "technologies": [
+          "TensorFlow",
+          "Keras",
+          "CUDA"
+        ],
+        "role": null,
+        "outcomes": null
+      }
+    ],
+    "years_of_experience": 7.0,
+    "seniority_signal": "senior",
+    "education_highlights": [
+      "MSc Artificial Intelligence, University of Jordan, 2018",
+      "Coursework: machine learning, deep learning, optimization, information theory"
+    ],
+    "probing_points": [
+      "OpenCV not demonstrated",
+      "Git not demonstrated",
+      "Weights & Biases not demonstrated",
+      "AWS not demonstrated",
+      "Apache Spark not demonstrated",
+      "MLOps claim only",
+      "Computer vision claim only",
+      "Natural language processing claim only",
+      "Transfer learning claim only",
+      "Prompt engineering claim only",
+      "Hugging Face Transformers claim only"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Executive Pastry Chef",
+    "seniority_level": "lead",
+    "requirements": [
+      {
+        "text": "At least 8 years of experience in professional pastry kitchens.",
+        "topic": "professional pastry kitchen",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.95
+      },
+      {
+        "text": "At least 3 years of experience at head or executive level in a pastry kitchen.",
+        "topic": "executive pastry chef",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Design a seasonal dessert menu.",
+        "topic": "seasonal dessert menu design",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.85
+      },
+      {
+        "text": "Rotate a seasonal dessert menu.",
+        "topic": "seasonal dessert menu rotation",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "Produce laminated dough at volume.",
+        "topic": "laminated dough production",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Produce viennoiserie at volume.",
+        "topic": "viennoiserie production",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.85
+      },
+      {
+        "text": "Chocolate tempering to a fine dining standard.",
+        "topic": "chocolate tempering",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.85
+      },
+      {
+        "text": "Confectionery work to a fine dining standard.",
+        "topic": "confectionery production",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Menu costing with responsibility for food cost percentage.",
+        "topic": "menu costing",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Yield testing with responsibility for food cost percentage.",
+        "topic": "yield testing",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "HACCP certification.",
+        "topic": "HACCP",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.6
+      },
+      {
+        "text": "Clean audit record.",
+        "topic": "audit record",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.6
+      },
+      {
+        "text": "Lead a brigade of six or more.",
+        "topic": "brigade leadership",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.85
+      },
+      {
+        "text": "Train a brigade of six or more.",
+        "topic": "brigade training",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Comfortable with banquet production for 400 covers and above.",
+        "topic": "banquet production",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Sugar work experience.",
+        "topic": "sugar work",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Showpiece experience.",
+        "topic": "showpiece creation",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Allergen management experience.",
+        "topic": "allergen management",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.35
+      },
+      {
+        "text": "Dietary substitution menu experience.",
+        "topic": "dietary substitution menus",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.35
+      },
+      {
+        "text": "Retarder‑proofer scheduling familiarity.",
+        "topic": "retarder‑proofer scheduling",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.25
+      },
+      {
+        "text": "Overnight production familiarity.",
+        "topic": "overnight production",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.25
+      },
+      {
+        "text": "Chocolate supplier negotiation experience.",
+        "topic": "chocolate supplier negotiation",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Butter supplier negotiation experience.",
+        "topic": "butter supplier negotiation",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Speciality flour supplier negotiation experience.",
+        "topic": "speciality flour supplier negotiation",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Plated dessert experience in a fine dining room.",
+        "topic": "plated dessert",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Ice cream production.",
+        "topic": "ice cream production",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.35
+      },
+      {
+        "text": "Sorbet production.",
+        "topic": "sorbet production",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.35
+      }
+    ],
+    "domain_focus": [
+      "Pastry",
+      "Culinary"
+    ],
+    "summary": "The role seeks an experienced executive pastry chef to build and manage a dessert program, oversee a brigade, and ensure high‑quality production for banquets and fine‑dining service. Candidates must have extensive pastry kitchen experience, menu development, cost control, and relevant certifications."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "At least 8 years of experience in professional pastry kitchens.",
+          "topic": "professional pastry kitchen",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.95
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "duration",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.776,
+          "note": "7 years stated against 8 required, but nothing in the profile evidences professional pastry kitchen",
+          "explanation": "7 years stated against 8 required, but nothing in the profile evidences professional pastry kitchen"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "At least 3 years of experience at head or executive level in a pastry kitchen.",
+          "topic": "executive pastry chef",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "duration",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.76,
+          "note": "7 years stated against 3 required, but nothing in the profile evidences executive pastry chef",
+          "explanation": "7 years stated against 3 required, but nothing in the profile evidences executive pastry chef"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Design a seasonal dessert menu.",
+          "topic": "seasonal dessert menu design",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.85
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.799,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Rotate a seasonal dessert menu.",
+          "topic": "seasonal dessert menu rotation",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.779,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Produce laminated dough at volume.",
+          "topic": "laminated dough production",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.784,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Produce viennoiserie at volume.",
+          "topic": "viennoiserie production",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.85
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.797,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Chocolate tempering to a fine dining standard.",
+          "topic": "chocolate tempering",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.85
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.787,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Confectionery work to a fine dining standard.",
+          "topic": "confectionery production",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.798,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Menu costing with responsibility for food cost percentage.",
+          "topic": "menu costing",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.788,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Yield testing with responsibility for food cost percentage.",
+          "topic": "yield testing",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.852,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "HACCP certification.",
+          "topic": "HACCP",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.6
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.81,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Clean audit record.",
+          "topic": "audit record",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.6
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.85,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Lead a brigade of six or more.",
+          "topic": "brigade leadership",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.85
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.788,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Train a brigade of six or more.",
+          "topic": "brigade training",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.816,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable with banquet production for 400 covers and above.",
+          "topic": "banquet production",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.793,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Sugar work experience.",
+          "topic": "sugar work",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.793,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Showpiece experience.",
+          "topic": "showpiece creation",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.817,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Allergen management experience.",
+          "topic": "allergen management",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.35
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.818,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Dietary substitution menu experience.",
+          "topic": "dietary substitution menus",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.35
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.79,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Retarder‑proofer scheduling familiarity.",
+          "topic": "retarder‑proofer scheduling",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.25
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.842,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Overnight production familiarity.",
+          "topic": "overnight production",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.25
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.806,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Chocolate supplier negotiation experience.",
+          "topic": "chocolate supplier negotiation",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.788,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Butter supplier negotiation experience.",
+          "topic": "butter supplier negotiation",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.788,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Speciality flour supplier negotiation experience.",
+          "topic": "speciality flour supplier negotiation",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.787,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Plated dessert experience in a fine dining room.",
+          "topic": "plated dessert",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.788,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Ice cream production.",
+          "topic": "ice cream production",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.35
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.796,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Sorbet production.",
+          "topic": "sorbet production",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.35
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.797,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": null,
+    "scope_note": "Out of scope: the skill graph recognised 0% of this role's requirements, below the 25% needed to score it. The requirement rows below still stand, but no overall score is reported -- this role sits outside the domain the ontology covers, which is not the same as the candidate being unqualified.",
+    "must_have_coverage": 0.0,
+    "nice_to_have_coverage": 0.0,
+    "seniority_note": "Seniority context: the CV reads as senior; the role is pitched at lead. This is context, not a scored row.",
+    "ontology_coverage": 0.0
+  },
+  "screening": {
+    "outcome": "unassessable",
+    "reason": "The provided profile or job description falls outside the assessable technical boundaries of our ML/DL matrix. Reason: Out of scope: the skill graph recognised 0% of this role's requirements, below the 25% needed to score it. The requirement rows below still stand, but no overall score is reported -- this role sits outside the domain the ontology covers, which is not the same as the candidate being unqualified.. Consequently, a fair automated technical evaluation cannot be conducted.",
+    "unmet_must_haves": []
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "probability",
+      "node_id": "probability",
+      "source": "claimed_only",
+      "priority": 0.491,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "statistics",
+      "node_id": "statistics",
+      "source": "claimed_only",
+      "priority": 0.491,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "machine learning",
+      "node_id": "machine_learning",
+      "source": "claimed_only",
+      "priority": 0.488,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "natural language processing",
+      "node_id": "nlp",
+      "source": "claimed_only",
+      "priority": 0.436,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "deep learning",
+      "node_id": "deep_learning",
+      "source": "claimed_only",
+      "priority": 0.434,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "computer vision",
+      "node_id": "computer_vision",
+      "source": "claimed_only",
+      "priority": 0.425,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "MLOps",
+      "node_id": "mlops",
+      "source": "claimed_only",
+      "priority": 0.424,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "attention mechanism",
+      "node_id": "attention_mechanism",
+      "source": "claimed_only",
+      "priority": 0.424,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "transfer learning",
+      "node_id": "transfer_learning",
+      "source": "claimed_only",
+      "priority": 0.422,
+      "rationale": "listed on the CV with no supporting evidence"
+    },
+    {
+      "topic": "optimization",
+      "node_id": "optimization",
+      "source": "claimed_only",
+      "priority": 0.421,
+      "rationale": "listed on the CV with no supporting evidence"
+    }
+  ]
+}

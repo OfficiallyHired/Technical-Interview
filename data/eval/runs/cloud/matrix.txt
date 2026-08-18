@@ -1,0 +1,33 @@
+ontology: 446 nodes, 652 edges
+llm: mercury-2 @ 
+embeddings: gemini-embedding-001 @ 
+
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+running 3x3 pairs; skipping CVs ['amina', 'leila', 'omar'] and JDs ['junior', 'nlp'] (pass --all for every pair)
+
+-> full_cv__full_jd ...
+   score= 85.1  must_have=65%  ontology=93%  rows=30  386.95s
+-> full_cv__half_jd ...
+   score= 43.3  must_have=38%  ontology=42%  rows=26  45.8s
+-> full_cv__none_jd ...
+   score=  n/a  must_have=0%  ontology=0%  rows=27  56.81s
+-> half_cv__full_jd ...
+   score= 37.4  must_have=12%  ontology=93%  rows=30  38.07s
+-> half_cv__half_jd ...
+   score= 50.2  must_have=24%  ontology=39%  rows=31  33.49s
+-> half_cv__none_jd ...
+   score=  n/a  must_have=0%  ontology=0%  rows=27  22.92s
+-> none_cv__full_jd ...
+   score=  0.0  must_have=0%  ontology=93%  rows=28  19.87s
+-> none_cv__half_jd ...
+   score=  0.0  must_have=0%  ontology=42%  rows=26  23.59s
+-> none_cv__none_jd ...
+   score=  n/a  must_have=0%  ontology=0%  rows=26  33.34s
+
+                     full JD         half JD         none JD
+full CV             85 / 93%        43 / 42%out of scope / 0%
+half CV             37 / 93%        50 / 39%out of scope / 0%
+none CV              0 / 93%         0 / 42%out of scope / 0%
+
+cells are overall_score / ontology_coverage
+written to /media/shares/University/MY_PROJECTS/Graduation_Project/repos/technical-interview/data/test_samples

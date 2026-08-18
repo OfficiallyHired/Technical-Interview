@@ -1,0 +1,246 @@
+{
+  "cloud": {
+    "matrix": {
+      "pairs": {
+        "full_cv__full_jd": {
+          "score": 85.1,
+          "must_have": 65,
+          "ontology": 93,
+          "rows": 30,
+          "seconds": 386.95
+        },
+        "full_cv__half_jd": {
+          "score": 43.3,
+          "must_have": 38,
+          "ontology": 42,
+          "rows": 26,
+          "seconds": 45.8
+        },
+        "full_cv__none_jd": {
+          "score": null,
+          "must_have": 0,
+          "ontology": 0,
+          "rows": 27,
+          "seconds": 56.81
+        },
+        "half_cv__full_jd": {
+          "score": 37.4,
+          "must_have": 12,
+          "ontology": 93,
+          "rows": 30,
+          "seconds": 38.07
+        },
+        "half_cv__half_jd": {
+          "score": 50.2,
+          "must_have": 24,
+          "ontology": 39,
+          "rows": 31,
+          "seconds": 33.49
+        },
+        "half_cv__none_jd": {
+          "score": null,
+          "must_have": 0,
+          "ontology": 0,
+          "rows": 27,
+          "seconds": 22.92
+        },
+        "none_cv__full_jd": {
+          "score": 0.0,
+          "must_have": 0,
+          "ontology": 93,
+          "rows": 28,
+          "seconds": 19.87
+        },
+        "none_cv__half_jd": {
+          "score": 0.0,
+          "must_have": 0,
+          "ontology": 42,
+          "rows": 26,
+          "seconds": 23.59
+        },
+        "none_cv__none_jd": {
+          "score": null,
+          "must_have": 0,
+          "ontology": 0,
+          "rows": 26,
+          "seconds": 33.34
+        }
+      },
+      "graph_nodes": 446,
+      "graph_edges": 652,
+      "model": "mercury-2"
+    },
+    "check": {
+      "pinned": 159,
+      "pairs": 9,
+      "not_pinned": 145,
+      "divergences": 57,
+      "passed": 0,
+      "failed": 9
+    },
+    "ablate": {
+      "variants": {
+        "shipped": {
+          "rows": 159,
+          "errors": 57,
+          "false_matched": "0/23",
+          "false_matched_pct": 0.0,
+          "accuracy": 64.2,
+          "mean_score_err": 2.1
+        },
+        "oracle-cv": {
+          "rows": 159,
+          "errors": 56,
+          "false_matched": "0/24",
+          "false_matched_pct": 0.0,
+          "accuracy": 64.8,
+          "mean_score_err": 1.5
+        },
+        "oracle-jd": {
+          "rows": 159,
+          "errors": 57,
+          "false_matched": "0/23",
+          "false_matched_pct": 0.0,
+          "accuracy": 64.2,
+          "mean_score_err": 2.1
+        },
+        "oracle-both": {
+          "rows": 159,
+          "errors": 56,
+          "false_matched": "0/24",
+          "false_matched_pct": 0.0,
+          "accuracy": 64.8,
+          "mean_score_err": 1.5
+        }
+      },
+      "split": {
+        "total": 57,
+        "cv_removed": 1,
+        "jd_removed": 0,
+        "engine": 56
+      }
+    }
+  },
+  "local": {
+    "matrix": {
+      "pairs": {
+        "full_cv__full_jd": {
+          "score": 66.9,
+          "must_have": 60,
+          "ontology": 60,
+          "rows": 10,
+          "seconds": 133.35
+        },
+        "full_cv__half_jd": {
+          "score": 42.3,
+          "must_have": 38,
+          "ontology": 42,
+          "rows": 26,
+          "seconds": 134.04
+        },
+        "full_cv__none_jd": {
+          "score": null,
+          "must_have": 0,
+          "ontology": 0,
+          "rows": 14,
+          "seconds": 129.43
+        },
+        "half_cv__full_jd": {
+          "score": 35.1,
+          "must_have": 20,
+          "ontology": 60,
+          "rows": 10,
+          "seconds": 74.11
+        },
+        "half_cv__half_jd": {
+          "score": 58.1,
+          "must_have": 31,
+          "ontology": 42,
+          "rows": 26,
+          "seconds": 70.14
+        },
+        "half_cv__none_jd": {
+          "score": null,
+          "must_have": 0,
+          "ontology": 0,
+          "rows": 14,
+          "seconds": 66.17
+        },
+        "none_cv__full_jd": {
+          "score": 0.0,
+          "must_have": 0,
+          "ontology": 60,
+          "rows": 10,
+          "seconds": 18.31
+        },
+        "none_cv__half_jd": {
+          "score": 0.0,
+          "must_have": 0,
+          "ontology": 42,
+          "rows": 26,
+          "seconds": 38.16
+        },
+        "none_cv__none_jd": {
+          "score": null,
+          "must_have": 0,
+          "ontology": 0,
+          "rows": 14,
+          "seconds": 25.24
+        }
+      },
+      "graph_nodes": 446,
+      "graph_edges": 652,
+      "model": "qwen2.5-7b-instruct"
+    },
+    "check": {
+      "pinned": 159,
+      "pairs": 9,
+      "not_pinned": 93,
+      "divergences": 104,
+      "passed": 0,
+      "failed": 9
+    },
+    "ablate": {
+      "variants": {
+        "shipped": {
+          "rows": 159,
+          "errors": 106,
+          "false_matched": "0/13",
+          "false_matched_pct": 0.0,
+          "accuracy": 33.3,
+          "mean_score_err": 5.2
+        },
+        "oracle-cv": {
+          "rows": 159,
+          "errors": 105,
+          "false_matched": "0/14",
+          "false_matched_pct": 0.0,
+          "accuracy": 34.0,
+          "mean_score_err": 2.7
+        },
+        "oracle-jd": {
+          "rows": 159,
+          "errors": 106,
+          "false_matched": "0/13",
+          "false_matched_pct": 0.0,
+          "accuracy": 33.3,
+          "mean_score_err": 5.2
+        },
+        "oracle-both": {
+          "rows": 159,
+          "errors": 105,
+          "false_matched": "0/14",
+          "false_matched_pct": 0.0,
+          "accuracy": 34.0,
+          "mean_score_err": 2.7
+        }
+      },
+      "split": {
+        "total": 106,
+        "cv_removed": 1,
+        "jd_removed": 0,
+        "engine": 105
+      }
+    }
+  }
+}

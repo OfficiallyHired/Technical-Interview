@@ -1,0 +1,932 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "7 years of experience in building and operating deep learning systems in production. Owns models end to end, from data preparation and feature engineering through distributed training, evaluation and low-latency serving.",
+    "skills": [
+      {
+        "name": "Python",
+        "category": "language",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "SQL",
+        "category": "language",
+        "evidence_snippet": "Wrote analytical SQL against a PostgreSQL warehouse and scheduled the ETL with Apache Airflow.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "PyTorch",
+        "category": "framework",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "TensorFlow",
+        "category": "framework",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Keras",
+        "category": "tool",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "scikit-learn",
+        "category": "tool",
+        "evidence_snippet": "Built gradient boosting and random forest models with scikit-learn and XGBoost for churn prediction on tabular data.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "NumPy",
+        "category": "tool",
+        "evidence_snippet": "Built word embeddings and a nearest neighbour index from scratch in NumPy, then compared it against a BERT bi-encoder.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "pandas",
+        "category": "tool",
+        "evidence_snippet": "Designed the feature engineering and data cleaning pipeline in pandas and NumPy, handling imbalanced data with resampling.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "XGBoost",
+        "category": "tool",
+        "evidence_snippet": "Built gradient boosting and random forest models with scikit-learn and XGBoost for churn prediction on tabular data.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Hugging Face Transformers",
+        "category": "tool",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "BERT",
+        "category": "tool",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "RAG",
+        "category": "tool",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "OpenCV",
+        "category": "tool",
+        "evidence_snippet": "Image defect classifier (client work): Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Docker",
+        "category": "tool",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Kubernetes",
+        "category": "tool",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "MLflow",
+        "category": "tool",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Git",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "ONNX",
+        "category": "tool",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "TensorRT",
+        "category": "tool",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "CUDA",
+        "category": "tool",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Apache Airflow",
+        "category": "tool",
+        "evidence_snippet": "Wrote analytical SQL against a PostgreSQL warehouse and scheduled the ETL with Apache Airflow.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Apache Spark",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "FastAPI",
+        "category": "tool",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "tool",
+        "evidence_snippet": "Wrote analytical SQL against a PostgreSQL warehouse and scheduled the ETL with Apache Airflow.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "AWS",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "vector database",
+        "category": "tool",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "linear algebra",
+        "category": "domain",
+        "evidence_snippet": "Built word embeddings and a nearest neighbour index from scratch in NumPy, then compared it against a BERT bi-encoder.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "statistics",
+        "category": "domain",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "probability",
+        "category": "domain",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "optimization",
+        "category": "domain",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "information theory",
+        "category": "domain",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "deep learning",
+        "category": "domain",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "machine learning",
+        "category": "domain",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "natural language processing",
+        "category": "domain",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "computer vision",
+        "category": "domain",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "MLOps",
+        "category": "domain",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model deployment",
+        "category": "domain",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model serving",
+        "category": "domain",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model monitoring",
+        "category": "domain",
+        "evidence_snippet": "Instrumented model monitoring for data drift and set up A/B testing on live traffic to validate each release.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model evaluation",
+        "category": "domain",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "transfer learning",
+        "category": "domain",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "fine-tuning",
+        "category": "domain",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "backpropagation",
+        "category": "domain",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "gradient descent",
+        "category": "domain",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "regularization",
+        "category": "domain",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "attention mechanism",
+        "category": "domain",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "transformer",
+        "category": "domain",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "tokenization",
+        "category": "domain",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "word embeddings",
+        "category": "domain",
+        "evidence_snippet": "Built word embeddings and a nearest neighbour index from scratch in NumPy, then compared it against a BERT bi-encoder.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "named entity recognition",
+        "category": "domain",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "text classification",
+        "category": "domain",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "semantic segmentation",
+        "category": "domain",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "convolutional neural network",
+        "category": "domain",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "quantization",
+        "category": "domain",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "pruning",
+        "category": "domain",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "knowledge distillation",
+        "category": "domain",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "cross-validation",
+        "category": "domain",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "hyperparameter tuning",
+        "category": "domain",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "feature engineering",
+        "category": "domain",
+        "evidence_snippet": "Designed the feature engineering and data cleaning pipeline in pandas and NumPy, handling imbalanced data with resampling.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "data augmentation",
+        "category": "domain",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model interpretability",
+        "category": "domain",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "A/B testing",
+        "category": "domain",
+        "evidence_snippet": "Instrumented model monitoring for data drift and set up A/B testing on live traffic to validate each release.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "experiment tracking",
+        "category": "domain",
+        "evidence_snippet": "Tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      }
+    ],
+    "projects": [
+      {
+        "name": "Semantic search over technical documentation",
+        "description": "Built word embeddings and a nearest neighbour index from scratch in NumPy, then compared it against a BERT bi-encoder. Wrote up the linear algebra derivation.",
+        "technologies": [
+          "NumPy"
+        ],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "Image defect classifier",
+        "description": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting. Deployed to edge devices with CUDA.",
+        "technologies": [
+          "TensorFlow",
+          "Keras",
+          "CUDA"
+        ],
+        "role": null,
+        "outcomes": null
+      }
+    ],
+    "years_of_experience": 7.0,
+    "seniority_signal": "senior",
+    "education_highlights": [
+      "MSc Artificial Intelligence, University of Jordan, 2018",
+      "Coursework: machine learning, deep learning, optimization, information theory"
+    ],
+    "probing_points": [
+      "TensorFlow depth versus PyTorch projects",
+      "Kubernetes in production",
+      "model distillation technique",
+      "SHAP in model interpretability",
+      "A/B testing impact",
+      "data augmentation technique"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Executive Pastry Chef",
+    "seniority_level": "senior",
+    "requirements": [
+      {
+        "text": "Minimum 8 years in professional pastry kitchens, with at least 3 at head or executive level.",
+        "topic": "8 years experience in pastry kitchens, 3 years at head or executive level",
+        "category": "concept",
+        "must_have": true,
+        "weight": 1.0
+      },
+      {
+        "text": "Proven ability to design and rotate a seasonal dessert menu.",
+        "topic": "seasonal dessert menu design and rotation",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Strong laminated dough and viennoiserie production at volume.",
+        "topic": "laminated dough and viennoiserie production",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Chocolate tempering and confectionery work to a fine dining standard.",
+        "topic": "chocolate tempering and confectionery work",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Demonstrated menu costing and yield testing, with responsibility for food cost percentage.",
+        "topic": "menu costing and yield testing, food cost percentage",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "HACCP certification and a clean audit record.",
+        "topic": "HACCP certification and clean audit record",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.6
+      },
+      {
+        "text": "Experience leading and training a brigade of six or more.",
+        "topic": "leading and training a brigade of six or more",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.6
+      },
+      {
+        "text": "Comfortable with banquet production for 400 covers and above.",
+        "topic": "banquet production for 400 covers and above",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.5
+      },
+      {
+        "text": "Sugar work and showpiece experience.",
+        "topic": "sugar work and showpiece experience",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with allergen management and dietary substitution menus.",
+        "topic": "allergen management and dietary substitution menus",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Familiarity with retarder-proofer scheduling and overnight production.",
+        "topic": "retarder-proofer scheduling and overnight production",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Supplier negotiation experience for chocolate, butter and speciality flour.",
+        "topic": "supplier negotiation experience for chocolate, butter and speciality flour",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Plated dessert experience in a fine dining room.",
+        "topic": "plated dessert experience in a fine dining room",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Ice cream and sorbet production.",
+        "topic": "ice cream and sorbet production",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      }
+    ],
+    "domain_focus": [
+      "pastry",
+      "fine dining",
+      "banquet production"
+    ],
+    "summary": "The role of Executive Pastry Chef requires extensive experience in pastry kitchens, particularly at the executive level, with a focus on menu design, production techniques, and cost management. The candidate must also have leadership and training experience for a large brigade and be comfortable with large-scale banquet production."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Minimum 8 years in professional pastry kitchens, with at least 3 at head or executive level.",
+          "topic": "8 years experience in pastry kitchens, 3 years at head or executive level",
+          "category": "concept",
+          "must_have": true,
+          "weight": 1.0
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "duration",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.773,
+          "note": "7 years stated against 8 required, but nothing in the profile evidences 8 years experience in pastry kitchens, 3 years at head or executive level",
+          "explanation": "7 years stated against 8 required, but nothing in the profile evidences 8 years experience in pastry kitchens, 3 years at head or executive level"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Proven ability to design and rotate a seasonal dessert menu.",
+          "topic": "seasonal dessert menu design and rotation",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.801,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Strong laminated dough and viennoiserie production at volume.",
+          "topic": "laminated dough and viennoiserie production",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.791,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Chocolate tempering and confectionery work to a fine dining standard.",
+          "topic": "chocolate tempering and confectionery work",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.775,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Demonstrated menu costing and yield testing, with responsibility for food cost percentage.",
+          "topic": "menu costing and yield testing, food cost percentage",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.813,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "HACCP certification and a clean audit record.",
+          "topic": "HACCP certification and clean audit record",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.6
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.783,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience leading and training a brigade of six or more.",
+          "topic": "leading and training a brigade of six or more",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.6
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.799,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable with banquet production for 400 covers and above.",
+          "topic": "banquet production for 400 covers and above",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.5
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.775,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Sugar work and showpiece experience.",
+          "topic": "sugar work and showpiece experience",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.78,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with allergen management and dietary substitution menus.",
+          "topic": "allergen management and dietary substitution menus",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.794,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with retarder-proofer scheduling and overnight production.",
+          "topic": "retarder-proofer scheduling and overnight production",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.833,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Supplier negotiation experience for chocolate, butter and speciality flour.",
+          "topic": "supplier negotiation experience for chocolate, butter and speciality flour",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.785,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Plated dessert experience in a fine dining room.",
+          "topic": "plated dessert experience in a fine dining room",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.768,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Ice cream and sorbet production.",
+          "topic": "ice cream and sorbet production",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.781,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": null,
+    "scope_note": "Out of scope: the skill graph recognised 0% of this role's requirements, below the 25% needed to score it. The requirement rows below still stand, but no overall score is reported -- this role sits outside the domain the ontology covers, which is not the same as the candidate being unqualified.",
+    "must_have_coverage": 0.0,
+    "nice_to_have_coverage": 0.0,
+    "ontology_coverage": 0.0
+  },
+  "screening": {
+    "outcome": "unassessable",
+    "reason": "The provided profile or job description falls outside the assessable technical boundaries of our ML/DL matrix. Reason: Out of scope: the skill graph recognised 0% of this role's requirements, below the 25% needed to score it. The requirement rows below still stand, but no overall score is reported -- this role sits outside the domain the ontology covers, which is not the same as the candidate being unqualified.. Consequently, a fair automated technical evaluation cannot be conducted.",
+    "unmet_must_haves": []
+  },
+  "interview_focus_topics": []
+}

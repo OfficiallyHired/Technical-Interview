@@ -1,0 +1,1410 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "7 years of experience in building and operating deep learning systems in production. Owns models end to end, from data preparation and feature engineering through distributed training, evaluation and low-latency serving.",
+    "skills": [
+      {
+        "name": "Python",
+        "category": "language",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "SQL",
+        "category": "language",
+        "evidence_snippet": "Wrote analytical SQL against a PostgreSQL warehouse and scheduled the ETL with Apache Airflow.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "PyTorch",
+        "category": "framework",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "TensorFlow",
+        "category": "framework",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Keras",
+        "category": "tool",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "scikit-learn",
+        "category": "tool",
+        "evidence_snippet": "Built gradient boosting and random forest models with scikit-learn and XGBoost for churn prediction on tabular data.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "NumPy",
+        "category": "tool",
+        "evidence_snippet": "Built word embeddings and a nearest neighbour index from scratch in NumPy, then compared it against a BERT bi-encoder.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "pandas",
+        "category": "tool",
+        "evidence_snippet": "Designed the feature engineering and data cleaning pipeline in pandas and NumPy, handling imbalanced data with resampling.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "XGBoost",
+        "category": "tool",
+        "evidence_snippet": "Built gradient boosting and random forest models with scikit-learn and XGBoost for churn prediction on tabular data.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Hugging Face Transformers",
+        "category": "tool",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "BERT",
+        "category": "tool",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "RAG",
+        "category": "tool",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "OpenCV",
+        "category": "tool",
+        "evidence_snippet": "Image defect classifier (client work): Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Docker",
+        "category": "tool",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Kubernetes",
+        "category": "tool",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "MLflow",
+        "category": "tool",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Git",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "ONNX",
+        "category": "tool",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "TensorRT",
+        "category": "tool",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "CUDA",
+        "category": "tool",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Apache Airflow",
+        "category": "tool",
+        "evidence_snippet": "Wrote analytical SQL against a PostgreSQL warehouse and scheduled the ETL with Apache Airflow.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "Apache Spark",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "FastAPI",
+        "category": "tool",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "tool",
+        "evidence_snippet": "Wrote analytical SQL against a PostgreSQL warehouse and scheduled the ETL with Apache Airflow.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "AWS",
+        "category": "tool",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "vector database",
+        "category": "tool",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "linear algebra",
+        "category": "domain",
+        "evidence_snippet": "Built word embeddings and a nearest neighbour index from scratch in NumPy, then compared it against a BERT bi-encoder.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "statistics",
+        "category": "domain",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "probability",
+        "category": "domain",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "optimization",
+        "category": "domain",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "information theory",
+        "category": "domain",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "deep learning",
+        "category": "domain",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "machine learning",
+        "category": "domain",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "natural language processing",
+        "category": "domain",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "computer vision",
+        "category": "domain",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "MLOps",
+        "category": "domain",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model deployment",
+        "category": "domain",
+        "evidence_snippet": "Containerised training and serving with Docker, orchestrated on Kubernetes, and tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model serving",
+        "category": "domain",
+        "evidence_snippet": "Built a retrieval-augmented generation service backed by a vector database, serving 4M queries per day behind FastAPI.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model monitoring",
+        "category": "domain",
+        "evidence_snippet": "Instrumented model monitoring for data drift and set up A/B testing on live traffic to validate each release.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model evaluation",
+        "category": "domain",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "transfer learning",
+        "category": "domain",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "fine-tuning",
+        "category": "domain",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "backpropagation",
+        "category": "domain",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "gradient descent",
+        "category": "domain",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "regularization",
+        "category": "domain",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "attention mechanism",
+        "category": "domain",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "transformer",
+        "category": "domain",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "tokenization",
+        "category": "domain",
+        "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "word embeddings",
+        "category": "domain",
+        "evidence_snippet": "Built word embeddings and a nearest neighbour index from scratch in NumPy, then compared it against a BERT bi-encoder.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "named entity recognition",
+        "category": "domain",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "text classification",
+        "category": "domain",
+        "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "semantic segmentation",
+        "category": "domain",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "convolutional neural network",
+        "category": "domain",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "quantization",
+        "category": "domain",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "pruning",
+        "category": "domain",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "knowledge distillation",
+        "category": "domain",
+        "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "cross-validation",
+        "category": "domain",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "hyperparameter tuning",
+        "category": "domain",
+        "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "feature engineering",
+        "category": "domain",
+        "evidence_snippet": "Designed the feature engineering and data cleaning pipeline in pandas and NumPy, handling imbalanced data with resampling.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "data augmentation",
+        "category": "domain",
+        "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "model interpretability",
+        "category": "domain",
+        "evidence_snippet": "",
+        "depth": "mentioned",
+        "claimed_only": true
+      },
+      {
+        "name": "A/B testing",
+        "category": "domain",
+        "evidence_snippet": "Instrumented model monitoring for data drift and set up A/B testing on live traffic to validate each release.",
+        "depth": "hands_on",
+        "claimed_only": false
+      },
+      {
+        "name": "experiment tracking",
+        "category": "domain",
+        "evidence_snippet": "Tracked every run in MLflow with a model registry for promotion.",
+        "depth": "hands_on",
+        "claimed_only": false
+      }
+    ],
+    "projects": [
+      {
+        "name": "Semantic search over technical documentation",
+        "description": "Built word embeddings and a nearest neighbour index from scratch in NumPy, then compared it against a BERT bi-encoder. Wrote up the linear algebra derivation.",
+        "technologies": [
+          "NumPy"
+        ],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "Image defect classifier",
+        "description": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting. Deployed to edge devices with CUDA.",
+        "technologies": [
+          "TensorFlow",
+          "Keras",
+          "CUDA"
+        ],
+        "role": null,
+        "outcomes": null
+      }
+    ],
+    "years_of_experience": 7.0,
+    "seniority_signal": "senior",
+    "education_highlights": [
+      "MSc Artificial Intelligence, University of Jordan, 2018",
+      "Coursework: machine learning, deep learning, optimization, information theory"
+    ],
+    "probing_points": [
+      "TensorFlow depth versus PyTorch projects",
+      "Kubernetes in production",
+      "model distillation technique",
+      "SHAP in model interpretability",
+      "A/B testing impact",
+      "data augmentation technique"
+    ]
+  },
+  "jd_requirements": {
+    "role_title": "Machine Learning Product Engineer (Mobile)",
+    "seniority_level": "senior",
+    "requirements": [
+      {
+        "text": "Solid Python engineering skills are essential.",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 1.0
+      },
+      {
+        "text": "Experience training models with PyTorch or TensorFlow is required.",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Experience training models with PyTorch or TensorFlow is required.",
+        "topic": "TensorFlow",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "You must have shipped a production mobile application, in Flutter or React Native.",
+        "topic": "Flutter",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "You must have shipped a production mobile application, in Flutter or React Native.",
+        "topic": "React Native",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Strong Kotlin or Swift for the native modules.",
+        "topic": "Kotlin",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Strong Kotlin or Swift for the native modules.",
+        "topic": "Swift",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Experience converting trained models for on-device inference with Core ML or TensorFlow Lite.",
+        "topic": "Core ML",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Experience converting trained models for on-device inference with Core ML or TensorFlow Lite.",
+        "topic": "TensorFlow Lite",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Familiarity with quantization for constrained hardware.",
+        "topic": "Quantization",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.5
+      },
+      {
+        "text": "Comfortable with Git and a code review workflow.",
+        "topic": "Git",
+        "category": "tool",
+        "must_have": true,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with model evaluation, reporting precision and recall.",
+        "topic": "Model Evaluation",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.5
+      },
+      {
+        "text": "Minimum 4 years of professional software experience.",
+        "topic": "Professional Software Experience",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with computer vision models on camera streams.",
+        "topic": "Computer Vision",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to transfer learning and data augmentation.",
+        "topic": "Transfer Learning",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to transfer learning and data augmentation.",
+        "topic": "Data Augmentation",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Familiarity with feature engineering for tabular data.",
+        "topic": "Feature Engineering",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Familiarity with Firebase or another backend-as-a-service.",
+        "topic": "Firebase",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with Fastlane, Gradle or Xcode build pipelines.",
+        "topic": "Fastlane",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with Fastlane, Gradle or Xcode build pipelines.",
+        "topic": "Gradle",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with Fastlane, Gradle or Xcode build pipelines.",
+        "topic": "Xcode",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Knowledge of GraphQL and Apollo for the client data layer.",
+        "topic": "GraphQL",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Knowledge of GraphQL and Apollo for the client data layer.",
+        "topic": "Apollo",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Any experience with Unity or ARKit is welcome.",
+        "topic": "Unity",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Any experience with Unity or ARKit is welcome.",
+        "topic": "ARKit",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Understanding of accessibility standards on iOS and Android.",
+        "topic": "Accessibility Standards",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      }
+    ],
+    "domain_focus": [
+      "Machine Learning",
+      "Mobile Development",
+      "Model Training",
+      "Production Deployment"
+    ],
+    "summary": "The role requires a strong background in Python and experience with deep learning frameworks like PyTorch or TensorFlow. The candidate must have shipped a production mobile application and be proficient in Kotlin or Swift for native modules. Experience with on-device inference and quantization is essential, as is familiarity with Git and model evaluation. The role also benefits from additional skills in computer vision, transfer learning, and backend services."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Solid Python engineering skills are essential.",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 1.0
+        },
+        "matched_evidence": {
+          "name": "Python",
+          "category": "language",
+          "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "python",
+          "evidence_node": "python",
+          "path": [
+            "python"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "python (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Experience training models with PyTorch or TensorFlow is required.",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "PyTorch",
+          "category": "framework",
+          "evidence_snippet": "Trained transformer models in PyTorch for document understanding, using mixed precision training and distributed training across eight GPUs.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "pytorch",
+          "evidence_node": "pytorch",
+          "path": [
+            "pytorch"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "pytorch (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Experience training models with PyTorch or TensorFlow is required.",
+          "topic": "TensorFlow",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": {
+          "name": "TensorFlow",
+          "category": "framework",
+          "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "tensorflow",
+          "evidence_node": "tensorflow",
+          "path": [
+            "tensorflow"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "tensorflow (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "You must have shipped a production mobile application, in Flutter or React Native.",
+          "topic": "Flutter",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.796,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "You must have shipped a production mobile application, in Flutter or React Native.",
+          "topic": "React Native",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.812,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Strong Kotlin or Swift for the native modules.",
+          "topic": "Kotlin",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.81,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Strong Kotlin or Swift for the native modules.",
+          "topic": "Swift",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.808,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience converting trained models for on-device inference with Core ML or TensorFlow Lite.",
+          "topic": "Core ML",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.836,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience converting trained models for on-device inference with Core ML or TensorFlow Lite.",
+          "topic": "TensorFlow Lite",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": {
+          "name": "TensorFlow",
+          "category": "framework",
+          "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.72,
+        "provenance": {
+          "kind": "generalization",
+          "requirement_node": "tensorflow_lite",
+          "evidence_node": "tensorflow",
+          "path": [
+            "tensorflow",
+            "tensorflow_lite"
+          ],
+          "hops": 1,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "the candidate holds something broader, not this",
+          "explanation": "tensorflow -> tensorflow_lite (generalization, 1 hop(s)); the candidate holds something broader, not this"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with quantization for constrained hardware.",
+          "topic": "Quantization",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.5
+        },
+        "matched_evidence": {
+          "name": "quantization",
+          "category": "domain",
+          "evidence_snippet": "Cut inference latency 45% through quantization, pruning and knowledge distillation, exporting the student model to ONNX and TensorRT.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "quantization",
+          "evidence_node": "quantization",
+          "path": [
+            "quantization"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "quantization (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable with Git and a code review workflow.",
+          "topic": "Git",
+          "category": "tool",
+          "must_have": true,
+          "weight": 0.5
+        },
+        "matched_evidence": {
+          "name": "Git",
+          "category": "tool",
+          "evidence_snippet": "",
+          "depth": "mentioned",
+          "claimed_only": true
+        },
+        "confidence": 0.6,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "git",
+          "evidence_node": "git",
+          "path": [
+            "git"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "named on the CV but no work demonstrates it",
+          "explanation": "git (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with model evaluation, reporting precision and recall.",
+          "topic": "Model Evaluation",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.5
+        },
+        "matched_evidence": {
+          "name": "model evaluation",
+          "category": "domain",
+          "evidence_snippet": "Ran hyperparameter tuning and cross-validation, reporting precision and recall, ROC AUC and a confusion matrix for every candidate model.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "model_evaluation",
+          "evidence_node": "model_evaluation",
+          "path": [
+            "model_evaluation"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "model_evaluation (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Minimum 4 years of professional software experience.",
+          "topic": "Professional Software Experience",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.5
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "duration",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.832,
+          "note": "7 years stated against 4 required, but nothing in the profile evidences Professional Software Experience",
+          "explanation": "7 years stated against 4 required, but nothing in the profile evidences Professional Software Experience"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with computer vision models on camera streams.",
+          "topic": "Computer Vision",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "computer vision",
+          "category": "domain",
+          "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "computer_vision",
+          "evidence_node": "computer_vision",
+          "path": [
+            "computer_vision"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "computer_vision (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to transfer learning and data augmentation.",
+          "topic": "Transfer Learning",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "transfer learning",
+          "category": "domain",
+          "evidence_snippet": "Fine-tuned large language models with LoRA on domain-specific corpora, raising F1 score from 0.78 to 0.91 against the held-out benchmark.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "transfer_learning",
+          "evidence_node": "transfer_learning",
+          "path": [
+            "transfer_learning"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "transfer_learning (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to transfer learning and data augmentation.",
+          "topic": "Data Augmentation",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "data augmentation",
+          "category": "domain",
+          "evidence_snippet": "Trained a convolutional neural network in TensorFlow with Keras for semantic segmentation of surface defects, applying data augmentation and dropout with batch normalization to control overfitting.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "data_augmentation",
+          "evidence_node": "data_augmentation",
+          "path": [
+            "data_augmentation"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "data_augmentation (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with feature engineering for tabular data.",
+          "topic": "Feature Engineering",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": {
+          "name": "feature engineering",
+          "category": "domain",
+          "evidence_snippet": "Designed the feature engineering and data cleaning pipeline in pandas and NumPy, handling imbalanced data with resampling.",
+          "depth": "hands_on",
+          "claimed_only": false
+        },
+        "confidence": 0.9,
+        "provenance": {
+          "kind": "explicit",
+          "requirement_node": "feature_engineering",
+          "evidence_node": "feature_engineering",
+          "path": [
+            "feature_engineering"
+          ],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "feature_engineering (explicit, 0 hop(s))"
+        },
+        "status": "matched"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with Firebase or another backend-as-a-service.",
+          "topic": "Firebase",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.828,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with Fastlane, Gradle or Xcode build pipelines.",
+          "topic": "Fastlane",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.802,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with Fastlane, Gradle or Xcode build pipelines.",
+          "topic": "Gradle",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.821,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with Fastlane, Gradle or Xcode build pipelines.",
+          "topic": "Xcode",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.818,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Knowledge of GraphQL and Apollo for the client data layer.",
+          "topic": "GraphQL",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.843,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Knowledge of GraphQL and Apollo for the client data layer.",
+          "topic": "Apollo",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.786,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Any experience with Unity or ARKit is welcome.",
+          "topic": "Unity",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.83,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Any experience with Unity or ARKit is welcome.",
+          "topic": "ARKit",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.826,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Understanding of accessibility standards on iOS and Android.",
+          "topic": "Accessibility Standards",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.822,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": 42.339,
+    "must_have_coverage": 0.385,
+    "nice_to_have_coverage": 0.308,
+    "ontology_coverage": 0.423
+  },
+  "screening": {
+    "outcome": "reject",
+    "reason": "Based on the deterministic technical alignment against the job requirements, the profile did not meet the screening threshold. Score: 42.3/100 (Threshold: 50.0). Core requirements met: 38% (Threshold: 50%). Specifically, the following mandatory requirements were not demonstrated in the profile: Flutter, React Native, Kotlin, Swift, Core ML, Professional Software Experience.",
+    "unmet_must_haves": [
+      "Flutter",
+      "React Native",
+      "Kotlin",
+      "Swift",
+      "Core ML",
+      "Professional Software Experience"
+    ]
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "TensorFlow Lite",
+      "node_id": "tensorflow_lite",
+      "source": "partial_requirement",
+      "priority": 0.782,
+      "rationale": "partial match: tensorflow -> tensorflow_lite (generalization, 1 hop(s)); the candidate holds something broader, not this"
+    },
+    {
+      "topic": "Git",
+      "node_id": "git",
+      "source": "partial_requirement",
+      "priority": 0.68,
+      "rationale": "partial match: git (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+    },
+    {
+      "topic": "Machine Learning",
+      "node_id": "machine_learning",
+      "source": "domain_focus",
+      "priority": 0.243,
+      "rationale": "a core theme of the role"
+    }
+  ]
+}

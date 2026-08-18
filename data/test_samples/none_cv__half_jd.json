@@ -711,6 +711,25 @@
     "seniority_note": null,
     "ontology_coverage": 0.6363636363636364
   },
+  "screening": {
+    "outcome": "reject",
+    "reason": "Based on the deterministic technical alignment against the job requirements, the profile did not meet the screening threshold. Score: 0.0/100 (Threshold: 50.0). Core requirements met: 0% (Threshold: 50%). Specifically, the following mandatory requirements were not demonstrated in the profile: software development, Python, PyTorch, TensorFlow, Flutter, React Native, Kotlin, Swift, Core ML, TensorFlow Lite, quantization, Git, model evaluation.",
+    "unmet_must_haves": [
+      "software development",
+      "Python",
+      "PyTorch",
+      "TensorFlow",
+      "Flutter",
+      "React Native",
+      "Kotlin",
+      "Swift",
+      "Core ML",
+      "TensorFlow Lite",
+      "quantization",
+      "Git",
+      "model evaluation"
+    ]
+  },
   "interview_focus_topics": [
     {
       "topic": "Python",

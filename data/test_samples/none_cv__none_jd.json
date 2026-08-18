@@ -500,6 +500,18 @@
     "seniority_note": null,
     "ontology_coverage": 0.0
   },
+  "screening": {
+    "outcome": "reject",
+    "reason": "Based on the deterministic technical alignment against the job requirements, the profile did not meet the screening threshold. Score: 16.2/100 (Threshold: 50.0). Core requirements met: 0% (Threshold: 50%). Specifically, the following mandatory requirements were not demonstrated in the profile: pastry, culinary management, menu development, chocolate work, food cost control, team leadership.",
+    "unmet_must_haves": [
+      "pastry",
+      "culinary management",
+      "menu development",
+      "chocolate work",
+      "food cost control",
+      "team leadership"
+    ]
+  },
   "interview_focus_topics": [
     {
       "topic": "banquet production",

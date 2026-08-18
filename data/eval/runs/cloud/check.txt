@@ -1,0 +1,130 @@
+  FAIL full_cv__full_jd       7 divergence(s)
+       model evaluation                 expected matched  got NO SUCH REQUIREMENT
+                                        ground truth: quote: cross-validation, reporting precision and recall, ROC AUC
+       experiment tracking              expected matched  got NO SUCH REQUIREMENT
+                                        ground truth: quote: tracked every run in MLflow with a model registry
+       mathematics                      expected matched  got NO SUCH REQUIREMENT
+                                        ground truth: quote: Wrote up the linear algebra derivation; linear algebra also listed
+       model optimization               expected matched  got NO SUCH REQUIREMENT
+                                        ground truth: quote: Cut inference latency 45% through quantization, pruning and knowledge distillation
+       data pipelines                   expected matched  got NO SUCH REQUIREMENT
+                                        ground truth: quote: scheduled the ETL with Apache Airflow; airflow is narrower than data_pipeline
+       model interpretability           expected partial  got NO SUCH REQUIREMENT
+                                        ground truth: SHAP and model interpretability appear only in the bare SKILLS list, never in a bullet. Claimed but not demonstrated is capped at partial by design.
+
+       <overall_score>                  expected >= 90    got 85.1
+       residue: distributed training    expected matched  got partial  -- extraction returns the skills block in full but still misses techniques that appear only inside an achievement bullet
+  FAIL full_cv__half_jd       8 divergence(s)
+       quantization                     expected matched  got NO SUCH REQUIREMENT
+                                        ground truth: quote: Cut inference latency 45% through quantization, pruning and knowledge distillation
+       model evaluation                 expected matched  got NO SUCH REQUIREMENT
+                                        ground truth: quote: cross-validation, reporting precision and recall, ROC AUC
+       computer vision                  expected matched  got NO SUCH REQUIREMENT
+                                        ground truth: quote: semantic segmentation of surface defects
+       transfer learning                expected matched  got NO SUCH REQUIREMENT
+                                        ground truth: fine-tuning is demonstrated and fine_tuning is narrower than transfer_learning
+       data augmentation                expected matched  got NO SUCH REQUIREMENT
+                                        ground truth: quote: applying data augmentation and dropout with batch normalization
+       feature engineering              expected matched  got NO SUCH REQUIREMENT
+                                        ground truth: quote: Designed the feature engineering and data cleaning pipeline
+       Core ML                          expected partial  got gap
+                                        ground truth: She holds model_deployment explicitly and core_ml sits under it, so one question about whether she has ever shipped to Apple devices is reasonable. Pinned at gap originally, before core_ml was a node; corrected on the same principle as tarek/model serving -- the engine is executing the designed semantics and partial means one interview question, not a fabricated match.
+
+       accessibility                    expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV text and from the ontology
+  FAIL full_cv__none_jd       10 divergence(s)
+       pastry                           expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: B1 regression: tenure is not evidence of a subject the candidate never touched
+       culinary management              expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: B1 regression: shipped as MATCHED purely on years of ML experience
+       menu development                 expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV and outside the declared ML/DL scope
+       viennoiserie                     expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV and outside the declared ML/DL scope
+       chocolate work                   expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV and outside the declared ML/DL scope
+       food cost control                expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV and outside the declared ML/DL scope
+       team leadership                  expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: the CV never claims leading or mentoring anyone
+       retarder-proofer                 expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV and outside the declared ML/DL scope
+       supplier negotiation             expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV and outside the declared ML/DL scope
+       plated desserts                  expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV and outside the declared ML/DL scope
+  FAIL half_cv__full_jd       4 divergence(s)
+       model optimization               expected matched  got NO SUCH REQUIREMENT
+                                        ground truth: quote: then quantized the model for on-device inference
+       experiment tracking              expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: no MLflow, Weights and Biases, or any run tracking in the CV
+       data pipelines                   expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: no ETL, orchestration, or pipeline work in the CV
+       model interpretability           expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: no SHAP or interpretability work in the CV
+       residue: model evaluation        expected matched  got NO SUCH REQUIREMENT  -- extraction returns the skills block in full but still misses techniques that appear only inside an achievement bullet
+  FAIL half_cv__half_jd       3 divergence(s)
+       Core ML                          expected matched  got partial
+                                        ground truth: quote: converting a trained convolutional neural network to Core ML
+       accessibility                    expected partial  got NO SUCH REQUIREMENT
+                                        ground truth: quote: Wrote the accessibility layer for VoiceOver and TalkBack
+       <overall_score>                  expected >= 55    got 50.2
+       residue: model evaluation        expected matched  got gap  -- extraction returns the skills block in full but still misses techniques that appear only inside an achievement bullet
+       residue: Git                     expected partial  got now agrees  -- STALE accepted_residue, delete it: single-token miss: 17 of the 18 in-domain skills-block entries were extracted, Git was not
+  FAIL half_cv__none_jd       10 divergence(s)
+       pastry                           expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: B1 regression: tenure is not evidence of a subject the candidate never touched
+       culinary management              expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: B1 regression: shipped as MATCHED purely on years of mobile experience
+       menu development                 expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV and outside the declared ML/DL scope
+       viennoiserie                     expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV and outside the declared ML/DL scope
+       chocolate work                   expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV and outside the declared ML/DL scope
+       food cost control                expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV and outside the declared ML/DL scope
+       team leadership                  expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: the CV never claims leading or mentoring anyone
+       retarder-proofer                 expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV and outside the declared ML/DL scope
+       supplier negotiation             expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV and outside the declared ML/DL scope
+       plated desserts                  expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: absent from the CV and outside the declared ML/DL scope
+  FAIL none_cv__full_jd       4 divergence(s)
+       experiment tracking              expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: no extracted skill and no whole-word hit in the CV text
+       mathematics                      expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: no extracted skill and no whole-word hit in the CV text
+       model optimization               expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: no extracted skill and no whole-word hit in the CV text
+       data pipelines                   expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: no extracted skill and no whole-word hit in the CV text
+  FAIL none_cv__half_jd       2 divergence(s)
+       software development             expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: no extracted skill and no whole-word hit in the CV text
+       build pipelines                  expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: no extracted skill and no whole-word hit in the CV text
+  FAIL none_cv__none_jd       9 divergence(s)
+       pastry                           expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: B1 regression. A duration row, so it bypasses the graph. The CV states 11 years of pastry but years_of_experience is null, the analyzer having correctly refused to count out-of-domain tenure.
+
+       culinary management              expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: B1 regression: a duration row with no in-domain years to draw on
+       retarder-proofer                 expected partial  got NO SUCH REQUIREMENT
+                                        ground truth: appears verbatim in the CV; unknown to the ontology, so capped
+       menu development                 expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: the CV says seasonal dessert menu, never the phrase menu development
+       chocolate work                   expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: the CV names chocolate but never the phrase chocolate work
+       food cost control                expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: the phrase does not occur in the CV
+       team leadership                  expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: the phrase does not occur in the CV
+       plated desserts                  expected gap      got NO SUCH REQUIREMENT
+                                        ground truth: The CV says plated dessert, singular, and the requirement asks for plated desserts. B2 fixes number agreement in the resolver, but mentions() in fallback.py runs its own regex over raw text and is not covered by that fix. Pinned at gap to record the limitation rather than hide it.
+
+       <overall_score>                  expected <= 20.0  got 23.1
+
+159 pinned rows across 9 pair(s); 145 row(s) not pinned; 57 divergence(s)

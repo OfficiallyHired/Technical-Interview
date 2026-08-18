@@ -1,0 +1,67 @@
+  note [oracle-jd] full_cv__full_jd: oracle names topics the analysis never produced: ['Docker', 'Kubernetes', 'machine learning', 'mathematics', 'model serving']
+  note [oracle-jd] full_cv__full_jd: must_have corrected on: ['model deployment and serving', 'Docker and Kubernetes', 'machine learning experience', 'linear algebra, statistics, and optimization']
+  note [oracle-jd] full_cv__half_jd: oracle names topics the analysis never produced: ['model evaluation', 'quantization', 'software development']
+  note [oracle-jd] full_cv__half_jd: must_have corrected on: ['Quantization', 'Model Evaluation', 'Professional Software Experience']
+  note [oracle-jd] full_cv__none_jd: oracle names topics the analysis never produced: ['HACCP', 'banquet production', 'chocolate work', 'culinary management', 'food cost control', 'menu development', 'pastry', 'team leadership', 'viennoiserie']
+  note [oracle-jd] full_cv__none_jd: must_have corrected on: ['8 years experience in pastry kitchens, 3 years at head or executive level', 'seasonal dessert menu design and rotation', 'laminated dough and viennoiserie production', 'chocolate tempering and confectionery work', 'menu costing and yield testing, food cost percentage', 'HACCP certification and clean audit record', 'leading and training a brigade of six or more', 'banquet production for 400 covers and above']
+  note [oracle-jd] half_cv__full_jd: oracle names topics the analysis never produced: ['Docker', 'Kubernetes', 'machine learning', 'mathematics', 'model serving']
+  note [oracle-jd] half_cv__full_jd: must_have corrected on: ['model deployment and serving', 'Docker and Kubernetes', 'machine learning experience', 'linear algebra, statistics, and optimization']
+  note [oracle-jd] half_cv__half_jd: oracle names topics the analysis never produced: ['model evaluation', 'quantization', 'software development']
+  note [oracle-jd] half_cv__half_jd: must_have corrected on: ['Quantization', 'Model Evaluation', 'Professional Software Experience']
+  note [oracle-jd] half_cv__none_jd: oracle names topics the analysis never produced: ['HACCP', 'banquet production', 'chocolate work', 'culinary management', 'food cost control', 'menu development', 'pastry', 'team leadership', 'viennoiserie']
+  note [oracle-jd] half_cv__none_jd: must_have corrected on: ['8 years experience in pastry kitchens, 3 years at head or executive level', 'seasonal dessert menu design and rotation', 'laminated dough and viennoiserie production', 'chocolate tempering and confectionery work', 'menu costing and yield testing, food cost percentage', 'HACCP certification and clean audit record', 'leading and training a brigade of six or more', 'banquet production for 400 covers and above']
+  note [oracle-jd] none_cv__full_jd: oracle names topics the analysis never produced: ['Docker', 'Kubernetes', 'machine learning', 'mathematics', 'model serving']
+  note [oracle-jd] none_cv__full_jd: must_have corrected on: ['model deployment and serving', 'Docker and Kubernetes', 'machine learning experience', 'linear algebra, statistics, and optimization']
+  note [oracle-jd] none_cv__half_jd: oracle names topics the analysis never produced: ['model evaluation', 'quantization', 'software development']
+  note [oracle-jd] none_cv__half_jd: must_have corrected on: ['Quantization', 'Model Evaluation', 'Professional Software Experience']
+  note [oracle-jd] none_cv__none_jd: oracle names topics the analysis never produced: ['HACCP', 'banquet production', 'chocolate work', 'culinary management', 'food cost control', 'menu development', 'pastry', 'team leadership', 'viennoiserie']
+  note [oracle-jd] none_cv__none_jd: must_have corrected on: ['8 years experience in pastry kitchens, 3 years at head or executive level', 'seasonal dessert menu design and rotation', 'laminated dough and viennoiserie production', 'chocolate tempering and confectionery work', 'menu costing and yield testing, food cost percentage', 'HACCP certification and clean audit record', 'leading and training a brigade of six or more', 'banquet production for 400 covers and above']
+  note [oracle-both] full_cv__full_jd: oracle names topics the analysis never produced: ['Docker', 'Kubernetes', 'machine learning', 'mathematics', 'model serving']
+  note [oracle-both] full_cv__full_jd: must_have corrected on: ['model deployment and serving', 'Docker and Kubernetes', 'machine learning experience', 'linear algebra, statistics, and optimization']
+  note [oracle-both] full_cv__half_jd: oracle names topics the analysis never produced: ['model evaluation', 'quantization', 'software development']
+  note [oracle-both] full_cv__half_jd: must_have corrected on: ['Quantization', 'Model Evaluation', 'Professional Software Experience']
+  note [oracle-both] full_cv__none_jd: oracle names topics the analysis never produced: ['HACCP', 'banquet production', 'chocolate work', 'culinary management', 'food cost control', 'menu development', 'pastry', 'team leadership', 'viennoiserie']
+  note [oracle-both] full_cv__none_jd: must_have corrected on: ['8 years experience in pastry kitchens, 3 years at head or executive level', 'seasonal dessert menu design and rotation', 'laminated dough and viennoiserie production', 'chocolate tempering and confectionery work', 'menu costing and yield testing, food cost percentage', 'HACCP certification and clean audit record', 'leading and training a brigade of six or more', 'banquet production for 400 covers and above']
+  note [oracle-both] half_cv__full_jd: oracle names topics the analysis never produced: ['Docker', 'Kubernetes', 'machine learning', 'mathematics', 'model serving']
+  note [oracle-both] half_cv__full_jd: must_have corrected on: ['model deployment and serving', 'Docker and Kubernetes', 'machine learning experience', 'linear algebra, statistics, and optimization']
+  note [oracle-both] half_cv__half_jd: oracle names topics the analysis never produced: ['model evaluation', 'quantization', 'software development']
+  note [oracle-both] half_cv__half_jd: must_have corrected on: ['Quantization', 'Model Evaluation', 'Professional Software Experience']
+  note [oracle-both] half_cv__none_jd: oracle names topics the analysis never produced: ['HACCP', 'banquet production', 'chocolate work', 'culinary management', 'food cost control', 'menu development', 'pastry', 'team leadership', 'viennoiserie']
+  note [oracle-both] half_cv__none_jd: must_have corrected on: ['8 years experience in pastry kitchens, 3 years at head or executive level', 'seasonal dessert menu design and rotation', 'laminated dough and viennoiserie production', 'chocolate tempering and confectionery work', 'menu costing and yield testing, food cost percentage', 'HACCP certification and clean audit record', 'leading and training a brigade of six or more', 'banquet production for 400 covers and above']
+  note [oracle-both] none_cv__full_jd: oracle names topics the analysis never produced: ['Docker', 'Kubernetes', 'machine learning', 'mathematics', 'model serving']
+  note [oracle-both] none_cv__full_jd: must_have corrected on: ['model deployment and serving', 'Docker and Kubernetes', 'machine learning experience', 'linear algebra, statistics, and optimization']
+  note [oracle-both] none_cv__half_jd: oracle names topics the analysis never produced: ['model evaluation', 'quantization', 'software development']
+  note [oracle-both] none_cv__half_jd: must_have corrected on: ['Quantization', 'Model Evaluation', 'Professional Software Experience']
+  note [oracle-both] none_cv__none_jd: oracle names topics the analysis never produced: ['HACCP', 'banquet production', 'chocolate work', 'culinary management', 'food cost control', 'menu development', 'pastry', 'team leadership', 'viennoiserie']
+  note [oracle-both] none_cv__none_jd: must_have corrected on: ['8 years experience in pastry kitchens, 3 years at head or executive level', 'seasonal dessert menu design and rotation', 'laminated dough and viennoiserie production', 'chocolate tempering and confectionery work', 'menu costing and yield testing, food cost percentage', 'HACCP certification and clean audit record', 'leading and training a brigade of six or more', 'banquet production for 400 covers and above']
+
+=== error budget: LLM stages vs deterministic engine ===
+
+variant         rows  errors   false-MATCHED  accuracy  mean |score err|
+shipped          159     106       0/13 0.0%    33.3%               5.2
+oracle-cv        159     105       0/14 0.0%    34.0%               2.7
+oracle-jd        159     106       0/13 0.0%    33.3%               5.2
+oracle-both      159     105       0/14 0.0%    34.0%               2.7
+
+of 106 shipped errors:
+    1 removed by a perfect CV extractor
+    0 removed by a perfect JD analyzer
+  105 survive both oracles -- attributable to the engine
+
+per-variant surviving errors
+  shipped       ['Core ML', 'Docker', 'HACCP', 'Kubernetes', 'accessibility', 'allergen management', 'banquet production', 'build pipelines', 'chocolate work', 'computer vision', 'culinary management', 'data augmentation', 'data pipelines', 'distributed training', 'feature engineering', 'food cost control', 'ice cream production', 'large language models', 'machine learning', 'mathematics', 'menu development', 'model evaluation', 'model interpretability', 'model monitoring', 'model optimization', 'model serving', 'pastry', 'plated desserts', 'quantization', 'retarder-proofer', 'retrieval-augmented generation', 'software development', 'sugar work', 'supplier negotiation', 'team leadership', 'transfer learning', 'viennoiserie']
+  oracle-cv     ['Core ML', 'Docker', 'HACCP', 'Kubernetes', 'accessibility', 'allergen management', 'banquet production', 'build pipelines', 'chocolate work', 'computer vision', 'culinary management', 'data augmentation', 'data pipelines', 'distributed training', 'feature engineering', 'food cost control', 'ice cream production', 'large language models', 'machine learning', 'mathematics', 'menu development', 'model evaluation', 'model interpretability', 'model monitoring', 'model optimization', 'model serving', 'pastry', 'plated desserts', 'quantization', 'retarder-proofer', 'retrieval-augmented generation', 'software development', 'sugar work', 'supplier negotiation', 'team leadership', 'transfer learning', 'viennoiserie']
+  oracle-jd     ['Core ML', 'Docker', 'HACCP', 'Kubernetes', 'accessibility', 'allergen management', 'banquet production', 'build pipelines', 'chocolate work', 'computer vision', 'culinary management', 'data augmentation', 'data pipelines', 'distributed training', 'feature engineering', 'food cost control', 'ice cream production', 'large language models', 'machine learning', 'mathematics', 'menu development', 'model evaluation', 'model interpretability', 'model monitoring', 'model optimization', 'model serving', 'pastry', 'plated desserts', 'quantization', 'retarder-proofer', 'retrieval-augmented generation', 'software development', 'sugar work', 'supplier negotiation', 'team leadership', 'transfer learning', 'viennoiserie']
+  oracle-both   ['Core ML', 'Docker', 'HACCP', 'Kubernetes', 'accessibility', 'allergen management', 'banquet production', 'build pipelines', 'chocolate work', 'computer vision', 'culinary management', 'data augmentation', 'data pipelines', 'distributed training', 'feature engineering', 'food cost control', 'ice cream production', 'large language models', 'machine learning', 'mathematics', 'menu development', 'model evaluation', 'model interpretability', 'model monitoring', 'model optimization', 'model serving', 'pastry', 'plated desserts', 'quantization', 'retarder-proofer', 'retrieval-augmented generation', 'software development', 'sugar work', 'supplier negotiation', 'team leadership', 'transfer learning', 'viennoiserie']
+
+per-pair score error against the label-implied score
+pair                        shipped    oracle-cv    oracle-jd  oracle-both
+full_cv__full_jd               -7.4         -7.4         -7.4         -7.4
+full_cv__half_jd               -4.5         -4.5         -4.5         -4.5
+full_cv__none_jd               +0.0         +0.0         +0.0         +0.0
+half_cv__full_jd              -14.9         +0.0        -14.9         +0.0
+half_cv__half_jd               -4.5         -4.5         -4.5         -4.5
+half_cv__none_jd               +0.0         +0.0         +0.0         +0.0
+none_cv__full_jd               +0.0         +0.0         +0.0         +0.0
+none_cv__half_jd               +0.0         +0.0         +0.0         +0.0
+none_cv__none_jd               +0.0         +0.0         +0.0         +0.0

@@ -1,0 +1,67 @@
+  note [oracle-jd] full_cv__full_jd: oracle names topics the analysis never produced: ['experiment tracking', 'mathematics', 'model evaluation']
+  note [oracle-jd] full_cv__full_jd: must_have corrected on: ['model deployment', 'cross-validation', 'precision and recall', 'ROC AUC', 'MLflow', 'Weights & Biases', 'linear algebra', 'statistics', 'optimization']
+  note [oracle-jd] full_cv__half_jd: oracle names topics the analysis never produced: ['model evaluation', 'quantization', 'software development']
+  note [oracle-jd] full_cv__half_jd: must_have corrected on: ['Quantization', 'Code review', 'Model evaluation']
+  note [oracle-jd] full_cv__none_jd: oracle names topics the analysis never produced: ['chocolate work', 'culinary management', 'food cost control', 'menu development', 'pastry', 'team leadership', 'viennoiserie']
+  note [oracle-jd] full_cv__none_jd: must_have corrected on: ['professional pastry kitchen', 'executive pastry chef', 'seasonal dessert menu design', 'seasonal dessert menu rotation', 'laminated dough production', 'viennoiserie production', 'chocolate tempering', 'confectionery production', 'menu costing', 'yield testing', 'audit record', 'brigade leadership', 'brigade training']
+  note [oracle-jd] half_cv__full_jd: oracle names topics the analysis never produced: ['experiment tracking', 'mathematics', 'model evaluation']
+  note [oracle-jd] half_cv__full_jd: must_have corrected on: ['model deployment', 'cross-validation', 'precision and recall', 'ROC AUC', 'MLflow', 'Weights & Biases', 'linear algebra', 'statistics', 'optimization']
+  note [oracle-jd] half_cv__half_jd: oracle names topics the analysis never produced: ['software development']
+  note [oracle-jd] half_cv__half_jd: must_have corrected on: ['mobile application', 'on-device inference', 'code review', 'precision and recall', 'software experience']
+  note [oracle-jd] half_cv__none_jd: oracle names topics the analysis never produced: ['chocolate work', 'culinary management', 'food cost control', 'menu development', 'pastry', 'team leadership', 'viennoiserie']
+  note [oracle-jd] half_cv__none_jd: must_have corrected on: ['pastry kitchen experience', 'head executive level experience', 'seasonal dessert menu design', 'seasonal dessert menu rotation', 'laminated dough production', 'viennoiserie production', 'chocolate tempering', 'confectionery work', 'menu costing', 'yield testing', 'audit record', 'brigade leadership', 'brigade training']
+  note [oracle-jd] none_cv__full_jd: oracle names topics the analysis never produced: ['experiment tracking', 'mathematics']
+  note [oracle-jd] none_cv__full_jd: must_have corrected on: ['model deployment', 'MLflow', 'Weights & Biases', 'linear algebra', 'statistics', 'optimization']
+  note [oracle-jd] none_cv__half_jd: oracle names topics the analysis never produced: ['software development']
+  note [oracle-jd] none_cv__half_jd: must_have corrected on: ['code review']
+  note [oracle-jd] none_cv__none_jd: oracle names topics the analysis never produced: ['chocolate work', 'culinary management', 'food cost control', 'menu development', 'pastry', 'team leadership']
+  note [oracle-jd] none_cv__none_jd: must_have corrected on: ['pastry kitchens', 'executive pastry chef', 'dessert menu design', 'menu rotation', 'laminated dough', 'chocolate tempering', 'confectionery', 'menu costing', 'yield testing', 'food cost management', 'food safety audit', 'brigade leadership', 'brigade training']
+  note [oracle-both] full_cv__full_jd: oracle names topics the analysis never produced: ['experiment tracking', 'mathematics', 'model evaluation']
+  note [oracle-both] full_cv__full_jd: must_have corrected on: ['model deployment', 'cross-validation', 'precision and recall', 'ROC AUC', 'MLflow', 'Weights & Biases', 'linear algebra', 'statistics', 'optimization']
+  note [oracle-both] full_cv__half_jd: oracle names topics the analysis never produced: ['model evaluation', 'quantization', 'software development']
+  note [oracle-both] full_cv__half_jd: must_have corrected on: ['Quantization', 'Code review', 'Model evaluation']
+  note [oracle-both] full_cv__none_jd: oracle names topics the analysis never produced: ['chocolate work', 'culinary management', 'food cost control', 'menu development', 'pastry', 'team leadership', 'viennoiserie']
+  note [oracle-both] full_cv__none_jd: must_have corrected on: ['professional pastry kitchen', 'executive pastry chef', 'seasonal dessert menu design', 'seasonal dessert menu rotation', 'laminated dough production', 'viennoiserie production', 'chocolate tempering', 'confectionery production', 'menu costing', 'yield testing', 'audit record', 'brigade leadership', 'brigade training']
+  note [oracle-both] half_cv__full_jd: oracle names topics the analysis never produced: ['experiment tracking', 'mathematics', 'model evaluation']
+  note [oracle-both] half_cv__full_jd: must_have corrected on: ['model deployment', 'cross-validation', 'precision and recall', 'ROC AUC', 'MLflow', 'Weights & Biases', 'linear algebra', 'statistics', 'optimization']
+  note [oracle-both] half_cv__half_jd: oracle names topics the analysis never produced: ['software development']
+  note [oracle-both] half_cv__half_jd: must_have corrected on: ['mobile application', 'on-device inference', 'code review', 'precision and recall', 'software experience']
+  note [oracle-both] half_cv__none_jd: oracle names topics the analysis never produced: ['chocolate work', 'culinary management', 'food cost control', 'menu development', 'pastry', 'team leadership', 'viennoiserie']
+  note [oracle-both] half_cv__none_jd: must_have corrected on: ['pastry kitchen experience', 'head executive level experience', 'seasonal dessert menu design', 'seasonal dessert menu rotation', 'laminated dough production', 'viennoiserie production', 'chocolate tempering', 'confectionery work', 'menu costing', 'yield testing', 'audit record', 'brigade leadership', 'brigade training']
+  note [oracle-both] none_cv__full_jd: oracle names topics the analysis never produced: ['experiment tracking', 'mathematics']
+  note [oracle-both] none_cv__full_jd: must_have corrected on: ['model deployment', 'MLflow', 'Weights & Biases', 'linear algebra', 'statistics', 'optimization']
+  note [oracle-both] none_cv__half_jd: oracle names topics the analysis never produced: ['software development']
+  note [oracle-both] none_cv__half_jd: must_have corrected on: ['code review']
+  note [oracle-both] none_cv__none_jd: oracle names topics the analysis never produced: ['chocolate work', 'culinary management', 'food cost control', 'menu development', 'pastry', 'team leadership']
+  note [oracle-both] none_cv__none_jd: must_have corrected on: ['pastry kitchens', 'executive pastry chef', 'dessert menu design', 'menu rotation', 'laminated dough', 'chocolate tempering', 'confectionery', 'menu costing', 'yield testing', 'food cost management', 'food safety audit', 'brigade leadership', 'brigade training']
+
+=== error budget: LLM stages vs deterministic engine ===
+
+variant         rows  errors   false-MATCHED  accuracy  mean |score err|
+shipped          159      57       0/23 0.0%    64.2%               2.1
+oracle-cv        159      56       0/24 0.0%    64.8%               1.5
+oracle-jd        159      57       0/23 0.0%    64.2%               2.1
+oracle-both      159      56       0/24 0.0%    64.8%               1.5
+
+of 57 shipped errors:
+    1 removed by a perfect CV extractor
+    0 removed by a perfect JD analyzer
+   56 survive both oracles -- attributable to the engine
+
+per-variant surviving errors
+  shipped       ['Core ML', 'accessibility', 'build pipelines', 'chocolate work', 'computer vision', 'culinary management', 'data augmentation', 'data pipelines', 'distributed training', 'experiment tracking', 'feature engineering', 'food cost control', 'mathematics', 'menu development', 'model evaluation', 'model interpretability', 'model optimization', 'pastry', 'plated desserts', 'quantization', 'retarder-proofer', 'software development', 'supplier negotiation', 'team leadership', 'transfer learning', 'viennoiserie']
+  oracle-cv     ['Core ML', 'accessibility', 'build pipelines', 'chocolate work', 'computer vision', 'culinary management', 'data augmentation', 'data pipelines', 'distributed training', 'experiment tracking', 'feature engineering', 'food cost control', 'mathematics', 'menu development', 'model evaluation', 'model interpretability', 'model optimization', 'pastry', 'plated desserts', 'quantization', 'retarder-proofer', 'software development', 'supplier negotiation', 'team leadership', 'transfer learning', 'viennoiserie']
+  oracle-jd     ['Core ML', 'accessibility', 'build pipelines', 'chocolate work', 'computer vision', 'culinary management', 'data augmentation', 'data pipelines', 'distributed training', 'experiment tracking', 'feature engineering', 'food cost control', 'mathematics', 'menu development', 'model evaluation', 'model interpretability', 'model optimization', 'pastry', 'plated desserts', 'quantization', 'retarder-proofer', 'software development', 'supplier negotiation', 'team leadership', 'transfer learning', 'viennoiserie']
+  oracle-both   ['Core ML', 'accessibility', 'build pipelines', 'chocolate work', 'computer vision', 'culinary management', 'data augmentation', 'data pipelines', 'distributed training', 'experiment tracking', 'feature engineering', 'food cost control', 'mathematics', 'menu development', 'model evaluation', 'model interpretability', 'model optimization', 'pastry', 'plated desserts', 'quantization', 'retarder-proofer', 'software development', 'supplier negotiation', 'team leadership', 'transfer learning', 'viennoiserie']
+
+per-pair score error against the label-implied score
+pair                        shipped    oracle-cv    oracle-jd  oracle-both
+full_cv__full_jd               -5.6         -5.6         -5.6         -5.6
+full_cv__half_jd               -4.5         -4.5         -4.5         -4.5
+full_cv__none_jd               +0.0         +0.0         +0.0         +0.0
+half_cv__full_jd               +0.0         +0.0         +0.0         +0.0
+half_cv__half_jd               -8.7         -3.7         -8.7         -3.7
+half_cv__none_jd               +0.0         +0.0         +0.0         +0.0
+none_cv__full_jd               +0.0         +0.0         +0.0         +0.0
+none_cv__half_jd               +0.0         +0.0         +0.0         +0.0
+none_cv__none_jd               +0.0         +0.0         +0.0         +0.0

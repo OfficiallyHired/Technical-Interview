@@ -1,0 +1,1427 @@
+{
+  "full_cv__full_jd": {
+    "elapsed_seconds": 133.35,
+    "role_title": "Staff Machine Learning Platform Engineer",
+    "overall_score": 66.9,
+    "scope_note": null,
+    "must_have_coverage": 0.6,
+    "nice_to_have_coverage": 1.0,
+    "ontology_coverage": 0.6,
+    "seniority_note": "Seniority context: the CV reads as senior; the role is pitched at staff. This is context, not a scored row.",
+    "requirements": 10,
+    "cv_skills": 63,
+    "status_counts": {
+      "matched": 6,
+      "gap": 3,
+      "partial": 1
+    },
+    "evidence_kind_counts": {
+      "explicit": 5,
+      "text_fallback": 4,
+      "duration": 1
+    },
+    "rows": [
+      {
+        "topic": "PyTorch",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "pytorch (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "Python",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "python (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "SQL",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "sql (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "model deployment and serving",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Docker and Kubernetes",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "distributed training",
+        "must_have": true,
+        "status": "partial",
+        "evidence": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+      },
+      {
+        "topic": "model evaluation",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "model_evaluation (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "machine learning experience",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "7 years stated against 6 required"
+      },
+      {
+        "topic": "experiment tracking",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "experiment_tracking (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "linear algebra, statistics, and optimization",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      }
+    ],
+    "screening": {
+      "outcome": "proceed",
+      "reason": "Candidate meets the technical screening bar and is approved for the mock interview.",
+      "unmet_must_haves": []
+    },
+    "interview_focus_topics": [
+      {
+        "topic": "model interpretability",
+        "priority": 0.4203,
+        "source": "claimed_only",
+        "node_id": "model_interpretability"
+      },
+      {
+        "topic": "information theory",
+        "priority": 0.42,
+        "source": "claimed_only",
+        "node_id": "information_theory"
+      },
+      {
+        "topic": "machine learning",
+        "priority": 0.2428,
+        "source": "domain_focus",
+        "node_id": "machine_learning"
+      },
+      {
+        "topic": "model evaluation",
+        "priority": 0.1777,
+        "source": "domain_focus",
+        "node_id": "model_evaluation"
+      },
+      {
+        "topic": "experiment tracking",
+        "priority": 0.1757,
+        "source": "domain_focus",
+        "node_id": "experiment_tracking"
+      }
+    ]
+  },
+  "full_cv__half_jd": {
+    "elapsed_seconds": 134.04,
+    "role_title": "Machine Learning Product Engineer (Mobile)",
+    "overall_score": 42.3,
+    "scope_note": null,
+    "must_have_coverage": 0.385,
+    "nice_to_have_coverage": 0.308,
+    "ontology_coverage": 0.423,
+    "seniority_note": null,
+    "requirements": 26,
+    "cv_skills": 63,
+    "status_counts": {
+      "matched": 9,
+      "gap": 15,
+      "partial": 2
+    },
+    "evidence_kind_counts": {
+      "explicit": 10,
+      "text_fallback": 14,
+      "generalization": 1,
+      "duration": 1
+    },
+    "rows": [
+      {
+        "topic": "Python",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "python (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "PyTorch",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "pytorch (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "TensorFlow",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "tensorflow (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "Flutter",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "React Native",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Kotlin",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Swift",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Core ML",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "TensorFlow Lite",
+        "must_have": true,
+        "status": "partial",
+        "evidence": "tensorflow -> tensorflow_lite (generalization, 1 hop(s)); the candidate holds something broader, not this"
+      },
+      {
+        "topic": "Quantization",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "quantization (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "Git",
+        "must_have": true,
+        "status": "partial",
+        "evidence": "git (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+      },
+      {
+        "topic": "Model Evaluation",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "model_evaluation (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "Professional Software Experience",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "7 years stated against 4 required, but nothing in the profile evidences Professional Software Experience"
+      },
+      {
+        "topic": "Computer Vision",
+        "must_have": false,
+        "status": "matched",
+        "evidence": "computer_vision (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "Transfer Learning",
+        "must_have": false,
+        "status": "matched",
+        "evidence": "transfer_learning (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "Data Augmentation",
+        "must_have": false,
+        "status": "matched",
+        "evidence": "data_augmentation (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "Feature Engineering",
+        "must_have": false,
+        "status": "matched",
+        "evidence": "feature_engineering (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "Firebase",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Fastlane",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Gradle",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Xcode",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "GraphQL",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Apollo",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Unity",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "ARKit",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Accessibility Standards",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      }
+    ],
+    "screening": {
+      "outcome": "reject",
+      "reason": "Based on the deterministic technical alignment against the job requirements, the profile did not meet the screening threshold. Score: 42.3/100 (Threshold: 50.0). Core requirements met: 38% (Threshold: 50%). Specifically, the following mandatory requirements were not demonstrated in the profile: Flutter, React Native, Kotlin, Swift, Core ML, Professional Software Experience.",
+      "unmet_must_haves": [
+        "Flutter",
+        "React Native",
+        "Kotlin",
+        "Swift",
+        "Core ML",
+        "Professional Software Experience"
+      ]
+    },
+    "interview_focus_topics": [
+      {
+        "topic": "TensorFlow Lite",
+        "priority": 0.782,
+        "source": "partial_requirement",
+        "node_id": "tensorflow_lite"
+      },
+      {
+        "topic": "Git",
+        "priority": 0.68,
+        "source": "partial_requirement",
+        "node_id": "git"
+      },
+      {
+        "topic": "Machine Learning",
+        "priority": 0.2428,
+        "source": "domain_focus",
+        "node_id": "machine_learning"
+      }
+    ]
+  },
+  "full_cv__none_jd": {
+    "elapsed_seconds": 129.43,
+    "role_title": "Executive Pastry Chef",
+    "overall_score": null,
+    "scope_note": "Out of scope: the skill graph recognised 0% of this role's requirements, below the 25% needed to score it. The requirement rows below still stand, but no overall score is reported -- this role sits outside the domain the ontology covers, which is not the same as the candidate being unqualified.",
+    "must_have_coverage": 0.0,
+    "nice_to_have_coverage": 0.0,
+    "ontology_coverage": 0.0,
+    "seniority_note": null,
+    "requirements": 14,
+    "cv_skills": 63,
+    "status_counts": {
+      "gap": 14
+    },
+    "evidence_kind_counts": {
+      "duration": 1,
+      "text_fallback": 13
+    },
+    "rows": [
+      {
+        "topic": "8 years experience in pastry kitchens, 3 years at head or executive level",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "7 years stated against 8 required, but nothing in the profile evidences 8 years experience in pastry kitchens, 3 years at head or executive level"
+      },
+      {
+        "topic": "seasonal dessert menu design and rotation",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "laminated dough and viennoiserie production",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "chocolate tempering and confectionery work",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "menu costing and yield testing, food cost percentage",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "HACCP certification and clean audit record",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "leading and training a brigade of six or more",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "banquet production for 400 covers and above",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "sugar work and showpiece experience",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "allergen management and dietary substitution menus",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "retarder-proofer scheduling and overnight production",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "supplier negotiation experience for chocolate, butter and speciality flour",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "plated dessert experience in a fine dining room",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "ice cream and sorbet production",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      }
+    ],
+    "screening": {
+      "outcome": "unassessable",
+      "reason": "The provided profile or job description falls outside the assessable technical boundaries of our ML/DL matrix. Reason: Out of scope: the skill graph recognised 0% of this role's requirements, below the 25% needed to score it. The requirement rows below still stand, but no overall score is reported -- this role sits outside the domain the ontology covers, which is not the same as the candidate being unqualified.. Consequently, a fair automated technical evaluation cannot be conducted.",
+      "unmet_must_haves": []
+    },
+    "interview_focus_topics": []
+  },
+  "half_cv__full_jd": {
+    "elapsed_seconds": 74.11,
+    "role_title": "Staff Machine Learning Platform Engineer",
+    "overall_score": 35.1,
+    "scope_note": null,
+    "must_have_coverage": 0.2,
+    "nice_to_have_coverage": 1.0,
+    "ontology_coverage": 0.6,
+    "seniority_note": "Seniority context: the CV reads as senior; the role is pitched at staff. This is context, not a scored row.",
+    "requirements": 10,
+    "cv_skills": 39,
+    "status_counts": {
+      "matched": 2,
+      "partial": 2,
+      "gap": 6
+    },
+    "evidence_kind_counts": {
+      "explicit": 3,
+      "text_fallback": 4,
+      "none": 2,
+      "duration": 1
+    },
+    "rows": [
+      {
+        "topic": "PyTorch",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "pytorch (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "Python",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "python (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "SQL",
+        "must_have": true,
+        "status": "partial",
+        "evidence": "sql (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+      },
+      {
+        "topic": "model deployment and serving",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Docker and Kubernetes",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "distributed training",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "model evaluation",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "machine learning experience",
+        "must_have": true,
+        "status": "partial",
+        "evidence": "5 years stated against 6 required"
+      },
+      {
+        "topic": "experiment tracking",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "linear algebra, statistics, and optimization",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      }
+    ],
+    "screening": {
+      "outcome": "reject",
+      "reason": "Based on the deterministic technical alignment against the job requirements, the profile did not meet the screening threshold. Score: 35.1/100 (Threshold: 50.0). Core requirements met: 20% (Threshold: 50%). Specifically, the following mandatory requirements were not demonstrated in the profile: model deployment and serving, Docker and Kubernetes, distributed training, model evaluation, experiment tracking, linear algebra, statistics, and optimization.",
+      "unmet_must_haves": [
+        "model deployment and serving",
+        "Docker and Kubernetes",
+        "distributed training",
+        "model evaluation",
+        "experiment tracking",
+        "linear algebra, statistics, and optimization"
+      ]
+    },
+    "interview_focus_topics": [
+      {
+        "topic": "SQL",
+        "priority": 0.784,
+        "source": "partial_requirement",
+        "node_id": "sql"
+      },
+      {
+        "topic": "machine learning experience",
+        "priority": 0.7818,
+        "source": "partial_requirement",
+        "node_id": "machine_learning"
+      },
+      {
+        "topic": "model evaluation",
+        "priority": 0.6187,
+        "source": "gap_requirement",
+        "node_id": "model_evaluation"
+      },
+      {
+        "topic": "experiment tracking",
+        "priority": 0.5887,
+        "source": "gap_requirement",
+        "node_id": "experiment_tracking"
+      },
+      {
+        "topic": "deep learning",
+        "priority": 0.4338,
+        "source": "claimed_only",
+        "node_id": "deep_learning"
+      },
+      {
+        "topic": "computer vision",
+        "priority": 0.4251,
+        "source": "claimed_only",
+        "node_id": "computer_vision"
+      }
+    ]
+  },
+  "half_cv__half_jd": {
+    "elapsed_seconds": 70.14,
+    "role_title": "Machine Learning Product Engineer (Mobile)",
+    "overall_score": 58.1,
+    "scope_note": null,
+    "must_have_coverage": 0.308,
+    "nice_to_have_coverage": 0.154,
+    "ontology_coverage": 0.423,
+    "seniority_note": null,
+    "requirements": 26,
+    "cv_skills": 39,
+    "status_counts": {
+      "matched": 6,
+      "partial": 15,
+      "gap": 5
+    },
+    "evidence_kind_counts": {
+      "explicit": 8,
+      "prereq_implied": 1,
+      "text_fallback": 14,
+      "none": 2,
+      "duration": 1
+    },
+    "rows": [
+      {
+        "topic": "Python",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "python (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "PyTorch",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "pytorch (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "TensorFlow",
+        "must_have": true,
+        "status": "partial",
+        "evidence": "tensorflow_lite -> tensorflow (prereq_implied, 1 hop(s)); entailed by a skill the candidate has, never demonstrated directly"
+      },
+      {
+        "topic": "Flutter",
+        "must_have": true,
+        "status": "partial",
+        "evidence": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+      },
+      {
+        "topic": "React Native",
+        "must_have": true,
+        "status": "partial",
+        "evidence": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+      },
+      {
+        "topic": "Kotlin",
+        "must_have": true,
+        "status": "partial",
+        "evidence": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+      },
+      {
+        "topic": "Swift",
+        "must_have": true,
+        "status": "partial",
+        "evidence": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+      },
+      {
+        "topic": "Core ML",
+        "must_have": true,
+        "status": "partial",
+        "evidence": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+      },
+      {
+        "topic": "TensorFlow Lite",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "tensorflow_lite (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "Quantization",
+        "must_have": true,
+        "status": "matched",
+        "evidence": "quantization (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "Git",
+        "must_have": true,
+        "status": "partial",
+        "evidence": "git (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+      },
+      {
+        "topic": "Model Evaluation",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "Professional Software Experience",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "5 years stated against 4 required, but nothing in the profile evidences Professional Software Experience"
+      },
+      {
+        "topic": "Computer Vision",
+        "must_have": false,
+        "status": "partial",
+        "evidence": "computer_vision (explicit, 0 hop(s)); named on the CV but no work demonstrates it"
+      },
+      {
+        "topic": "Transfer Learning",
+        "must_have": false,
+        "status": "matched",
+        "evidence": "transfer_learning (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "Data Augmentation",
+        "must_have": false,
+        "status": "matched",
+        "evidence": "data_augmentation (explicit, 0 hop(s))"
+      },
+      {
+        "topic": "Feature Engineering",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "Firebase",
+        "must_have": false,
+        "status": "partial",
+        "evidence": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+      },
+      {
+        "topic": "Fastlane",
+        "must_have": false,
+        "status": "partial",
+        "evidence": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+      },
+      {
+        "topic": "Gradle",
+        "must_have": false,
+        "status": "partial",
+        "evidence": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+      },
+      {
+        "topic": "Xcode",
+        "must_have": false,
+        "status": "partial",
+        "evidence": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+      },
+      {
+        "topic": "GraphQL",
+        "must_have": false,
+        "status": "partial",
+        "evidence": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+      },
+      {
+        "topic": "Apollo",
+        "must_have": false,
+        "status": "partial",
+        "evidence": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+      },
+      {
+        "topic": "Unity",
+        "must_have": false,
+        "status": "partial",
+        "evidence": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+      },
+      {
+        "topic": "ARKit",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Accessibility Standards",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      }
+    ],
+    "screening": {
+      "outcome": "reject",
+      "reason": "Based on the deterministic technical alignment against the job requirements, the profile did not meet the screening threshold. Score: 58.1/100 (Threshold: 50.0). Core requirements met: 31% (Threshold: 50%). Specifically, the following mandatory requirements were not demonstrated in the profile: Model Evaluation, Professional Software Experience.",
+      "unmet_must_haves": [
+        "Model Evaluation",
+        "Professional Software Experience"
+      ]
+    },
+    "interview_focus_topics": [
+      {
+        "topic": "TensorFlow",
+        "priority": 0.8167,
+        "source": "partial_requirement",
+        "node_id": "tensorflow"
+      },
+      {
+        "topic": "Git",
+        "priority": 0.68,
+        "source": "partial_requirement",
+        "node_id": "git"
+      },
+      {
+        "topic": "Model Evaluation",
+        "priority": 0.5627,
+        "source": "gap_requirement",
+        "node_id": "model_evaluation"
+      },
+      {
+        "topic": "Computer Vision",
+        "priority": 0.4573,
+        "source": "partial_requirement",
+        "node_id": "computer_vision"
+      },
+      {
+        "topic": "Feature Engineering",
+        "priority": 0.3724,
+        "source": "gap_requirement",
+        "node_id": "feature_engineering"
+      },
+      {
+        "topic": "Machine Learning",
+        "priority": 0.2428,
+        "source": "domain_focus",
+        "node_id": "machine_learning"
+      }
+    ]
+  },
+  "half_cv__none_jd": {
+    "elapsed_seconds": 66.17,
+    "role_title": "Executive Pastry Chef",
+    "overall_score": null,
+    "scope_note": "Out of scope: the skill graph recognised 0% of this role's requirements, below the 25% needed to score it. The requirement rows below still stand, but no overall score is reported -- this role sits outside the domain the ontology covers, which is not the same as the candidate being unqualified.",
+    "must_have_coverage": 0.0,
+    "nice_to_have_coverage": 0.0,
+    "ontology_coverage": 0.0,
+    "seniority_note": null,
+    "requirements": 14,
+    "cv_skills": 39,
+    "status_counts": {
+      "gap": 14
+    },
+    "evidence_kind_counts": {
+      "duration": 1,
+      "text_fallback": 13
+    },
+    "rows": [
+      {
+        "topic": "8 years experience in pastry kitchens, 3 years at head or executive level",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "5 years stated against 8 required"
+      },
+      {
+        "topic": "seasonal dessert menu design and rotation",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "laminated dough and viennoiserie production",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "chocolate tempering and confectionery work",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "menu costing and yield testing, food cost percentage",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "HACCP certification and clean audit record",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "leading and training a brigade of six or more",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "banquet production for 400 covers and above",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "sugar work and showpiece experience",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "allergen management and dietary substitution menus",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "retarder-proofer scheduling and overnight production",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "supplier negotiation experience for chocolate, butter and speciality flour",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "plated dessert experience in a fine dining room",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "ice cream and sorbet production",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      }
+    ],
+    "screening": {
+      "outcome": "unassessable",
+      "reason": "The provided profile or job description falls outside the assessable technical boundaries of our ML/DL matrix. Reason: Out of scope: the skill graph recognised 0% of this role's requirements, below the 25% needed to score it. The requirement rows below still stand, but no overall score is reported -- this role sits outside the domain the ontology covers, which is not the same as the candidate being unqualified.. Consequently, a fair automated technical evaluation cannot be conducted.",
+      "unmet_must_haves": []
+    },
+    "interview_focus_topics": []
+  },
+  "none_cv__full_jd": {
+    "elapsed_seconds": 18.31,
+    "role_title": "Staff Machine Learning Platform Engineer",
+    "overall_score": 0.0,
+    "scope_note": null,
+    "must_have_coverage": 0.0,
+    "nice_to_have_coverage": 1.0,
+    "ontology_coverage": 0.6,
+    "seniority_note": null,
+    "requirements": 10,
+    "cv_skills": 0,
+    "status_counts": {
+      "gap": 10
+    },
+    "evidence_kind_counts": {
+      "none": 5,
+      "text_fallback": 4,
+      "duration": 1
+    },
+    "rows": [
+      {
+        "topic": "PyTorch",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "Python",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "SQL",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "model deployment and serving",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Docker and Kubernetes",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "distributed training",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "model evaluation",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "machine learning experience",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the CV states no years of experience; 6 required"
+      },
+      {
+        "topic": "experiment tracking",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "linear algebra, statistics, and optimization",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      }
+    ],
+    "screening": {
+      "outcome": "reject",
+      "reason": "Based on the deterministic technical alignment against the job requirements, the profile did not meet the screening threshold. Score: 0.0/100 (Threshold: 50.0). Core requirements met: 0% (Threshold: 50%). Specifically, the following mandatory requirements were not demonstrated in the profile: PyTorch, Python, SQL, model deployment and serving, Docker and Kubernetes, distributed training, model evaluation, machine learning experience, experiment tracking, linear algebra, statistics, and optimization.",
+      "unmet_must_haves": [
+        "PyTorch",
+        "Python",
+        "SQL",
+        "model deployment and serving",
+        "Docker and Kubernetes",
+        "distributed training",
+        "model evaluation",
+        "machine learning experience",
+        "experiment tracking",
+        "linear algebra, statistics, and optimization"
+      ]
+    },
+    "interview_focus_topics": [
+      {
+        "topic": "PyTorch",
+        "priority": 0.7003,
+        "source": "gap_requirement",
+        "node_id": "pytorch"
+      },
+      {
+        "topic": "Python",
+        "priority": 0.6771,
+        "source": "gap_requirement",
+        "node_id": "python"
+      },
+      {
+        "topic": "machine learning experience",
+        "priority": 0.6558,
+        "source": "gap_requirement",
+        "node_id": "machine_learning"
+      },
+      {
+        "topic": "SQL",
+        "priority": 0.646,
+        "source": "gap_requirement",
+        "node_id": "sql"
+      },
+      {
+        "topic": "model evaluation",
+        "priority": 0.6187,
+        "source": "gap_requirement",
+        "node_id": "model_evaluation"
+      },
+      {
+        "topic": "experiment tracking",
+        "priority": 0.5887,
+        "source": "gap_requirement",
+        "node_id": "experiment_tracking"
+      }
+    ]
+  },
+  "none_cv__half_jd": {
+    "elapsed_seconds": 38.16,
+    "role_title": "Machine Learning Product Engineer (Mobile)",
+    "overall_score": 0.0,
+    "scope_note": null,
+    "must_have_coverage": 0.0,
+    "nice_to_have_coverage": 0.0,
+    "ontology_coverage": 0.423,
+    "seniority_note": null,
+    "requirements": 26,
+    "cv_skills": 0,
+    "status_counts": {
+      "gap": 26
+    },
+    "evidence_kind_counts": {
+      "none": 11,
+      "text_fallback": 14,
+      "duration": 1
+    },
+    "rows": [
+      {
+        "topic": "Python",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "PyTorch",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "TensorFlow",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "Flutter",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "React Native",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Kotlin",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Swift",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Core ML",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "TensorFlow Lite",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "Quantization",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "Git",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "Model Evaluation",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "Professional Software Experience",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the CV states no years of experience; 4 required"
+      },
+      {
+        "topic": "Computer Vision",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "Transfer Learning",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "Data Augmentation",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "Feature Engineering",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "no related skill in the candidate's profile"
+      },
+      {
+        "topic": "Firebase",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Fastlane",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Gradle",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Xcode",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "GraphQL",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Apollo",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Unity",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "ARKit",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "Accessibility Standards",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      }
+    ],
+    "screening": {
+      "outcome": "reject",
+      "reason": "Based on the deterministic technical alignment against the job requirements, the profile did not meet the screening threshold. Score: 0.0/100 (Threshold: 50.0). Core requirements met: 0% (Threshold: 50%). Specifically, the following mandatory requirements were not demonstrated in the profile: Python, PyTorch, TensorFlow, Flutter, React Native, Kotlin, Swift, Core ML, TensorFlow Lite, Quantization, Git, Model Evaluation, Professional Software Experience.",
+      "unmet_must_haves": [
+        "Python",
+        "PyTorch",
+        "TensorFlow",
+        "Flutter",
+        "React Native",
+        "Kotlin",
+        "Swift",
+        "Core ML",
+        "TensorFlow Lite",
+        "Quantization",
+        "Git",
+        "Model Evaluation",
+        "Professional Software Experience"
+      ]
+    },
+    "interview_focus_topics": [
+      {
+        "topic": "Python",
+        "priority": 0.7051,
+        "source": "gap_requirement",
+        "node_id": "python"
+      },
+      {
+        "topic": "TensorFlow",
+        "priority": 0.6727,
+        "source": "gap_requirement",
+        "node_id": "tensorflow"
+      },
+      {
+        "topic": "PyTorch",
+        "priority": 0.6723,
+        "source": "gap_requirement",
+        "node_id": "pytorch"
+      },
+      {
+        "topic": "Model Evaluation",
+        "priority": 0.5627,
+        "source": "gap_requirement",
+        "node_id": "model_evaluation"
+      },
+      {
+        "topic": "Git",
+        "priority": 0.56,
+        "source": "gap_requirement",
+        "node_id": "git"
+      },
+      {
+        "topic": "Quantization",
+        "priority": 0.56,
+        "source": "gap_requirement",
+        "node_id": "quantization"
+      },
+      {
+        "topic": "Computer Vision",
+        "priority": 0.3775,
+        "source": "gap_requirement",
+        "node_id": "computer_vision"
+      },
+      {
+        "topic": "Transfer Learning",
+        "priority": 0.3741,
+        "source": "gap_requirement",
+        "node_id": "transfer_learning"
+      },
+      {
+        "topic": "Data Augmentation",
+        "priority": 0.3724,
+        "source": "gap_requirement",
+        "node_id": "data_augmentation"
+      },
+      {
+        "topic": "Feature Engineering",
+        "priority": 0.3724,
+        "source": "gap_requirement",
+        "node_id": "feature_engineering"
+      }
+    ]
+  },
+  "none_cv__none_jd": {
+    "elapsed_seconds": 25.24,
+    "role_title": "Executive Pastry Chef",
+    "overall_score": null,
+    "scope_note": "Out of scope: the skill graph recognised 0% of this role's requirements, below the 25% needed to score it. The requirement rows below still stand, but no overall score is reported -- this role sits outside the domain the ontology covers, which is not the same as the candidate being unqualified.",
+    "must_have_coverage": 0.0,
+    "nice_to_have_coverage": 0.0,
+    "ontology_coverage": 0.0,
+    "seniority_note": null,
+    "requirements": 14,
+    "cv_skills": 0,
+    "status_counts": {
+      "gap": 14
+    },
+    "evidence_kind_counts": {
+      "duration": 1,
+      "text_fallback": 13
+    },
+    "rows": [
+      {
+        "topic": "8 years experience in pastry kitchens, 3 years at head or executive level",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the CV states no years of experience; 8 required"
+      },
+      {
+        "topic": "seasonal dessert menu design and rotation",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "laminated dough and viennoiserie production",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "chocolate tempering and confectionery work",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "menu costing and yield testing, food cost percentage",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "HACCP certification and clean audit record",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "leading and training a brigade of six or more",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "banquet production for 400 covers and above",
+        "must_have": true,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "sugar work and showpiece experience",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "allergen management and dietary substitution menus",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "retarder-proofer scheduling and overnight production",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "supplier negotiation experience for chocolate, butter and speciality flour",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "plated dessert experience in a fine dining room",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      },
+      {
+        "topic": "ice cream and sorbet production",
+        "must_have": false,
+        "status": "gap",
+        "evidence": "the ontology does not recognise this term and it does not appear in the CV text"
+      }
+    ],
+    "screening": {
+      "outcome": "unassessable",
+      "reason": "The provided profile or job description falls outside the assessable technical boundaries of our ML/DL matrix. Reason: Out of scope: the skill graph recognised 0% of this role's requirements, below the 25% needed to score it. The requirement rows below still stand, but no overall score is reported -- this role sits outside the domain the ontology covers, which is not the same as the candidate being unqualified.. Consequently, a fair automated technical evaluation cannot be conducted.",
+      "unmet_must_haves": []
+    },
+    "interview_focus_topics": []
+  }
+}

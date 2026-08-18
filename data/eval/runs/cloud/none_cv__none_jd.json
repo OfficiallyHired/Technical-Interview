@@ -1,0 +1,838 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "Executive Pastry Chef with over a decade of experience leading dessert programs for fine dining and large hotel banquets. Skilled in menu development, brigade training, cost control, and food safety compliance. Managed teams across multiple kitchens and implemented process improvements to reduce labor and food costs.",
+    "skills": [],
+    "projects": [
+      {
+        "name": "Seasonal preservation programme",
+        "description": "Built a jam, curd and confit preservation cellar for the restaurant, documenting pectin ratios, acidity targets and shelf-life testing for every batch.",
+        "technologies": [],
+        "role": null,
+        "outcomes": null
+      },
+      {
+        "name": "Wedding cake commissions",
+        "description": "Designed and executed tiered wedding cakes with sugar flowers and royal icing work, coordinating delivery and on-site assembly for up to 300 guests.",
+        "technologies": [],
+        "role": null,
+        "outcomes": null
+      }
+    ],
+    "years_of_experience": null,
+    "seniority_signal": "senior",
+    "education_highlights": [
+      "Diplome de Patisserie, Institut Paul Bocuse, Lyon, 2014",
+      "Certificate in Hospitality Management, Beirut Hospitality Academy, 2018"
+    ],
+    "probing_points": []
+  },
+  "jd_requirements": {
+    "role_title": "Executive Pastry Chef",
+    "seniority_level": "lead",
+    "requirements": [
+      {
+        "text": "At least 8 years of experience working in professional pastry kitchens.",
+        "topic": "pastry kitchens",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.95
+      },
+      {
+        "text": "At least 3 years of experience in a head or executive pastry chef position.",
+        "topic": "executive pastry chef",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Proven ability to design seasonal dessert menus.",
+        "topic": "dessert menu design",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.85
+      },
+      {
+        "text": "Proven ability to rotate seasonal dessert menus.",
+        "topic": "menu rotation",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.85
+      },
+      {
+        "text": "Strong experience producing laminated dough at high volume.",
+        "topic": "laminated dough",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Strong experience producing viennoiserie at high volume.",
+        "topic": "viennoiserie",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Proficient in chocolate tempering to fine dining standards.",
+        "topic": "chocolate tempering",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Proficient in confectionery preparation to fine dining standards.",
+        "topic": "confectionery",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Demonstrated experience in menu costing.",
+        "topic": "menu costing",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.75
+      },
+      {
+        "text": "Demonstrated experience in yield testing.",
+        "topic": "yield testing",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "Responsibility for managing food cost percentage.",
+        "topic": "food cost management",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "HACCP certification.",
+        "topic": "HACCP",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.75
+      },
+      {
+        "text": "Clean audit record for food safety.",
+        "topic": "food safety audit",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.6
+      },
+      {
+        "text": "Experience leading a pastry brigade of six or more staff.",
+        "topic": "brigade leadership",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Experience training a pastry brigade of six or more staff.",
+        "topic": "brigade training",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.7
+      },
+      {
+        "text": "Comfortable producing banquet desserts for 400 or more covers.",
+        "topic": "banquet production",
+        "category": "domain",
+        "must_have": true,
+        "weight": 0.85
+      },
+      {
+        "text": "Experience with sugar work (sugar art).",
+        "topic": "sugar work",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience creating showpieces.",
+        "topic": "showpiece creation",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience managing allergens in menu development.",
+        "topic": "allergen management",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience creating dietary substitution menus.",
+        "topic": "dietary substitution",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Familiarity with retarder-proofer scheduling.",
+        "topic": "retarder-proofer scheduling",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Familiarity with overnight production processes.",
+        "topic": "overnight production",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Experience negotiating with suppliers for chocolate, butter, and specialty flour.",
+        "topic": "supplier negotiation",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience plating desserts in a fine dining setting.",
+        "topic": "dessert plating",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience producing ice cream.",
+        "topic": "ice cream production",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.3
+      },
+      {
+        "text": "Experience producing sorbet.",
+        "topic": "sorbet production",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.3
+      }
+    ],
+    "domain_focus": [
+      "Pastry",
+      "Culinary Arts",
+      "Food Service"
+    ],
+    "summary": "The Executive Pastry Chef will lead the creation of a full dessert program, overseeing menu design, large‑scale production, cost control, and staff management. The role requires extensive pastry experience, leadership in a brigade, and expertise in fine‑dining standards, with additional value placed on specialty skills such as sugar work and allergen management."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "At least 8 years of experience working in professional pastry kitchens.",
+          "topic": "pastry kitchens",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.95
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "duration",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.779,
+          "note": "the CV states no years of experience; 8 required",
+          "explanation": "the CV states no years of experience; 8 required"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "At least 3 years of experience in a head or executive pastry chef position.",
+          "topic": "executive pastry chef",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "duration",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.76,
+          "note": "the CV states no years of experience; 3 required",
+          "explanation": "the CV states no years of experience; 3 required"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Proven ability to design seasonal dessert menus.",
+          "topic": "dessert menu design",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.85
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.803,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Proven ability to rotate seasonal dessert menus.",
+          "topic": "menu rotation",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.85
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.793,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Strong experience producing laminated dough at high volume.",
+          "topic": "laminated dough",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.787,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Strong experience producing viennoiserie at high volume.",
+          "topic": "viennoiserie",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.779,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Proficient in chocolate tempering to fine dining standards.",
+          "topic": "chocolate tempering",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.787,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Proficient in confectionery preparation to fine dining standards.",
+          "topic": "confectionery",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.781,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Demonstrated experience in menu costing.",
+          "topic": "menu costing",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.75
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.788,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Demonstrated experience in yield testing.",
+          "topic": "yield testing",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.852,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Responsibility for managing food cost percentage.",
+          "topic": "food cost management",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.808,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "HACCP certification.",
+          "topic": "HACCP",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.75
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.81,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Clean audit record for food safety.",
+          "topic": "food safety audit",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.6
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.805,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience leading a pastry brigade of six or more staff.",
+          "topic": "brigade leadership",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.788,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience training a pastry brigade of six or more staff.",
+          "topic": "brigade training",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.7
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.816,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable producing banquet desserts for 400 or more covers.",
+          "topic": "banquet production",
+          "category": "domain",
+          "must_have": true,
+          "weight": 0.85
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.793,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience with sugar work (sugar art).",
+          "topic": "sugar work",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.793,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience creating showpieces.",
+          "topic": "showpiece creation",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.817,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience managing allergens in menu development.",
+          "topic": "allergen management",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.5,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.818,
+          "note": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED",
+          "explanation": "the ontology does not recognise this term; it appears in the CV text, so the row is capped below MATCHED"
+        },
+        "status": "partial"
+      },
+      {
+        "requirement": {
+          "text": "Experience creating dietary substitution menus.",
+          "topic": "dietary substitution",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.804,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with retarder-proofer scheduling.",
+          "topic": "retarder-proofer scheduling",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.839,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with overnight production processes.",
+          "topic": "overnight production",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.806,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience negotiating with suppliers for chocolate, butter, and specialty flour.",
+          "topic": "supplier negotiation",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.804,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience plating desserts in a fine dining setting.",
+          "topic": "dessert plating",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.787,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience producing ice cream.",
+          "topic": "ice cream production",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.796,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience producing sorbet.",
+          "topic": "sorbet production",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.3
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.797,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": null,
+    "scope_note": "Out of scope: the skill graph recognised 0% of this role's requirements, below the 25% needed to score it. The requirement rows below still stand, but no overall score is reported -- this role sits outside the domain the ontology covers, which is not the same as the candidate being unqualified.",
+    "must_have_coverage": 0.0,
+    "nice_to_have_coverage": 0.0,
+    "seniority_note": "Seniority context: the CV reads as senior; the role is pitched at lead. This is context, not a scored row.",
+    "ontology_coverage": 0.0
+  },
+  "screening": {
+    "outcome": "unassessable",
+    "reason": "The provided profile or job description falls outside the assessable technical boundaries of our ML/DL matrix. Reason: Out of scope: the skill graph recognised 0% of this role's requirements, below the 25% needed to score it. The requirement rows below still stand, but no overall score is reported -- this role sits outside the domain the ontology covers, which is not the same as the candidate being unqualified.. Consequently, a fair automated technical evaluation cannot be conducted.",
+    "unmet_must_haves": []
+  },
+  "interview_focus_topics": []
+}

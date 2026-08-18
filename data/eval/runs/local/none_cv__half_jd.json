@@ -1,0 +1,907 @@
+{
+  "schema_version": "2.0",
+  "cv_analysis": {
+    "professional_summary": "The provided CV does not contain any machine learning, deep learning, natural language processing, computer vision, or MLOps skills. The CV is focused on culinary skills and experience.",
+    "skills": [],
+    "projects": [],
+    "years_of_experience": null,
+    "seniority_signal": null,
+    "education_highlights": [
+      "Diplome de Patisserie, Institut Paul Bocuse, Lyon, 2014",
+      "Certificate in Hospitality Management, Beirut Hospitality Academy, 2018"
+    ],
+    "probing_points": []
+  },
+  "jd_requirements": {
+    "role_title": "Machine Learning Product Engineer (Mobile)",
+    "seniority_level": "senior",
+    "requirements": [
+      {
+        "text": "Solid Python engineering skills are essential.",
+        "topic": "Python",
+        "category": "language",
+        "must_have": true,
+        "weight": 1.0
+      },
+      {
+        "text": "Experience training models with PyTorch or TensorFlow is required.",
+        "topic": "PyTorch",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Experience training models with PyTorch or TensorFlow is required.",
+        "topic": "TensorFlow",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "You must have shipped a production mobile application, in Flutter or React Native.",
+        "topic": "Flutter",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "You must have shipped a production mobile application, in Flutter or React Native.",
+        "topic": "React Native",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.9
+      },
+      {
+        "text": "Strong Kotlin or Swift for the native modules.",
+        "topic": "Kotlin",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Strong Kotlin or Swift for the native modules.",
+        "topic": "Swift",
+        "category": "language",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Experience converting trained models for on-device inference with Core ML or TensorFlow Lite.",
+        "topic": "Core ML",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Experience converting trained models for on-device inference with Core ML or TensorFlow Lite.",
+        "topic": "TensorFlow Lite",
+        "category": "framework",
+        "must_have": true,
+        "weight": 0.8
+      },
+      {
+        "text": "Familiarity with quantization for constrained hardware.",
+        "topic": "Quantization",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.5
+      },
+      {
+        "text": "Comfortable with Git and a code review workflow.",
+        "topic": "Git",
+        "category": "tool",
+        "must_have": true,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with model evaluation, reporting precision and recall.",
+        "topic": "Model Evaluation",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.5
+      },
+      {
+        "text": "Minimum 4 years of professional software experience.",
+        "topic": "Professional Software Experience",
+        "category": "concept",
+        "must_have": true,
+        "weight": 0.5
+      },
+      {
+        "text": "Experience with computer vision models on camera streams.",
+        "topic": "Computer Vision",
+        "category": "domain",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to transfer learning and data augmentation.",
+        "topic": "Transfer Learning",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Exposure to transfer learning and data augmentation.",
+        "topic": "Data Augmentation",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Familiarity with feature engineering for tabular data.",
+        "topic": "Feature Engineering",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Familiarity with Firebase or another backend-as-a-service.",
+        "topic": "Firebase",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with Fastlane, Gradle or Xcode build pipelines.",
+        "topic": "Fastlane",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with Fastlane, Gradle or Xcode build pipelines.",
+        "topic": "Gradle",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Experience with Fastlane, Gradle or Xcode build pipelines.",
+        "topic": "Xcode",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Knowledge of GraphQL and Apollo for the client data layer.",
+        "topic": "GraphQL",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Knowledge of GraphQL and Apollo for the client data layer.",
+        "topic": "Apollo",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Any experience with Unity or ARKit is welcome.",
+        "topic": "Unity",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Any experience with Unity or ARKit is welcome.",
+        "topic": "ARKit",
+        "category": "tool",
+        "must_have": false,
+        "weight": 0.4
+      },
+      {
+        "text": "Understanding of accessibility standards on iOS and Android.",
+        "topic": "Accessibility Standards",
+        "category": "concept",
+        "must_have": false,
+        "weight": 0.4
+      }
+    ],
+    "domain_focus": [
+      "Machine Learning",
+      "Mobile Development",
+      "Model Training",
+      "Production Deployment"
+    ],
+    "summary": "The role requires a strong background in Python and experience with deep learning frameworks like PyTorch or TensorFlow. The candidate must have shipped a production mobile application and be proficient in Kotlin or Swift for native modules. Experience with on-device inference and quantization is essential, as is familiarity with Git and model evaluation. The role also benefits from additional skills in computer vision, transfer learning, and backend services."
+  },
+  "alignment": {
+    "matches": [
+      {
+        "requirement": {
+          "text": "Solid Python engineering skills are essential.",
+          "topic": "Python",
+          "category": "language",
+          "must_have": true,
+          "weight": 1.0
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "python",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience training models with PyTorch or TensorFlow is required.",
+          "topic": "PyTorch",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "pytorch",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience training models with PyTorch or TensorFlow is required.",
+          "topic": "TensorFlow",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "tensorflow",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "You must have shipped a production mobile application, in Flutter or React Native.",
+          "topic": "Flutter",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.796,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "You must have shipped a production mobile application, in Flutter or React Native.",
+          "topic": "React Native",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.9
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.812,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Strong Kotlin or Swift for the native modules.",
+          "topic": "Kotlin",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.81,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Strong Kotlin or Swift for the native modules.",
+          "topic": "Swift",
+          "category": "language",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.808,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience converting trained models for on-device inference with Core ML or TensorFlow Lite.",
+          "topic": "Core ML",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.836,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience converting trained models for on-device inference with Core ML or TensorFlow Lite.",
+          "topic": "TensorFlow Lite",
+          "category": "framework",
+          "must_have": true,
+          "weight": 0.8
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "tensorflow_lite",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with quantization for constrained hardware.",
+          "topic": "Quantization",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.5
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "quantization",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Comfortable with Git and a code review workflow.",
+          "topic": "Git",
+          "category": "tool",
+          "must_have": true,
+          "weight": 0.5
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "git",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with model evaluation, reporting precision and recall.",
+          "topic": "Model Evaluation",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.5
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "model_evaluation",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Minimum 4 years of professional software experience.",
+          "topic": "Professional Software Experience",
+          "category": "concept",
+          "must_have": true,
+          "weight": 0.5
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "duration",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.832,
+          "note": "the CV states no years of experience; 4 required",
+          "explanation": "the CV states no years of experience; 4 required"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with computer vision models on camera streams.",
+          "topic": "Computer Vision",
+          "category": "domain",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "computer_vision",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to transfer learning and data augmentation.",
+          "topic": "Transfer Learning",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "transfer_learning",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Exposure to transfer learning and data augmentation.",
+          "topic": "Data Augmentation",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "data_augmentation",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with feature engineering for tabular data.",
+          "topic": "Feature Engineering",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "none",
+          "requirement_node": "feature_engineering",
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "lexical",
+          "resolution_score": null,
+          "note": "",
+          "explanation": "no related skill in the candidate's profile"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Familiarity with Firebase or another backend-as-a-service.",
+          "topic": "Firebase",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.828,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with Fastlane, Gradle or Xcode build pipelines.",
+          "topic": "Fastlane",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.802,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with Fastlane, Gradle or Xcode build pipelines.",
+          "topic": "Gradle",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.821,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Experience with Fastlane, Gradle or Xcode build pipelines.",
+          "topic": "Xcode",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.818,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Knowledge of GraphQL and Apollo for the client data layer.",
+          "topic": "GraphQL",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.843,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Knowledge of GraphQL and Apollo for the client data layer.",
+          "topic": "Apollo",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.786,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Any experience with Unity or ARKit is welcome.",
+          "topic": "Unity",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.83,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Any experience with Unity or ARKit is welcome.",
+          "topic": "ARKit",
+          "category": "tool",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.826,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      },
+      {
+        "requirement": {
+          "text": "Understanding of accessibility standards on iOS and Android.",
+          "topic": "Accessibility Standards",
+          "category": "concept",
+          "must_have": false,
+          "weight": 0.4
+        },
+        "matched_evidence": null,
+        "confidence": 0.0,
+        "provenance": {
+          "kind": "text_fallback",
+          "requirement_node": null,
+          "evidence_node": null,
+          "path": [],
+          "hops": 0,
+          "resolution_method": "unresolved",
+          "resolution_score": 0.822,
+          "note": "the ontology does not recognise this term and it does not appear in the CV text",
+          "explanation": "the ontology does not recognise this term and it does not appear in the CV text"
+        },
+        "status": "gap"
+      }
+    ],
+    "overall_score": 0.0,
+    "must_have_coverage": 0.0,
+    "nice_to_have_coverage": 0.0,
+    "ontology_coverage": 0.423
+  },
+  "screening": {
+    "outcome": "reject",
+    "reason": "Based on the deterministic technical alignment against the job requirements, the profile did not meet the screening threshold. Score: 0.0/100 (Threshold: 50.0). Core requirements met: 0% (Threshold: 50%). Specifically, the following mandatory requirements were not demonstrated in the profile: Python, PyTorch, TensorFlow, Flutter, React Native, Kotlin, Swift, Core ML, TensorFlow Lite, Quantization, Git, Model Evaluation, Professional Software Experience.",
+    "unmet_must_haves": [
+      "Python",
+      "PyTorch",
+      "TensorFlow",
+      "Flutter",
+      "React Native",
+      "Kotlin",
+      "Swift",
+      "Core ML",
+      "TensorFlow Lite",
+      "Quantization",
+      "Git",
+      "Model Evaluation",
+      "Professional Software Experience"
+    ]
+  },
+  "interview_focus_topics": [
+    {
+      "topic": "Python",
+      "node_id": "python",
+      "source": "gap_requirement",
+      "priority": 0.705,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "TensorFlow",
+      "node_id": "tensorflow",
+      "source": "gap_requirement",
+      "priority": 0.673,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "PyTorch",
+      "node_id": "pytorch",
+      "source": "gap_requirement",
+      "priority": 0.672,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "Model Evaluation",
+      "node_id": "model_evaluation",
+      "source": "gap_requirement",
+      "priority": 0.563,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "Git",
+      "node_id": "git",
+      "source": "gap_requirement",
+      "priority": 0.56,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "Quantization",
+      "node_id": "quantization",
+      "source": "gap_requirement",
+      "priority": 0.56,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "Computer Vision",
+      "node_id": "computer_vision",
+      "source": "gap_requirement",
+      "priority": 0.378,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "Transfer Learning",
+      "node_id": "transfer_learning",
+      "source": "gap_requirement",
+      "priority": 0.374,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "Data Augmentation",
+      "node_id": "data_augmentation",
+      "source": "gap_requirement",
+      "priority": 0.372,
+      "rationale": "no evidence of this requirement in the CV"
+    },
+    {
+      "topic": "Feature Engineering",
+      "node_id": "feature_engineering",
+      "source": "gap_requirement",
+      "priority": 0.372,
+      "rationale": "no evidence of this requirement in the CV"
+    }
+  ]
+}

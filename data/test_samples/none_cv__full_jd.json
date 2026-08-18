@@ -586,6 +586,23 @@
     "seniority_note": null,
     "ontology_coverage": 1.0
   },
+  "screening": {
+    "outcome": "reject",
+    "reason": "Based on the deterministic technical alignment against the job requirements, the profile did not meet the screening threshold. Score: 0.0/100 (Threshold: 50.0). Core requirements met: 0% (Threshold: 50%). Specifically, the following mandatory requirements were not demonstrated in the profile: PyTorch, Python, SQL, model serving, Docker, Kubernetes, distributed training, model evaluation, machine learning, experiment tracking, mathematics.",
+    "unmet_must_haves": [
+      "PyTorch",
+      "Python",
+      "SQL",
+      "model serving",
+      "Docker",
+      "Kubernetes",
+      "distributed training",
+      "model evaluation",
+      "machine learning",
+      "experiment tracking",
+      "mathematics"
+    ]
+  },
   "interview_focus_topics": [
     {
       "topic": "machine learning",

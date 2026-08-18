@@ -1226,6 +1226,11 @@
     "seniority_note": "Seniority context: the CV reads as senior; the role is pitched at staff. This is context, not a scored row.",
     "ontology_coverage": 1.0
   },
+  "screening": {
+    "outcome": "proceed",
+    "reason": "Candidate meets the technical screening bar and is approved for the mock interview.",
+    "unmet_must_haves": []
+  },
   "interview_focus_topics": [
     {
       "topic": "distributed training",
