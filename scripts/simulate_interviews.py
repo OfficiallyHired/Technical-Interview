@@ -15,6 +15,10 @@ The scoring and dialogue gateways share the evaluation model. Candidate feedback
 an independently configurable Inception model and the INCEPTION_API_KEY environment
 variable; when both model names match, the resolved model instance is reused.
 
+Feedback is generated in one batch after the interview finishes rather than turn by
+turn: a turn is a single request in the stateless protocol, so a background task
+started mid-interview could not survive to the next one.
+
 Run:  python scripts/simulate_interviews.py              # all profiles, len(topics)*2 questions each
       python scripts/simulate_interviews.py --only 1,2   # just a couple
       python scripts/simulate_interviews.py --eval-model mercury-2 --limit-questions 6
@@ -29,8 +33,11 @@ import json
 import re
 import sys
 import time
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+
+from core.schemas.dialogue import InterviewQuestion
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
@@ -42,7 +49,7 @@ from core import CandidateProfile
 from core.config import RetrievalSettings
 from core.llm import resolve_llm
 from core.schemas.retrieval import RetrievedQuestion
-from dialogue.orchestrator import Interviewer
+from dialogue.orchestrator import Interviewer, attach_feedback
 from retrieval.runtime import RetrievalRuntime
 
 PROFILES_DIR = ROOT / "data" / "retrieval" / "profiles"
@@ -59,15 +66,35 @@ def split_half(text: str) -> tuple[str, str]:
     return " ".join(sentences[:mid]), " ".join(sentences[mid:])
 
 
-def question_overall(final_scores: dict) -> float:
-    scores = [s.score for s in final_scores.values()]
+def to_interview_questions(
+    retrieved: Sequence[RetrievedQuestion],
+) -> list[InterviewQuestion]:
+    """Narrow the retrieval payload to what the interview reads.
+
+    Order is preserved deliberately: the full-vs-half strategy is keyed on the question
+    index, so reordering here would silently change which questions get a half answer
+    and break comparability with the stored runs.
+    """
+    return [
+        InterviewQuestion(
+            id=q.id,
+            text=q.question,
+            ground_truth=q.answer,
+            node_id=q.primary_topic or None,
+        )
+        for q in retrieved
+    ]
+
+
+def question_overall(evaluation: dict) -> float:
+    scores = [s.score for s in evaluation.values()]
     return sum(scores) / len(scores) if scores else 0.0
 
 
 async def run_interview(
     n: int,
     profile: CandidateProfile,
-    questions: list[RetrievedQuestion],
+    questions: Sequence[InterviewQuestion],
     eval_llm,
     feedback_llm,
 ) -> dict:
@@ -91,11 +118,11 @@ async def run_interview(
         ):  # policy caps follow-ups at 2/question; this is a hard stop
             break
         qi = interviewer.state.current_question_index
-        if interviewer._pending_follow_up is None:
+        if interviewer.state.pending_follow_up is None:
             # Fresh main question: deterministic full-vs-half choice (reproducible, no RNG).
             strat = "full" if (n + qi) % 2 == 0 else "half"
             strategies[qi] = strat
-            gt = questions[qi].answer
+            gt = questions[qi].ground_truth
             if strat == "full":
                 answer = gt
             else:
@@ -108,7 +135,10 @@ async def run_interview(
         await interviewer.submit_answer(answer)
 
     transcript = interviewer.transcript
-    per_q = [round(question_overall(r.final_scores), 3) for r in transcript]
+    # Feedback is no longer produced turn by turn -- the orchestrator batches it once the
+    # interview ends -- so the records carry placeholders until this call replaces them.
+    await attach_feedback(transcript, feedback_llm)
+    per_q = [round(question_overall(r.evaluation), 3) for r in transcript]
     return {
         "welcome": welcome,
         "closing": interviewer.closing,
@@ -119,7 +149,7 @@ async def run_interview(
     }
 
 
-def simulate_profile(
+async def simulate_profile(
     n: int,
     path: Path,
     runtime: RetrievalRuntime,
@@ -135,7 +165,7 @@ def simulate_profile(
     requested = min(max(requested, 1), runtime.settings.max_limit)
 
     result = runtime.retrieve(profile, limit=requested)
-    questions = list(result.questions)
+    questions = to_interview_questions(result.questions)
 
     envelope: dict = {
         "profile": n,
@@ -164,7 +194,7 @@ def simulate_profile(
         return envelope
 
     envelope.update(
-        asyncio.run(run_interview(n, profile, questions, eval_llm, feedback_llm))
+        await run_interview(n, profile, questions, eval_llm, feedback_llm)
     )
     return envelope
 
@@ -174,6 +204,50 @@ def parse_only(raw: str | None, available: list[int]) -> list[int]:
         return available
     want = {int(x) for x in raw.split(",") if x.strip()}
     return [i for i in available if i in want]
+
+
+async def run_batch(
+    numbers: list[int],
+    args: argparse.Namespace,
+    runtime: RetrievalRuntime,
+    eval_llm,
+    feedback_llm,
+) -> None:
+    """Drive every profile inside one event loop, writing each report as it lands."""
+    for n in numbers:
+        path = args.profiles_dir / f"{n}.json"
+        t0 = time.perf_counter()
+        try:
+            envelope = await simulate_profile(
+                n,
+                path,
+                runtime,
+                eval_llm,
+                feedback_llm,
+                args.eval_model,
+                args.feedback_model,
+                args.limit_questions,
+            )
+        except Exception as exc:  # isolate: one bad profile must not sink the batch  # noqa: BLE001
+            envelope = {
+                "profile": n,
+                "source_file": path.name,
+                "error": f"{type(exc).__name__}: {exc}",
+            }
+            print(
+                f"  profile {n:>2}  ERROR: {type(exc).__name__}: {exc}",
+                file=sys.stderr,
+            )
+        (args.out_dir / f"{n}.json").write_text(
+            json.dumps(envelope, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        dt = time.perf_counter() - t0
+        q = envelope.get("questions_retrieved", "-")
+        ov = envelope.get("overall", "-")
+        print(
+            f"  profile {n:>2}  questions={q}  overall={ov}  ({dt:.0f}s)  -> {n}.json"
+        )
 
 
 def main() -> int:
@@ -227,40 +301,10 @@ def main() -> int:
     settings = RetrievalSettings()
     started = time.perf_counter()
     with RetrievalRuntime(settings) as runtime:
-        for n in numbers:
-            path = args.profiles_dir / f"{n}.json"
-            t0 = time.perf_counter()
-            try:
-                envelope = simulate_profile(
-                    n,
-                    path,
-                    runtime,
-                    eval_llm,
-                    feedback_llm,
-                    args.eval_model,
-                    args.feedback_model,
-                    args.limit_questions,
-                )
-            except Exception as exc:  # isolate: one bad profile must not sink the batch  # noqa: BLE001
-                envelope = {
-                    "profile": n,
-                    "source_file": path.name,
-                    "error": f"{type(exc).__name__}: {exc}",
-                }
-                print(
-                    f"  profile {n:>2}  ERROR: {type(exc).__name__}: {exc}",
-                    file=sys.stderr,
-                )
-            (args.out_dir / f"{n}.json").write_text(
-                json.dumps(envelope, ensure_ascii=False, indent=2) + "\n",
-                encoding="utf-8",
-            )
-            dt = time.perf_counter() - t0
-            q = envelope.get("questions_retrieved", "-")
-            ov = envelope.get("overall", "-")
-            print(
-                f"  profile {n:>2}  questions={q}  overall={ov}  ({dt:.0f}s)  -> {n}.json"
-            )
+        # One loop for the whole batch. A loop per profile closes underneath the async
+        # HTTP/gRPC clients the model gateways cache at module level, so every profile
+        # after the first would die with "Event loop is closed" regardless of its input.
+        asyncio.run(run_batch(numbers, args, runtime, eval_llm, feedback_llm))
 
     print(f"\nDone in {time.perf_counter() - started:.0f}s. Reports in {args.out_dir}")
     return 0
