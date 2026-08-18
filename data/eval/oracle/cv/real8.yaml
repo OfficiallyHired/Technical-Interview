@@ -1,0 +1,48 @@
+# Oracle CV extraction for data/cv_samples/real8.txt.
+# Rules, as in rania_khoury_ml_platform.yaml: `evidence` is a verbatim quote from
+# the document, and claimed_only is derived as "no evidence" rather than stated.
+
+cv: real8
+years_of_experience: 1.5
+note: >
+  A  full-stack CV with a large and genuinely demonstrated AI section: every ML row
+  below is backed by a named project, not by the skills list. The document itself
+  separates 'Practical AI Implementation' from 'Conceptual AI Knowledge'; rows drawn
+  from the conceptual list with no supporting project are recorded without evidence.
+
+skills:
+  - {name: "Python", category: language, evidence: "Front-End & Tools: Vue.js, JavaScript, Python, SQL, Git."}
+  - {name: "SQL", category: language, evidence: "Front-End & Tools: Vue.js, JavaScript, Python, SQL, Git."}
+  - {name: "JavaScript", category: language, evidence: "Front-End & Tools: Vue.js, JavaScript, Python, SQL, Git."}
+  - {name: "Git", category: tool, evidence: "Front-End & Tools: Vue.js, JavaScript, Python, SQL, Git."}
+  - {name: "TensorFlow", category: framework, evidence: "Implemented the REINFORCE algorithm using TensorFlow and Keras for the CartPole-v1 \nenvironment."}
+  - {name: "Keras", category: framework, evidence: "Implemented the REINFORCE algorithm using TensorFlow and Keras for the CartPole-v1 \nenvironment."}
+  - {name: "PyTorch", category: framework, evidence: "Machine Learning Frameworks: TensorFlow, Keras, PyTorch, NLP Preprocessing,"}
+  - {name: "pandas", category: framework, evidence: "Reinforcement Learning (REINFORCE), Pandas, Numpy."}
+  - {name: "NumPy", category: framework, evidence: "Reinforcement Learning (REINFORCE), Pandas, Numpy."}
+  - {name: "scikit-learn", category: framework, evidence: "Integrated additional algorithms including Random Forest, Naïve Bayes, and Logistic \nRegression, using scikit-learn equivalents for benchmarking."}
+  - {name: "retrieval augmented generation", category: domain, evidence: "Practical AI Implementation: Retrieval-Augmented Generation (RAG), Semantic Search,"}
+  - {name: "semantic search", category: domain, evidence: "Practical AI Implementation: Retrieval-Augmented Generation (RAG), Semantic Search,"}
+  - {name: "fine-tuning", category: concept, evidence: "Fine-tuned the wav2vec model to recognize Arabic letter pronunciation with diacritics."}
+  - {name: "speech recognition", category: domain, evidence: "Fine-tuned the wav2vec model to recognize Arabic letter pronunciation with diacritics."}
+  - {name: "decision tree", category: concept, evidence: "Developed a binary decision-tree classifier that calculates entropy and information gain, \nselects optimal splits, and builds the tree recursively."}
+  - {name: "random forest", category: concept, evidence: "Integrated additional algorithms including Random Forest, Naïve Bayes, and Logistic \nRegression, using scikit-learn equivalents for benchmarking."}
+  - {name: "linear regression", category: concept, evidence: "Implemented single, multiple, and polynomial linear regression, including functions for \ncomputing cost, performing gradient descent, and generating predictions."}
+  - {name: "logistic regression", category: concept, evidence: "Integrated additional algorithms including Random Forest, Naïve Bayes, and Logistic \nRegression, using scikit-learn equivalents for benchmarking."}
+  - {name: "naive bayes", category: concept, evidence: "Integrated additional algorithms including Random Forest, Naïve Bayes, and Logistic \nRegression, using scikit-learn equivalents for benchmarking."}
+  - {name: "gradient descent", category: concept, evidence: "Built a small multi-layer perceptron (MLP), trained it via gradient descent, and visualized the \ncomputation graph using Graphviz to aid debugging"}
+  - {name: "backpropagation", category: concept, evidence: "enabling automatic differentiation and backpropagation."}
+  - {name: "neural networks", category: concept, evidence: "Built a small multi-layer perceptron (MLP), trained it via gradient descent, and visualized the \ncomputation graph using Graphviz to aid debugging"}
+  - {name: "reinforcement learning", category: domain, evidence: "Implemented the REINFORCE algorithm using TensorFlow and Keras for the CartPole-v1 \nenvironment."}
+  - {name: "policy gradient", category: concept, evidence: "Reinforcement Learning: Policy-Gradient Agent"}
+  - {name: "natural language processing", category: domain, evidence: "Designed a preprocessing pipeline for an Arabic punctuation classification task."}
+  - {name: "recurrent neural network", category: concept, evidence: "to more advanced one which is BiLSTM model"}
+  - {name: "LSTM", category: concept, evidence: "to more advanced one which is BiLSTM model"}
+  - {name: "tokenization", category: concept, evidence: "and clean the dataset to produce tokenized training/validation splits."}
+  - {name: "large language model", category: domain}
+  - {name: "autonomous agents", category: domain}
+  - {name: "attention mechanism", category: concept}
+  - {name: "convolutional neural network", category: concept}
+  - {name: "algorithms", category: domain, evidence: "Leadership: ACM Coach at Damascus University, mentoring and teaching students’ algorithms \nand advanced data structures."}
+  - {name: "data structures", category: domain, evidence: "Leadership: ACM Coach at Damascus University, mentoring and teaching students’ algorithms \nand advanced data structures."}
+  - {name: "REST API", category: concept, evidence: "Designed and developed RESTful APIs using Laravel to handle core features, including \nad creation, user authentication, and secure data management."}

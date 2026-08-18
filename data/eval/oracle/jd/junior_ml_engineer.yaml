@@ -1,0 +1,15 @@
+# Oracle JD analysis for data/jd_samples/junior_ml_engineer.txt.
+# Rationale for the shape of this file is in staff_ml_platform_engineer.yaml.
+#
+# The document separates 'Requirements' from 'Nice to have' explicitly, so must_have is stated by the source rather than inferred: the four Requirements bullets are mandatory and the three Nice to have bullets are not.
+# The degree bullet is a qualification, not a skill topic, and is omitted.
+
+jd: junior_ml_engineer
+# seniority is asserted here because the title states it literally: 'Junior Machine Learning Engineer'.
+seniority: junior
+
+must_have_topics:
+  - Python
+  - SQL
+  - machine learning
+  - regression

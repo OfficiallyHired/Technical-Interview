@@ -1,0 +1,18 @@
+# Oracle CV extraction for data/cv_samples/real6.txt.
+# Rules, as in rania_khoury_ml_platform.yaml: `evidence` is a verbatim quote from
+# the document, and claimed_only is derived as "no evidence" rather than stated.
+
+cv: real6
+years_of_experience: 3.0
+note: >
+  A  senior frontend CV. Out of ontology scope apart from the language and tooling
+  rows; no ML content of any kind appears in the document.
+
+skills:
+  - {name: "JavaScript", category: language, evidence: "Great knowledge of Javascript ES6+, TypeScript, Babel, Node.js, Webpack, State"}
+  - {name: "TypeScript", category: language, evidence: "Great knowledge of Javascript ES6+, TypeScript, Babel, Node.js, Webpack, State"}
+  - {name: "Node.js", category: framework, evidence: "Great knowledge of Javascript ES6+, TypeScript, Babel, Node.js, Webpack, State"}
+  - {name: "Git", category: tool, evidence: "understanding of CI/CD, Git and command line tools."}
+  - {name: "CI/CD", category: concept, evidence: "understanding of CI/CD, Git and command line tools."}
+  - {name: "software testing", category: concept, evidence: "Ability to write Unit and Integration tests (Jest, Mocha, Karma etc.)."}
+  - {name: "software development", category: domain, evidence: "Developing responsive web pages with high performance, experienced with many js and css \nframeworks"}

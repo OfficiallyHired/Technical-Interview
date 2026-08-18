@@ -1,0 +1,40 @@
+# Oracle CV extraction for data/cv_samples/amina_saleh_ml_engineer.txt.
+# Rules, as in rania_khoury_ml_platform.yaml: `evidence` is a verbatim quote from
+# the document, and claimed_only is derived as "no evidence" rather than stated.
+
+cv: amina_saleh_ml_engineer
+years_of_experience: 3.0
+note: >
+  In-domain  throughout: an NLP/ML engineer CV. The SKILLS block lists 12 terms and
+  all are in scope; 12 further concepts appear only in bullets or project descriptions
+  and are quoted from there.
+
+skills:
+  - {name: "Python", category: language}
+  - {name: "PyTorch", category: framework, evidence: "Trained transformer models in PyTorch for customer-support intent classification."}
+  - {name: "Hugging Face Transformers", category: framework}
+  - {name: "scikit-learn", category: framework, evidence: "Built churn prediction models with scikit-learn and gradient boosting."}
+  - {name: "NumPy", category: framework, evidence: "Built a collaborative filtering engine from scratch in NumPy"}
+  - {name: "pandas", category: framework}
+  - {name: "SQL", category: language, evidence: "Wrote analytical SQL over a Postgres warehouse to assemble training sets."}
+  - {name: "Docker", category: tool, evidence: "Containerised training and serving with Docker; owned the deployment runbook."}
+  - {name: "FastAPI", category: framework, evidence: "Served models behind a FastAPI service handling 2M documents per day."}
+  - {name: "Git", category: tool}
+  - {name: "TensorFlow", category: framework}
+  - {name: "Kubernetes", category: tool}
+  - {name: "machine learning", category: domain, evidence: "Machine learning engineer with 3 years building and deploying deep learning models"}
+  - {name: "deep learning", category: domain, evidence: "Machine learning engineer with 3 years building and deploying deep learning models"}
+  - {name: "natural language processing", category: domain, evidence: "building and deploying deep learning models\nfor natural language processing"}
+  - {name: "transformer", category: concept, evidence: "Trained transformer models in PyTorch for customer-support intent classification."}
+  - {name: "BERT", category: framework, evidence: "Fine-tuned BERT on 400k in-house support tickets, reaching F1 0.91 in production."}
+  - {name: "fine-tuning", category: concept, evidence: "Fine-tuned BERT on 400k in-house support tickets, reaching F1 0.91 in production."}
+  - {name: "text classification", category: domain, evidence: "Trained transformer models in PyTorch for customer-support intent classification."}
+  - {name: "named entity recognition", category: domain, evidence: "Fine-tuned a multilingual transformer for named entity recognition in Arabic."}
+  - {name: "knowledge distillation", category: concept, evidence: "Cut inference latency 40% by distilling the classifier into a smaller student model."}
+  - {name: "model deployment", category: concept, evidence: "Served models behind a FastAPI service handling 2M documents per day."}
+  - {name: "gradient boosting", category: concept, evidence: "Built churn prediction models with scikit-learn and gradient boosting."}
+  - {name: "recommender systems", category: domain, evidence: "Built a collaborative filtering engine from scratch in NumPy"}
+  - {name: "matrix factorization", category: concept, evidence: "including the\nmatrix factorisation and evaluation harness"}
+  - {name: "model evaluation", category: concept, evidence: "including the\nmatrix factorisation and evaluation harness"}
+  - {name: "PostgreSQL", category: tool, evidence: "Wrote analytical SQL over a Postgres warehouse to assemble training sets."}
+  - {name: "statistics", category: domain, evidence: "Coursework: machine learning, statistics, distributed systems"}

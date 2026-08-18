@@ -1,0 +1,25 @@
+# Oracle CV extraction for data/cv_samples/real1.txt.
+# Rules, as in rania_khoury_ml_platform.yaml: `evidence` is a verbatim quote from
+# the document, and claimed_only is derived as "no evidence" rather than stated.
+
+cv: real1
+years_of_experience: 1.5
+note: >
+  Backend  and mobile engineering CV (Laravel, Flutter, React, ASP.NET). Almost the
+  entire document is outside the CS/ML ontology's scope, so this oracle is
+  deliberately short: only the general engineering concepts the ontology does carry
+  are recorded. A longer file would be measuring a different system.
+
+skills:
+  - {name: "SQL", category: language, evidence: "Databases: SQL Server, EF Core, LINQ, Dapper, Redis (caching), MySQL"}
+  - {name: "MySQL", category: tool, evidence: "Databases: SQL Server, EF Core, LINQ, Dapper, Redis (caching), MySQL"}
+  - {name: "Redis", category: tool, evidence: "Databases: SQL Server, EF Core, LINQ, Dapper, Redis (caching), MySQL"}
+  - {name: "Git", category: tool, evidence: "DevOps: Git, GitHub, GitHub Actions, Docker, CI/CD, Azure"}
+  - {name: "GitHub Actions", category: tool, evidence: "DevOps: Git, GitHub, GitHub Actions, Docker, CI/CD, Azure"}
+  - {name: "Docker", category: tool, evidence: "DevOps: Git, GitHub, GitHub Actions, Docker, CI/CD, Azure"}
+  - {name: "CI/CD", category: concept, evidence: "Shipped a unified experience across mobile & web with CI/CD."}
+  - {name: "Microsoft Azure", category: tool, evidence: "DevOps: Git, GitHub, GitHub Actions, Docker, CI/CD, Azure"}
+  - {name: "REST API", category: concept, evidence: "Built secure REST services and role-based dashboard; integrated maps and QR features."}
+  - {name: "microservices", category: concept, evidence: "Delivered banking Laravel microservices with Filament admin; integrated React and Flutter\napps."}
+  - {name: "software development", category: domain, evidence: "Software Engineer (Backend & Mobile) with a 5-year Informatics Engineering degree."}
+  - {name: "software testing", category: concept, evidence: "Quality & Security: Swagger/OpenAPI, Unit/Integration Testing, JWT, RBAC"}

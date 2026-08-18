@@ -1,0 +1,40 @@
+# Oracle CV extraction for data/cv_samples/real3.txt.
+# Rules, as in rania_khoury_ml_platform.yaml: `evidence` is a verbatim quote from
+# the document, and claimed_only is derived as "no evidence" rather than stated.
+
+cv: real3
+years_of_experience: 2.0
+note: >
+  An  AI-engineer CV and the richest in-domain real-world document in the corpus: a
+  full LLM/RAG stack plus a knowledge-graph project. Nearly every Frameworks &
+  Technologies entry is in scope.
+
+skills:
+  - {name: "Python", category: language, evidence: "Tech Stack: Python, LangGraph, ReAct, FAISS, Neo4j, Facebook/BART, QMSum, Google Meet API,"}
+  - {name: "Java", category: language, evidence: "Programming Languages: Python - Java - Javascript - HTML -"}
+  - {name: "JavaScript", category: language, evidence: "Programming Languages: Python - Java - Javascript - HTML -"}
+  - {name: "Hugging Face Transformers", category: framework, evidence: "Frameworks & Technologies: Huggingface - Tensorflow - Ray"}
+  - {name: "TensorFlow", category: framework, evidence: "Frameworks & Technologies: Huggingface - Tensorflow - Ray"}
+  - {name: "PyTorch", category: framework, evidence: "Distributed Framework - PyTorch - Unsloth for finetuning - Graph"}
+  - {name: "LangChain", category: framework, evidence: "Datastore - Langchain - LangGraph - LlamaIndex - Prompt"}
+  - {name: "LangGraph", category: framework, evidence: "Created an agent using LangGraph and ReAct to extract appointments\nfrom speaker dialogue and schedule them in Google Calendar with user confirmation."}
+  - {name: "LlamaIndex", category: framework, evidence: "Datastore - Langchain - LangGraph - LlamaIndex - Prompt"}
+  - {name: "prompt engineering", category: concept, evidence: "Datastore - Langchain - LangGraph - LlamaIndex - Prompt \nEngineering"}
+  - {name: "fine-tuning", category: concept, evidence: "Built a summarization pipeline combining a custom encoder-decoder \nattention model with a fine-tuned Facebook/BART model trained on the QMSum dataset."}
+  - {name: "vector database", category: tool, evidence: "using FAISS for efficient vector indexing and similarity search over meeting transcripts."}
+  - {name: "semantic search", category: domain, evidence: "using FAISS for efficient vector indexing and similarity search over meeting transcripts."}
+  - {name: "knowledge graph", category: domain, evidence: "Knowledge Graph Construction: Designed and maintained a Neo4j-backed graph system \nthat maps factual relationships across meetings for advanced semantic querying."}
+  - {name: "Neo4j", category: tool, evidence: "Knowledge Graph Construction: Designed and maintained a Neo4j-backed graph system"}
+  - {name: "natural language processing", category: domain, evidence: "Web Scraping, Microservices, Docker, REST APIs, NLP."}
+  - {name: "text summarization", category: domain, evidence: "Meeting Summarization: Built a summarization pipeline combining a custom encoder-decoder \nattention model with a fine-tuned Facebook/BART model trained on the QMSum dataset."}
+  - {name: "attention mechanism", category: concept, evidence: "Built a summarization pipeline combining a custom encoder-decoder \nattention model with a fine-tuned Facebook/BART model trained on the QMSum dataset."}
+  - {name: "transformer", category: concept, evidence: "attention model with a fine-tuned Facebook/BART model trained on the QMSum dataset."}
+  - {name: "autonomous agents", category: domain, evidence: "AI Chatbot Integration: Implemented a conversational agent for querying previous meetings,"}
+  - {name: "large language model", category: domain, evidence: "Created an agent using LangGraph and ReAct to extract appointments"}
+  - {name: "speech recognition", category: domain, evidence: "enabling real-time transcription, summarization, and knowledge retrieval."}
+  - {name: "Docker", category: tool, evidence: "Web Scraping, Microservices, Docker, REST APIs, NLP."}
+  - {name: "Git", category: tool, evidence: "Tools: Git - GitHub - VS Code - Intellij - Neo4j - Chroma - Intellij"}
+  - {name: "microservices", category: concept, evidence: "Deployed AI components (summarization, Q&A, knowledge \ngraph, scheduling) as independent microservices for scalability, isolation, and reusability."}
+  - {name: "REST API", category: concept, evidence: "Web Scraping, Microservices, Docker, REST APIs, NLP."}
+  - {name: "algorithms", category: domain, evidence: "Another: Problems Solving - Data Structures - Algorithms - Fast Typing (~95 WPM)"}
+  - {name: "data structures", category: domain, evidence: "Another: Problems Solving - Data Structures - Algorithms - Fast Typing (~95 WPM)"}

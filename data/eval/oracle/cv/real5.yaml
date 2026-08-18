@@ -1,0 +1,27 @@
+# Oracle CV extraction for data/cv_samples/real5.txt.
+# Rules, as in rania_khoury_ml_platform.yaml: `evidence` is a verbatim quote from
+# the document, and claimed_only is derived as "no evidence" rather than stated.
+
+cv: real5
+years_of_experience: 1.0
+note: >
+  Backend  (Laravel/PHP) CV from an AI-specialisation student. The degree line names
+  Artificial Intelligence but no project or bullet demonstrates it, so that row is
+  recorded without evidence rather than credited.
+
+skills:
+  - {name: "Python", category: language, evidence: "Bug tracking with Debugging, troubleshooting and automating tools (Python, bash, PowerShell, ...)."}
+  - {name: "Java", category: language, evidence: "Desktop application languages: Java, Lua, C and C++, Server-side language: PHP (Laravel)."}
+  - {name: "C++", category: language, evidence: "Desktop application languages: Java, Lua, C and C++, Server-side language: PHP (Laravel)."}
+  - {name: "SQL", category: language, evidence: "Database designing and query languages for database technologies: SQL, MySQL, PostgreSQL."}
+  - {name: "MySQL", category: tool, evidence: "Database designing and query languages for database technologies: SQL, MySQL, PostgreSQL."}
+  - {name: "PostgreSQL", category: tool, evidence: "Database designing and query languages for database technologies: SQL, MySQL, PostgreSQL."}
+  - {name: "JavaScript", category: language, evidence: "Good knowledge of front-end technologies: HTML5, CSS3, JavaScript."}
+  - {name: "Docker", category: tool, evidence: "Some virtualization practice using docker."}
+  - {name: "Git", category: tool, evidence: "Version control and collaboration using Git, GitHub and GitLab."}
+  - {name: "Linux", category: tool, evidence: "Good Knowledge in server operating systems for many Linux distributions (Ubuntu, Fedora,...)."}
+  - {name: "REST API", category: concept, evidence: "Proficient in RESTful API development, design and integration."}
+  - {name: "algorithms", category: domain, evidence: "Advanced algorithms and data structure knowledge and practicing."}
+  - {name: "data structures", category: domain, evidence: "Advanced algorithms and data structure knowledge and practicing."}
+  - {name: "software testing", category: concept, evidence: "I am contributing in system \nbuilding and feature and unit testing providing."}
+  - {name: "artificial intelligence", category: domain}

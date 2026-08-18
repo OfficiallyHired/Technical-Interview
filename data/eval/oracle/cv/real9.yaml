@@ -1,0 +1,36 @@
+# Oracle CV extraction for data/cv_samples/real9.txt.
+# Rules, as in rania_khoury_ml_platform.yaml: `evidence` is a verbatim quote from
+# the document, and claimed_only is derived as "no evidence" rather than stated.
+
+cv: real9
+years_of_experience: 1.0
+note: >
+  Backend  engineer and AI student. The AI & ML block lists four topics; two of them
+  (knowledge engineering, decision trees) are demonstrated by the Zakat expert-system
+  project and are quoted from there, while the rest of the block has no supporting
+  project and is recorded without evidence.
+
+skills:
+  - {name: "Python", category: language, evidence: "Languages & Frameworks: PHP \n(Laravel), Python (TensorFlow, Keras, \nSeaborn, NumPy, Pandas), Java, C, SQL \n(MySQL), Redis"}
+  - {name: "Java", category: language, evidence: "Seaborn, NumPy, Pandas), Java, C, SQL"}
+  - {name: "SQL", category: language, evidence: "Seaborn, NumPy, Pandas), Java, C, SQL \n(MySQL), Redis"}
+  - {name: "MySQL", category: tool, evidence: "Seaborn, NumPy, Pandas), Java, C, SQL \n(MySQL), Redis"}
+  - {name: "Redis", category: tool, evidence: "Performance & Abstraction: Engineered multi-layered Redis caching and \nabstraction using observers, filters, and loaders to accelerate queries and separation \nof concerns."}
+  - {name: "TensorFlow", category: framework, evidence: "Languages & Frameworks: PHP \n(Laravel), Python (TensorFlow, Keras,"}
+  - {name: "Keras", category: framework, evidence: "Languages & Frameworks: PHP \n(Laravel), Python (TensorFlow, Keras,"}
+  - {name: "NumPy", category: framework, evidence: "Seaborn, NumPy, Pandas), Java, C, SQL"}
+  - {name: "pandas", category: framework, evidence: "Seaborn, NumPy, Pandas), Java, C, SQL"}
+  - {name: "Seaborn", category: framework, evidence: "Seaborn, NumPy, Pandas), Java, C, SQL"}
+  - {name: "Git", category: tool, evidence: "Tools & Platforms: Git (GitHub, \nGitLab), Google Cloud (Entry Level)"}
+  - {name: "Google Cloud Platform", category: tool, evidence: "Tools & Platforms: Git (GitHub, \nGitLab), Google Cloud (Entry Level)"}
+  - {name: "REST API", category: concept, evidence: "API & Architecture: Redesigned RESTful API following best API design \nconventions using Action/Service pattern; enforced Single-Responsibility Principle \nacross actions."}
+  - {name: "knowledge engineering", category: domain, evidence: "Conducted extensive Fiqh research across multiple authoritative Shafi‘i references to \nextract and formalize zakat rules and conditions."}
+  - {name: "decision tree", category: concept, evidence: "Translated intricate jurisprudential rulings into structured computational flowcharts and \ndecision trees for machine reasoning."}
+  - {name: "speech recognition", category: domain, evidence: "The system integrates a custom phonology dataset, a speech-\nrecognition model (fine-tuned wav2vec2) , and an intuitive mobile interface for interactive \nlanguage training"}
+  - {name: "fine-tuning", category: concept, evidence: "a speech-\nrecognition model (fine-tuned wav2vec2)"}
+  - {name: "recommender systems", category: domain, evidence: "Recommendation Engine: Developed a basic recommendation system to personalize \ncourse suggestions."}
+  - {name: "data analysis", category: domain, evidence: "AI & ML: Deep Learning, Dataset \nDesign and Labeling, Unsupervised \nLearning, Data Analysis"}
+  - {name: "data annotation", category: concept, evidence: "AI & ML: Deep Learning, Dataset \nDesign and Labeling, Unsupervised \nLearning, Data Analysis"}
+  - {name: "deep learning", category: domain}
+  - {name: "unsupervised learning", category: domain}
+  - {name: "algorithms", category: domain, evidence: "Former ACM DCPC competitor with strong algorithmic \nfoundations."}

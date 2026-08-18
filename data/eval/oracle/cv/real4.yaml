@@ -1,0 +1,17 @@
+# Oracle CV extraction for data/cv_samples/real4.txt.
+# Rules, as in rania_khoury_ml_platform.yaml: `evidence` is a verbatim quote from
+# the document, and claimed_only is derived as "no evidence" rather than stated.
+
+cv: real4
+years_of_experience: 1.0
+note: >
+  A  junior Flutter developer CV, entirely outside the CS/ML ontology's scope apart
+  from three general engineering concepts. The correct oracle here is nearly empty,
+  and that is the finding rather than a defect: it is the document that carries no
+  in-domain evidence, not the extractor that missed it.
+
+skills:
+  - {name: "Git", category: tool, evidence: "Git\nGitHub | Gitlab"}
+  - {name: "data structures", category: domain, evidence: "Data Structures\nProblem-Solving Skills"}
+  - {name: "object-oriented programming", category: concept, evidence: "OOP\nObject-Oriented Programming"}
+  - {name: "REST API", category: concept, evidence: "RESTful APls\nIntegration Waith APls"}

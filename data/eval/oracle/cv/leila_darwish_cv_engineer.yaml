@@ -1,0 +1,38 @@
+# Oracle CV extraction for data/cv_samples/leila_darwish_cv_engineer.txt.
+# Rules, as in rania_khoury_ml_platform.yaml: `evidence` is a verbatim quote from
+# the document, and claimed_only is derived as "no evidence" rather than stated.
+
+cv: leila_darwish_cv_engineer
+years_of_experience: 6.0
+note: >
+  A  computer-vision engineer CV, in-domain throughout. All 12 SKILLS entries are in
+  scope; the remaining rows are quoted from bullets and project descriptions.
+
+skills:
+  - {name: "Python", category: language}
+  - {name: "PyTorch", category: framework, evidence: "Trained convolutional and vision-transformer models in PyTorch for defect\n  segmentation on production lines."}
+  - {name: "OpenCV", category: framework, evidence: "Built a structure-from-motion pipeline from scratch in NumPy and OpenCV"}
+  - {name: "NumPy", category: framework, evidence: "Built a structure-from-motion pipeline from scratch in NumPy and OpenCV"}
+  - {name: "pandas", category: framework}
+  - {name: "SQL", category: language, evidence: "Wrote analytical SQL over a Postgres warehouse to assemble training sets."}
+  - {name: "Docker", category: tool, evidence: "Containerised training and serving with Docker; owned the edge deployment runbook."}
+  - {name: "TensorRT", category: framework}
+  - {name: "Git", category: tool}
+  - {name: "CUDA", category: framework}
+  - {name: "scikit-image", category: framework}
+  - {name: "Kubernetes", category: tool}
+  - {name: "computer vision", category: domain, evidence: "Computer vision engineer with 6 years building perception systems for industrial\ninspection and autonomous robotics."}
+  - {name: "deep learning", category: domain, evidence: "Trained convolutional and vision-transformer models in PyTorch for defect\n  segmentation on production lines."}
+  - {name: "convolutional neural network", category: concept, evidence: "Trained convolutional and vision-transformer models in PyTorch for defect\n  segmentation on production lines."}
+  - {name: "vision transformer", category: concept, evidence: "Trained convolutional and vision-transformer models in PyTorch for defect\n  segmentation on production lines."}
+  - {name: "image segmentation", category: domain, evidence: "Trained a semantic segmentation model for aerial crop imagery."}
+  - {name: "object detection", category: domain, evidence: "Built a real-time object detection pipeline processing 60 camera streams per second."}
+  - {name: "quantization", category: concept, evidence: "Cut inference latency 55% by quantising and pruning the detector for Jetson devices."}
+  - {name: "pruning", category: concept, evidence: "Cut inference latency 55% by quantising and pruning the detector for Jetson devices."}
+  - {name: "edge deployment", category: concept, evidence: "Cut inference latency 55% by quantising and pruning the detector for Jetson devices."}
+  - {name: "model deployment", category: concept, evidence: "Containerised training and serving with Docker; owned the edge deployment runbook."}
+  - {name: "active learning", category: concept, evidence: "Designed the annotation and active-learning loop that cut labelling cost by a third."}
+  - {name: "data annotation", category: concept, evidence: "Designed the annotation and active-learning loop that cut labelling cost by a third."}
+  - {name: "model evaluation", category: concept, evidence: "including\nbundle adjustment and the evaluation harness"}
+  - {name: "optimization", category: domain, evidence: "Coursework: computer vision, optimisation, embedded systems"}
+  - {name: "PostgreSQL", category: tool, evidence: "Wrote analytical SQL over a Postgres warehouse to assemble training sets."}

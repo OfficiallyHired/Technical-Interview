@@ -1,0 +1,28 @@
+# Oracle CV extraction for data/cv_samples/omar_haddad_junior_analyst.txt.
+# Rules, as in rania_khoury_ml_platform.yaml: `evidence` is a verbatim quote from
+# the document, and claimed_only is derived as "no evidence" rather than stated.
+
+cv: omar_haddad_junior_analyst
+years_of_experience: 2.0
+note: >
+  A  junior data-analyst CV. Note the two SKILLS entries 'machine learning' and 'deep
+  learning': both are listed with no supporting bullet anywhere in the document, and
+  the summary says they are being learned through online courses. They are therefore
+  recorded WITHOUT evidence, which is what makes them claimed_only -- an oracle that
+  quoted the coursework line as evidence would be manufacturing a demonstration.
+
+skills:
+  - {name: "SQL", category: language, evidence: "Wrote SQL queries against a MySQL warehouse to answer ad-hoc business questions."}
+  - {name: "Python", category: language, evidence: "Automated a monthly reporting pipeline with Python and pandas, saving two days\n  of manual work per month."}
+  - {name: "pandas", category: framework, evidence: "Automated a monthly reporting pipeline with Python and pandas, saving two days\n  of manual work per month."}
+  - {name: "Excel", category: tool, evidence: "Cleaned and validated product catalogue data with Excel and pandas."}
+  - {name: "Power BI", category: tool, evidence: "Built weekly sales dashboards in Power BI for the commercial team."}
+  - {name: "Git", category: tool}
+  - {name: "machine learning", category: domain}
+  - {name: "deep learning", category: domain}
+  - {name: "MySQL", category: tool, evidence: "Wrote SQL queries against a MySQL warehouse to answer ad-hoc business questions."}
+  - {name: "scikit-learn", category: framework, evidence: "Used scikit-learn linear regression to forecast weekly sales from historical data."}
+  - {name: "linear regression", category: concept, evidence: "Used scikit-learn linear regression to forecast weekly sales from historical data."}
+  - {name: "model evaluation", category: concept, evidence: "Evaluated with RMSE against a naive baseline."}
+  - {name: "data cleaning", category: concept, evidence: "Cleaned and validated product catalogue data with Excel and pandas."}
+  - {name: "statistics", category: domain, evidence: "Relevant coursework: databases, statistics, introduction to machine learning"}

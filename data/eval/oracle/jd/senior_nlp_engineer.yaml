@@ -1,0 +1,19 @@
+# Oracle JD analysis for data/jd_samples/senior_nlp_engineer.txt.
+# Rationale for the shape of this file is in staff_ml_platform_engineer.yaml.
+#
+# Requirements and Nice to have are again explicit in the document.
+# The five Requirements bullets are mandatory; Kubernetes, Rust, mentoring and publications are not.
+# The years bullet becomes its own duration row rather than a skill topic.
+
+jd: senior_nlp_engineer
+# seniority is asserted because the title states it literally: 'Senior NLP Engineer', corroborated by 'Minimum 5 years of professional machine learning experience'.
+seniority: senior
+
+must_have_topics:
+  - PyTorch
+  - deep learning
+  - natural language processing
+  - model deployment
+  - Python
+  - large language model
+  - fine-tuning

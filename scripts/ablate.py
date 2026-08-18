@@ -49,6 +49,53 @@ from parsing.approaches import APPROACHES
 ORACLE_DIR = REPO_ROOT / "data" / "eval" / "oracle"
 VARIANTS = ("shipped", "oracle-cv", "oracle-jd", "oracle-both")
 
+CV_DIRS = ("generated_cvs", "real_world_cvs")
+JD_SRC = REPO_ROOT / "data" / "jd_samples"
+
+
+def corpus_coverage() -> tuple[list[str], list[str], list[str], list[str]]:
+    """What the oracle set covers, against every document in data/.
+
+    An ablation can only score a pair that has all three of a stored profile, a
+    label file and an oracle. Printing the three sets separately makes the
+    difference between "the oracle is missing" and "the pair was never run or
+    never labeled" visible, instead of letting a pair vanish from the totals.
+    """
+    cvs, jds = [], []
+    for folder in CV_DIRS:
+        directory = REPO_ROOT / "data" / folder
+        prefix = "real" if folder == "real_world_cvs" else ""
+        cvs += [f"{prefix}{p.stem}" for p in sorted(directory.glob("*.pdf"))]
+    jds = [p.stem for p in sorted(JD_SRC.glob("*.txt"))]
+    have_cv = {p.stem for p in (ORACLE_DIR / "cv").glob("*.yaml")}
+    have_jd = {p.stem for p in (ORACLE_DIR / "jd").glob("*.yaml")}
+    # The graded three are stored under their document names, not their short keys.
+    return cvs, jds, sorted(have_cv), sorted(have_jd)
+
+
+def print_coverage(scored_pairs: int, out) -> None:
+    cvs, jds, have_cv, have_jd = corpus_coverage()
+    missing_cv = [c for c in cvs if c not in have_cv]
+    missing_jd = [j for j in jds if j not in have_jd]
+    print("=== oracle coverage over data/ ===\n", file=out)
+    print(
+        f"  CV oracles  {len(have_cv):>2}/{len(cvs):<2}"
+        + (f"   missing: {missing_cv}" if missing_cv else "   complete"),
+        file=out,
+    )
+    print(
+        f"  JD oracles  {len(have_jd):>2}/{len(jds):<2}"
+        + (f"   missing: {missing_jd}" if missing_jd else "   complete"),
+        file=out,
+    )
+    print(
+        f"  pairs scored below: {scored_pairs} of {len(cvs) * len(jds)} possible.\n"
+        "  The rest have no stored profile and no labels: the ablation grades\n"
+        "  against ground truth, so an unlabeled pair cannot enter it. Run\n"
+        "  run_test_matrix.py --all and author expected/*.yaml to widen this.\n",
+        file=out,
+    )
+
 
 @dataclass
 class OracleWarning:
@@ -211,7 +258,9 @@ def main() -> int:
             )
 
     out = sys.stderr if args.json else sys.stdout
-    print("\n=== error budget: LLM stages vs deterministic engine ===\n", file=out)
+    print(file=out)
+    print_coverage(len(per_variant["shipped"].outcomes) if per_variant else 0, out)
+    print("=== error budget: LLM stages vs deterministic engine ===\n", file=out)
     print(
         f"{'variant':<14}{'rows':>6}{'errors':>8}{'false-MATCHED':>16}"
         f"{'accuracy':>10}{'mean |score err|':>18}",

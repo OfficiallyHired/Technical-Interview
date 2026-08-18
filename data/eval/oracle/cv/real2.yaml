@@ -1,0 +1,26 @@
+# Oracle CV extraction for data/cv_samples/real2.txt.
+# Rules, as in rania_khoury_ml_platform.yaml: `evidence` is a verbatim quote from
+# the document, and claimed_only is derived as "no evidence" rather than stated.
+
+cv: real2
+years_of_experience: 3.0
+note: >
+  Bilingual  Arabic/English frontend CV. The PDF's text layer interleaves
+  right-to-left runs, so the extracted text is partly scrambled; every quote below was
+  checked to survive extraction intact. Mostly frontend work, which is out of ontology
+  scope; the AI rows come from the document's own AI section.
+
+skills:
+  - {name: "Python", category: language, evidence: "تطوير مشروع \n Computer Visionبلغة Python الكتشاف األجسام باستخدام تقنيات الرؤية الحاسوبية."}
+  - {name: "Java", category: language, evidence: "Ludo AI with ExpectiMinMax"}
+  - {name: "SQL", category: language, evidence: "C++, Java, PHP, JavaScript, TypeScript, Node.js, Python, SQL, HTML5, CSS."}
+  - {name: "JavaScript", category: language, evidence: "C++, Java, PHP, JavaScript, TypeScript, Node.js, Python, SQL, HTML5, CSS."}
+  - {name: "TypeScript", category: language, evidence: "C++, Java, PHP, JavaScript, TypeScript, Node.js, Python, SQL, HTML5, CSS."}
+  - {name: "C++", category: language, evidence: "C++, Java, PHP, JavaScript, TypeScript, Node.js, Python, SQL, HTML5, CSS."}
+  - {name: "Docker", category: tool, evidence: "أساسيات Docker."}
+  - {name: "Linux", category: tool, evidence: "أنظمة التشغيل: Windows, Linux (Mint, Ubuntu, Kali)."}
+  - {name: "computer vision", category: domain, evidence: "تطوير مشروع \n Computer Visionبلغة Python الكتشاف األجسام باستخدام تقنيات الرؤية الحاسوبية."}
+  - {name: "object detection", category: domain, evidence: "تطوير مشروع \n Computer Visionبلغة Python الكتشاف األجسام باستخدام تقنيات الرؤية الحاسوبية."}
+  - {name: "algorithms", category: domain, evidence: "خبرة في الخوارزميات (Algorithms) وهياكل البيانات (Data Structures)"}
+  - {name: "data structures", category: domain, evidence: "خبرة في الخوارزميات (Algorithms) وهياكل البيانات (Data Structures)"}
+  - {name: "software development", category: domain, evidence: "التخطيط لمشاريع البرمجيات وإدارة دورة حياتها."}
