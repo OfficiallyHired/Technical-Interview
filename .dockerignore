@@ -1,58 +1,39 @@
 # =====================================================================
-# Docker build context isolation.
-# Only src/ + logs/logger.py + pyproject.toml + uv.lock are needed to run
-# the FastAPI server; everything below is excluded. Prune items mirror
-# plan.md §2 (Non-Operational Files).
+# Build context = an allowlist, not a denylist. Everything is excluded by
+# default and the four things the image needs are added back, so a new
+# top-level file (a dataset, a notebook, a key) cannot silently enter the
+# context by being something nobody remembered to exclude.
 # =====================================================================
+*
 
-# ---- Version control & repo meta ----
-.git/
-.gitignore
-.dockerignore
-.github/
-*.md
+!src
+!logs
+!pyproject.toml
+!uv.lock
 !README.md
-plan.md
 
-# ---- Secrets & environments (provided at runtime via --env-file) ----
-.env
-.env.*
-.venv/
-venv/
+# ---- Re-excluded from inside the kept paths ----
 
-# ---- Python caches & build artifacts ----
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-*.egg-info/
-build/
-dist/
+# Caches and compiled artifacts (the venv is built in the builder stage).
+**/__pycache__
+**/*.py[cod]
 
-# ---- Tests (plan.md: [Test]) ----
-tests/
+# Rotated log OUTPUT. logs/ itself stays: logs/logger.py is a source module.
+logs/*.log
+logs/*.log.*
+
+# Tests.
 **/test_*.py
 src/dialogue/test_policy.py
 
-# ---- Offline eval / benchmark / simulation harnesses (plan.md PRUNE) ----
-scripts/
-src/parsing/approaches/
-src/retrieval/evaluation/
-src/retrieval/indexing/indexer.py
+# Offline harnesses, unreachable from api.main:
+#   parsing/approaches  -- extraction-strategy bake-off, zero importers in src/
+#   retrieval/evaluation -- benchmark suite, imported only by __main__.py
+#   retrieval/__main__.py -- indexing/benchmark CLI
+#   retrieval/indexing/indexer.py -- index-time writer
+# NOTE: retrieval/indexing/loader.py must STAY -- retrieval/database/
+# collections.py imports it at module level on the request path.
+src/parsing/approaches
+src/retrieval/evaluation
 src/retrieval/__main__.py
-
-# ---- Datasets & dev artifacts (plan.md PRUNE) ----
-# Nothing under data/ is read at request time (question bank is index-time only;
-# runtime ontologies+embeddings live under src/knowledge/data/).
-data/
-main.py
-
-# ---- Local runtime outputs, logs, embedded-weaviate state, temp ----
-# NOTE: logs/ is ALSO a source package (logs/logger.py) -- keep it, drop only
-# rotated .log output files.
-*.log
-.weaviate/
-*.tmp
+src/retrieval/indexing/indexer.py

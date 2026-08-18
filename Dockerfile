@@ -1,65 +1,180 @@
 # syntax=docker/dockerfile:1
+
 # =====================================================================
-#  Debian Slim (glibc) base. Required because the app depends on torch (CPU)
-#  + sentence-transformers at REQUEST time and uses Embedded Weaviate --
-#  all of which ship glibc-only binaries/wheels and do NOT run on Alpine/musl.
+#  Debian (glibc), not Alpine -- verified against the indexes this project
+#  actually resolves from, not assumed:
+#
+#    torch          PyPI + download.pytorch.org/whl/cpu publish ONLY
+#                   manylinux_2_28 wheels. Zero musllinux. (~719 MB built
+#                   from source on musl, if it builds at all.)
+#    scikit-learn   No musllinux wheels. Hard dependency of
+#                   sentence-transformers, so it cannot be dropped.
+#
+#  Everything else in the lock (numpy, scipy, tokenizers, safetensors,
+#  lxml, grpcio, pymupdf) does ship musllinux_1_2_x86_64, and embedded
+#  Weaviate's binary is statically linked Go, so those are not the
+#  blockers -- torch and scikit-learn are. Re-audit with
+#  scripts/audit_musl_wheels.py before revisiting Alpine.
 # =====================================================================
 
 # --------------------------- Builder stage ---------------------------
 FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim AS builder
 
+# UV_HTTP_TIMEOUT: the default 30s is measured per-request and torch alone is a
+# ~200 MB wheel, so a merely slow link (CI runner, home uplink) fails the build
+# with a misleading "network timeout" rather than just taking longer.
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
-    UV_PYTHON_DOWNLOADS=0
-
-# Toolchain for building any native wheels (glibc)
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends gcc g++ make \
-    && rm -rf /var/lib/apt/lists/*
+    UV_PYTHON_DOWNLOADS=0 \
+    UV_HTTP_TIMEOUT=180
 
 WORKDIR /app
 
-# Copy dependency manifests first so the (slow) dependency layer is cached
-# and only rebuilds when pyproject.toml / uv.lock change.
+# Manifests first, so the slow resolve+download layer is cached and reruns
+# only when pyproject.toml / uv.lock actually change.
 COPY pyproject.toml uv.lock ./
 
-# Build the isolated production venv (deps only; project runs from source).
+# Deps only -- the app runs from source via PYTHONPATH, it is never installed.
+# No gcc/g++/make is installed on purpose: every locked dependency ships a
+# manylinux wheel, so the toolchain was pure build-time weight.
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --no-install-project
 
-# --------------------------- Runtime stage ---------------------------
-FROM python:3.12-slim AS runtime
+# torch ships its C++ headers and gtest suite so callers can compile
+# extensions against it. Python-side inference imports neither. ~145 MB.
+RUN rm -rf /app/.venv/lib/python3.12/site-packages/torch/include \
+           /app/.venv/lib/python3.12/site-packages/torch/test
 
-# Dedicated non-root system user + group (Debian). UID/GID pinned to 10001 so
-# mounted named volumes can be chown-ed deterministically (see scripts/seed_volumes.sh).
+# --------------------------- Assets stage ----------------------------
+# Everything the container would otherwise fetch from the internet on its FIRST
+# REQUEST is downloaded here instead, so the published image is self-contained
+# and a cold start needs no network at all.
+FROM builder AS assets
+
+# The venv built above is not on PATH in this stage; put it there so the bake
+# script runs against the same torch / sentence-transformers the runtime uses.
+ENV PATH="/app/.venv/bin:$PATH" \
+    HF_HOME=/opt/hf \
+    HF_HUB_DISABLE_TELEMETRY=1
+
+# Which encoder specs to bake. Must cover the model_spec recorded in the ACTIVE
+# Weaviate generation manifest: the query vector has to come from the same model
+# the index was built with, and EmbeddingModelSpec.fingerprint enforces it.
+# Active generation today is snowflake-native (768d).
+# Pass "snowflake-native qwen-native" to bake both (~+1.2 GB).
+ARG MODEL_SPECS="snowflake-native"
+ARG WEAVIATE_VERSION=1.38.3
+
+# Standalone module (stdlib imports only), copied flat so this expensive layer
+# does not rebuild whenever unrelated application code changes.
+COPY src/core/model_specs.py /tmp/model_specs.py
+
+# Mirrors LocalEmbeddingProvider._load_sentence_transformer exactly, so the
+# weights AND the trust_remote_code modules land in the cache under the same
+# keys the runtime looks them up by.
+RUN python <<'PYTHON'
+import os, sys
+sys.path.insert(0, "/tmp")
+import torch
+from model_specs import get_model_spec
+from sentence_transformers import SentenceTransformer
+
+for key in os.environ["MODEL_SPECS"].split():
+    spec = get_model_spec(key)
+    print(f"baking {spec.key} -> {spec.model_id}@{spec.revision}", flush=True)
+    SentenceTransformer(
+        spec.model_id,
+        revision=spec.revision,
+        trust_remote_code=spec.trust_remote_code,
+        device="cpu",
+        model_kwargs={"torch_dtype": torch.float32},
+        config_kwargs=dict(spec.config_overrides),
+    )
+PYTHON
+
+# Embedded Weaviate's server binary. The client derives the filename purely from
+# the version tag -- weaviate-<tag>-<sha256(tag)>, see embedded.py:132-138 -- so
+# pre-placing it under that exact name makes the runtime skip its download.
+RUN python <<'PYTHON'
+import hashlib, os, tarfile, urllib.request
+from pathlib import Path
+
+tag = "v" + os.environ["WEAVIATE_VERSION"]
+out = Path("/opt/weaviate/bin")
+out.mkdir(parents=True, exist_ok=True)
+url = (
+    "https://github.com/weaviate/weaviate/releases/download/"
+    f"{tag}/weaviate-{tag}-Linux-amd64.tar.gz"
+)
+print(f"downloading {url}", flush=True)
+archive = out / "weaviate.tgz"
+urllib.request.urlretrieve(url, archive)
+with tarfile.open(archive) as handle:
+    handle.extract("weaviate", path=out)
+archive.unlink()
+target = out / f"weaviate-{tag}-{hashlib.sha256(tag.encode()).hexdigest()}"
+(out / "weaviate").rename(target)
+target.chmod(0o755)
+print("baked", target, flush=True)
+PYTHON
+
+# --------------------------- Runtime stage ---------------------------
+# Pinned to bookworm to match the builder. A floating python:3.12-slim can
+# roll forward to a new Debian release, leaving the copied venv pointing at
+# an interpreter built against a different glibc.
+FROM python:3.12-slim-bookworm AS runtime
+
+# UID/GID pinned so mounted named volumes can be chown-ed deterministically.
 RUN groupadd -r -g 10001 appuser && useradd -r -u 10001 -g appuser appuser
 
-# --no-install-project means the app is NOT installed into the venv, so both
-# src/ (api, core, ...) and the repo root (the `logs` namespace package) must
-# be importable via PYTHONPATH. HF_HOME points the SentenceTransformer/HF cache at
-# an appuser-writable path under a persistent volume (default ~/.cache is unwritable
-# for this system user).
+# --no-install-project means the app is NOT inside the venv, so both src/ and
+# the repo root (for the `logs` namespace package) must be importable.
+# HF_HOME points at the baked, image-resident cache -- deliberately NOT under a
+# volume, so a mount can never shadow the weights. HF_HUB_OFFLINE=1 turns a
+# missing model into an immediate, obvious error instead of a silent multi-
+# minute download on the first request.
+# RETRIEVAL_WEAVIATE_BINARY_PATH moves the server binary out of /app/.weaviate
+# (a volume) to a baked path, keeping immutable assets in the image and mutable
+# state in the volume.
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PATH="/app/.venv/bin:$PATH" \
     PYTHONPATH="/app/src:/app" \
-    HF_HOME="/app/.cache/huggingface" \
-    HF_HUB_DISABLE_TELEMETRY=1
+    HF_HOME="/opt/hf" \
+    HF_HUB_OFFLINE=1 \
+    HF_HUB_DISABLE_TELEMETRY=1 \
+    RETRIEVAL_WEAVIATE_BINARY_PATH="/opt/weaviate/bin"
 
 WORKDIR /app
 
-# Pre-built virtual environment from the builder stage
-COPY --from=builder /app/.venv /app/.venv
+# --chown on COPY, never a trailing `RUN chown -R /app`: a recursive chown
+# over the 1.2 GB venv rewrites every file into a second layer and very
+# nearly doubles the final image.
+COPY --from=builder --chown=appuser:appuser /app/.venv /app/.venv
+
+# Baked assets: encoder weights (~1.2 GB) + the embedded Weaviate binary
+# (~155 MB). These are what previously made the first request hit the network.
+COPY --from=assets --chown=appuser:appuser /opt/hf /opt/hf
+COPY --from=assets --chown=appuser:appuser /opt/weaviate /opt/weaviate
 
 # Operational code only. src/ carries knowledge/data (ontologies + node
-# embeddings); logs/ carries logger.py (a source module, not just output).
-COPY src/ ./src/
-COPY logs/ ./logs/
+# embeddings); logs/ carries logger.py, a source module and not just output.
+COPY --chown=appuser:appuser src/ ./src/
+COPY --chown=appuser:appuser logs/ ./logs/
 
-# App writes rotating logs under /app/logs; give the whole tree to appuser.
-RUN chown -R appuser:appuser /app
+# Paths written at request time: rotating logs (logs/logger.py), final reports
+# (api/routes/interview.py), and embedded Weaviate's data dir. Pre-created so
+# the container still runs correctly when no volume is mounted over them.
+RUN mkdir -p /app/logs /app/data/reports/final_reports /app/.weaviate/data \
+    && chown -R appuser:appuser /app/logs /app/data /app/.weaviate
 
 USER appuser
 EXPOSE 8000
+
+# slim has no curl or wget, but the venv's python is already on PATH.
+# /openapi.json is always served by FastAPI, so this needs no app route.
+# start-period covers the torch + transformers import on cold start.
+HEALTHCHECK --interval=30s --timeout=10s --start-period=90s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/openapi.json', timeout=5)"
 
 CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
