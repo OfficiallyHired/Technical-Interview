@@ -115,6 +115,11 @@ Accepts a CV file and a job description, then **immediately returns** while a ba
 | `embedding_model` | string | ❌ | `gemini-embedding-001` | Embedding model id for skill resolution. |
 | `embedding_base_url` | string | ❌ | `""` | Base URL of a local OpenAI-compatible embedding server. |
 
+> **Allowed values for the six model fields — including the full model-id catalogue, the
+> provider auto-detection rules, and a JSON Schema you can validate against before POSTing —
+> are in [MODEL_CONFIGURATION.md](MODEL_CONFIGURATION.md). Note that invalid values are not
+> rejected with `4xx`; they surface as a `"status":"failed"` webhook.**
+
 > The primary chat model defaults to **`mercury-2`** (Inception provider). If the primary call fails for any reason, the gateway automatically falls back to the local llama.cpp model (`qwen2.5-7b-instruct` at `http://127.0.0.1:8080/v1`).
 
 ### 1.4 Example request
