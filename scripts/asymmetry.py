@@ -33,27 +33,27 @@ the relation whenever the specialisation's NAME happens to spell out the general
 Every one of the 14 is of that shape: PyTorch Lightning / PyTorch, TensorFlow Lite /
 TensorFlow, Deep Reinforcement Learning / Reinforcement Learning.
 
-That is exactly 14 of 302 hard edges, or 4.6%. For the other 95.4% -- PyTorch to Python,
-pandas to data analysis, SHAP to interpretability, Docker to deployment -- the two labels
-share no tokens at all, and no amount of string processing can recover a relation the
-surface form does not encode. LEXICAL_CEILING below is that bound, computed from the
-graph rather than asserted: it is the most any purely surface-form method can separate,
-before it has been written.
+For every other hard edge -- PyTorch to Python, pandas to data analysis, SHAP to
+interpretability, Docker to deployment -- the two labels share no tokens at all, and no
+amount of string processing can recover a relation the surface form does not encode.
+LEXICAL_CEILING below is that bound, computed from the graph rather than asserted: it is
+the most any purely surface-form method can separate, before it has been written. The
+count scales with the ontology, so read it off the run rather than from this docstring.
 
 Embeddings were drafted here as the clean case -- cosine is an inner product of
 normalised vectors, so cos(a,b) == cos(b,a) and no threshold could separate anything.
-Running it falsified that too: 302 of 302 pairs scored differently in the two
+Running it falsified that too: essentially every pair scored differently in the two
 directions. The identity is real (cos(PyTorch, Python) == cos(Python, PyTorch) to the
 last bit), but it does not apply to the pipeline, because the two sides are not the same
 strings. The CV side carries an evidence sentence the JD side does not, so the forward
 and reverse comparisons are between different texts and are free to differ.
 
-They differ by nothing that means anything. For PyTorch/Python the two scores are 0.8265
+They differ by nothing that means anything. For PyTorch/Python the two scores were 0.8265
 and 0.8278 -- a gap of 0.0013, and pointing the WRONG way, rating "holds Python, wants
-PyTorch" above "holds PyTorch, wants Python". The measured consequence is that cosine
-calls 86% of forward cases and 75% of reverse cases MATCHED: it answers "related" to
-almost everything put in front of it, separating 31 pairs while wrongly matching 228.
-55.1% on a two-way task where answering identically every time scores 50%.
+PyTorch" above "holds PyTorch, wants Python". The measured consequence was that cosine
+called the large majority of BOTH directions MATCHED: it answers "related" to almost
+everything put in front of it, separating few pairs while wrongly matching many, landing
+just above the 50% that answering identically every time already scores.
 
 So the honest summary is not "the baselines are symmetric" -- twice drafted, twice
 falsified. It is that their asymmetry is an artefact of surface form and template, of a
@@ -83,7 +83,7 @@ from core import (
 )
 from knowledge import SkillGraph, load_ontology
 from knowledge.normalization import normalize
-from parsing.approaches import APPROACHES, NETWORKED, RANKING_ONLY
+from parsing.approaches import APPROACHES, NETWORKED
 from parsing.approaches.base import ScoredApproach
 
 HARD = (EdgeKind.PREREQ, EdgeKind.BROADER)
@@ -121,15 +121,36 @@ class Probe:
         return "descendant->ancestor" if self.expect_matched else "ancestor->descendant"
 
 
-def probes(graph: SkillGraph) -> list[Probe]:
+def probes(graph: SkillGraph, keep: set[str] | None = None) -> list[Probe]:
+    """Two directed cases per hard edge; `keep` restricts to touched node ids."""
     cases: list[Probe] = []
     for edge in graph.edges:
         if edge.kind not in HARD:
             continue
         specific, general = edge.from_id, edge.to_id
+        if keep is not None and specific not in keep and general not in keep:
+            continue
         cases.append(Probe(specific, general, True, edge.kind.value))
         cases.append(Probe(general, specific, False, edge.kind.value))
     return cases
+
+
+def corpus_nodes(graph: SkillGraph) -> set[str]:
+    """Ontology nodes named outright by any document in data/.
+
+    The probe is otherwise driven purely by the graph, which invites the fair
+    objection that it measures edges no real document ever exercises. Restricting
+    to nodes the corpus actually names answers that objection with the corpus
+    rather than with an argument.
+    """
+    from corpus_coverage import documents, named_nodes, read, surface_patterns
+
+    settings = get_settings()
+    patterns = surface_patterns(graph)
+    touched: set[str] = set()
+    for _folder, _stem, path in documents():
+        touched |= named_nodes(read(path, settings), patterns)
+    return touched
 
 
 def _label(graph: SkillGraph, node_id: str) -> str:
@@ -264,23 +285,33 @@ def main() -> int:
         metavar="N",
         help="probe only the first N edges (both directions); 0 means all",
     )
+    parser.add_argument(
+        "--corpus",
+        action="store_true",
+        help="restrict to edges with at least one endpoint named somewhere in "
+        "data/ (all 15 CVs and 5 JDs), so the probe covers only relations the "
+        "corpus actually exercises",
+    )
     args = parser.parse_args()
 
     settings: Settings = get_settings()
     graph = load_ontology(tuple(settings.ontology_packs))
-    cases = probes(graph)
+    keep = corpus_nodes(graph) if args.corpus else None
+    cases = probes(graph, keep)
     if args.limit:
         cases = cases[: args.limit * 2]
 
     names = list(APPROACHES) if args.approach == "all" else [args.approach]
-    names = [name for name in names if name not in RANKING_ONLY]
     if not args.include_networked:
         names = [name for name in names if name not in NETWORKED]
 
     out = sys.stderr if args.json else sys.stdout
+    scope = (
+        f" (restricted to the {len(keep)} nodes named in data/)" if keep else ""
+    )
     print(
         f"\n=== asymmetry probe: {len(cases)} directed cases from "
-        f"{len(cases) // 2} hard edges ===\n",
+        f"{len(cases) // 2} hard edges{scope} ===\n",
         file=out,
     )
     print(
@@ -316,6 +347,14 @@ def main() -> int:
         )
 
     ceiling = lexical_ceiling(graph)
+    # Derived, never hardcoded: a literal count here goes stale the moment the ontology
+    # grows, and would contradict the table above it.
+    cosine = next((r for r in rows if r["approach"] == "embedding"), None)
+    cosine_count = (
+        f"{cosine['asymmetric_scores']}/{cosine['symmetry_checked']}"
+        if cosine and "asymmetric_scores" in cosine
+        else "nearly every pair"
+    )
     print(
         "\n  separated   = forward matches minus reverse matches: how many pairs the",
         file=out,
@@ -330,7 +369,7 @@ def main() -> int:
         file=out,
     )
     print(
-        "                differ on 302/302 here purely because the CV side carries an",
+        f"                differ on {cosine_count} purely because the CV side carries an",
         file=out,
     )
     print(

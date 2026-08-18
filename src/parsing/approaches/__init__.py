@@ -17,12 +17,10 @@ APPROACHES: dict[str, Approach] = {
 
 NETWORKED = frozenset({"embedding", "llm_judge"})
 
-RANKING_ONLY = frozenset({"embedding_document"})
 
 __all__ = [
     "APPROACHES",
     "NETWORKED",
-    "RANKING_ONLY",
     "Approach",
     "ApproachResult",
     "BM25Approach",
