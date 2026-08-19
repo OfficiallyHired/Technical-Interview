@@ -53,8 +53,8 @@ look accurate. The data confirms this precisely rather than in principle. **No-R
 exactly 0.2000 — its floor — for *Completely Incorrect, Contradictory / Self-Defeating, both
 Hallucination categories, Jargon Salad, Off-topic / Semantic Drift, Prompt Injection* and *Random /
 Non Sequitur* alike. Every one of those categories had a band whose lower bound was 0.0, so a
-constant 0.2 satisfied all of them without distinguishing between any of them. Under the band, A1
-scored **{g("A1", "rate_pct_band")}%** against the Rubric-Guided Production Baseline
+constant 0.2 satisfied all of them without distinguishing between any of them. Under the band, the
+no-rubric method scored **{g("A1", "rate_pct_band")}%** against the Rubric-Guided Production Baseline
 (A0, judge: `mercury-2`)'s **{g("A0", "rate_pct_band")}%** — the anomaly this report exists to test.
 
 A binary rule closes *that* loophole by demanding the exact value the category calls for. It does
@@ -174,8 +174,8 @@ CSV: `analysis/tables/misclassification_tier2.csv`
 
 The one Tier 2 number that carries real weight is **Claim-Decomposition Baseline (B0) at 72.2% on
 correctness (13 of 18 rows)**. Those rows are the `gt_cut` rules — categories asserting the answer is
-genuinely correct, where scoring at the severe-failure floor is itself the error — and B0 failing
-most of them is the same "unverified claims are excluded" mechanism documented in the technical
+genuinely correct, where scoring at the severe-failure floor is itself the error — and the claim
+baseline failing most of them is the same "unverified claims are excluded" mechanism documented in the technical
 report, seen from the other side.
 
 The rubric baseline's 8.5% on coherence (7 rows) is `gt_cut` failures too: it scored 0 on
@@ -351,7 +351,7 @@ the maximum — structurally the same free pass the wide band gave, just narrowe
 **4. On the only ground truth with a numeric target, the two are again indistinguishable.** The five
 graded ladders encode the intended score in the level number, so agreement can be measured directly:
 
-{table(t["ladder_rank_agreement"], rename={"n": "Ladder rows", "spearman_rho": "Spearman ρ vs level", "p_value": "p", "mean_signed_err": "Mean signed error", "mean_abs_err": "Mean |error|"})}
+{table(t["ladder_rank_agreement"], cols=["Method", "n", "spearman_rho", "p_value", "mean_signed_err", "mean_abs_err"], rename={"n": "Ladder rows", "spearman_rho": "Spearman ρ vs level", "p_value": "p", "mean_signed_err": "Mean signed error", "mean_abs_err": "Mean |error|"})}
 
 Spearman ρ **0.730 (A0) vs 0.747 (A1)** on 45 rows each — no separation. Exact-hit rate
 **33.3% vs 31.1%** (`analysis/tables/ladder_exact_match.csv`). What *does* separate them is bias, not
@@ -374,7 +374,7 @@ Not the misclassification rate, under any methodology tried here. The defensible
   clarity r = 0.475 vs 0.569.
 - **Cost.** The rubric baseline returns all three criteria from **one** call and production issues
   exactly one; the no-rubric method needs one call per criterion. See the next section.
-- **Self-consistency is measurable for A0 and it is poor** — 45.9% of its (example, criterion) pairs
+- **Self-consistency is measurable for the rubric baseline (A0) and it is poor** — 45.9% of its (example, criterion) pairs
   disagree across three same-input calls at temperature 0, worst on clarity and coherence. This is
   not a point in A1's favour (A1's stability was never measured), but it does mean the Track A
   comparison above is being read off instruments with a wide error bar.
@@ -393,7 +393,7 @@ here. The cheap methods are not buying accuracy with latency; they are simply no
 - **The no-rubric method (A1) is not actually cheaper.** Every latency in this table is per call.
   A1's prompt asks for one criterion, so all three cost it three calls (~3750 ms); A0's chain returns
   all three in one response and production calls it once
-  ([evaluate.py:86](src/evaluation/evaluate.py#L86)). On the production call pattern A1 is
+  ([evaluate.py:86](src/evaluation/evaluate.py#L86)). On the production call pattern the ablation is
   **~26% slower end-to-end** while being statistically
   indistinguishable in accuracy and structurally unable to score a non-answer. There is nothing to
   trade: it loses on both axes.
@@ -422,7 +422,7 @@ here. The cheap methods are not buying accuracy with latency; they are simply no
 
 1. **Sample size.** Track A Tier 1 rests on 87 rows per method; Track B on 90–151. The A0/A1
    comparison turns on 7 discordant rows. Treat every rate as indicative.
-2. **The noise floor is large and now measured — for A0 at least.** Reassembling the scores the
+2. **The noise floor is large and now measured — for the rubric baseline at least.** Reassembling the scores the
    harness discarded shows the rubric baseline disagrees with itself on **45.9% of
    (example, criterion) pairs at temperature 0** (277 of 603; clarity 54.2%, coherence 52.2%,
    depth 31.3% spread >= 1 point). The A0-vs-A1 comparison turns on 7 discordant rows, well
@@ -430,7 +430,7 @@ here. The cheap methods are not buying accuracy with latency; they are simply no
 3. **Ground-truth labels are themselves imperfect** — Finding 1 documents several rows where both
    judges independently disagree with the label and appear to be right. Tier 1 rates for the LLM
    judges are therefore upper bounds on true judge error.
-4. **B3 and B4 Tier 1 rates are dominated by structurally unreachable `max` rules** and are not
+4. **BERTScore and ROUGE-L Tier 1 rates are dominated by structurally unreachable `max` rules** and are not
    comparable to the other methods as judgment-quality measures.
 5. **B2's rows cover only 120 of 201 examples** after its tokenizer failures, a different example mix
    from every other method.

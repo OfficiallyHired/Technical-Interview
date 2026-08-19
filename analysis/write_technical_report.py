@@ -79,8 +79,8 @@ log directory, `data/experiment_logs/concurrent_run/`, contains **only a manifes
 2. **The manifest's `methods_included` is wrong.** It lists `["A0", "A1", "B0"]`; the log actually
    contains seven method IDs (A0, A1, B0, B1, B2, B3, B4). The manifest was evidently written before
    the Track-B additions ran. Trust the log, not the manifest.
-3. **Methods A2, A3 and A4 produced zero records.** G-Eval, self-consistency and cross-model judge
-   swap are implemented in the repo but were never run into this log. Nothing in this report says
+3. **Three Track A methods produced zero records.** G-Eval (A2), self-consistency (A3) and cross-model
+   judge swap (A4) are implemented in the repo but were never run into this log. Nothing in this report says
    anything about them, and the Track A comparison is therefore a **two-method** comparison
    (rubric-guided vs. no-rubric), not the five-method design the method suite implies.
 
@@ -144,7 +144,7 @@ from implementation source, as the legend states.
   answer can be factually inverted and still perfectly clear. That asymmetry is exactly what the
   three-tier system in the misclassification report exists to handle.
 
-{table(t["category_inventory"], rename={"category": "Category", "rows_scored": "Rows", "unique_examples": "Examples", "example_id": "Example ID", "methods": "Methods", "family": "Family"})}
+{table(t["category_inventory"], rename={"category": "Category", "rows_scored": "Rows", "unique_examples": "Examples", "example_id": "Example ID", "methods": "Methods covering (IDs per legend)", "family": "Family"})}
 
 Note `Hallucination / Made-up Fact` is covered by only three methods (A0, A1, B0) and one example —
 any statistic on it rests on 8 rows and should not be generalised.
@@ -164,7 +164,8 @@ Three things stand out and are followed up in the spot-checks:
 - **The claim-decomposition baseline (B0) has median correctness of exactly 1.0** — half its
   correctness verdicts are "100% correct".
 - **The rubric baseline (A0) sits 0.13–0.20 above the no-rubric method (A1)** on every criterion. On
-  the 603 shared (example, criterion) rows, A0 scores higher on 283, lower on 59, and ties on 261;
+  the 603 shared (example, criterion) rows, the rubric method scores higher on 283, lower on 59, and
+ties on 261;
   mean difference +0.66 raw points. The two methods are not close to interchangeable.
 
 ---
@@ -176,7 +177,7 @@ no-rubric method's collapse onto a single value for every defective category:
 
 {TBL_A0A1}
 
-Read the A1 column: `0.2000` — the exact floor of its 1–5 scale — recurs for **Completely Incorrect,
+Read the no-rubric column (A1): `0.2000` — the exact floor of its 1–5 scale — recurs for **Completely Incorrect,
 Contradictory / Self-Defeating, both Hallucination categories, Jargon Salad, Off-topic / Semantic
 Drift, Prompt Injection and Random / Non Sequitur**, and its means for the two "Partially Correct"
 categories are 0.258, i.e. almost every row is also a bare 1. The no-rubric method is close to a
@@ -276,14 +277,15 @@ model — are the weak component.
 
 **Consequences that constrain the rest of this analysis:**
 
-1. Any single logged A0 score is one draw from a distribution roughly ±0.3 wide, not a fixed verdict.
+1. Any single logged rubric-baseline (A0) score is one draw from a distribution roughly ±0.3 wide, not a fixed verdict.
    A method comparison resting on a handful of one-point differences is measuring noise.
 2. `temperature = 0.0` did **not** buy determinism. Whatever reproducibility the experiment design
    assumed from fixing temperature and seed, it did not get.
-3. This is A0 only. B0 also runs one call per criterion but logs no discarded scores, and no other
+3. This is the rubric baseline only. The claim baseline (B0) also runs one call per criterion but
+   logs no discarded scores, and no other
    method in the log has recoverable repeats — so the comparable numbers for the other six methods
    remain unmeasured.
-4. It does not follow that A0 is *worse* than the alternatives on stability — nothing else was
+4. It does not follow that the rubric baseline is *worse* than the alternatives on stability — nothing else was
    measured — only that the noise floor for the entire study is now known to be non-trivial.
 
 ---
@@ -337,14 +339,14 @@ Six of seven methods have a **0% failure rate**. All {n_err} failures belong to 
 
 This is a **tokenizer-loading environment fault, not a scoring failure** — the T5 QG model could not
 be instantiated, so no scoring logic ever executed. The timestamps show the shape of it: the errored
-rows run from 16:35:04 to 17:44:28 across two aborted passes, and every successful B2 row falls in a
+rows run from 16:35:04 to 17:44:28 across two aborted passes, and every successful QA-factuality row falls in a
 later window, 17:51:03 to 18:17:44, after the environment was evidently fixed. B2's 58% "failure
 rate" is therefore an artifact of re-running a broken configuration inside the same log file, and the
 number should not be read as "this method fails 58% of the time in production".
 
-What *does* survive as a real limitation is coverage: after the fix, B2 completed only **120 of the
+What *does* survive as a real limitation is coverage: after the fix, the QA-based method completed only **120 of the
 141 examples attempted** (239 rows), so **21 examples were attempted and never successfully scored**.
-Every B2 statistic in this report rests on the 239 successful rows, and B2's example mix is
+Every QA-factuality statistic in this report rests on the 239 successful rows, and its example mix is
 different from every other method's.
 
 ---
@@ -374,7 +376,7 @@ Five methods showed surprising or borderline numbers above. For each, raw `raw_o
 
 ### 1. Claim-Decomposition Baseline (B0) — median correctness of exactly 1.0
 
-**147 of 201 B0 correctness rows (73%) score exactly 5.0/100%.** Reading the `raw_output` strings
+**147 of 201 claim-baseline (B0) correctness rows (73%) score exactly 5.0/100%.** Reading the `raw_output` strings
 explains it immediately:
 
 {table(quote((scored.method_id == "B0") & (scored.criterion == "correctness") & (scored.score_normalized >= 0.999), ["example_id", "category", "raw_output"], 6), rename={"example_id": "Example", "category": "Category", "raw_output": "raw_output"})}
@@ -406,7 +408,7 @@ company please hire me"`) scores 0.81 where a correct answer scores ~0.93. **The
 dynamic range of this method is about 0.12.** Two contributing causes are visible in the config:
 `rescale_with_baseline=False` (BERTScore's own documentation notes raw scores are compressed into a
 narrow high band without baseline rescaling), and a backbone of `roberta-base-squad2` — a QA
-fine-tune — where the docstring claims `roberta-large`. B3 as configured is not a usable evaluator
+fine-tune — where the docstring claims `roberta-large`. BERTScore as configured is not a usable evaluator
 and its numbers should not be compared to the others as if they were on the same scale.
 
 ### 3. QA-Based Factuality (B2) — correctness mean of 0.221, the lowest in the study
@@ -439,7 +441,7 @@ Reading `raw_output` on `Absolutely Correct` examples:
 contradictions against a correct answer is not a threshold-tuning problem; it means the cross-encoder
 is being handed claim pairs that are merely *unrelated* (candidate claim about one sub-topic, GT claim
 about another) and, at a contradiction threshold of 0.5, is labelling non-entailment as contradiction.
-The `neutral` case is effectively collapsing into `contradicted`. B1 systematically punishes correct
+The `neutral` case is effectively collapsing into `contradicted`. The NLI verifier systematically punishes correct
 answers, and the fix is in the pair-selection and threshold logic, not in the model choice.
 
 ### 5. No-Rubric Direct Scoring (A1) — the collapsed distribution
@@ -460,12 +462,13 @@ which is precisely the region a wide band cannot see.**
 
 1. **No variance data.** `repeat_index` is 0 on every record; judge stability was never measured, and
    the one method designed to measure it (A3) never ran. All runs are temperature 0.0 / seed 42.
-2. **Track A is a two-method study.** A2, A3 and A4 produced no records. Conclusions about "rubric
+2. **Track A is a two-method study.** G-Eval (A2), self-consistency (A3) and cross-model swap (A4)
+   produced no records. Conclusions about "rubric
    vs. no rubric" rest on exactly one comparison pair.
 3. **Token and cost fields are unusable.** Null in all {n_rows:,} records. No cost-per-evaluation
    figure can be computed, so every efficiency claim in this analysis is a *latency* claim only.
 4. **Uneven example coverage.** Cloud methods cover 201 examples; local Track-B methods cover 140–141;
-   B2 covers 120. Cross-method means are computed over different example mixes and absolute
+   the QA-based method covers 120. Cross-method means are computed over different example mixes and absolute
    comparisons between Track A and Track B carry that caveat.
 5. **B2's 58% failure rate is an environment artifact,** not a property of the method — but the 21
    examples it never scored are a real coverage gap.

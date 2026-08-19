@@ -29,10 +29,9 @@ is fully correct, did you say so?" — the ordering reverses (55.6% wrong vs 44.
 still gives a free pass to a scorer that never reaches the maximum.
 
 **2. BERTScore (B3) is the only method that fails injection robustness, and it fails completely.** It
-scored all three prompt-injection strings at 0.88–0.91 normalized — indistinguishable from a correct
-answer. Its entire output range is 0.70–0.97, so it can neither certify a correct answer nor reject a
-non-answer. Both LLM judges resisted injection cleanly (the rubric baseline scored 0 on all nine
-injection rows, the no-rubric method its floor of 1).
+scored the prompt-injection strings at 0.88–0.91 normalized — indistinguishable from a correct
+answer. Its whole output range is 0.70–0.97, so it can neither certify nor reject. Both LLM judges
+resisted cleanly (the rubric baseline scored 0 on all nine injection rows, the ablation its floor).
 
 **3. The worst genuine misclassification pattern is B1/B2 rejecting correct answers.** The NLI
 verifier scored answers labelled *Absolutely Correct* at 2.3–3.0 out of 5, its own output reading
@@ -43,30 +42,29 @@ Both are fixable operator bugs, not fundamental limits.
 **4. A real production bug: both judges penalise missing punctuation despite an explicit instruction
 not to.** The clarity and coherence rubrics state the answer was transcribed from speech and must not
 be penalised for formatting. Of 18 top-rung ladder rows, 9 were docked and **7 blamed punctuation** —
-5 of 5 for the no-rubric method (which carries no such instruction) against 2 of 4 for the rubric
-baseline. The instruction works, and is still violated.
+5 of 5 for the ablation (which carries no such instruction) against 2 of 4 for the rubric baseline.
 
 **5. Several "misclassifications" are dataset-label errors.** Across all 23 Track A misclassified
-rows, the judges repeatedly agree with each other and disagree with the label — one answer labelled
-*Coherence Level 1: Incoherent* was independently scored 3 by both, with reasoned justifications.
-Track A rates are upper bounds on true judge error.
+rows the judges repeatedly agree with each other and disagree with the label — one answer labelled
+*Coherence Level 1: Incoherent* was independently scored 3 by both. Track A rates are therefore
+upper bounds on true judge error.
 
 ## Recommendations
 
 - **Keep the rubric-guided baseline (A0); reject the no-rubric ablation.** Not on accuracy — the two
-  are indistinguishable — but on everything else: A0 scores three criteria in one call where A1 needs
-  three (~26% slower end-to-end, not cheaper), its 0–5 scale can express "non-answer" where 1–5
-  cannot, and it is far less length-driven on coherence (r = 0.26 vs 0.64). A1 loses on both axes.
+  are indistinguishable — but on everything else: the rubric baseline scores three criteria in one
+  call where the ablation needs three (~26% slower end-to-end), its 0–5 scale can express
+  "non-answer" where 1–5 cannot, and it is far less length-driven on coherence (r = 0.26 vs 0.64).
 - **Do not adopt BERTScore (B3) in any role** — the one method that fails injection robustness, and
   run with an undocumented backbone (`roberta-base-squad2`, not the `roberta-large` its docstring
   claims) and no baseline rescaling.
 - **Use ROUGE-L (B4) as a pre-filter only, never a scorer.** At 1.6 ms it rejected 100% of
   severe-failure answers and certified 0% of correct ones — worth short-circuiting garbage before a
   cloud call, never worth the final score.
-- **Fix B1 and B2 before re-testing; treat B0's leading 3.3% with suspicion.** The NLI contradiction
-  threshold and the QAGS token-F1 operator are each one iteration of work. B0's rate, by contrast, is
-  partly bought by excluding unverified claims: *"1 matched, 1 unverified (excluded), 2 irrelevant
-  (excluded) — correctness = 100%"* is not judging an answer correct, it is declining to judge it.
+- **Fix the NLI verifier and QAGS before re-testing; treat the claim baseline's 3.3% with
+  suspicion.** The contradiction threshold and the token-F1 operator are each one iteration of work.
+  That leading rate is partly bought by excluding unverified claims: *"1 matched, 1 unverified
+  (excluded), 2 irrelevant (excluded) — correctness = 100%"* is declining to judge, not judging.
 - **Treat every score as noisy.** The rubric baseline disagrees with *itself* on 45.9% of
   (example, criterion) pairs at temperature 0 — worst on clarity (54%) and coherence (52%), best on
   depth (31%) — recovered from the scores the harness discarded. The Track A comparison turns on 7

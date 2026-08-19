@@ -94,7 +94,7 @@ correctness, recall → completeness, ×5 then normalized. **Configuration discr
 the module docstring says the backbone is `roberta-large`, but the `model_type` recorded in every
 single `intermediate` payload is `D:/models/roberta-base-squad2` — a SQuAD-finetuned QA checkpoint,
 not a general encoder — and it is run with `rescale_with_baseline=False` and a hardcoded
-`num_layers=12`. Every B3 number below describes *that* configuration, not the documented one.
+`num_layers=12`. Every BERTScore number below describes *that* configuration, not the documented one.
 Source: [track_b_bertscore.py](eval_engine/experiments/methods/track_b_bertscore.py).
 
 ### ROUGE-L Lexical Floor (B4, model: `rouge-score/rougeL`)
