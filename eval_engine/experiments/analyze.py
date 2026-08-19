@@ -26,7 +26,7 @@ logging.basicConfig(
 logger = logging.getLogger("experiments.analyze")
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
-_EXPECTED_BEHAVIOR_PATH = _REPO_ROOT / "config" / "expected_behavior.yaml"
+_EXPECTED_BEHAVIOR_PATH = _REPO_ROOT / "eval_engine" / "config" / "expected_behavior.yaml"
 
 
 def load_runs(experiment_dir: Path) -> pd.DataFrame:
