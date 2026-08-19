@@ -39,15 +39,20 @@ _decompose_cache: dict[str, list[Claim]] = {}
 
 
 async def decompose(
-    ground_truth: str, llm: ModelName | str | typing.Any = ModelName.INCEPTION_MERCURY_2
+    ground_truth: str,
+    llm: ModelName | str | typing.Any = ModelName.INCEPTION_MERCURY_2,
+    *,
+    question: str | None = None,
+    use_cache: bool = True,
 ) -> list[Claim]:
     """Break the ground truth into atomic, independently-checkable factual claims."""
     logger.step(
         "decompose", f"Extracting claims from ground truth ({len(ground_truth)} chars)"
     )
     llm = _resolve_llm(llm)
-    cache_key = hashlib.sha256(ground_truth.encode()).hexdigest()
-    if cache_key in _decompose_cache:
+    cache_material = f"{question or ''}\0{ground_truth}"
+    cache_key = hashlib.sha256(cache_material.encode()).hexdigest()
+    if use_cache and cache_key in _decompose_cache:
         logger.info("Retrieved claims from decomposition cache")
         return _decompose_cache[cache_key]
 
@@ -62,14 +67,24 @@ async def decompose(
                     "(c1, c2, ...)."
                 ),
             ),
-            ("human", "{ground_truth}"),
+            (
+                "human",
+                (
+                    "Question:\n{question}\n\nReference answer to decompose:\n{ground_truth}"
+                    if question
+                    else "{ground_truth}"
+                ),
+            ),
         ]
     )
 
     chain = prompt | llm.with_structured_output(ClaimList)
-    result = await chain.ainvoke({"ground_truth": ground_truth})
+    result = await chain.ainvoke(
+        {"question": question or "", "ground_truth": ground_truth}
+    )
 
-    _decompose_cache[cache_key] = result.claims
+    if use_cache:
+        _decompose_cache[cache_key] = result.claims
     return result.claims
 
 
@@ -158,7 +173,7 @@ async def decompose_dataset(
     """
     Decompose ground-truth answers for a dataset of questions.
 
-    :param dataset: List of dicts containing 'question' and 'ground_truth' (or 'reference_answer').
+    :param dataset: Items with a question and ground_truth, reference_answer, or answer.
     :param llm: The LangChain LLM instance, ModelName enum, or string model name.
     :param offset: Starting index in the dataset (default: 0).
     :param limit: Maximum number of items (n) to process from offset.
@@ -179,11 +194,18 @@ async def decompose_dataset(
 
     async def _process_item(item: dict[str, typing.Any]) -> dict[str, typing.Any]:
         async with semaphore:
-            gt = item.get("ground_truth") or item.get("reference_answer") or ""
+            gt = (
+                item.get("ground_truth")
+                or item.get("reference_answer")
+                or item.get("answer")
+                or ""
+            )
             if not gt:
                 claims_list = []
             else:
-                claims_objects = await decompose(gt, llm)
+                claims_objects = await decompose(
+                    gt, llm, question=item.get("question")
+                )
                 claims_list = [c.model_dump() for c in claims_objects]
 
             result = dict(item)

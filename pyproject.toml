@@ -17,9 +17,11 @@ dependencies = [
     "pymupdf>=1.28.0",
     "python-docx>=1.2.0",
     "pyyaml>=6.0.3",
+    "rapidfuzz>=3.14.0",
+    "scikit-learn>=1.9.0",
     "streamlit>=1.60.0",
     "sentence-transformers>=5.2.0",
-    "torch>=2.6.0",
+    "torch>=2.12.1,<2.13",
     "transformers>=4.51.0,<5",  # snowflake-arctic gte remote code breaks on transformers 5.x meta-device init
     "weaviate-client==4.22.0",
     "watchdog>=6.0.0",
@@ -43,6 +45,7 @@ packages = [
     "src/core",
     "src/knowledge",
     "src/parsing",
+    "src/question_bank",
     "src/retrieval",
     "logs",
 ]
@@ -61,9 +64,9 @@ namespace_packages = true
 explicit_package_bases = true
 
 [tool.uv.sources]
-torch = { index = "pytorch-cpu" }
+torch = { index = "pytorch-cu130" }
 
 [[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
 explicit = true

@@ -1,0 +1,48 @@
+﻿source_directories:
+  - data/AI_QA_DS/AI_QA/by_source
+  - data/AI_QA_DS/AI_QA/hama_yassen
+  - data/AI_QA_DS/AI_QA/Ready DS
+artifact_root: data/deduplication
+processed_root: data/processed/question_bank
+seed: 20260806
+fuzzy_top_k: 25
+fuzzy_score_cutoff: 70.0
+tfidf_top_k: 40
+embedding_top_k: 50
+cross_encoder_top_k: 50
+cross_encoder_model: cross-encoder/quora-roberta-base
+cross_encoder_revision: 86e2599701ff4f66fba25493db9602f884f73f16
+cross_encoder_device: cpu
+cross_encoder_batch_size: 8
+cross_encoder_score_chunk_size: 5000
+review_batch_size: 100
+double_review_fraction: 0.25
+calibration_hard_audit_pairs: 100
+reviewers:
+  - reviewer-01
+  - reviewer-02
+benchmark:
+  exact: 200
+  fuzzy: 200
+  tfidf: 200
+  embedding: 250
+  disagreement: 250
+  random_negative: 100
+embedding_models:
+  - key: minilm
+    model_id: sentence-transformers/all-MiniLM-L6-v2
+    revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+    batch_size: 64
+  - key: mpnet
+    model_id: sentence-transformers/all-mpnet-base-v2
+    revision: e8c3b32edf5434bc2275fc9bab85f82640a19130
+    batch_size: 32
+  - key: snowflake
+    model_id: Snowflake/snowflake-arctic-embed-m-v2.0
+    revision: 95c2741
+    batch_size: 32
+    trust_remote_code: true
+    config_overrides:
+      use_memory_efficient_attention: false
+      unpad_inputs: false
+
