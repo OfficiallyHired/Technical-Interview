@@ -1,0 +1,18 @@
+{
+  "dataset_path": "D:\\repos\\Technical-Interview\\data\\evaluation_test.json",
+  "dataset_hash": "8281e0cb2ee0",
+  "methods_included": [],
+  "model_versions": {
+    "mercury-2": "via Inception API",
+    "qwen2.5:7b": "845dbda0ea48 (Q4_K_M, Ollama)",
+    "nli-deberta-v3-base": "D:/models/nli-deberta-v3-base",
+    "t5-base-qg-hl": "D:/models/t5-base-qg-hl",
+    "roberta-base-squad2": "D:/models/roberta-base-squad2",
+    "roberta-large (BERTScore)": "bert-score==0.3.13",
+    "rouge-score": "0.1.2"
+  },
+  "start_time_utc": "2026-08-17T18:43:23.378550+00:00",
+  "end_time_utc": "2026-08-17T20:40:45.560611+00:00",
+  "code_git_sha": "f0f6889",
+  "runs_jsonl": "data\\experiment_logs\\concurrent_run\\A.log"
+}

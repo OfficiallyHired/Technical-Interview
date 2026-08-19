@@ -33,6 +33,11 @@ def _rubric_section(criterion_name: str) -> str:
     if "stages" in rubric:
         parts.append("  Reason through each of these stages explicitly:")
         parts.extend(f"    - {stage}" for stage in rubric["stages"])
+    if "examples" in rubric:
+        parts.append("  Worked examples — calibrate against these:")
+        for ex in rubric["examples"]:
+            parts.append(f"    Answer: \"{ex['answer']}\"")
+            parts.append(f"    Score: {ex['score']} — {ex['why']}")
     return "\n".join(parts)
 
 

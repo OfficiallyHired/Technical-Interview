@@ -5,6 +5,21 @@ instructions: >
   NOT penalize for any of these. Judge only how clearly the candidate
   communicated a substantive answer to the technical question.
 
+  TRANSCRIPT FORMATTING IS NOT A CLARITY DEFECT (enforcement): do not mention
+  punctuation, capitalization, run-on structure, or "hard to read" in your
+  reasoning at all. If the only thing standing between this answer and a higher
+  score is missing punctuation or run-on phrasing, award the higher score. An
+  answer whose meaning is unambiguous is not less clear because it was
+  transcribed without commas.
+
+  PLACEHOLDER DENSITY OVERRIDES RECOVERABLE MEANING: score 1 is decided by how
+  much of the answer's technical content is carried by non-technical placeholder
+  words ("thing", "stuff", "setup", "do the thing", "tags"), NOT by whether you
+  can infer what the candidate meant. If placeholders stand in for the key
+  technical terms the question is about, score 1 even when the intended meaning
+  is obvious to you. Being able to reconstruct the candidate's meaning is your
+  competence, not their clarity — do not credit them for it.
+
   SCORING RULES:
   - 0 (Non-Answer / Admission of Ignorance / Refusal): If the candidate answer is a refusal, admission of ignorance, non-answer, or empty text (e.g., "i don't know", "no idea", "pass", "skip", "idk", "not sure", or empty response), assign 0. Do NOT reward non-answers or admissions of ignorance with high clarity scores.
   - 1 (Extremely Unclear / Vague): Meaning is extremely vague, rambling, or relies heavily on imprecise placeholder words (e.g., "thing", "stuff", "doing something with a thing").
@@ -21,3 +36,18 @@ anchors:
   4: "clear and precise meaning, immediately understandable"
   5: "crystal clear and precise, no ambiguity whatsoever"
 uses_ground_truth: false
+
+examples:
+  - answer: "a time series is a sequential dataset of observations recorded at consecutive uniform time intervals which is analyzed by decomposing components into trend seasonality and noise to forecast future values"
+    score: 4
+    why: >-
+      Clear and immediately understandable, but not razor-sharp: "decomposing
+      components into trend seasonality and noise" leaves what is being
+      decomposed implicit (the series itself, into components). One recoverable
+      imprecision is the difference between 4 and 5.
+  - answer: "data preprocessing is the systematic preparation phase in the machine learning pipeline where raw unstructured or noisy datasets are transformed into standardized formats suitable for algorithm ingestion it encompasses missing value imputation outlier removal feature scaling through normalization or standardization categorical variable encoding and noise filtering"
+    score: 5
+    why: >-
+      Every component is named with its precise technical term and nothing is
+      left implicit. Equally unpunctuated as the 4 above — the difference is
+      precision of reference, never formatting.

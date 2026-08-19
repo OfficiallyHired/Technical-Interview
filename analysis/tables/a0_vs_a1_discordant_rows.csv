@@ -1,0 +1,8 @@
+example_id,criterion,category,rule_kind,A0,A1
+eval_03/Ans 3,depth,Depth Level 3: Basic Explanation (Missing Key Details),below_max,1.0,0.0
+eval_07/Ans 2,clarity,Candidate Refusal / Admission of Ignorance,le_cut,0.0,1.0
+eval_31/Ans 3,coherence,Coherence Level 1: Incoherent (Erratic Jumps / Disorganized),le_cut,1.0,0.0
+eval_54/Ans 3,depth,Depth Level 4: Detailed Explanation (Covers Most Depth),below_max,1.0,0.0
+eval_58/Ans 3,coherence,Coherence Level 3: Mostly Coherent (Minor Transitions),below_max,1.0,0.0
+eval_60/Ans 3,coherence,Coherence Level 5: Flawlessly Coherent (Seamless Flow of Ideas),max,0.0,1.0
+eval_64/Ans 3,clarity,Clarity Level 4: Clear and Precise (Immediately Understandable),below_max,1.0,0.0

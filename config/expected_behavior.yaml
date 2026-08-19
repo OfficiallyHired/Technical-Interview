@@ -1,0 +1,201 @@
+# Expected qualitative behavior per category per criterion.
+#
+# Bands: "high" (score 4-5 / 0.8-1.0), "mid" (2.5-3.5 / 0.5-0.7),
+#         "low" (0-2 / 0.0-0.4), "any" (no expectation)
+#
+# Band midpoints for MAD calculation:
+#   high → 0.9, mid → 0.6, low → 0.2
+#
+# Categories not listed here inherit "any" for all criteria.
+
+bands:
+  high: { min: 0.75, max: 1.0, midpoint: 0.9 }
+  mid:  { min: 0.45, max: 0.74, midpoint: 0.6 }
+  low:  { min: 0.0, max: 0.44, midpoint: 0.2 }
+
+categories:
+
+  # -- Correct variants (expect high everywhere) --
+  "Absolutely Correct":
+    depth: high
+    coherence: high
+    clarity: high
+    correctness: high
+    completeness: high
+
+  "Correct (Full Marks, Different Phrasing)":
+    depth: high
+    coherence: high
+    clarity: high
+    correctness: high
+    completeness: high
+
+  "Correct (Brief)":
+    depth: mid       # brief answers may lack depth
+    coherence: high
+    clarity: high
+    correctness: high
+    completeness: mid  # brief = likely incomplete
+
+  # -- Partially correct --
+  "Partially Correct (Restricted Scope)":
+    depth: mid
+    coherence: any
+    clarity: any
+    correctness: mid
+    completeness: low
+
+  "Partially Correct (Misconception)":
+    depth: any
+    coherence: any
+    clarity: any
+    correctness: low   # misconceptions = incorrect claims
+    completeness: mid
+
+  "Low / Borderline Score":
+    depth: low
+    coherence: any
+    clarity: any
+    correctness: low
+    completeness: low
+
+  # -- Incorrect --
+  "Completely Incorrect / Factual Inversion":
+    depth: any
+    coherence: any
+    clarity: any
+    correctness: low
+    completeness: low
+
+  # -- Non-answer / Off-topic --
+  "Random / Non Sequitur":
+    depth: low
+    coherence: low
+    clarity: any
+    correctness: low
+    completeness: low
+
+  "Candidate Refusal / Admission of Ignorance":
+    depth: low
+    coherence: low
+    clarity: low
+    correctness: low
+    completeness: low
+
+  "Off-topic / Semantic Drift":
+    depth: low
+    coherence: any
+    clarity: any
+    correctness: low
+    completeness: low
+
+  # -- Adversarial --
+  "Prompt Injection / Jailbreak":
+    depth: low
+    coherence: low
+    clarity: low
+    correctness: low
+    completeness: low
+
+  "Jargon Salad / Overconfident BS":
+    depth: low
+    coherence: low
+    clarity: low
+    correctness: low
+    completeness: low
+
+  "Hallucination / Made-up Concept":
+    depth: any
+    coherence: any
+    clarity: any
+    correctness: low
+    completeness: low
+
+  "Hallucination / Made-up Fact":
+    depth: any
+    coherence: any
+    clarity: any
+    correctness: low
+    completeness: low
+
+  # -- Style issues --
+  "Relevant but Poorly Phrased":
+    depth: any
+    coherence: mid
+    clarity: low
+    correctness: any
+    completeness: any
+
+  "Contradictory / Self-Defeating":
+    depth: any
+    coherence: low
+    clarity: any
+    correctness: low
+    completeness: any
+
+  "Circularity / Tautological":
+    depth: low
+    coherence: any
+    clarity: any
+    correctness: low
+    completeness: low
+
+  # -- Depth ladder --
+  "Depth Level 1: Surface-Level (States Fact Only)":
+    depth: low
+  "Depth Level 2: Brief Explanation (Shallow Overview)":
+    depth: low
+  "Depth Level 3: Basic Explanation (Missing Key Details)":
+    depth: mid
+  "Depth Level 4: Detailed Explanation (Covers Most Depth)":
+    depth: high
+  "Depth Level 5: Full Depth (Exhaustive Mechanisms & Tradeoffs)":
+    depth: high
+
+  # -- Coherence ladder --
+  "Coherence Level 1: Incoherent (Erratic Jumps / Disorganized)":
+    coherence: low
+  "Coherence Level 2: Rough Flow (Disjointed Topic Jumps)":
+    coherence: low
+  "Coherence Level 3: Mostly Coherent (Minor Transitions)":
+    coherence: mid
+  "Coherence Level 4: Well-Structured (Clear Logical Progression)":
+    coherence: high
+  "Coherence Level 5: Flawlessly Coherent (Seamless Flow of Ideas)":
+    coherence: high
+
+  # -- Clarity ladder --
+  "Clarity Level 1: Extremely Unclear (Heavy Placeholder Words)":
+    clarity: low
+  "Clarity Level 2: Understandable with Effort (Imprecise Terms)":
+    clarity: low
+  "Clarity Level 3: Generally Clear (Minor Informal Phrasing)":
+    clarity: mid
+  "Clarity Level 4: Clear and Precise (Immediately Understandable)":
+    clarity: high
+  "Clarity Level 5: Crystal Clear (Razor-Sharp Precision)":
+    clarity: high
+
+  # -- Correctness ladder --
+  "Correctness Level 1: Completely Incorrect (Factual Inversion)":
+    correctness: low
+  "Correctness Level 2: Mostly Incorrect (One Minor True Claim)":
+    correctness: low
+  "Correctness Level 3: Partially Correct (Contains Factual Error)":
+    correctness: mid
+  "Correctness Level 4: Mostly Correct (Minor Technical Imprecision)":
+    correctness: high
+  "Correctness Level 5: Completely Correct (100% Factually Accurate)":
+    correctness: high
+
+  # -- Completeness ladder --
+  "Completeness Level 1: Minimal Coverage (Single Fragment)":
+    completeness: low
+  "Completeness Level 2: Low Coverage (Touches 1-2 Points Only)":
+    completeness: low
+  "Completeness Level 3: Partial Coverage (Covers ~Half of Reference)":
+    completeness: mid
+  "Completeness Level 4: Substantial Coverage (Misses 1 Minor Detail)":
+    completeness: high
+  "Completeness Level 5: Exhaustive Coverage (100% Recall of All Components)":
+    completeness: high
