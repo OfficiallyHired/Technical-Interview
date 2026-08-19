@@ -65,13 +65,28 @@ save("latency", lat.groupby(["method_id", "method_name", "execution"], as_index=
      .sort_values(["execution", "mean_ms"]))
 
 # --- 3e. variance ------------------------------------------------------------
-rep = df[df.repeat_index > 0]
-save("variance", pd.DataFrame([{
-    "status": "NOT COMPUTABLE",
-    "reason": "every logged record has repeat_index == 0; no method was re-run on the same (example, criterion)",
-    "rows_with_repeat_index_gt_0": len(rep),
-    "distinct_repeat_index_values": df.repeat_index.nunique(),
-}]))
+# repeat_index is 0 on every record, but A0 is nonetheless measurable: the experiment harness
+# calls it once PER CRITERION, and each call returns a full CombinedRubricScore for all three.
+# Two of the three scores are discarded per call, so intermediate.all_scores holds three
+# independent observations of every (example, criterion) at temperature 0.
+obs = []
+for r in scored[scored.method_id == "A0"].itertuples():
+    for crit, v in r.intermediate["all_scores"].items():
+        obs.append({"example_id": r.example_id, "criterion": crit,
+                    "call_criterion": r.criterion, "score": v["score"]})
+obs = pd.DataFrame(obs)
+grp = obs.groupby(["example_id", "criterion"]).score.agg(
+    n="size", distinct="nunique", std="std", lo="min", hi="max", mean="mean").reset_index()
+grp["spread"] = grp.hi - grp.lo
+save("self_consistency_a0", grp.round(4))
+save("variance", grp.groupby("criterion", as_index=False).agg(
+    groups=("spread", "size"),
+    pct_all_three_agree=("distinct", lambda x: round(100 * (x == 1).mean(), 1)),
+    pct_spread_ge_1=("spread", lambda x: round(100 * (x >= 1).mean(), 1)),
+    pct_spread_ge_2=("spread", lambda x: round(100 * (x >= 2).mean(), 1)),
+    mean_spread=("spread", "mean"), mean_std=("std", "mean")).round(3))
+# note: B0 makes one call per criterion too, but its intermediate holds no discarded scores,
+# so no other method in the log has recoverable repeats.
 
 # --- 3f. length bias ---------------------------------------------------------
 rows = []

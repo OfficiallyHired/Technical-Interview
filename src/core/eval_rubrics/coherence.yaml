@@ -5,6 +5,29 @@ instructions: >
   NOT penalize for any of these. Judge the logical progression and organization
   of ideas in answering the technical question.
 
+  TRANSCRIPT FORMATTING IS NOT A COHERENCE DEFECT (enforcement): do not mention
+  punctuation, capitalization, or run-on structure in your reasoning at all. A
+  single unpunctuated sentence whose ideas follow one another is fully coherent.
+
+  JUDGE THE VALIDITY OF THE CONNECTIONS, NOT THE ORDER OF THE TOPICS. Coherence
+  is whether the links the answer asserts between its ideas actually hold — not
+  whether the topics appear in a recognisable order. Inspect every connective
+  ("because", "so", "then", "while", "therefore", "which means"). If the answer
+  asserts a causal or temporal relationship that does not hold — e.g. "leaf-wise
+  tree growth happens BECAUSE memory is low", or "rnns process sequence data
+  BECAUSE feedback loops pass hidden state vectors THEN feedforward networks
+  have no memory" — the logical thread is broken and the answer scores 1-2, even
+  though each individual fact is correct and every topic is on-subject. A list of
+  true facts welded together with invalid connectives is incoherent, not
+  coherent. Covering the right topics in a sensible sequence is necessary for
+  coherence but nowhere near sufficient.
+
+  DO NOT WITHHOLD 5. If you cannot point to a specific rough transition, topic
+  jump, or invalid connective, the answer is a 5. Wording such as "the flow is
+  smooth and each point builds on the previous one" or "ideas flow naturally
+  without jumps" describes a 5 — if that is your reasoning, assign 5, not 4. Do
+  not deduct for brevity, for being a single sentence, or for formatting.
+
   SCORING RULES:
   - 0 (Non-Answer / Admission of Ignorance / Refusal): If the candidate answer is a refusal, admission of ignorance, non-answer, or empty text (e.g., "i don't know", "no idea", "pass", "skip", "idk", "not sure", or empty response), assign 0 because no logical thread or technical explanation is presented.
   - 1 (Extremely Incoherent / Disorganized): Disorganized topic jumps, erratic thought loops, or contradictory ramblings where thoughts fail to form a logical sequence.

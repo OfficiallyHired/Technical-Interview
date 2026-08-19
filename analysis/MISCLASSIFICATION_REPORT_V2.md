@@ -439,8 +439,12 @@ Not the misclassification rate, under any methodology tried here. The defensible
 - **Length sensitivity** (from the technical report): the rubric baseline is markedly less
   length-driven on the two criteria where length should be irrelevant — coherence r = 0.259 vs 0.641,
   clarity r = 0.475 vs 0.569.
-- **Cost.** The rubric baseline scores all three criteria in **one** call; the no-rubric method needs
-  one call per criterion. See the next section.
+- **Cost.** The rubric baseline returns all three criteria from **one** call and production issues
+  exactly one; the no-rubric method needs one call per criterion. See the next section.
+- **Self-consistency is measurable for A0 and it is poor** — 45.9% of its (example, criterion) pairs
+  disagree across three same-input calls at temperature 0, worst on clarity and coherence. This is
+  not a point in A1's favour (A1's stability was never measured), but it does mean the Track A
+  comparison above is being read off instruments with a wide error bar.
 
 ---
 
@@ -461,9 +465,11 @@ CSV: `analysis/tables/misclassification_latency_tradeoff.csv`
 **Answering the question directly: no, there is no genuine accuracy-for-speed trade-off on offer
 here. The cheap methods are not buying accuracy with latency; they are simply not accurate.**
 
-- **The no-rubric method (A1) is not actually cheaper.** Its 1250 ms mean is **per criterion**, and it
-  needs one call per criterion — ~3750 ms to score all three Track A criteria against the rubric
-  baseline's single 2967 ms call. It is **~26% slower end-to-end** while being statistically
+- **The no-rubric method (A1) is not actually cheaper.** Every latency in this table is per call.
+  A1's prompt asks for one criterion, so all three cost it three calls (~3750 ms); A0's chain returns
+  all three in one response and production calls it once
+  ([evaluate.py:86](src/evaluation/evaluate.py#L86)). On the production call pattern A1 is
+  **~26% slower end-to-end** while being statistically
   indistinguishable in accuracy and structurally unable to score a non-answer. There is nothing to
   trade: it loses on both axes.
 - **ROUGE-L (B4) is the only real trade-off in the study, and it is a narrow one.** At **1.6 ms** it
@@ -491,8 +497,11 @@ here. The cheap methods are not buying accuracy with latency; they are simply no
 
 1. **Sample size.** Track A Tier 1 rests on 87 rows per method; Track B on 90–151. The A0/A1
    comparison turns on 7 discordant rows. Treat every rate as indicative.
-2. **No repeats.** `repeat_index` is 0 on every record, so none of these rates has a
-   run-to-run error bar and judge stability is entirely unmeasured.
+2. **The noise floor is large and now measured — for A0 at least.** Reassembling the scores the
+   harness discarded shows the rubric baseline disagrees with itself on **45.9% of
+   (example, criterion) pairs at temperature 0** (277 of 603; clarity 54.2%, coherence 52.2%,
+   depth 31.3% spread >= 1 point). The A0-vs-A1 comparison turns on 7 discordant rows, well
+   inside that noise. No other method has recoverable repeats, so their stability is unmeasured.
 3. **Ground-truth labels are themselves imperfect** — Finding 1 documents several rows where both
    judges independently disagree with the label and appear to be right. Tier 1 rates for the LLM
    judges are therefore upper bounds on true judge error.

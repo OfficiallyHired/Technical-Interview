@@ -1,2 +1,4 @@
-status,reason,rows_with_repeat_index_gt_0,distinct_repeat_index_values
-NOT COMPUTABLE,"every logged record has repeat_index == 0; no method was re-run on the same (example, criterion)",0,1
+criterion,groups,pct_all_three_agree,pct_spread_ge_1,pct_spread_ge_2,mean_spread,mean_std
+clarity,201,45.8,54.2,4.5,0.637,0.365
+coherence,201,47.8,52.2,5.5,0.622,0.354
+depth,201,68.7,31.3,1.0,0.323,0.186

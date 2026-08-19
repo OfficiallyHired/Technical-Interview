@@ -67,9 +67,11 @@ Track A rates are upper bounds on true judge error.
   threshold and the QAGS token-F1 operator are each one iteration of work. B0's rate, by contrast, is
   partly bought by excluding unverified claims: *"1 matched, 1 unverified (excluded), 2 irrelevant
   (excluded) — correctness = 100%"* is not judging an answer correct, it is declining to judge it.
-- **Re-run before trusting any of this.** `repeat_index` is 0 on every record so judge stability is
-  unmeasured, methods A2/A3/A4 never ran, and the Track A comparison turns on 7 rows. Cheapest next
-  step: repeats at production temperature over a larger injection and ladder set.
+- **Treat every score as noisy.** The rubric baseline disagrees with *itself* on 45.9% of
+  (example, criterion) pairs at temperature 0 — worst on clarity (54%) and coherence (52%), best on
+  depth (31%) — recovered from the scores the harness discarded. The Track A comparison turns on 7
+  rows, well inside that. Methods A2/A3/A4 never ran and no other method has recoverable repeats, so
+  re-run with explicit repeats before trusting any single-point comparison here.
 
 *Full detail: [`TECHNICAL_REPORT.md`](analysis/TECHNICAL_REPORT.md) ·
 [`MISCLASSIFICATION_REPORT_V2.md`](analysis/MISCLASSIFICATION_REPORT_V2.md) ·

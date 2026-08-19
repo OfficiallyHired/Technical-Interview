@@ -223,10 +223,16 @@ Both are correct behaviour; A0's is strictly more expressive because its scale r
 
 CSV: `analysis/tables/latency.csv`
 
-**Cloud API methods.** The no-rubric method (A1) is the fastest cloud method at 1250 ms mean /
-2207 ms p95 — but that is *per criterion*, and it needs one call per criterion. Scoring all three
-Track-A criteria costs it ~3750 ms of API time versus the rubric baseline's single 2967 ms call, so
-the "cheap ablation" is in practice **~26% slower end-to-end**, not faster. The claim-decomposition
+**Cloud API methods.** Every latency here is **per call**, and the harness made one call per
+criterion for both Track A methods — so neither column is a per-example cost on its own. The
+difference is what each call buys. A1's prompt asks for a single criterion, so scoring all three
+Track-A criteria genuinely costs it three calls, ~3750 ms. A0's chain returns all three criteria in
+one `CombinedRubricScore`, and production calls it exactly once per evaluation
+([evaluate.py:86](src/evaluation/evaluate.py#L86)) — the harness's three calls were an artifact of
+its per-criterion loop, discarding two thirds of each response. On the production call pattern the
+rubric baseline costs **one 2967 ms call against the no-rubric method's ~3750 ms**, so the "cheap
+ablation" is in practice **~26% slower end-to-end**, not faster. (The discarded responses are what
+made the variance analysis above possible.) The claim-decomposition
 baseline (B0) is the most expensive at 5191 ms mean and a 10.2 s p95, which is unsurprising: it makes
 two sequential LLM calls (decompose, then intersect) before any arithmetic happens. Its 39.7 s max
 is a real tail risk for an interactive product.
@@ -243,17 +249,42 @@ and the two local methods that are fast are the two that turn out not to discrim
 
 ## Variance
 
-**Not computable from this log.** Every one of the {n_rows:,} records has `repeat_index = 0`; the
-field takes exactly one distinct value in the entire file. No method was re-run on the same
-(example, criterion) pair, so there is no repeat-to-repeat standard deviation to compute and none is
-reported. `analysis/tables/variance.csv` records this explicitly rather than emitting an empty table.
+`repeat_index` is 0 on every record, so there is no *declared* repeat in this log. But A0's variance
+is recoverable anyway, and it is the single most consequential number in this report.
 
-Two consequences worth stating plainly. First, **the self-consistency method (A3) — the one method
-whose entire purpose is to measure judge variance — never ran**, so this study has no evidence about
-judge stability at all. Second, all runs used `temperature = 0.0` and `seed = 42`, so even a repeat
-would likely have measured near-zero variance and would not have answered the question that matters
-(variance at production temperature). Any claim in this analysis about a method being "reliable"
-means *accurate on this dataset*, never *stable across reruns* — that was not measured.
+**The mechanism:** the experiment harness loops over criteria and calls `method.score()` once per
+criterion ([run_experiments.py:270](eval_engine/experiments/run_experiments.py#L270)). A0's chain
+returns a full `CombinedRubricScore` — all three criteria — on *every* call, and the harness keeps
+only the requested one. Each example was therefore scored **three independent times on all three
+criteria at `temperature = 0.0`, `seed = 42`**, with two thirds of every response discarded into
+`intermediate.all_scores`. Reassembling them gives 603 groups of three same-input observations.
+
+{table(t["variance"], rename={"criterion": "Criterion", "groups": "Groups (example x criterion)", "pct_all_three_agree": "All 3 calls agree %", "pct_spread_ge_1": "Spread >= 1 point %", "pct_spread_ge_2": "Spread >= 2 points %", "mean_spread": "Mean spread", "mean_std": "Mean std"})}
+
+CSVs: `analysis/tables/variance.csv`, `analysis/tables/self_consistency_a0.csv` (per-group detail).
+
+**The rubric baseline disagrees with itself on 45.9% of (example, criterion) pairs** — 277 of 603 —
+at temperature zero on byte-identical input. Mean within-group standard deviation is 0.302 raw points,
+mean spread 0.527, and 3.6% of groups span two or more points. `eval_03/Ans 3` was scored 5, 3 and 4
+on depth by three consecutive calls; `eval_61/Ans 3` scored 2, 3, 3.
+
+The split by criterion matters for everything downstream: **depth is comparatively stable (68.7%
+unanimous, mean spread 0.32) while clarity and coherence are close to coin-flips (45.8% and 47.8%
+unanimous, mean spread ~0.63).** The two criteria with the worst self-consistency are exactly the two
+with the worst rank agreement against the graded ladders, which suggests their rubrics — not the
+model — are the weak component.
+
+**Consequences that constrain the rest of this analysis:**
+
+1. Any single logged A0 score is one draw from a distribution roughly ±0.3 wide, not a fixed verdict.
+   A method comparison resting on a handful of one-point differences is measuring noise.
+2. `temperature = 0.0` did **not** buy determinism. Whatever reproducibility the experiment design
+   assumed from fixing temperature and seed, it did not get.
+3. This is A0 only. B0 also runs one call per criterion but logs no discarded scores, and no other
+   method in the log has recoverable repeats — so the comparable numbers for the other six methods
+   remain unmeasured.
+4. It does not follow that A0 is *worse* than the alternatives on stability — nothing else was
+   measured — only that the noise floor for the entire study is now known to be non-trivial.
 
 ---
 
@@ -267,7 +298,7 @@ zero unjoined. Length is `len(answer_text)` in characters.
 
 CSV: `analysis/tables/length_bias.csv`
 
-**14 of 16 method×criterion pairs exceed |r| > 0.3, and every single correlation is positive.**
+**13 of 16 method×criterion pairs exceed |r| > 0.3, and every single correlation is positive.**
 Longer answers score higher, everywhere, with no exceptions. The extremes are the no-rubric method on
 depth (r = 0.823), the rubric baseline on depth (r = 0.807), and ROUGE-L on completeness (r = 0.792).
 
