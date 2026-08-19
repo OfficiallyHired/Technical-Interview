@@ -285,6 +285,16 @@ def load_dataset(
                     f"Duplicate record key '{key}'. IDs must be unique across input files."
                 )
             seen_keys.add(key)
+            
+            # Remove unnecessary metadata to ensure they are not fed into LLM
+            keys_to_remove = [
+                "section", "source_url", "source_title", "source_focus", 
+                "seniority", "primary_topic", "topics", "topic_labels", 
+                "topic_scores", "rejected_topics", "topic_method", "categories"
+            ]
+            for k in keys_to_remove:
+                payload.pop(k, None)
+
             loaded.append(DatasetItem(key, payload, source_name, index))
     return loaded, sources
 
