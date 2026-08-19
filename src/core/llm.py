@@ -346,6 +346,7 @@ def resolve_llm(
     model: ModelName | str | Any = ModelName.INCEPTION_MERCURY_2,
     temperature: float = 0.0,
     max_retries: int = 6,
+    max_tokens: int | None = None,
 ) -> Any:
     """Resolve a ModelName, string, or existing chat-model instance to a chat model."""
     if model is None:
@@ -363,12 +364,17 @@ def resolve_llm(
         inception_key = get_inception_api_key()
         logger.info("Resolving Inception model '%s'", model_str)
         target_model = model_str.removeprefix("inception/")
+        kwargs: dict[str, Any] = {
+            "model": target_model,
+            "api_key": SecretStr(inception_key),
+            "base_url": INCEPTION_BASE_URL,
+            "temperature": temperature,
+            "max_retries": max_retries,
+        }
+        if max_tokens is not None:
+            kwargs["max_tokens"] = max_tokens
         return ChatOpenAI(
-            model=target_model,
-            api_key=SecretStr(inception_key),
-            base_url=INCEPTION_BASE_URL,
-            temperature=temperature,
-            max_retries=max_retries,
+            **kwargs,
         )
 
     if provider == "google":
