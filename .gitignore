@@ -262,3 +262,6 @@ papers/
 
 .agents/
 .claude/
+
+!A.log
+!B.log
