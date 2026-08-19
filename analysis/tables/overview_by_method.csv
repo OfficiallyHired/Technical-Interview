@@ -1,8 +1,0 @@
-method_id,method_name,track,execution,rows_logged,rows_scored,rows_errored,unique_examples,criteria
-A0,Rubric-Guided Production Baseline,A,cloud API,603,603,0,201,clarity/coherence/depth
-A1,No-Rubric Direct Scoring,A,cloud API,603,603,0,201,clarity/coherence/depth
-B0,Claim-Decomposition + LLM Intersect Baseline,B,cloud API,402,402,0,201,completeness/correctness
-B1,NLI Claim Verifier,B,local/deterministic,282,282,0,141,completeness/correctness
-B2,QA-Based Factuality (QAGS),B,local/deterministic,569,239,330,141,completeness/correctness
-B3,BERTScore Embedding Overlap,B,local/deterministic,281,281,0,141,completeness/correctness
-B4,ROUGE-L Lexical Floor,B,local/deterministic,280,280,0,140,completeness/correctness

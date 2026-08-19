@@ -1,8 +1,0 @@
-Method,method_id,evaluable_band,misclassified_band,rate_pct_band,evaluable_t1,misclassified_t1,rate_pct_t1,evaluable_t2,misclassified_t2,rate_pct_t2,delta_binary_minus_band
-Claim-Decomposition + LLM Intersect Baseline (B0),B0,288,15,5.21,151,5,3.31,94,16,17.02,-1.9
-No-Rubric Direct Scoring (A1),A1,444,18,4.05,87,10,11.49,263,0,0.0,7.44
-Rubric-Guided Production Baseline (A0),A0,444,28,6.31,87,13,14.94,263,10,3.8,8.63
-NLI Claim Verifier (B1),B1,204,53,25.98,110,45,40.91,66,7,10.61,14.93
-ROUGE-L Lexical Floor (B4),B4,203,58,28.57,109,49,44.95,66,3,4.55,16.38
-QA-Based Factuality (QAGS) (B2),B2,169,49,28.99,90,41,45.56,57,3,5.26,16.57
-BERTScore Embedding Overlap (B3),B3,203,85,41.87,109,88,80.73,66,0,0.0,38.86

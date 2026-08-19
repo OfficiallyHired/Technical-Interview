@@ -1,5 +1,0 @@
-method_id,method_name,example_id,criterion,score_raw,score_normalized,topic,raw_output
-B3,BERTScore Embedding Overlap,eval_09/Ans 2,completeness,4.5413,0.9083,Computer Vision,BERTScore(D:/models/roberta-base-squad2) P=0.8994 R=0.9083 F1=0.9038
-B3,BERTScore Embedding Overlap,eval_09/Ans 2,correctness,4.4972,0.8994000000000001,Computer Vision,BERTScore(D:/models/roberta-base-squad2) P=0.8994 R=0.9083 F1=0.9038
-B3,BERTScore Embedding Overlap,eval_35/Ans 2,completeness,4.441,0.8882,LLMs,BERTScore(D:/models/roberta-base-squad2) P=0.8797 R=0.8882 F1=0.8839
-B3,BERTScore Embedding Overlap,eval_35/Ans 2,correctness,4.3985,0.8797,LLMs,BERTScore(D:/models/roberta-base-squad2) P=0.8797 R=0.8882 F1=0.8839

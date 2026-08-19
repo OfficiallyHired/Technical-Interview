@@ -1,8 +1,0 @@
-method_id,method_name,track,execution,mean_score_normalized,mean_latency_ms,p95_latency_ms
-B4,ROUGE-L Lexical Floor,B,local/deterministic,0.3259,1.601,2.5405
-B3,BERTScore Embedding Overlap,B,local/deterministic,0.9196,101.8094,135.16
-A1,No-Rubric Direct Scoring,A,cloud API,0.5569,1249.9824,2207.366
-B1,NLI Claim Verifier,B,local/deterministic,0.3661,2490.4461,6299.621
-A0,Rubric-Guided Production Baseline,A,cloud API,0.6889,2967.0593,5483.802
-B0,Claim-Decomposition + LLM Intersect Baseline,B,cloud API,0.5996,5191.2601,10200.52
-B2,QA-Based Factuality (QAGS),B,local/deterministic,0.4017,6758.021,11838.573

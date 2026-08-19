@@ -1,8 +1,0 @@
-Method,method_id,ladder_rows,exact_hits,mean_abs_err,exact_hit_pct
-Rubric-Guided Production Baseline (A0),A0,45,15,0.933,33.33
-No-Rubric Direct Scoring (A1),A1,45,14,0.8,31.11
-Claim-Decomposition + LLM Intersect Baseline (B0),B0,22,4,0.927,18.18
-NLI Claim Verifier (B1),B1,17,0,1.218,0.0
-QA-Based Factuality (QAGS) (B2),B2,10,1,1.5,10.0
-BERTScore Embedding Overlap (B3),B3,16,0,1.885,0.0
-ROUGE-L Lexical Floor (B4),B4,16,0,1.427,0.0
