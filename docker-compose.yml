@@ -112,7 +112,10 @@ services:
       # this one volume, and the seeder above is what puts them there.
       - weaviate-data:/app/.weaviate/data
       - reports:/app/data/reports           # reports written by /interview/finalize
-      - app-logs:/app/logs                  # logger.py writes files only, never stdout
+      # Log OUTPUT, which is NOT /app/logs -- that is a source package, and a
+      # volume over it would pin logger.py to the image that first created the
+      # volume. APP_LOG_DIR in the Dockerfile is what separates the two.
+      - app-logs:/app/data/logs             # logger.py writes files only, never stdout
     # Embedded Weaviate flushes its LSM store on shutdown; the 10s default can
     # cut that short and leave the volume needing recovery on the next boot.
     stop_grace_period: 30s

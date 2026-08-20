@@ -1,8 +1,15 @@
 import logging
+import os
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
-LOG_DIR = Path(__file__).resolve().parent.parent / "logs"
+# Log OUTPUT defaults to this package's own directory, which is fine on a
+# host checkout. It is not fine in a container: /app/logs is where the log
+# volume mounts, and a volume mounted over a source directory is seeded from
+# the image ONCE, then keeps that snapshot forever -- so this very module
+# goes stale and shadows every later image build. APP_LOG_DIR lets the
+# deployment point output at a directory that holds nothing but output.
+LOG_DIR = Path(os.environ.get("APP_LOG_DIR") or Path(__file__).resolve().parent)
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 _FORMATTER = logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")

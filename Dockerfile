@@ -135,7 +135,9 @@ RUN groupadd -r -g 10001 appuser && useradd -r -u 10001 -g appuser appuser
 # minute download on the first request.
 # RETRIEVAL_WEAVIATE_BINARY_PATH moves the server binary out of /app/.weaviate
 # (a volume) to a baked path, keeping immutable assets in the image and mutable
-# state in the volume.
+# state in the volume. APP_LOG_DIR does the mirror image of that: it moves log
+# OUTPUT out of /app/logs, which is a source package, so the log volume mounts
+# over a directory that contains nothing the image needs to ship.
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PATH="/app/.venv/bin:$PATH" \
@@ -143,7 +145,8 @@ ENV PYTHONUNBUFFERED=1 \
     HF_HOME="/opt/hf" \
     HF_HUB_OFFLINE=1 \
     HF_HUB_DISABLE_TELEMETRY=1 \
-    RETRIEVAL_WEAVIATE_BINARY_PATH="/opt/weaviate/bin"
+    RETRIEVAL_WEAVIATE_BINARY_PATH="/opt/weaviate/bin" \
+    APP_LOG_DIR="/app/data/logs"
 
 WORKDIR /app
 
@@ -178,8 +181,8 @@ RUN rm -rf ./src/retrieval/__main__.py \
 # Paths written at request time: rotating logs (logs/logger.py), final reports
 # (api/routes/interview.py), and embedded Weaviate's data dir. Pre-created so
 # the container still runs correctly when no volume is mounted over them.
-RUN mkdir -p /app/logs /app/data/reports/final_reports /app/.weaviate/data \
-    && chown -R appuser:appuser /app/logs /app/data /app/.weaviate
+RUN mkdir -p /app/data/logs /app/data/reports/final_reports /app/.weaviate/data \
+    && chown -R appuser:appuser /app/data /app/.weaviate
 
 USER appuser
 EXPOSE 8000
