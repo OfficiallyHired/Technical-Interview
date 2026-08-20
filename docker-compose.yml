@@ -69,8 +69,8 @@ services:
     build:
       context: .
       target: runtime
-    image: interview-ai-prod
-    container_name: interview-ai-prod
+    image: Technical-AI-Service
+    container_name: Technical-AI-Service
     # Real PID 1: reaps zombies and forwards SIGTERM, so embedded Weaviate
     # gets a clean shutdown instead of being killed with the container.
     init: true
