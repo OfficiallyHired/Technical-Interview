@@ -93,12 +93,17 @@ async def process_pipeline(
     cv_file: Annotated[UploadFile, File()],
     jd_text: Annotated[str, Form()],
     webhook_url: Annotated[str, Form()],
-    llm_provider: Annotated[str | None, Form()] = "inception",
-    llm_model: Annotated[str | None, Form()] = "mercury-2",
-    llm_base_url: Annotated[str | None, Form()] = "",
-    embedding_provider: Annotated[str | None, Form()] = "google_genai",
-    embedding_model: Annotated[str | None, Form()] = "gemini-embedding-001",
-    embedding_base_url: Annotated[str | None, Form()] = "",
+    # Default to None, never to a concrete provider: _settings_from_overrides
+    # drops None, so an omitted field falls through to Settings() and the
+    # deployed .env stays the single source of truth. Hard-coding "inception"
+    # here silently overrode the configured stack for every caller who did not
+    # pass the field.
+    llm_provider: Annotated[str | None, Form()] = None,
+    llm_model: Annotated[str | None, Form()] = None,
+    llm_base_url: Annotated[str | None, Form()] = None,
+    embedding_provider: Annotated[str | None, Form()] = None,
+    embedding_model: Annotated[str | None, Form()] = None,
+    embedding_base_url: Annotated[str | None, Form()] = None,
 ) -> dict[str, str]:
     suffix = Path(cv_file.filename or "").suffix.lower()
     if suffix not in ALLOWED_UPLOAD_SUFFIXES:

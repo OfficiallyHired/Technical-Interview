@@ -2,6 +2,9 @@
 
 **Audience:** Backend (Laravel) integration team
 **Scope:** the six optional model-selection form fields on `POST /api/v1/ai_pipeline/process`
+**Defaulting:** every field is optional and defaults to `None`. An omitted field falls through
+to the server's `Settings()` (the deployed `.env`); a supplied one overrides it for that request
+only. The tables below show the `.env` defaults shipped in `.env.example`, not hard-coded values.
 **Companion to:** [API_CONTRACT.md](API_CONTRACT.md) §1
 
 This document is the authoritative value list for the six fields the backend may send to take
@@ -51,7 +54,7 @@ Three accepted values. Anything else raises `UnsupportedProviderError` at model-
 
 | Value | Routes to | Credential | Base URL field | Notes |
 |---|---|---|---|---|
-| `inception` *(default)* | **Auto-detect from `llm_model`** — see §2 | depends on detected route | ignored | Not really "Inception"; it is the string-router escape hatch. Unlocks OpenRouter and Google too. |
+| `inception` | **Auto-detect from `llm_model`** — see §2 | depends on detected route | ignored | Not really "Inception"; it is the string-router escape hatch. Unlocks OpenRouter and Google too. |
 | `google_genai` | Gemini API via `ChatGoogleGenerativeAI` | `GEMINI_API_KEY` | ignored | `max_retries=0` — the gateway's own retry loop handles it. |
 | `openai` | **Local** OpenAI-compatible server (llama.cpp, vLLM, Ollama) | none — key is hardcoded `"local"` | **`llm_base_url` required** | Cannot reach api.openai.com: the API key is literally the string `local`. |
 
@@ -187,7 +190,7 @@ Only **two** meaningful values, and only one of them is actually branched on.
 
 | Value | Backend built | Credential | Behaviour |
 |---|---|---|---|
-| `google_genai` *(default)* | `GoogleEmbeddings`, wrapped in `FallbackEmbeddings` | `GEMINI_API_KEY` | Uses `task_type="SEMANTIC_SIMILARITY"`. Falls back to the local standby server on quota/outage. |
+| `google_genai` | `GoogleEmbeddings`, wrapped in `FallbackEmbeddings` | `GEMINI_API_KEY` | Uses `task_type="SEMANTIC_SIMILARITY"`. Falls back to the local standby server on quota/outage. |
 | `openai` | `OpenAILocalEmbeddings` | none (key hardcoded `"local"`) | **`embedding_base_url` required.** No fallback wrapper. |
 | *anything else* | `GoogleEmbeddings` | `GEMINI_API_KEY` | ⚠️ **Silently treated as `google_genai`.** No error. |
 
@@ -271,34 +274,34 @@ payload **before** POSTing, since the API itself will not.
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/mnourzureik/technical-interview/docs/model-configuration.schema.json",
   "title": "AI Technical Interview — model selection overrides",
-  "description": "Optional multipart/form-data fields on POST /api/v1/ai_pipeline/process. All six are optional; omitting one applies the documented default. These fields affect the parsing pipeline only, never the interview endpoints.",
+  "description": "Optional multipart/form-data fields on POST /api/v1/ai_pipeline/process. All six are optional; an omitted field falls through to the server's .env configuration rather than a hard-coded default. These fields affect the parsing pipeline only, never the interview endpoints.",
   "type": "object",
 
   "properties": {
     "llm_provider": {
       "$ref": "#/$defs/LlmProvider",
-      "default": "inception"
+      "default": null
     },
     "llm_model": {
       "$ref": "#/$defs/LlmModel",
-      "default": "mercury-2"
+      "default": null
     },
     "llm_base_url": {
       "$ref": "#/$defs/BaseUrl",
-      "default": "",
+      "default": null,
       "description": "Required when llm_provider is 'openai'; ignored otherwise."
     },
     "embedding_provider": {
       "$ref": "#/$defs/EmbeddingProvider",
-      "default": "google_genai"
+      "default": null
     },
     "embedding_model": {
       "$ref": "#/$defs/EmbeddingModel",
-      "default": "gemini-embedding-001"
+      "default": null
     },
     "embedding_base_url": {
       "$ref": "#/$defs/BaseUrl",
-      "default": "",
+      "default": null,
       "description": "Required when embedding_provider is 'openai'; ignored otherwise."
     }
   },

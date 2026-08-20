@@ -108,13 +108,16 @@ Accepts a CV file and a job description, then **immediately returns** while a ba
 | `cv_file` | file (binary) | ✅ | — | Candidate CV. Must be **`.pdf`** or **`.docx`** (rejected with `415` otherwise). |
 | `jd_text` | string | ✅ | — | Raw job-description text. |
 | `webhook_url` | string (URL) | ✅ | — | Absolute URL that receives the result `POST` (see **Webhook Payload**). |
-| `llm_provider` | string | ❌ | `inception` | Parsing chat provider: `inception` (mercury-2), `google_genai`, or `openai` (local server). |
-| `llm_model` | string | ❌ | `mercury-2` | Chat model id used for CV/JD extraction. |
-| `llm_base_url` | string | ❌ | `""` | Base URL of a local OpenAI-compatible chat server (only when `llm_provider=openai`). |
-| `embedding_provider` | string | ❌ | `google_genai` | Embedding provider: `google_genai` or `openai`. |
-| `embedding_model` | string | ❌ | `gemini-embedding-001` | Embedding model id for skill resolution. |
-| `embedding_base_url` | string | ❌ | `""` | Base URL of a local OpenAI-compatible embedding server. |
+| `llm_provider` | string | ❌ | from `.env` | Parsing chat provider: `inception` (mercury-2), `google_genai`, or `openai` (local server). |
+| `llm_model` | string | ❌ | from `.env` | Chat model id used for CV/JD extraction. |
+| `llm_base_url` | string | ❌ | from `.env` | Base URL of a local OpenAI-compatible chat server (only when `llm_provider=openai`). |
+| `embedding_provider` | string | ❌ | from `.env` | Embedding provider: `google_genai` or `openai`. |
+| `embedding_model` | string | ❌ | from `.env` | Embedding model id for skill resolution. |
+| `embedding_base_url` | string | ❌ | from `.env` | Base URL of a local OpenAI-compatible embedding server. |
 
+> **Omit any of the six model fields and the server's own `.env` configuration is used;
+> send one to override it for that request only.**
+>
 > **Allowed values for the six model fields — including the full model-id catalogue, the
 > provider auto-detection rules, and a JSON Schema you can validate against before POSTing —
 > are in [MODEL_CONFIGURATION.md](MODEL_CONFIGURATION.md). Note that invalid values are not

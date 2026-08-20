@@ -258,6 +258,9 @@ data/AI_QA_DS/
 .weaviate/
 
 tests/
+# Generated question-bank preprocessing and deduplication artifacts
+data/deduplication/
+data/processed/question_bank/
 papers/
 
 .agents/

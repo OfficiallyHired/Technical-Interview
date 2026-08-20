@@ -9,7 +9,7 @@ import numpy as np
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 from core.config import Settings, get_settings
-from logs.logger import get_logger
+from evaluation.logger import get_logger
 
 logger = get_logger("embeddings")
 

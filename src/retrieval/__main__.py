@@ -52,6 +52,55 @@ def _command_index(args: argparse.Namespace, settings: RetrievalSettings) -> int
     return 0
 
 
+def _command_seed_claims(_args: argparse.Namespace, settings: RetrievalSettings) -> int:
+    """Load the question bank's precomputed `claims` into the claim store.
+
+    The bank already ships a decomposition per question, so seeding them means
+    the evaluation unit reads ground-truth facts straight out of Weaviate and
+    never pays an LLM call to rebuild what is already known.
+
+    Keyed with no question so the rows match how run_evaluation looks them up;
+    the question text is still stored as a property for provenance.
+    """
+    from evaluation.claim_store import ClaimStore
+
+    corpus = QuestionBankLoader(settings.corpus_path, settings.repository_root).load()
+    entries = []
+    skipped = 0
+    for record in corpus.records:
+        claims = record.raw.get("claims") or []
+        if not claims:
+            skipped += 1
+            continue
+        decomposition = record.raw.get("decomposition") or {}
+        entries.append(
+            {
+                "ground_truth": record.answer,
+                "question": record.question,
+                "key_question": None,
+                "claims": claims,
+                "model": decomposition.get("model", ""),
+                "prompt_version": decomposition.get("prompt_version", ""),
+            }
+        )
+    with WeaviateClientManager(settings) as manager:
+        store = ClaimStore(manager.client, settings)
+        written = store.put_many(entries)
+        total = store.count()
+    _print_json(
+        {
+            "collection": settings.claims_collection,
+            "records_in_corpus": len(corpus.records),
+            "with_claims": len(entries),
+            "without_claims": skipped,
+            "written": written,
+            "already_present": len(entries) - written,
+            "total_in_store": total,
+        }
+    )
+    return 0
+
+
 def _command_verify(args: argparse.Namespace, settings: RetrievalSettings) -> int:
     with WeaviateClientManager(settings) as manager:
         collections = QuestionCollectionManager(manager.client, settings)
@@ -222,6 +271,11 @@ def build_parser() -> argparse.ArgumentParser:
     index = commands.add_parser("index", help="Build a verified candidate generation")
     index.add_argument("--model", required=True)
     index.set_defaults(handler=_command_index)
+
+    seed_claims = commands.add_parser(
+        "seed-claims", help="Load the question bank's decomposed facts into Weaviate"
+    )
+    seed_claims.set_defaults(handler=_command_seed_claims)
 
     verify = commands.add_parser("verify", help="Verify active or candidate generation")
     verify.add_argument("--model")

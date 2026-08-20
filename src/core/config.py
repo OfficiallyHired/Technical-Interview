@@ -320,6 +320,14 @@ class RetrievalSettings(BaseSettings):
     weaviate_grpc_port: int = Field(default=50050, ge=1, le=65535)
     collection_alias: str = "InterviewQuestions"
     generation_collection: str = "InterviewQuestionGenerations"
+    claims_collection: str = "GroundTruthClaims"
+    claim_store_enabled: bool = Field(
+        default=True,
+        description="Read/write decomposed ground-truth claims in Weaviate. "
+        "Set RETRIEVAL_CLAIM_STORE_ENABLED=false for unit tests and offline "
+        "tools, which must not start the embedded server or write into the "
+        "real store just because they exercised decompose().",
+    )
     question_bank_dir: Path = Path("data/AI_QA_DS/AI_QA/Ready DS")
     max_sequence_length: int = Field(default=512, ge=32)
     embedding_dtype: str = "float32"
@@ -340,7 +348,11 @@ class RetrievalSettings(BaseSettings):
             raise ValueError("Weaviate HTTP and gRPC ports must differ")
         if self.default_limit > self.max_limit:
             raise ValueError("default_limit cannot exceed max_limit")
-        for value in (self.collection_alias, self.generation_collection):
+        for value in (
+            self.collection_alias,
+            self.generation_collection,
+            self.claims_collection,
+        ):
             if not _COLLECTION_NAME.fullmatch(value):
                 raise ValueError(f"Invalid Weaviate collection name: {value}")
         if self.embedding_dtype != "float32":

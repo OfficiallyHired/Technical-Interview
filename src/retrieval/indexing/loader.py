@@ -14,6 +14,7 @@ REQUIRED_TEXT_FIELDS = ("id", "question", "answer", "primary_topic")
 REQUIRED_LIST_FIELDS = ("topics", "seniority")
 OPTIONAL_LIST_FIELDS = ("ancestors", "topic_labels")
 OPTIONAL_TEXT_FIELDS = ("source_title", "source_url", "source_focus", "section")
+NON_CORPUS_JSON_FILES = frozenset({"manifest.json"})
 
 
 def canonical_json(value: Any) -> str:
@@ -78,7 +79,11 @@ class QuestionBankLoader:
                 f"Question-bank directory does not exist: {self.question_bank_dir}"
             )
         paths = sorted(
-            (path for path in self.question_bank_dir.glob("*.json") if path.is_file()),
+            (
+                path
+                for path in self.question_bank_dir.glob("*.json")
+                if path.is_file() and path.name not in NON_CORPUS_JSON_FILES
+            ),
             key=lambda path: self._relative(path),
         )
         if not paths:

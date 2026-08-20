@@ -1,7 +1,8 @@
 """Claim decomposition and intersection -- used by correctness/completeness scoring."""
 
 import asyncio
-import hashlib
+import atexit
+import threading
 import typing
 
 from langchain_core.prompts import ChatPromptTemplate
@@ -30,26 +31,93 @@ class ClaimList(BaseModel):
     claims: list[Claim]
 
 
-# -- In-process cache for decomposition (keyed on ground-truth hash) ---------
+# -- Persistent claim storage (Weaviate) -------------------------------------
+#
+# This replaced an in-process dict. That dict died with the worker, was not
+# shared between them, and grew without bound because decompose() is called for
+# candidate answers too -- which are unique per turn and so never hit again.
+#
+# The store is opened once and kept for the life of the process: embedded
+# Weaviate takes ~9s to start, which is not a cost an interview turn can pay.
 
-_decompose_cache: dict[str, list[Claim]] = {}
+DECOMPOSE_PROMPT_VERSION = "atomic-facts-v1"
+DECOMPOSE_PROMPT_VERSION_WITH_QUESTION = "atomic-facts-with-question-v1"
+
+_STORE_MUTEX = threading.Lock()
+_store: typing.Any = None
+_store_unavailable = False
+
+
+def _get_store() -> typing.Any:
+    """Shared ClaimStore, or None when Weaviate cannot be reached.
+
+    Storage is an optimisation, not a correctness requirement: if the database
+    is unavailable the decomposition still runs against the LLM. Failing an
+    interview turn because a cache is down would be the wrong trade, so the
+    outage is logged once and then tolerated.
+    """
+    global _store, _store_unavailable
+    if _store_unavailable:
+        return None
+    with _STORE_MUTEX:
+        if _store is not None:
+            return _store
+        try:
+            from core.config import RetrievalSettings
+            from evaluation.claim_store import ClaimStore
+            from retrieval.database.client import WeaviateClientManager
+
+            settings = RetrievalSettings()
+            if not settings.claim_store_enabled:
+                _store_unavailable = True
+                return None
+            manager = WeaviateClientManager(settings)
+            manager.open()
+            # The connection is held for the process, so a short-lived one (a
+            # CLI, a test run) would otherwise leave the embedded server running
+            # and squatting its port after the interpreter exits.
+            atexit.register(manager.close)
+            _store = ClaimStore(manager.client, settings)
+        except Exception as exc:  # noqa: BLE001 -- any failure degrades to LLM-only
+            logger.warning(
+                "Claim store unavailable, decomposing without it: %s: %s",
+                type(exc).__name__,
+                exc,
+            )
+            _store_unavailable = True
+            return None
+    return _store
 
 
 # -- Public async functions --------------------------------------------------
 
 
 async def decompose(
-    ground_truth: str, llm: ModelName | str | typing.Any = ModelName.INCEPTION_MERCURY_2
+    ground_truth: str,
+    llm: ModelName | str | typing.Any = ModelName.INCEPTION_MERCURY_2,
+    *,
+    question: str | None = None,
+    use_cache: bool = True,
 ) -> list[Claim]:
     """Break the ground truth into atomic, independently-checkable factual claims."""
     logger.step(
         "decompose", f"Extracting claims from ground truth ({len(ground_truth)} chars)"
     )
+    model_name = llm if isinstance(llm, str | ModelName) else ""
+
+    from evaluation.claim_store import claim_key
+
+    # Look the decomposition up before building a chat model: on a hit there is
+    # nothing to send it, and constructing one is not free.
+    key = claim_key(ground_truth, question)
+    store = _get_store() if use_cache else None
+    if store is not None:
+        stored = store.get(key)
+        if stored is not None:
+            logger.info("Retrieved %d claims from Weaviate", len(stored))
+            return stored
+
     llm = _resolve_llm(llm)
-    cache_key = hashlib.sha256(ground_truth.encode()).hexdigest()
-    if cache_key in _decompose_cache:
-        logger.info("Retrieved claims from decomposition cache")
-        return _decompose_cache[cache_key]
 
     prompt = ChatPromptTemplate.from_messages(
         [
@@ -62,14 +130,38 @@ async def decompose(
                     "(c1, c2, ...)."
                 ),
             ),
-            ("human", "{ground_truth}"),
+            (
+                "human",
+                (
+                    "Question:\n{question}\n\nReference answer to decompose:\n{ground_truth}"
+                    if question
+                    else "{ground_truth}"
+                ),
+            ),
         ]
     )
 
     chain = prompt | llm.with_structured_output(ClaimList)
-    result = await chain.ainvoke({"ground_truth": ground_truth})
+    result = await chain.ainvoke(
+        {"question": question or "", "ground_truth": ground_truth}
+    )
 
-    _decompose_cache[cache_key] = result.claims
+    if store is not None:
+        try:
+            store.put(
+                key,
+                result.claims,
+                ground_truth=ground_truth,
+                question=question,
+                model=str(getattr(model_name, "value", model_name)),
+                prompt_version=(
+                    DECOMPOSE_PROMPT_VERSION_WITH_QUESTION
+                    if question
+                    else DECOMPOSE_PROMPT_VERSION
+                ),
+            )
+        except Exception as exc:  # noqa: BLE001 -- a failed write must not fail scoring
+            logger.warning("Could not persist claims: %s: %s", type(exc).__name__, exc)
     return result.claims
 
 
@@ -186,7 +278,7 @@ async def decompose_dataset(
     """
     Decompose ground-truth answers for a dataset of questions.
 
-    :param dataset: List of dicts containing 'question' and 'ground_truth' (or 'reference_answer').
+    :param dataset: Items with a question and ground_truth, reference_answer, or answer.
     :param llm: The LangChain LLM instance, ModelName enum, or string model name.
     :param offset: Starting index in the dataset (default: 0).
     :param limit: Maximum number of items (n) to process from offset.
@@ -207,11 +299,18 @@ async def decompose_dataset(
 
     async def _process_item(item: dict[str, typing.Any]) -> dict[str, typing.Any]:
         async with semaphore:
-            gt = item.get("ground_truth") or item.get("reference_answer") or ""
+            gt = (
+                item.get("ground_truth")
+                or item.get("reference_answer")
+                or item.get("answer")
+                or ""
+            )
             if not gt:
                 claims_list = []
             else:
-                claims_objects = await decompose(gt, llm)
+                claims_objects = await decompose(
+                    gt, llm, question=item.get("question")
+                )
                 claims_list = [c.model_dump() for c in claims_objects]
 
             result = dict(item)
