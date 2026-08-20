@@ -37,3 +37,9 @@ src/parsing/approaches
 src/retrieval/evaluation
 src/retrieval/__main__.py
 src/retrieval/indexing/indexer.py
+
+# Offline question-bank deduplication tooling. Nothing outside the package
+# imports it, and it reaches for scikit-learn and rapidfuzz, the latter not
+# even a declared dependency -- shipping it would put an ImportError in the
+# runtime image for code no request can reach.
+src/question_bank

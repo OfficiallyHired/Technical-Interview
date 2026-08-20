@@ -7,16 +7,36 @@ services:
     # gets a clean shutdown instead of being killed with the container.
     init: true
     ports:
-      # Host port is overridable: this machine also runs sibling services, and a
-      # fixed 8000 collides with whatever claimed it first. The container port
-      # stays 8000, so nothing inside the image or its healthcheck changes.
-      - "${API_PORT:-8000}:8000"
+      - "8000:8000"
     env_file: .env                          # INCEPTION_API_KEY, GEMINI_API_KEY, ...
+    # `environment` outranks `env_file`, which in turn outranks the image's own
+    # ENV. Everything below re-asserts a value that .env sets for HOST use and
+    # that would be wrong -- or ruinous -- inside a container.
+    environment:
+      # .env points this at .weaviate/bin, a host-relative path. Left alone the
+      # container ignores the 155 MB server binary baked into /opt/weaviate/bin
+      # and re-downloads it from GitHub on the first request, into a directory
+      # no volume persists -- so it pays that download again on every recreate.
+      RETRIEVAL_WEAVIATE_BINARY_PATH: /opt/weaviate/bin
+      # localhost inside a container is the container. The local llama.cpp and
+      # embedding servers live on the host, so they are reached through the
+      # gateway alias declared in extra_hosts below.
+      LLM_BASE_URL: http://host.docker.internal:8080/v1
+      FALLBACK_LLM_BASE_URL: http://host.docker.internal:8080/v1
+      EMBEDDING_FALLBACK_BASE_URL: http://host.docker.internal:8081/v1
+    # Linux does not provide host.docker.internal by default.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       # Mutable state only. The encoder weights and the Weaviate server binary
       # are baked into the image under /opt, so nothing here can shadow them
       # and a fresh deployment needs no downloads.
-      - weaviate-data:/app/.weaviate/data   # question index (built offline, see README)
+      #
+      # The question index AND the GroundTruthClaims collection both live in
+      # this one volume: seed it with `python -m retrieval index` +
+      # `seed-claims` before the first run, or retrieval reports no active
+      # generation and every ground truth is re-decomposed through the LLM.
+      - weaviate-data:/app/.weaviate/data
       - reports:/app/data/reports           # reports written by /interview/finalize
       - app-logs:/app/logs                  # logger.py writes files only, never stdout
     # Embedded Weaviate flushes its LSM store on shutdown; the 10s default can
