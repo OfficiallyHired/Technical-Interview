@@ -52,6 +52,76 @@ def _command_index(args: argparse.Namespace, settings: RetrievalSettings) -> int
     return 0
 
 
+def _command_bootstrap(args: argparse.Namespace, settings: RetrievalSettings) -> int:
+    """Bring an empty deployment to a serving state, idempotently.
+
+    `activate` is the gate for CHOOSING an encoder: it demands a benchmark
+    report scored over adjudicated human judgments, and it re-checks that the
+    report still describes today's corpus and pinned specs. That artifact is a
+    deliberate human decision, so no fresh server can produce one -- which left
+    a deployment with an indexed generation and no supported way to point the
+    alias at it. That gap is what this command closes.
+
+    It is not a way around the gate. It only applies the decision already made
+    for the single encoder baked into the image: with nothing to compare, the
+    benchmark has nothing to decide. The choice is still recorded in the
+    manifest, as an empty benchmark_fingerprint plus an activation override
+    reason, so `status` shows an unbenchmarked deployment for what it is.
+
+    Safe as a startup dependency: once the alias points at a generation that
+    verifies against this corpus and spec, it re-prints and exits without
+    touching Weaviate. Verification failure is left to raise -- a startup gate
+    that shrugs at a corrupt index is worse than one that stops.
+    """
+    spec = get_model_spec(args.model)
+    corpus = QuestionBankLoader(settings.corpus_path, settings.repository_root).load()
+    alpha = settings.hybrid_alpha if args.alpha is None else args.alpha
+    with WeaviateClientManager(settings) as manager:
+        collections = QuestionCollectionManager(manager.client, settings)
+        target = generation_name(corpus, spec, settings)
+        if collections.alias_target() == target:
+            manifest = collections.verify_generation(
+                target, expected_spec=spec, expected_corpus=corpus
+            )
+            _print_json(
+                {
+                    "bootstrapped": False,
+                    "detail": "alias already serves this corpus and model spec",
+                    "collection_name": target,
+                    "record_count": manifest.record_count,
+                    "deployment_alpha": manifest.deployment_alpha,
+                }
+            )
+            return 0
+
+        indexed = QuestionBankIndexer(manager.client, settings).index(args.model)
+        manifest = collections.verify_generation(
+            target, expected_spec=spec, expected_corpus=corpus
+        )
+        updated = collections.update_deployment(
+            manifest,
+            benchmark_fingerprint="",
+            alpha=alpha,
+            override_reason=args.reason,
+        )
+        collections.activate(target)
+        collections.verify_generation(
+            target, expected_spec=spec, expected_corpus=corpus
+        )
+    _print_json(
+        {
+            "bootstrapped": True,
+            "collection_name": target,
+            "record_count": updated.record_count,
+            "model_spec": spec.key,
+            "reused_index": indexed["reused"],
+            "deployment_alpha": updated.deployment_alpha,
+            "activation_override_reason": args.reason,
+        }
+    )
+    return 0
+
+
 def _command_seed_claims(_args: argparse.Namespace, settings: RetrievalSettings) -> int:
     """Load the question bank's precomputed `claims` into the claim store.
 
@@ -271,6 +341,23 @@ def build_parser() -> argparse.ArgumentParser:
     index = commands.add_parser("index", help="Build a verified candidate generation")
     index.add_argument("--model", required=True)
     index.set_defaults(handler=_command_index)
+
+    bootstrap = commands.add_parser(
+        "bootstrap", help="Index and activate on an empty deployment (idempotent)"
+    )
+    bootstrap.add_argument("--model", required=True)
+    bootstrap.add_argument(
+        "--alpha",
+        type=float,
+        default=None,
+        help="Hybrid alpha to record as the deployment default "
+        "(default: RETRIEVAL_HYBRID_ALPHA)",
+    )
+    bootstrap.add_argument(
+        "--reason",
+        default="bootstrap: single baked encoder, no benchmark on a fresh deployment",
+    )
+    bootstrap.set_defaults(handler=_command_bootstrap)
 
     seed_claims = commands.add_parser(
         "seed-claims", help="Load the question bank's decomposed facts into Weaviate"

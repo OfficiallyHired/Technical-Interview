@@ -1,9 +1,17 @@
 # =====================================================================
 # Build context = an allowlist, not a denylist. Everything is excluded by
-# default and the four things the image needs are added back, so a new
+# default and the few things the images need are added back, so a new
 # top-level file (a dataset, a notebook, a key) cannot silently enter the
 # context by being something nobody remembered to exclude.
+#
+# The context feeds TWO images. The serving image (target: runtime) and the
+# one-shot seeder (target: seeder) share every layer up to the seam, and the
+# seeder adds the indexing CLI and the corpus on top. So "in the context" no
+# longer means "in production" -- the Dockerfile's runtime stage prunes what
+# only the seeder needs. Keep it that way: this file decides what the build
+# can see, the Dockerfile decides what each image ships.
 # =====================================================================
+
 *
 
 !src
@@ -11,6 +19,11 @@
 !pyproject.toml
 !uv.lock
 !README.md
+
+# The question bank, for the seeder stage only. Its siblings under AI_QA_DS
+# are ~185 MB of dedup/retrieval scratch state that nothing at runtime reads,
+# so the path is pinned at the corpus directory rather than the dataset root.
+!data/AI_QA_DS/AI_QA/Ready DS
 
 # ---- Re-excluded from inside the kept paths ----
 
@@ -26,20 +39,9 @@ logs/*.log.*
 **/test_*.py
 src/dialogue/test_policy.py
 
-# Offline harnesses, unreachable from api.main:
-#   parsing/approaches  -- extraction-strategy bake-off, zero importers in src/
-#   retrieval/evaluation -- benchmark suite, imported only by __main__.py
-#   retrieval/__main__.py -- indexing/benchmark CLI
-#   retrieval/indexing/indexer.py -- index-time writer
-# NOTE: retrieval/indexing/loader.py must STAY -- retrieval/database/
-# collections.py imports it at module level on the request path.
+# Offline research tooling that NEITHER image runs. Both reach for
+# scikit-learn, and question_bank also for rapidfuzz, which is not even a
+# declared dependency -- so these stay out of the context entirely rather
+# than being pruned per stage like the indexing CLI is.
 src/parsing/approaches
-src/retrieval/evaluation
-src/retrieval/__main__.py
-src/retrieval/indexing/indexer.py
-
-# Offline question-bank deduplication tooling. Nothing outside the package
-# imports it, and it reaches for scikit-learn and rapidfuzz, the latter not
-# even a declared dependency -- shipping it would put an ImportError in the
-# runtime image for code no request can reach.
 src/question_bank

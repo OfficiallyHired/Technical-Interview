@@ -162,6 +162,19 @@ COPY --from=assets --chown=appuser:appuser /opt/weaviate /opt/weaviate
 COPY --chown=appuser:appuser src/ ./src/
 COPY --chown=appuser:appuser logs/ ./logs/
 
+# Offline harnesses, unreachable from api.main. They enter the build context
+# because the seeder stage below needs them, so the pruning has to happen
+# here -- and here is also the only place it belongs, since "what the serving
+# image does not ship" is a property of this stage, not of the context.
+#   retrieval/__main__.py         indexing / benchmark / bootstrap CLI
+#   retrieval/evaluation          benchmark suite, imported only by __main__
+#   retrieval/indexing/indexer.py index-time writer
+# NOTE: retrieval/indexing/loader.py must STAY -- retrieval/database/
+# collections.py imports it at module level on the request path.
+RUN rm -rf ./src/retrieval/__main__.py \
+           ./src/retrieval/evaluation \
+           ./src/retrieval/indexing/indexer.py
+
 # Paths written at request time: rotating logs (logs/logger.py), final reports
 # (api/routes/interview.py), and embedded Weaviate's data dir. Pre-created so
 # the container still runs correctly when no volume is mounted over them.
@@ -178,3 +191,37 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=90s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/openapi.json', timeout=5)"
 
 CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+
+# ---------------------------- Seeder stage ---------------------------
+# One-shot companion to the runtime image, NOT a fatter version of it. A fresh
+# deployment gets an empty weaviate-data volume, and the serving image cannot
+# fill it: the indexing CLI and the corpus are deliberately absent from it.
+# This stage adds back exactly those two things and nothing else, so the image
+# that stays running in production carries none of it.
+#
+# The layers below the seam are shared with `runtime`, so the extra cost on
+# disk is the corpus (~15 MB) plus a few hundred KB of tooling -- not a second
+# copy of the venv or the baked encoder weights.
+#
+# Deliberately NOT added: src/question_bank and src/parsing/approaches. They
+# are offline research tooling that reaches for scikit-learn and rapidfuzz,
+# neither of which is a runtime dependency, and seeding never imports them.
+FROM runtime AS seeder
+
+USER root
+COPY --chown=appuser:appuser src/retrieval/__main__.py ./src/retrieval/__main__.py
+COPY --chown=appuser:appuser src/retrieval/evaluation ./src/retrieval/evaluation
+COPY --chown=appuser:appuser \
+     src/retrieval/indexing/indexer.py ./src/retrieval/indexing/indexer.py
+# JSON form: the directory name contains a space, which the shell form splits.
+COPY --chown=appuser:appuser ["data/AI_QA_DS/AI_QA/Ready DS", "/app/data/AI_QA_DS/AI_QA/Ready DS"]
+USER appuser
+
+# The inherited healthcheck probes an HTTP server this container never starts,
+# which would report a perfectly healthy seeding run as unhealthy.
+HEALTHCHECK NONE
+
+# Compose overrides this to chain seed-claims; the default keeps a bare
+# `docker run` on the seeder image doing the useful thing.
+CMD ["python", "-m", "retrieval", "bootstrap", "--model", "snowflake-native"]

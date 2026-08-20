@@ -62,6 +62,64 @@ uv run python -m retrieval activate \
 An inconclusive report does not move the alias. A deliberate override requires
 `--force --model MODEL --reason TEXT` and is recorded in the generation manifest.
 
+## Deployment
+
+The container stack is two images built from one Dockerfile. `api` (target
+`runtime`) serves FastAPI and deliberately ships neither the indexing CLI nor
+the question bank; `seeder` (target `seeder`) is a run-to-completion companion
+that adds both back and owns the content of the `weaviate-data` volume.
+
+```bash
+docker compose up -d --build
+```
+
+That is the whole first run. The api declares
+`depends_on: seeder: condition: service_completed_successfully`, so the seeder
+executes first and the api is only created once it exits 0:
+
+```bash
+python -m retrieval bootstrap --model snowflake-native --alpha 0.25
+python -m retrieval seed-claims
+```
+
+`bootstrap` indexes the corpus and points the alias at it. It is idempotent --
+once the alias resolves to a generation that verifies against the current
+corpus and model spec it re-prints and exits without writing -- so leaving it
+on the startup path costs ~15s per `up` and removes a manual step that a fresh
+machine has no way to know about. Both commands are offline: indexing embeds
+with the encoder baked into the image and the claims are already decomposed in
+the corpus, so no LLM or embedding server needs to be reachable to seed.
+
+To run the seeder by hand, against a stack that is already up:
+
+```bash
+docker compose stop api            # embedded Weaviate takes an exclusive lock
+docker compose run --rm seeder
+docker compose start api
+```
+
+`bootstrap` is not a way around the encoder gate. `activate` still requires a
+benchmark report scored over adjudicated judgments, because that is a decision
+between encoders. Bootstrap applies the decision already made for the single
+encoder baked into the image, and records itself as such: the manifest carries
+an empty `benchmark_fingerprint` and an activation override reason, so
+`retrieval status` shows an unbenchmarked deployment for what it is. Bake a
+second encoder (`--build-arg MODEL_SPECS="snowflake-native qwen-native"`) and
+the comparison is a real choice again -- run the benchmark and `activate`.
+
+### Merging into a monorepo
+
+Compose namespaces named volumes by project, so `weaviate-data` under a
+different project name is a different, empty volume -- the seeded one is not
+inherited, and the api's healthcheck probes `/openapi.json`, which reports
+healthy without ever touching Weaviate. A stack that seeds itself is what makes
+that safe to ignore.
+
+Prefer `include:` over copying the service definitions into the parent compose
+file. Both `build.context` and the relative paths here resolve against the
+directory of the file that declares them, which `include:` preserves and
+copy-paste does not.
+
 ## Direct use
 
 ```python

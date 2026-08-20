@@ -1,33 +1,86 @@
+# =====================================================================
+# Two images from one Dockerfile:
+#
+#   seeder (target: seeder)   run-to-completion. Owns the weaviate-data
+#                             volume's CONTENT: builds the question index,
+#                             activates it, loads the precomputed claims.
+#   api    (target: runtime)  long-running. Reads that volume, and ships
+#                             neither the indexing CLI nor the corpus.
+#
+# A fresh deployment starts with an EMPTY named volume -- and Compose
+# namespaces volumes by project, so merging this stack into a monorepo under
+# a different project name creates a new empty one even when the old data is
+# still on disk. That is why seeding is a startup dependency rather than a
+# documented manual step: `docker compose up` has to be sufficient on a
+# machine that has never run this before.
+# =====================================================================
+
 services:
-  retrieval-seeder:
-    build: .
-    image: interview-ai-prod
+  seeder:
+    build:
+      context: .
+      target: seeder
+    image: interview-ai-seeder
     container_name: interview-seeder
     init: true
     env_file: .env
     environment:
+      # Same override as the api below, for the same reason: .env points this
+      # at a host-relative path and would trigger a 155 MB re-download.
       RETRIEVAL_WEAVIATE_BINARY_PATH: /opt/weaviate/bin
-      LLM_BASE_URL: http://host.docker.internal:8080/v1
-      FALLBACK_LLM_BASE_URL: http://host.docker.internal:8080/v1
-      EMBEDDING_FALLBACK_BASE_URL: http://host.docker.internal:8081/v1
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     volumes:
       - weaviate-data:/app/.weaviate/data
-      - ./data/AI_QA_DS:/app/data/AI_QA_DS
-    command: >
-      python -m retrieval index --model snowflake-native &&
-      python -m retrieval seed-claims
+    # No LLM_BASE_URL / extra_hosts on purpose: neither command makes a model
+    # call. Indexing embeds locally with the baked encoder, and the claims are
+    # read precomputed out of the corpus. The seeder needs no network at all.
+    #
+    # `bootstrap` no-ops in ~15s once the alias resolves, so paying it on every
+    # `up` costs less than a stack that only works if someone remembers a step.
+    # --alpha pins the hybrid weight the encoder benchmark selected; without it
+    # a fresh deployment would silently serve at RETRIEVAL_HYBRID_ALPHA.
+    #
+    # The retry is not defensive padding. Embedded Weaviate's launcher polls
+    # the HTTP port to decide whether its server came up, and on a cold, loaded
+    # machine that poll can time out while the server is still starting -- so
+    # the client spawns a second one, which dies on "grpc bind: address already
+    # in use" and takes the seeding run with it. Observed once in seven runs
+    # here, always on a busy host. Both commands are idempotent, so the cheap
+    # fix is to try again; three failures is a real fault and exits non-zero,
+    # which is what holds the api back.
+    # $$ escapes Compose's own interpolation, leaving $ for the shell.
+    command:
+      - sh
+      - -c
+      - |
+        attempt=1
+        while true; do
+          if python -m retrieval bootstrap --model snowflake-native --alpha 0.25 \
+             && python -m retrieval seed-claims; then
+            exit 0
+          fi
+          [ "$$attempt" -ge 3 ] && exit 1
+          echo "seeding attempt $$attempt failed; retrying in 5s" >&2
+          attempt=$$((attempt + 1))
+          sleep 5
+        done
+    restart: "no"
 
   api:
-    build: .
+    build:
+      context: .
+      target: runtime
     image: interview-ai-prod
     container_name: interview-ai-prod
     # Real PID 1: reaps zombies and forwards SIGTERM, so embedded Weaviate
     # gets a clean shutdown instead of being killed with the container.
     init: true
+    # Embedded Weaviate takes an exclusive flock on its data dir, so these two
+    # must never hold the volume at the same time. service_completed_successfully
+    # guarantees that: the seeder has exited before the api is created. It also
+    # means a seeding FAILURE stops the api from starting, instead of letting it
+    # come up healthy and serve 500s on the first retrieval.
     depends_on:
-      retrieval-seeder:
+      seeder:
         condition: service_completed_successfully
     ports:
       - "8000:8000"
@@ -56,9 +109,7 @@ services:
       # and a fresh deployment needs no downloads.
       #
       # The question index AND the GroundTruthClaims collection both live in
-      # this one volume: seed it with `python -m retrieval index` +
-      # `seed-claims` before the first run, or retrieval reports no active
-      # generation and every ground truth is re-decomposed through the LLM.
+      # this one volume, and the seeder above is what puts them there.
       - weaviate-data:/app/.weaviate/data
       - reports:/app/data/reports           # reports written by /interview/finalize
       - app-logs:/app/logs                  # logger.py writes files only, never stdout
