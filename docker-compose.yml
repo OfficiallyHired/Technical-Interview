@@ -1,4 +1,24 @@
 services:
+  retrieval-seeder:
+    build: .
+    image: interview-ai-prod
+    container_name: interview-seeder
+    init: true
+    env_file: .env
+    environment:
+      RETRIEVAL_WEAVIATE_BINARY_PATH: /opt/weaviate/bin
+      LLM_BASE_URL: http://host.docker.internal:8080/v1
+      FALLBACK_LLM_BASE_URL: http://host.docker.internal:8080/v1
+      EMBEDDING_FALLBACK_BASE_URL: http://host.docker.internal:8081/v1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - weaviate-data:/app/.weaviate/data
+      - ./data/AI_QA_DS:/app/data/AI_QA_DS
+    command: >
+      python -m retrieval index --model snowflake-native &&
+      python -m retrieval seed-claims
+
   api:
     build: .
     image: interview-ai-prod
@@ -6,6 +26,9 @@ services:
     # Real PID 1: reaps zombies and forwards SIGTERM, so embedded Weaviate
     # gets a clean shutdown instead of being killed with the container.
     init: true
+    depends_on:
+      retrieval-seeder:
+        condition: service_completed_successfully
     ports:
       - "8000:8000"
     env_file: .env                          # INCEPTION_API_KEY, GEMINI_API_KEY, ...
