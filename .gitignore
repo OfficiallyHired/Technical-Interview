@@ -253,7 +253,20 @@ data/real_world_cvs/
 
 
 data/reports/
-data/AI_QA_DS/
+
+# The question-bank dataset is local-only EXCEPT the corpus the seeder image
+# indexes. Without it committed, `docker compose build seeder` fails on a
+# fresh clone -- the COPY has nothing to copy -- and the deployment cannot
+# seed itself. The generation name is a fingerprint of this file's contents,
+# so tracking it is also what makes an index reproducible across machines.
+#
+# Excluding the directory itself would make the negations below unreachable:
+# git never descends into an excluded directory, so each parent has to be
+# opened up with /* and re-excluded one level at a time.
+data/AI_QA_DS/*
+!data/AI_QA_DS/AI_QA/
+data/AI_QA_DS/AI_QA/*
+!data/AI_QA_DS/AI_QA/Ready DS/
 *.whl
 .weaviate/
 
