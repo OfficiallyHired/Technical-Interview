@@ -17,9 +17,9 @@ logger = get_logger(__name__)
 
 
 async def run_evaluation(
-    question: str,
+    main_question: str,
     ground_truth: str,
-    answer: str,
+    combined_answer: str,
     llm: ModelName | str | Any | None = None,
     model_decomposing: ModelName | str | Any | None = None,
     model_correctness_completeness: ModelName | str | Any | None = None,
@@ -27,8 +27,20 @@ async def run_evaluation(
     precomputed_claims: list[Claim] | list[dict] | None = None,
     temperature: float = 0.0,
 ) -> EvaluationReport:
-    """Score a candidate answer against ground truth on all five criteria."""
-    logger.step("run_evaluation", f"Question: {question[:60]}")
+    """Score a candidate answer against ground truth on all five criteria.
+
+    All five criteria read ``combined_answer`` -- every answer the candidate has
+    given for this question so far, joined with blank lines by the caller.
+
+    Cumulative is right for correctness and completeness: a follow-up exists to
+    pull out facts the first answer missed, so recall must be measured over the
+    whole exchange. It is also right for the rubric, provided the join keeps
+    paragraph boundaries intact -- the evaluator then reads a structured
+    multi-paragraph response and credits the candidate's strongest explanation,
+    instead of scoring communication on whichever short utterance happened to
+    land last.
+    """
+    logger.step("run_evaluation", f"Question: {main_question[:60]}")
 
     default_llm = (
         resolve_resilient_llm(llm, temperature=temperature)
@@ -55,8 +67,8 @@ async def run_evaluation(
     )
 
     invoke_input = {
-        "question": question,
-        "answer": answer,
+        "question": main_question,
+        "answer": combined_answer,
         "ground_truth": ground_truth,
     }
 
@@ -74,10 +86,13 @@ async def run_evaluation(
         # then intersect (which needs both).
         ref_claims, answer_claims = await asyncio.gather(
             _reference_claims(),
-            claims.decompose(answer, llm_claim_verify),
+            # use_cache=False: a candidate answer is unique to one turn, so a
+            # stored decomposition could never be read again -- it would only
+            # grow the ground-truth claim collection with dead rows.
+            claims.decompose(combined_answer, llm_claim_verify, use_cache=False),
         )
         intersection = await claims.intersect(
-            question, ref_claims, answer_claims, llm_claim_verify
+            main_question, ref_claims, answer_claims, llm_claim_verify
         )
         return ref_claims, answer_claims, intersection
 
@@ -101,9 +116,9 @@ async def run_evaluation(
     }
 
     report = EvaluationReport(
-        question=question,
+        question=main_question,
         ground_truth=ground_truth,
-        answer=answer,
+        answer=combined_answer,
         results=results,
     )
 

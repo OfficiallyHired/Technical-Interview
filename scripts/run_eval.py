@@ -70,7 +70,13 @@ def load_from_file(path: str) -> dict:
     for key in ("question", "ground_truth", "answer"):
         if key not in data:
             raise KeyError(f"JSON file must contain key '{key}'")
-    return data
+    # run_evaluation names these main_question/combined_answer; the on-disk
+    # fixture format is unchanged.
+    return {
+        "main_question": data["question"],
+        "ground_truth": data["ground_truth"],
+        "combined_answer": data["answer"],
+    }
 
 
 async def main() -> None:
@@ -80,9 +86,9 @@ async def main() -> None:
         data = load_from_file(args.file)
     elif args.question and args.ground_truth and args.answer:
         data = {
-            "question": args.question,
+            "main_question": args.question,
             "ground_truth": args.ground_truth,
-            "answer": args.answer,
+            "combined_answer": args.answer,
         }
     else:
         print("Provide --question/--ground-truth/--answer, or --file.", file=sys.stderr)

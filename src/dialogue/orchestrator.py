@@ -111,7 +111,12 @@ class Interviewer:
             raise RuntimeError("Interview is already finished")
 
         self.state.current_history.append(answer)
-        combined = " ".join(self.state.current_history)
+        # Blank line, not a bare space. This separator is what lets every
+        # criterion -- rubric included -- score the accumulated answer: the
+        # evaluator reads distinct paragraphs instead of one run-on blob, which
+        # is both what atomic-claim decomposition needs and what keeps a strong
+        # opening answer from being erased by a short final follow-up.
+        combined = "\n\n".join(self.state.current_history)
 
         report = await run_evaluation(
             current.text, current.ground_truth, combined, llm=self._eval_model
