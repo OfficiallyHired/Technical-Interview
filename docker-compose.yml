@@ -72,7 +72,7 @@ services:
     # Lowercase is not a style choice: Docker rejects an image reference with
     # an uppercase repository name outright. Container names may carry it.
     image: technical-ai-service
-    container_name: Technical-AI-Service
+    container_name: technical-ai-service
     # Real PID 1: reaps zombies and forwards SIGTERM, so embedded Weaviate
     # gets a clean shutdown instead of being killed with the container.
     init: true
