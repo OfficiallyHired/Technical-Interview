@@ -21,7 +21,7 @@ services:
       context: .
       target: seeder
     image: interview-ai-seeder
-    container_name: interview-seeder
+    # container_name: interview-seeder
     init: true
     env_file: .env
     environment:
@@ -72,7 +72,7 @@ services:
     # Lowercase is not a style choice: Docker rejects an image reference with
     # an uppercase repository name outright. Container names may carry it.
     image: technical-ai-service
-    container_name: technical-ai-service
+    # container_name: technical-ai-service
     # Real PID 1: reaps zombies and forwards SIGTERM, so embedded Weaviate
     # gets a clean shutdown instead of being killed with the container.
     init: true
@@ -102,6 +102,7 @@ services:
       LLM_BASE_URL: http://host.docker.internal:8080/v1
       FALLBACK_LLM_BASE_URL: http://host.docker.internal:8080/v1
       EMBEDDING_FALLBACK_BASE_URL: http://host.docker.internal:8081/v1
+      TECHNICAL_ROOT_PATH: /technical
     # Linux does not provide host.docker.internal by default.
     extra_hosts:
       - "host.docker.internal:host-gateway"
