@@ -274,6 +274,7 @@ tests/
 # Generated question-bank preprocessing and deduplication artifacts
 data/deduplication/
 data/processed/question_bank/
+data/qbank_cleaning/
 papers/
 
 .agents/
