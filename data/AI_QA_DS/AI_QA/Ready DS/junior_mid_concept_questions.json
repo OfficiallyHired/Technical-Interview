@@ -1,0 +1,2995 @@
+[
+  {
+    "id": "devinterview_8d41f33e9f23faec",
+    "question": "Explain user-based and item-based collaborative filtering.",
+    "answer": "Collaborative Filtering is a popular approach in recommendation systems that harnesses user interactions to make personalized suggestions.\nIn User-Based and Item-Based CF, distinct methods are used to establish correlations among users and items to predict ratings.\nUser-Based CF\nHere, the idea is to find users similar to the target user and recommend items that they have liked.\nWorkflow:\nMeasure similarity among users.\nSelect users who are most similar to the target user.\nRecommend items highly rated by those selected users, but not yet rated by the target user.\nMeasure of Similarity: Common metrics for user-user similarity include Pearson Correlation Coefficient and Cosine Similarity.\nAdvantages:\nSimplicity in both form and calculation.\nIntuitiveness: People who are similar tend to like similar items.\nDecent accuracy especially with ample user-item interaction data and in small to medium-sized systems.\nDrawbacks:\nSparsity: Even in popular systems, the users’ ratings on items may be limited.\nDisplaying a user’s profile in real-time to make recommendations can be less practical because of the computational overhead.\nItem-Based CF\nIn this approach, the strategy is to recommend items similar to those the target user has liked or interacted with.\nWorkflow:\nCompute the similarity between items.\nIdentify the items the target user has interacted with.\nRecommend items similar to those the user has already engaged with.\nMeasure of Similarity: Common metrics for item-item similarity include Cosine Similarity and Adjusted Cosine. The Adjusted Cosine accounts for the user’s average rating.\nAdvantages:\nLess affected by sparsity compared to user-based CF. This is because item-based recommendations depend on the item’s characteristics/similarities, which are usually more stable than the user’s preferences.\nStability: Recommendations don’t change when new users join the system, unlike user-based CF.\nPracticality: Calculations can be pre-computed, reducing real-time computational demands.\nDrawbacks:\nConstructing an item-item matrix is computationally intensive, especially if the item set is large. This can make real-time updates and computations impractical.\nCode Example: User-User Similarity with Cosine Metric\nHere is the Python code:\nfrom sklearn.metrics.pairwise import cosine_similarity\n\n# Assume `user_rated_matrix` is a matrix with users as rows and items as columns, denoting user ratings.\n# Selecting two users, num_users denotes the total number of users.\nuser1_ratings = user_rated_matrix[0]\nuser2_ratings = user_rated_matrix[1]\n\n# Computing cosine similarity\nsimilarity = cosine_similarity([user1_ratings, user2_ratings])\n\nprint(f\"Cosine similarity between user 1 and 2: {similarity[0, 1]}\")\nCode Example: Item-Item Similarity with Adjusted Cosine Metric\nHere is the Python code:\nimport numpy as np\n\n# To calculate similarity, we use the formula: A-Cos(i, j) = Cos(i, j) - (average rating of item i - average rating of item j)\nitem_ratings = np.array([[5, 4, 4, 3, 0], [0, 3, 5, 4, 3]])\n\n# Calculating the average rating for all items\navg_ratings = np.mean(item_ratings, axis=0)\n\n# Calculating the centered ratings\ncentered_ratings = item_ratings - avg_ratings\n\n# Compute similarity using centered ratings\nsimilarity = cosine_similarity(centered_ratings.T)\n\n()",
+    "ancestors": [
+      "recommender_system",
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 3294,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Collaborative Filtering is a popular approach in recommendation systems that harnesses user interactions to make personalized suggestions."
+      },
+      {
+        "id": "c2",
+        "text": "User-Based and Item-Based Collaborative Filtering use distinct methods to establish correlations among users and items to predict ratings."
+      },
+      {
+        "id": "c3",
+        "text": "User-Based Collaborative Filtering finds users similar to the target user and recommends items that those similar users have liked."
+      },
+      {
+        "id": "c4",
+        "text": "In User-Based CF, similarity among users is measured as a first step."
+      },
+      {
+        "id": "c5",
+        "text": "In User-Based CF, the most similar users to the target user are selected."
+      },
+      {
+        "id": "c6",
+        "text": "In User-Based CF, items highly rated by the selected similar users but not yet rated by the target user are recommended."
+      },
+      {
+        "id": "c7",
+        "text": "Common metrics for user-user similarity include Pearson Correlation Coefficient and Cosine Similarity."
+      },
+      {
+        "id": "c8",
+        "text": "User-Based CF is simple in both form and calculation."
+      },
+      {
+        "id": "c9",
+        "text": "User-Based CF is intuitive because people who are similar tend to like similar items."
+      },
+      {
+        "id": "c10",
+        "text": "User-Based CF can achieve decent accuracy especially with ample user-item interaction data and in small to medium-sized systems."
+      },
+      {
+        "id": "c11",
+        "text": "Sparsity is a drawback of User-Based CF because users’ ratings on items may be limited even in popular systems."
+      },
+      {
+        "id": "c12",
+        "text": "Real-time recommendation using a user’s profile can be less practical in User-Based CF due to computational overhead."
+      },
+      {
+        "id": "c13",
+        "text": "Item-Based Collaborative Filtering recommends items similar to those the target user has liked or interacted with."
+      },
+      {
+        "id": "c14",
+        "text": "In Item-Based CF, similarity between items is computed."
+      },
+      {
+        "id": "c15",
+        "text": "In Item-Based CF, the items the target user has interacted with are identified."
+      },
+      {
+        "id": "c16",
+        "text": "In Item-Based CF, items similar to those the user has already engaged with are recommended."
+      },
+      {
+        "id": "c17",
+        "text": "Common metrics for item-item similarity include Cosine Similarity and Adjusted Cosine."
+      },
+      {
+        "id": "c18",
+        "text": "The Adjusted Cosine similarity metric accounts for the user’s average rating."
+      },
+      {
+        "id": "c19",
+        "text": "Item-Based CF is less affected by sparsity compared to User-Based CF because item characteristics/similarities are usually more stable than user preferences."
+      },
+      {
+        "id": "c20",
+        "text": "Item-Based CF provides stability because recommendations do not change when new users join the system, unlike User-Based CF."
+      },
+      {
+        "id": "c21",
+        "text": "Item-Based CF calculations can be pre-computed, reducing real-time computational demands."
+      },
+      {
+        "id": "c22",
+        "text": "Constructing an item-item similarity matrix is computationally intensive, especially when the item set is large."
+      },
+      {
+        "id": "c23",
+        "text": "The computational intensity of constructing an item-item matrix can make real-time updates and computations impractical."
+      },
+      {
+        "id": "c24",
+        "text": "The Python code example for user-user similarity uses sklearn.metrics.pairwise.cosine_similarity."
+      },
+      {
+        "id": "c25",
+        "text": "The code assumes user_rated_matrix is a matrix with users as rows and items as columns representing user ratings."
+      },
+      {
+        "id": "c26",
+        "text": "The code extracts the first two users’ rating vectors as user1_ratings and user2_ratings."
+      },
+      {
+        "id": "c27",
+        "text": "The code computes cosine similarity between the two users’ rating vectors."
+      },
+      {
+        "id": "c28",
+        "text": "The code prints the cosine similarity value between user 1 and user 2."
+      },
+      {
+        "id": "c29",
+        "text": "The Python code example for item-item similarity uses NumPy."
+      },
+      {
+        "id": "c30",
+        "text": "The code computes the average rating for each item using np.mean with axis=0."
+      },
+      {
+        "id": "c31",
+        "text": "The code centers item ratings by subtracting the item average ratings from the original ratings."
+      },
+      {
+        "id": "c32",
+        "text": "The code computes item-item similarity using cosine_similarity on the transposed centered ratings matrix."
+      },
+      {
+        "id": "c33",
+        "text": "The adjusted cosine similarity formula described subtracts the difference between average ratings of two items from their cosine similarity."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "interview_questions_processed.json",
+      "source_index": 194,
+      "completed_at": "2026-08-19T19:18:07.534455+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/recommendation-systems-interview-questions/",
+    "source_title": "Recommendation Systems Interview Questions",
+    "source_focus": "Recommendation Systems",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "collaborative_filtering",
+    "topics": [
+      "collaborative_filtering"
+    ],
+    "topic_labels": [
+      "Collaborative Filtering"
+    ],
+    "topic_scores": {
+      "collaborative_filtering": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_semantic",
+    "categories": {
+      "concept": [
+        "collaborative_filtering"
+      ]
+    }
+  },
+  {
+    "id": "437f77926fd49d94",
+    "question": "Explain how LightGBM deals with overfitting.",
+    "answer": "LightGBM addresses overfitting using an approach unique to its architecture. By leveraging both regularization techniques and specialized splitting methods, it effectively minimizes these risks.\nSpecific Overfitting Features\nMax Delta Step: Also known as “maximum difference allowed,”\nδ\n, this mechanism constrains the updates made to the leaf values, mitigating overfitting by avoiding steep changes.\nXGBoost-like Constraints: LightGBM shares parameters with XGBoost, such as max depth and min data in leaf, to exercise control over tree growth.\nBagging: Also known as repeated subsampling, LightGBM randomly selects a subset of data for tree construction. This technique emulates the “forest” in “random forest,” reducing overfitting by introducing variety among trees.\nBounded Split Value: LightGBM limits the range wherein it considers a feature’s split points, based on quantiles. This strategy shuns overfitting by focusing on more stable points for the split.\nEarly Stopping: Through periodic validation evaluation, LightGBM can terminate model training, arresting overfitting when the validation metrics start to degrade.\nLeaf-wise Tree Construction: By building trees in a “leaf-wise” fashion, LightGBM prioritizes the branches that yield the most immediate gain.\nPost-Pruning: The framework employs a variation of post-trigger light top-down global binary tree reduction, which helps “prune” the tree of insignificantly contributing nodes.\nCategorical Feature Support: For categorical features, LightGBM applies a specialized algorithm, the “DType” algorithm, to enhance performance and diminish model complexity.\nImproved Feature Fraction Handling: LightGBM’s enhanced feature fraction mechanism further dampens the risk of overfitting.\nExclusive Feature Bundles: Utilizing in-built routines, LightGBM can discern an optimal combination of features that enhances generalization.\nRate-Monitored Learning: By gauging the learning rate, the model stays on course, avoiding rapid or over-vigorous updates.\nContinuous Validation: Through continuous validation, akin to ‘n-fold cross-validation’, LightGBM can gauge out-of-sample performance at each training interval, combating overfitting behaviors.\nHessian-Aware Split Evaluation: Incorporating Hessian (second-order derivative) in split evaluations turns LightGBM into a more “sensitive” learner, adept at steering clear of overfitting vulnerabilities.\nAvoiding Overfitting with Simulations\nLightGBM offers stochastic gradient boosting (SGB) and dropouts, two proven techniques that arrest overfitting with ease. The toolset is armed with benchmarking mechanisms that accurately compute optimal dropout probabilities, enriching the model’s protective shell.\nRegularization Modules\nL1 (Lasso): By favoring models with fewer, non-zero weighted features, L1 helps stop overfitting.\nL2 (Ridge): Encouraging balance, L2 regularization ensures all features play their part, thwarting dominance by a select few.\nBoth these regularizers necessitate a penalty coefficient, designated as\nλ\n. The built-in Cross-Entropy function doubles up as a consistent regularizer as it is penalized by the\nλ\nvalue.\nAdvanced Regularization\nLightGBM does not shy away from the incorporating advanced ensemble techniques, such as ‘secondary constraints’ by building sub-models at certain training phases to strengthen models’ defenses against overfitting.\nCross-Validation for Overfitting Prevention\nWhen you are unsure of the best method in your business, cross-validation (CV) is typically the gold standard. Both LightGBM and XGBoost offer functionalities for automatic cross-validation, but LightGBM also proposes a manual trial if you have the specifics in mind. Whether you pick stratified or time-based CV, LightGBM facilitates a range of split-generating tools, allowing you a plethora of setups to test out.\nUltimately, as the safeguarding procedures underline, LightGBM is a trailblazer, aggressively innovative in battling overfitting and never ceased in its orientation toward best-in-class predictive consistency.",
+    "ancestors": [
+      "gradient_boosting",
+      "model_evaluation",
+      "decision_tree",
+      "ensemble_methods",
+      "machine_learning",
+      "supervised_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 4059,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "LightGBM addresses overfitting using an approach unique to its architecture."
+      },
+      {
+        "id": "c2",
+        "text": "LightGBM leverages regularization techniques to minimize overfitting."
+      },
+      {
+        "id": "c3",
+        "text": "LightGBM leverages specialized splitting methods to minimize overfitting."
+      },
+      {
+        "id": "c4",
+        "text": "LightGBM includes a Max Delta Step mechanism that constrains updates to leaf values."
+      },
+      {
+        "id": "c5",
+        "text": "Max Delta Step mitigates overfitting by avoiding steep changes in leaf values."
+      },
+      {
+        "id": "c6",
+        "text": "LightGBM shares parameters with XGBoost such as max depth and min data in leaf."
+      },
+      {
+        "id": "c7",
+        "text": "These shared parameters are used to control tree growth and reduce overfitting."
+      },
+      {
+        "id": "c8",
+        "text": "LightGBM uses bagging (repeated subsampling) by randomly selecting a subset of data for each tree."
+      },
+      {
+        "id": "c9",
+        "text": "Bagging reduces overfitting by introducing variety among trees."
+      },
+      {
+        "id": "c10",
+        "text": "LightGBM limits the range of feature split points based on quantiles (Bounded Split Value)."
+      },
+      {
+        "id": "c11",
+        "text": "Limiting split points to quantile-based ranges helps prevent overfitting by focusing on stable split points."
+      },
+      {
+        "id": "c12",
+        "text": "LightGBM supports early stopping through periodic validation evaluation."
+      },
+      {
+        "id": "c13",
+        "text": "Early stopping terminates training when validation metrics degrade, preventing overfitting."
+      },
+      {
+        "id": "c14",
+        "text": "LightGBM builds trees leaf-wise, prioritizing branches with the most immediate gain."
+      },
+      {
+        "id": "c15",
+        "text": "Leaf-wise tree construction can affect overfitting behavior."
+      },
+      {
+        "id": "c16",
+        "text": "LightGBM employs post-pruning using a variation of top-down global binary tree reduction."
+      },
+      {
+        "id": "c17",
+        "text": "Post-pruning removes insignificantly contributing nodes, helping to reduce overfitting."
+      },
+      {
+        "id": "c18",
+        "text": "LightGBM applies a specialized algorithm called “DType” for categorical features."
+      },
+      {
+        "id": "c19",
+        "text": "The DType algorithm enhances performance and diminishes model complexity for categorical features."
+      },
+      {
+        "id": "c20",
+        "text": "LightGBM has an enhanced feature fraction mechanism."
+      },
+      {
+        "id": "c21",
+        "text": "The enhanced feature fraction mechanism dampens the risk of overfitting."
+      },
+      {
+        "id": "c22",
+        "text": "LightGBM can create exclusive feature bundles to improve generalization."
+      },
+      {
+        "id": "c23",
+        "text": "Exclusive feature bundles enhance generalization and help prevent overfitting."
+      },
+      {
+        "id": "c24",
+        "text": "LightGBM monitors the learning rate during training."
+      },
+      {
+        "id": "c25",
+        "text": "Rate-monitored learning helps avoid rapid or overly aggressive updates that could cause overfitting."
+      },
+      {
+        "id": "c26",
+        "text": "LightGBM performs continuous validation similar to n-fold cross-validation."
+      },
+      {
+        "id": "c27",
+        "text": "Continuous validation gauges out-of-sample performance at each training interval, combating overfitting."
+      },
+      {
+        "id": "c28",
+        "text": "LightGBM incorporates Hessian (second-order derivative) information in split evaluation."
+      },
+      {
+        "id": "c29",
+        "text": "Hessian-aware split evaluation makes the learner more sensitive and helps avoid overfitting."
+      },
+      {
+        "id": "c30",
+        "text": "LightGBM offers stochastic gradient boosting (SGB) as a technique to arrest overfitting."
+      },
+      {
+        "id": "c31",
+        "text": "LightGBM offers dropout as a technique to arrest overfitting."
+      },
+      {
+        "id": "c32",
+        "text": "LightGBM includes benchmarking mechanisms to compute optimal dropout probabilities."
+      },
+      {
+        "id": "c33",
+        "text": "LightGBM includes L1 regularization (Lasso) which favors models with fewer non-zero weighted features."
+      },
+      {
+        "id": "c34",
+        "text": "L1 regularization helps stop overfitting."
+      },
+      {
+        "id": "c35",
+        "text": "LightGBM includes L2 regularization (Ridge) which encourages balance among features."
+      },
+      {
+        "id": "c36",
+        "text": "L2 regularization helps prevent dominance by a few features and reduces overfitting."
+      },
+      {
+        "id": "c37",
+        "text": "Both L1 and L2 regularizers require a penalty coefficient λ."
+      },
+      {
+        "id": "c38",
+        "text": "LightGBM’s built-in cross-entropy loss is penalized by λ, acting as a regularizer."
+      },
+      {
+        "id": "c39",
+        "text": "LightGBM can incorporate advanced ensemble techniques such as secondary constraints by building sub-models at certain training phases."
+      },
+      {
+        "id": "c40",
+        "text": "These secondary constraints strengthen defenses against overfitting."
+      },
+      {
+        "id": "c41",
+        "text": "LightGBM provides automatic cross-validation functionality."
+      },
+      {
+        "id": "c42",
+        "text": "LightGBM also allows manual cross-validation setups."
+      },
+      {
+        "id": "c43",
+        "text": "LightGBM supports stratified and time-based cross-validation splits."
+      },
+      {
+        "id": "c44",
+        "text": "LightGBM facilitates a range of split-generating tools for cross-validation."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "ai_interview_questions_production.json",
+      "source_index": 371,
+      "completed_at": "2026-08-19T11:15:53.648920+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/light-gbm-interview-questions/",
+    "source_title": "LightGBM Interview Questions",
+    "source_focus": "lightgbm",
+    "seniority": [
+      "mid"
+    ],
+    "primary_topic": "lightgbm",
+    "topics": [
+      "lightgbm",
+      "overfitting"
+    ],
+    "topic_labels": [
+      "LightGBM",
+      "Overfitting"
+    ],
+    "topic_scores": {
+      "lightgbm": 1.0,
+      "overfitting": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_lexical_subcategory",
+    "categories": {
+      "framework": [
+        "lightgbm"
+      ],
+      "concept": [
+        "overfitting"
+      ]
+    }
+  },
+  {
+    "id": "cce8722bfacfdb8b",
+    "question": "Distinguish between supervised and unsupervised learning.",
+    "answer": "Supervised Learning and Unsupervised Learning are two primary paradigms in machine learning. They differ in data requirements, learning methods, and applications.\nSupervised Learning\nIn Supervised Learning, the model is trained on labeled data, making it responsible for learning the mapping from input to output.\nThis discipline is characterized by:\nTraining Dataset: A labeled dataset where both input and output are provided.\nLearning Objective: To minimize the discrepancy between predicted and actual outputs.\nPrediction Strategy: Based on previously seen examples.\nApplications: Vast, ranging from image recognition and text categorization to regression tasks.\nCommon Algorithms in Supervised Learning\nClassification: Utilized when the output is a category or a label, e.g., spam prediction.\nDecision Trees, Random Forest, k-nearest neighbors (k-NN), Support Vector Machines (SVM)\nRegression: Ideal for predicting continuous-valued outputs, such as house prices.\nLinear Regression, Polynomial Regression, Ridge Regression, Lasso Regression\nSequence Generation: Used in sequential data tasks, providing future steps.\nRecurrent Neural Networks (RNN), Long Short-Term Memory (LSTM)\nTime-Series Forecasting: Specialized in making predictions based on historical data.\nAutoregressive Integrated Moving Average (ARIMA), Gradient Boosting Machines (GBM) including XGBoost and LightGBM\nAnomaly Detection: Identifies rare data points that can be indicative of errors.\nOne-Class SVM, Isolation Forest, Local Outlier Factor (LOF)\nObject Detection: Deals with locating and classifying objects within given images.\nFaster R-CNN, You Only Look Once (YOLO)\nUnsupervised Learning\nUnsupervised Learning doesn’t rely on labeled output data. Instead, it aims to extract meaningful patterns or structures from the input data alone.\nThis discipline is characterized by:\nOutcomes: Discovering hidden patterns, reducing dimensionality, and grouping data.\nLearning Paradigm: Self-organization based on data features.\nCommon Algorithms in Unsupervised Learning\nClustering: Divides data into groups based on similarities.\nk-Means, Hierarchical Clustering, DBSCAN\nDimensionality Reduction: Focuses on compressing data into lower-dimensional spaces.\nPrincipal Component Analysis (PCA), t-Distributed Stochastic Neighbor Embedding (t-SNE)\nDensity Estimation: Determines the distribution of data within the feature space.\nGaussian Mixture Models (GMM), Kernel Density Estimation (KDE)\nAssociation Rule Learning: For discovering interesting relations between features in large datasets.\nApriori, Eclat\nGenerative Adversarial Networks (GANs): A framework for generating data using two competing neural networks.\nGANs, Variational Autoencoders (VAEs)\nSelf-Organizing Maps (SOMs): Implementations of neural networks focused on clustering and visualization.\nSOMs\nExpectation-Maximization (EM): A method used to estimate the parameters of statistical models even when there are unobserved data points.\nMixture models using EM for cluster estimation such as Gaussian Mixture Model (GMM)\nHybrid Techniques\nWhile Hybrid Models integrate both supervised and unsupervised techniques, the learning is based on feedback from the environment or expertise from specialized domains.\nThis interaction often involves semi-structured datasets, where some data is labeled, and others are not. Techniques that blur the line between these two paradigms are known as semi-supervised.\nSemi-supervised Learning: Utilizes a combination of labeled and unlabeled data. Techniques focus on leveraging the collective information from both types.\nLabel Propagation, Co-Training\nReinforcement Learning: The learning system, known as the agent, makes decisions within an environment, aiming to maximize some notion of cumulative reward.\nQ-Learning, Deep Q-Networks (DQN)",
+    "ancestors": [
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 3813,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Supervised learning and unsupervised learning are two primary paradigms in machine learning."
+      },
+      {
+        "id": "c2",
+        "text": "Supervised learning trains a model on labeled data."
+      },
+      {
+        "id": "c3",
+        "text": "In supervised learning, the model learns a mapping from input to output."
+      },
+      {
+        "id": "c4",
+        "text": "A supervised learning training dataset contains both input and output labels."
+      },
+      {
+        "id": "c5",
+        "text": "The learning objective in supervised learning is to minimize the discrepancy between predicted and actual outputs."
+      },
+      {
+        "id": "c6",
+        "text": "Supervised learning prediction strategy is based on previously seen examples."
+      },
+      {
+        "id": "c7",
+        "text": "Supervised learning applications include image recognition, text categorization, and regression tasks."
+      },
+      {
+        "id": "c8",
+        "text": "Classification is a supervised learning task where the output is a categorical label."
+      },
+      {
+        "id": "c9",
+        "text": "Example of a classification task is spam prediction."
+      },
+      {
+        "id": "c10",
+        "text": "Decision trees are a supervised learning algorithm for classification and regression."
+      },
+      {
+        "id": "c11",
+        "text": "Random forest is a supervised learning algorithm."
+      },
+      {
+        "id": "c12",
+        "text": "k-nearest neighbors (k-NN) is a supervised learning algorithm."
+      },
+      {
+        "id": "c13",
+        "text": "Support vector machines (SVM) is a supervised learning algorithm."
+      },
+      {
+        "id": "c14",
+        "text": "Regression is a supervised learning task for predicting continuous-valued outputs."
+      },
+      {
+        "id": "c15",
+        "text": "Example of regression is predicting house prices."
+      },
+      {
+        "id": "c16",
+        "text": "Linear regression is a supervised learning algorithm for regression."
+      },
+      {
+        "id": "c17",
+        "text": "Polynomial regression is a supervised learning algorithm."
+      },
+      {
+        "id": "c18",
+        "text": "Ridge regression is a supervised learning algorithm."
+      },
+      {
+        "id": "c19",
+        "text": "Lasso regression is a supervised learning algorithm."
+      },
+      {
+        "id": "c20",
+        "text": "Sequence generation is a supervised learning task for sequential data."
+      },
+      {
+        "id": "c21",
+        "text": "Recurrent neural networks (RNN) are used for sequence generation."
+      },
+      {
+        "id": "c22",
+        "text": "Long short-term memory (LSTM) networks are used for sequence generation."
+      },
+      {
+        "id": "c23",
+        "text": "Time-series forecasting is a supervised learning task based on historical data."
+      },
+      {
+        "id": "c24",
+        "text": "Autoregressive integrated moving average (ARIMA) is used for time-series forecasting."
+      },
+      {
+        "id": "c25",
+        "text": "Gradient boosting machines (GBM) including XGBoost and LightGBM are used for time-series forecasting."
+      },
+      {
+        "id": "c26",
+        "text": "Anomaly detection is a supervised learning task that identifies rare data points indicative of errors."
+      },
+      {
+        "id": "c27",
+        "text": "One-class SVM is an algorithm for anomaly detection."
+      },
+      {
+        "id": "c28",
+        "text": "Isolation forest is an algorithm for anomaly detection."
+      },
+      {
+        "id": "c29",
+        "text": "Local outlier factor (LOF) is an algorithm for anomaly detection."
+      },
+      {
+        "id": "c30",
+        "text": "Object detection is a supervised learning task that locates and classifies objects in images."
+      },
+      {
+        "id": "c31",
+        "text": "Faster R-CNN is an algorithm for object detection."
+      },
+      {
+        "id": "c32",
+        "text": "You Only Look Once (YOLO) is an algorithm for object detection."
+      },
+      {
+        "id": "c33",
+        "text": "Unsupervised learning does not rely on labeled output data."
+      },
+      {
+        "id": "c34",
+        "text": "Unsupervised learning aims to extract meaningful patterns or structures from input data alone."
+      },
+      {
+        "id": "c35",
+        "text": "Outcomes of unsupervised learning include discovering hidden patterns, reducing dimensionality, and grouping data."
+      },
+      {
+        "id": "c36",
+        "text": "The learning paradigm of unsupervised learning is self-organization based on data features."
+      },
+      {
+        "id": "c37",
+        "text": "Clustering is an unsupervised learning task that divides data into groups based on similarities."
+      },
+      {
+        "id": "c38",
+        "text": "k-means is a clustering algorithm."
+      },
+      {
+        "id": "c39",
+        "text": "Hierarchical clustering is a clustering algorithm."
+      },
+      {
+        "id": "c40",
+        "text": "DBSCAN is a clustering algorithm."
+      },
+      {
+        "id": "c41",
+        "text": "Dimensionality reduction is an unsupervised learning task that compresses data into lower-dimensional spaces."
+      },
+      {
+        "id": "c42",
+        "text": "Principal component analysis (PCA) is a dimensionality reduction technique."
+      },
+      {
+        "id": "c43",
+        "text": "t-Distributed Stochastic Neighbor Embedding (t-SNE) is a dimensionality reduction technique."
+      },
+      {
+        "id": "c44",
+        "text": "Density estimation is an unsupervised learning task that determines the distribution of data within the feature space."
+      },
+      {
+        "id": "c45",
+        "text": "Gaussian mixture models (GMM) are used for density estimation."
+      },
+      {
+        "id": "c46",
+        "text": "Kernel density estimation (KDE) is used for density estimation."
+      },
+      {
+        "id": "c47",
+        "text": "Association rule learning is an unsupervised task that discovers interesting relationships between features in large datasets."
+      },
+      {
+        "id": "c48",
+        "text": "Apriori is an algorithm for association rule learning."
+      },
+      {
+        "id": "c49",
+        "text": "Eclat is an algorithm for association rule learning."
+      },
+      {
+        "id": "c50",
+        "text": "Generative adversarial networks (GANs) are a framework for generating data using two competing neural networks."
+      },
+      {
+        "id": "c51",
+        "text": "Variational autoencoders (VAEs) are a generative model similar to GANs."
+      },
+      {
+        "id": "c52",
+        "text": "Self-organizing maps (SOMs) are neural networks focused on clustering and visualization."
+      },
+      {
+        "id": "c53",
+        "text": "Expectation-maximization (EM) is a method used to estimate parameters of statistical models with unobserved data."
+      },
+      {
+        "id": "c54",
+        "text": "EM can be used to estimate parameters of mixture models such as Gaussian mixture models."
+      },
+      {
+        "id": "c55",
+        "text": "Hybrid models integrate both supervised and unsupervised techniques."
+      },
+      {
+        "id": "c56",
+        "text": "Semi-supervised learning utilizes a combination of labeled and unlabeled data."
+      },
+      {
+        "id": "c57",
+        "text": "Label propagation is a semi-supervised learning technique."
+      },
+      {
+        "id": "c58",
+        "text": "Co-training is a semi-supervised learning technique."
+      },
+      {
+        "id": "c59",
+        "text": "Reinforcement learning is a learning system where an agent makes decisions within an environment to maximize cumulative reward."
+      },
+      {
+        "id": "c60",
+        "text": "Q-learning is a reinforcement learning algorithm."
+      },
+      {
+        "id": "c61",
+        "text": "Deep Q-networks (DQN) are a reinforcement learning algorithm."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "ai_interview_questions_production.json",
+      "source_index": 677,
+      "completed_at": "2026-08-19T11:21:06.187802+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/supervised-learning-interview-questions/",
+    "source_title": "Supervised Learning Interview Questions",
+    "source_focus": "supervised learning",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "supervised_learning",
+    "topics": [
+      "supervised_learning"
+    ],
+    "topic_labels": [
+      "Supervised Learning"
+    ],
+    "topic_scores": {
+      "supervised_learning": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_lexical_subcategory",
+    "categories": {
+      "concept": [
+        "supervised_learning"
+      ]
+    }
+  },
+  {
+    "id": "devinterview_0079d04ff98be9b4",
+    "question": "Explain the concept of a sparse autoencoder.",
+    "answer": "A sparse autoencoder is an extension of the basic autoencoder, which introduces a regularization mechanism to promote sparsity in the learned latent representations. This is achieved through a sparsity constraint that makes the majority of the hidden units or neurons nearly inactive.\nMechanism Behind Sparsity Constraint\nThe aim is to have most hidden neurons close to 0, enforcing a \\textbf{compression} of information.\nRegularization Method\nThe autoencoder’s cost function integrates an additional regularization term representing the KL divergence, a measure of the deviation of the hidden neurons’ average activation from a target sparsity level.\nThe modified cost function:\nL\ntotal\n=\nL\nreconstruction\n+\nλ\n∑\nj\n(\nρ\nlog\n⁡\nρ\nρ\n^\n+\n(\n1\n−\nρ\n)\nlog\n⁡\n1\n−\nρ\n1\n−\nρ\n^\n)\nWhere:\nL\nreconstruction\nis the reconstruction error\nλ\nis the sparsity trade-off hyperparameter\nρ\nis the targeted sparsity level (e.g., 0.05 for 5%)\nρ\n^\nj\nis the average activation of hidden unit\nj\nActivation Functions\nChoosing an appropriate activation function is crucial for ensuring the operation of the sparsity constraint. For example, specialized rectified linear units (ReLUs) such as the Kullback–Leibler (KL) divergence achieves sparsity control for encapsulating the activation function and the divergence term.\nTraining Strategies\nSeveral methods exist for training sparse autoencoders, with the most common one being backpropagation. Throughout a backpropagation-based training process, AD controllers and simpler optimizers like SGD help adjust neuron activations and their average levels according to the sparsity constraint.\nPractical Applications\nSparse autoencoders have seen success in various domains, such as anomaly detection, feature learning, and data visualization. Their ability to compress information through a reduced set of active neurons makes them an efficient choice for scenarios with limited data and computational resources.",
+    "ancestors": [
+      "neural_network",
+      "machine_learning",
+      "deep_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 1924,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "A sparse autoencoder is an extension of the basic autoencoder that adds a regularization mechanism to promote sparsity in its latent representations."
+      },
+      {
+        "id": "c2",
+        "text": "The sparsity mechanism encourages most hidden units or neurons to be nearly inactive."
+      },
+      {
+        "id": "c3",
+        "text": "The goal of a sparse autoencoder is to have the majority of hidden neuron activations close to zero, thereby compressing information."
+      },
+      {
+        "id": "c4",
+        "text": "The cost function of a sparse autoencoder includes an additional regularization term based on the Kullback–Leibler (KL) divergence."
+      },
+      {
+        "id": "c5",
+        "text": "The KL‑divergence term measures the deviation of each hidden unit’s average activation from a target sparsity level."
+      },
+      {
+        "id": "c6",
+        "text": "The total loss can be expressed as L_total = L_reconstruction + λ Σ_j ( ρ log (ρ/ρ̂_j) + (1‑ρ) log ((1‑ρ)/(1‑ρ̂_j)) )."
+      },
+      {
+        "id": "c7",
+        "text": "L_reconstruction denotes the reconstruction error of the autoencoder."
+      },
+      {
+        "id": "c8",
+        "text": "λ is a hyperparameter that controls the trade‑off between reconstruction error and the sparsity penalty."
+      },
+      {
+        "id": "c9",
+        "text": "ρ is the desired sparsity level, for example 0.05 corresponds to 5 % average activation."
+      },
+      {
+        "id": "c10",
+        "text": "ρ̂_j denotes the average activation of hidden unit j over the training data."
+      },
+      {
+        "id": "c11",
+        "text": "Using appropriate activation functions, such as rectified linear units (ReLUs), together with the KL‑divergence term helps enforce the sparsity constraint."
+      },
+      {
+        "id": "c12",
+        "text": "The most common training method for sparse autoencoders is backpropagation with optimizers such as stochastic gradient descent (SGD)."
+      },
+      {
+        "id": "c13",
+        "text": "Sparse autoencoders have been applied successfully to anomaly detection, feature learning, and data visualization."
+      },
+      {
+        "id": "c14",
+        "text": "Because they use only a small subset of active neurons, sparse autoencoders are efficient for tasks with limited data or computational resources."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "interview_questions_processed.json",
+      "source_index": 9,
+      "completed_at": "2026-08-19T19:15:03.781566+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/autoencoders-interview-questions/",
+    "source_title": "Autoencoders Interview Questions",
+    "source_focus": "Autoencoders",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "autoencoder",
+    "topics": [
+      "autoencoder",
+      "regularization"
+    ],
+    "topic_labels": [
+      "Autoencoder",
+      "Regularization"
+    ],
+    "topic_scores": {
+      "autoencoder": 1.0,
+      "regularization": 0.95
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_semantic",
+    "categories": {
+      "concept": [
+        "autoencoder",
+        "regularization"
+      ]
+    }
+  },
+  {
+    "id": "devinterview_aab5f5a3f607178a",
+    "question": "How does image resizing affect model performance?",
+    "answer": "Image resizing has substantial implications for both computational efficiency and model performance in computer vision applications. Let’s delve into the details.\nImpact on Convolutional Neural Networks\nConvolutional Neural Networks (CNNs) are the cornerstone of many computer vision models due to their ability to learn and detect features hierarchically.\nBenefit of Image Resizing for Efficiency\nComputational Efficiency: Resizing reduces the number of operations. Fewer pixels mean a shallower network may suffice without losing visual context.\nMemory Management: Smaller images require less memory, often fitting within device constraints.\nDrawbacks of Resizing\nInformation Loss: Shrinking images discards fine-grained details crucial in image understanding.\nSparse Receptive Field Coverage: Small input sizes can limit receptive fields, compromising global context understanding.\nOverfitting Risk: Extreme reductions can cause overfitting, especially with simpler models and limited data.\nTackling the Information Loss\nData Augmentation: Introduce image variations during training.\nProgressive Resizing: Start with smaller images, progressing to larger ones.\nMixed Scaled Batches: Train using a mix of image scales in each batch.\nOptimal Input Sizes\nEstablishing an optimal input size involves considering computational constraints and the need for high-resolution feature learning.\nFor real-time applications, such as self-driving cars, quick diagnostic systems, or embedded devices, practicality often demands smaller image sizes. Conversely, for image-specific tasks where detailed information is crucial, such as in pathology or astronomical image analysis, larger sizes are essential.\nCode Example: Image Resizing\nHere is the Python code:\nimport cv2\n\n# Load an image\nimage = cv2.imread('path_to_image.jpg')\n\n# Resize to specific dimensions\nresized_image = cv2.resize(image, (new_width, new_height))\n\n# Display\ncv2.imshow(\"Original Image\", image)\ncv2.imshow(\"Resized Image\", resized_image)\ncv2.waitKey(0)\ncv2.destroyAllWindows()",
+    "ancestors": [
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 2037,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Image resizing has substantial implications for both computational efficiency and model performance in computer vision applications."
+      },
+      {
+        "id": "c2",
+        "text": "Convolutional Neural Networks (CNNs) are the cornerstone of many computer vision models because they can learn and detect features hierarchically."
+      },
+      {
+        "id": "c3",
+        "text": "Resizing an image reduces the number of computational operations required by a model."
+      },
+      {
+        "id": "c4",
+        "text": "Fewer pixels can allow a shallower network to be sufficient without losing visual context."
+      },
+      {
+        "id": "c5",
+        "text": "Smaller images require less memory, often fitting within device constraints."
+      },
+      {
+        "id": "c6",
+        "text": "Shrinking images discards fine‑grained details that are crucial for image understanding."
+      },
+      {
+        "id": "c7",
+        "text": "Small input sizes can limit receptive field coverage, compromising global context understanding."
+      },
+      {
+        "id": "c8",
+        "text": "Extreme reductions in image size can cause overfitting, especially with simpler models and limited data."
+      },
+      {
+        "id": "c9",
+        "text": "Data augmentation introduces image variations during training to mitigate information loss."
+      },
+      {
+        "id": "c10",
+        "text": "Progressive resizing starts training with smaller images and later progresses to larger ones."
+      },
+      {
+        "id": "c11",
+        "text": "Mixed scaled batches train using a mix of image scales within each batch."
+      },
+      {
+        "id": "c12",
+        "text": "Choosing an optimal input size requires balancing computational constraints with the need for high‑resolution feature learning."
+      },
+      {
+        "id": "c13",
+        "text": "Real‑time applications such as self‑driving cars, quick diagnostic systems, or embedded devices often demand smaller image sizes for practicality."
+      },
+      {
+        "id": "c14",
+        "text": "Tasks that require detailed information, such as pathology or astronomical image analysis, benefit from larger image sizes."
+      },
+      {
+        "id": "c15",
+        "text": "The provided Python code uses cv2.imread to load an image, cv2.resize to resize it to specific dimensions, and cv2.imshow to display the original and resized images."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "interview_questions_processed.json",
+      "source_index": 30,
+      "completed_at": "2026-08-19T19:15:20.724704+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/computer-vision-interview-questions/",
+    "source_title": "Computer Vision Interview Questions",
+    "source_focus": "Computer Vision",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "data_preprocessing",
+    "topics": [
+      "data_preprocessing",
+      "computer_vision"
+    ],
+    "topic_labels": [
+      "Data Preprocessing",
+      "Computer Vision"
+    ],
+    "topic_scores": {
+      "data_preprocessing": 1.0,
+      "computer_vision": 0.95
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_semantic",
+    "categories": {
+      "concept": [
+        "data_preprocessing"
+      ],
+      "domain": [
+        "computer_vision"
+      ]
+    }
+  },
+  {
+    "id": "devinterview_68f3021b2cae3db5",
+    "question": "Explain the concept of a learning rate.",
+    "answer": "The learning rate is a hyperparameter that determines the size of the steps taken during the optimization process. It plays a crucial role in balancing the speed and accuracy of learning in iterative algorithms such as gradient descent.\nA higher learning rate results in faster convergence, but it’s more likely to cause divergence or oscillations. A lower learning rate is more stable but can be computationally expensive and slow.\nMathematics\nIn the gradient descent algorithm, the learning rate\nα\nscales the direction and magnitude of the update:\nNew Parameter\n=\nOld Parameter\n−\nα\n×\nGradient\nIn more advanced optimization algorithms, such as stochastic gradient descent, the learning rate can be further adapted based on previous updates.\nTuning the Learning Rate\nSelecting an appropriate learning rate is crucial for the success of optimization algorithms. It’s often tuned through experimentation or by leveraging methods such as learning rate schedules and automatic tuning techniques.\nLearning Rate Schedules\nA learning rate schedule dynamically adjusts the learning rate during training. Common strategies include:\nStep Decay: Reducing the learning rate at specific intervals or based on a predefined condition.\nExponential Decay: Gradually decreasing the learning rate after a certain number of iterations or epochs.\nAdaptive Methods: Modern optimization algorithms (e.g., AdaGrad, RMSprop, Adam) adjust the learning rate based on previous updates. These methods effectively act as adaptive learning rate schedules.\nAutomatic Learning Rate Tuning\nSeveral advanced techniques exist to automate the process of learning rate tuning:\nGrid Search and Random Search: Although not specific to learning rates, these techniques involve systematically or randomly exploring hyperparameter spaces. They can be computationally expensive.\nBayesian Optimization: This method models the hyperparameter space and uses surrogate models to decide the next set of hyperparameters to evaluate, reducing computational resources.\nHyperband and SuccessiveHalving: These techniques leverage a combination of random and grid search with a pruning mechanism to allocate resources more efficiently.\nCode Example: Learning Rate Schedules\nHere is the Python code:\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nnum_iterations = 100\nbase_learning_rate = 0.1\n\n# Step Decay\ndef step_decay(learning_rate, step_size, decay_rate, epoch):\n    return learning_rate * decay_rate ** (np.floor(epoch / step_size))\n\nstep_sizes = [25, 50, 75]\ndecay_rate = 0.5\n\nlearning_rates = [step_decay(base_learning_rate, step, decay_rate, np.arange(num_iterations))  step  step_sizes]\n\n\n ():\n     learning_rate * decay_rate ** epoch\n\ndecay_rate = \nlearning_rates_exp = [exponential_decay(base_learning_rate, decay_rate, epoch)  epoch  np.arange(num_iterations)]\n\nplt.plot(np.arange(num_iterations), learning_rates[], label=)\nplt.plot(np.arange(num_iterations), learning_rates[], label=)\nplt.plot(np.arange(num_iterations), learning_rates[], label=)\nplt.plot(np.arange(num_iterations), learning_rates_exp, label=)\nplt.xlabel()\nplt.ylabel()\nplt.title()\nplt.legend()\nplt.show()",
+    "ancestors": [],
+    "packs": [
+      "core"
+    ],
+    "answer_chars": 3135,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "The learning rate is a hyperparameter that determines the size of the steps taken during the optimization process."
+      },
+      {
+        "id": "c2",
+        "text": "The learning rate plays a crucial role in balancing the speed and accuracy of learning in iterative algorithms such as gradient descent."
+      },
+      {
+        "id": "c3",
+        "text": "A higher learning rate results in faster convergence."
+      },
+      {
+        "id": "c4",
+        "text": "A higher learning rate is more likely to cause divergence or oscillations."
+      },
+      {
+        "id": "c5",
+        "text": "A lower learning rate is more stable."
+      },
+      {
+        "id": "c6",
+        "text": "A lower learning rate can be computationally expensive and slow."
+      },
+      {
+        "id": "c7",
+        "text": "In the gradient descent algorithm, the learning rate α scales the direction and magnitude of the parameter update."
+      },
+      {
+        "id": "c8",
+        "text": "The gradient descent update rule is: new parameter = old parameter − α × gradient."
+      },
+      {
+        "id": "c9",
+        "text": "In stochastic gradient descent, the learning rate can be further adapted based on previous updates."
+      },
+      {
+        "id": "c10",
+        "text": "Selecting an appropriate learning rate is crucial for the success of optimization algorithms."
+      },
+      {
+        "id": "c11",
+        "text": "Learning rates are often tuned through experimentation."
+      },
+      {
+        "id": "c12",
+        "text": "Learning rates can be tuned by leveraging learning rate schedules."
+      },
+      {
+        "id": "c13",
+        "text": "Learning rates can be tuned by automatic tuning techniques."
+      },
+      {
+        "id": "c14",
+        "text": "A learning rate schedule dynamically adjusts the learning rate during training."
+      },
+      {
+        "id": "c15",
+        "text": "Step decay reduces the learning rate at specific intervals or based on a predefined condition."
+      },
+      {
+        "id": "c16",
+        "text": "Exponential decay gradually decreases the learning rate after a certain number of iterations or epochs."
+      },
+      {
+        "id": "c17",
+        "text": "Adaptive methods such as AdaGrad, RMSprop, and Adam adjust the learning rate based on previous updates."
+      },
+      {
+        "id": "c18",
+        "text": "Adaptive methods effectively act as adaptive learning rate schedules."
+      },
+      {
+        "id": "c19",
+        "text": "Grid search and random search involve systematically or randomly exploring hyperparameter spaces."
+      },
+      {
+        "id": "c20",
+        "text": "Grid search and random search can be computationally expensive."
+      },
+      {
+        "id": "c21",
+        "text": "Bayesian optimization models the hyperparameter space and uses surrogate models to decide the next set of hyperparameters to evaluate."
+      },
+      {
+        "id": "c22",
+        "text": "Bayesian optimization reduces computational resources compared to exhaustive search."
+      },
+      {
+        "id": "c23",
+        "text": "Hyperband and Successive Halving combine random and grid search with a pruning mechanism to allocate resources more efficiently."
+      },
+      {
+        "id": "c24",
+        "text": "The provided Python code defines a step_decay function that computes learning_rate * decay_rate ** floor(epoch / step_size)."
+      },
+      {
+        "id": "c25",
+        "text": "The code sets base_learning_rate to 0.1 and num_iterations to 100."
+      },
+      {
+        "id": "c26",
+        "text": "The code defines step_sizes as [25, 50, 75] and decay_rate as 0.5."
+      },
+      {
+        "id": "c27",
+        "text": "The code attempts to compute learning_rates using step_decay for each step size over the range of iterations."
+      },
+      {
+        "id": "c28",
+        "text": "The code defines an exponential_decay function (though incomplete) that would compute learning_rate * decay_rate ** epoch."
+      },
+      {
+        "id": "c29",
+        "text": "The code plots learning rates over iterations using matplotlib."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "interview_questions_processed.json",
+      "source_index": 149,
+      "completed_at": "2026-08-19T19:17:20.470288+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/optimization-interview-questions/",
+    "source_title": "Optimization Interview Questions",
+    "source_focus": "Optimization",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "optimization",
+    "topics": [
+      "optimization"
+    ],
+    "topic_labels": [
+      "Optimization"
+    ],
+    "topic_scores": {
+      "optimization": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_semantic",
+    "categories": {
+      "concept": [
+        "optimization"
+      ]
+    }
+  },
+  {
+    "id": "d699fe8dc530ea58",
+    "question": "How does a Decision Tree avoid overfitting?",
+    "answer": "Decision Trees employ strategies to prevent overfitting by ensuring a simpler, more generalized structure. This prevents the tree from becoming too complex and tailored to the training data, while maintaining its predictive accuracy.\nTechniques to Prevent Overfitting\nPruning\nDecision trees can be pruned, during or after construction, to remove unnecessary or redundant segments that are likely to result in overfitting.\nPruning can be conducted using:\nCost-Complexity Pruning: This method involves assigning a price to each leaf node and internal node. It starts with a large tree, and as the cost decreases, the trees are pruned, allowing only those nodes to be removed that result in lower costs.\nMinimum Cost-Complexity Pruning: This strategy prunes the tree by limiting the growth of nodes that are likely to increase overall tree complexity.\nCross-Validation and Advanced Techniques\nTo further combat overfitting, decision trees can be optimized using more advanced methodologies such as feature selection, ensemble methods like Random Forest or Gradient Boosting, and by experimenting with improved evaluation metrics.\nCode Example: Pruning a Decision Tree\nHere is the Python code:\nfrom sklearn.datasets import load_iris\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import train_test_split\nimport matplotlib.pyplot as plt\n\n# Load the iris dataset and split it into training and test sets\niris = load_iris()\nX, y = iris.data, iris.target\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=)\n\n# Create and fit a decision tree classifier using the Gini index for impurity measure\ndt = DecisionTreeClassifier(criterion='gini', random_state=42)\ndt.fit(X_train, y_train)\n\n\nplt.figure(figsize=(,))\nplot_tree(dt, filled=, feature_names=iris.feature_names, class_names=iris.target_names)\nplt.show()\n\n\npath = dt.cost_complexity_pruning_path(X_train, y_train)\nccp_alphas, impurities = path.ccp_alphas, path.impurities\ndts = []\n ccp_alpha  ccp_alphas:\n    dt = DecisionTreeClassifier(random_state=, ccp_alpha=ccp_alpha)\n    dt.fit(X_train, y_train)\n    dts.append(dt)\n\n\nplt.figure(figsize=(,))\nplot_tree(dts[], filled=, feature_names=iris.feature_names, class_names=iris.target_names)\nplt.show()",
+    "ancestors": [
+      "supervised_learning",
+      "model_evaluation",
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 2258,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Decision Trees employ strategies to prevent overfitting by ensuring a simpler, more generalized structure."
+      },
+      {
+        "id": "c2",
+        "text": "A simpler, more generalized structure prevents the tree from becoming too complex and tailored to the training data while maintaining predictive accuracy."
+      },
+      {
+        "id": "c3",
+        "text": "Pruning is a technique used to prevent overfitting in decision trees."
+      },
+      {
+        "id": "c4",
+        "text": "Decision trees can be pruned during construction."
+      },
+      {
+        "id": "c5",
+        "text": "Decision trees can be pruned after construction."
+      },
+      {
+        "id": "c6",
+        "text": "Pruning removes unnecessary or redundant segments that are likely to cause overfitting."
+      },
+      {
+        "id": "c7",
+        "text": "Cost-Complexity Pruning assigns a price to each leaf node and internal node."
+      },
+      {
+        "id": "c8",
+        "text": "Cost-Complexity Pruning starts with a large tree and prunes nodes as the cost decreases."
+      },
+      {
+        "id": "c9",
+        "text": "In Cost-Complexity Pruning, only nodes whose removal lowers the cost are pruned."
+      },
+      {
+        "id": "c10",
+        "text": "Minimum Cost-Complexity Pruning limits the growth of nodes that would increase overall tree complexity."
+      },
+      {
+        "id": "c11",
+        "text": "Cross-Validation can be used to combat overfitting in decision trees."
+      },
+      {
+        "id": "c12",
+        "text": "Feature selection can be used to combat overfitting in decision trees."
+      },
+      {
+        "id": "c13",
+        "text": "Ensemble methods such as Random Forest can be used to combat overfitting in decision trees."
+      },
+      {
+        "id": "c14",
+        "text": "Ensemble methods such as Gradient Boosting can be used to combat overfitting in decision trees."
+      },
+      {
+        "id": "c15",
+        "text": "Improving evaluation metrics can help combat overfitting in decision trees."
+      },
+      {
+        "id": "c16",
+        "text": "The provided Python code loads the iris dataset using sklearn.datasets.load_iris."
+      },
+      {
+        "id": "c17",
+        "text": "The code splits the iris data into training and test sets using sklearn.model_selection.train_test_split with test_size=0.3."
+      },
+      {
+        "id": "c18",
+        "text": "The code creates a DecisionTreeClassifier with criterion='gini' and random_state=42."
+      },
+      {
+        "id": "c19",
+        "text": "The classifier is fitted on the training data (X_train, y_train)."
+      },
+      {
+        "id": "c20",
+        "text": "The code visualizes the decision tree using plot_tree."
+      },
+      {
+        "id": "c21",
+        "text": "The code calls cost_complexity_pruning_path on the trained tree to obtain pruning alphas and impurities."
+      },
+      {
+        "id": "c22",
+        "text": "The code iterates over the alphas to train new DecisionTreeClassifier models with different ccp_alpha values."
+      },
+      {
+        "id": "c23",
+        "text": "The code visualizes each pruned tree using plot_tree."
+      },
+      {
+        "id": "c24",
+        "text": "The code imports matplotlib.pyplot as plt for plotting."
+      },
+      {
+        "id": "c25",
+        "text": "The code imports DecisionTreeClassifier from sklearn.tree."
+      },
+      {
+        "id": "c26",
+        "text": "The code imports load_iris from sklearn.datasets."
+      },
+      {
+        "id": "c27",
+        "text": "The code imports train_test_split from sklearn.model_selection."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "ai_interview_questions_production.json",
+      "source_index": 210,
+      "completed_at": "2026-08-19T11:13:19.775040+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/decision-tree-interview-questions/",
+    "source_title": "Decision Trees Interview Questions",
+    "source_focus": "decision trees",
+    "seniority": [
+      "mid"
+    ],
+    "primary_topic": "decision_tree",
+    "topics": [
+      "decision_tree",
+      "overfitting"
+    ],
+    "topic_labels": [
+      "Decision Tree",
+      "Overfitting"
+    ],
+    "topic_scores": {
+      "decision_tree": 1.0,
+      "overfitting": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_lexical_subcategory",
+    "categories": {
+      "concept": [
+        "decision_tree",
+        "overfitting"
+      ]
+    }
+  },
+  {
+    "id": "devinterview_851c95003b12cd18",
+    "question": "Explain the difference between hard and soft clustering.",
+    "answer": "Clustering is an unsupervised learning technique used to group similar data points. There are two primary methods for clustering: hard clustering and soft clustering.\nHard Clustering\nIn Hard Clustering, each data point either belongs to a single cluster or no cluster at all. It’s a discrete assignment.\nExample: K-means\nSoft Clustering\nSoft Clustering, on the other hand, allows for a data point to belong to multiple clusters with varying degrees of membership, usually expressed as probabilities.\nIt’s more of a continuous assignment of membership.\nExample: Expectation-Maximization (EM) algorithm, Gaussian Mixture Models (GMM)",
+    "ancestors": [
+      "unsupervised_learning",
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 631,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Clustering is an unsupervised learning technique used to group similar data points."
+      },
+      {
+        "id": "c2",
+        "text": "There are two primary methods for clustering: hard clustering and soft clustering."
+      },
+      {
+        "id": "c3",
+        "text": "In hard clustering, each data point belongs to a single cluster or no cluster at all."
+      },
+      {
+        "id": "c4",
+        "text": "Hard clustering uses a discrete assignment of data points to clusters."
+      },
+      {
+        "id": "c5",
+        "text": "K-means is an example of hard clustering."
+      },
+      {
+        "id": "c6",
+        "text": "In soft clustering, a data point can belong to multiple clusters."
+      },
+      {
+        "id": "c7",
+        "text": "In soft clustering, the degrees of membership are usually expressed as probabilities."
+      },
+      {
+        "id": "c8",
+        "text": "Soft clustering uses a continuous assignment of membership."
+      },
+      {
+        "id": "c9",
+        "text": "The Expectation-Maximization (EM) algorithm is an example of soft clustering."
+      },
+      {
+        "id": "c10",
+        "text": "Gaussian Mixture Models (GMM) are an example of soft clustering."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "interview_questions_processed.json",
+      "source_index": 16,
+      "completed_at": "2026-08-19T19:15:05.525823+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/cluster-analysis-interview-questions/",
+    "source_title": "Cluster Analysis Interview Questions",
+    "source_focus": "Cluster Analysis",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "clustering",
+    "topics": [
+      "clustering"
+    ],
+    "topic_labels": [
+      "Clustering"
+    ],
+    "topic_scores": {
+      "clustering": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_semantic",
+    "categories": {
+      "concept": [
+        "clustering"
+      ]
+    }
+  },
+  {
+    "id": "devinterview_a4df08896db8ef8c",
+    "question": "How does parameter sharing work in convolutional layers?",
+    "answer": "Parameter sharing is a fundamental aspect of Convolutional Neural Networks (CNN).\nCore Mechanism: Reducing Overfitting and Computational Costs\nParameter sharing minimizes overfitting and computational demands by using the same set of weights across different receptive fields in the input.\nOverfitting Reduction: Sharing parameters helps prevent models from learning noise or specific features that might be unique to certain areas or examples in the dataset.\nComputational Efficiency: By reusing weights during convolutions, CNNs significantly reduce the number of parameters to learn, leading to more efficient training and inference.\nPractical Implementation\nShared parameters in CNNs are established by using convolutional kernels (also called filters):\nA 1D kernel is essentially a single parameter, i.e., one weight.\nFor a 2D kernel, each unique position corresponds to one parameter, and the kernel’s dimensions determine the number of parameters.\nAnalogous to 2D kernels, 3D kernels provide parameter sharing in 3D convolutions.\nRecent developments showcase the use of hypercolumns and frustum-based convolutions for fine-grained feature extraction.\nParameter Sharing and Weight Tying\nIn CNNs, parameter sharing ensures that the same weights are used across different input regions. Moreover, in some CNN architectures, weight tying takes this a step further where the same weights are used across layers. Variants include input-to-state, state-to-state, and output-to-output weight tying.\nFor instance, in Recurrent and Auto-Regressive models:\nRNNs: The same weights are employed at each timestep, ensuring that past information is leveraged consistently across the sequence.\nLSTMs: They extend parameter sharing to memory cells, regulating the flow of cell state information across time and alongside other input modulators, such as input and forget gates.\nGRUs: Introduce combined memory and forget gate units that are regulated by the same weights.\nAuto-Regressive models, popular in time series and sequence tasks, iterate over their own predictions - generally one step at a time - to produce sequences. By sharing weights, these models can effectively exploit a unifying set of parameters for this tasks.\nUnfolding the Mechanism: Reconstruction and Activation\nUsing CNNs, we can understand how convolutional transformations unfold, effecting reconstruction and activation of the input data:\nLinear Transform: The input data matrix is linearly transformed, using pointwise products, with the kernel weights to generate a feature map.\nF\n[\ni\n,\nj\n]\n=\n∑\nm\n∑\nn\nI\n[\ni\n+\nm\n,\nj\n+\nn\n]\n∗\nK\n[\nm\n,\nn\n]\nReceptive Field Normalization: Input data within the receptive field is segmented and normed, and the normalized segments are pointwise multiplied with the kernel. Variants of normalizations include L1 and L2 norm.\nActivation: The convolutional output (pre-activation) can be passed through a non-linear activation function to introduce complex, non-linear representations in the data.\nA\n[\ni\n,\nj\n]\n=\nσ\n(\nF\n[\ni\n,\nj\n]\n)\nPooling and Stride Reduction: Through pooling and stride functions, the feature map is either compressed or spatially reduced. Pooling functions common to CNNs include max-pooling and average pooling.",
+    "ancestors": [
+      "neural_network",
+      "deep_learning",
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 3222,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Parameter sharing is a fundamental aspect of Convolutional Neural Networks (CNN)."
+      },
+      {
+        "id": "c2",
+        "text": "Parameter sharing reduces overfitting by using the same set of weights across different receptive fields in the input."
+      },
+      {
+        "id": "c3",
+        "text": "Parameter sharing reduces computational demands by reusing the same weights across different receptive fields."
+      },
+      {
+        "id": "c4",
+        "text": "Sharing parameters helps prevent models from learning noise or specific features that are unique to certain areas or examples in the dataset."
+      },
+      {
+        "id": "c5",
+        "text": "Reusing weights during convolutions significantly reduces the number of parameters to learn."
+      },
+      {
+        "id": "c6",
+        "text": "Reducing the number of parameters leads to more efficient training and inference."
+      },
+      {
+        "id": "c7",
+        "text": "In CNNs, shared parameters are established by using convolutional kernels (filters)."
+      },
+      {
+        "id": "c8",
+        "text": "A 1D convolutional kernel consists of a single weight (parameter)."
+      },
+      {
+        "id": "c9",
+        "text": "For a 2D convolutional kernel, each unique position corresponds to one parameter."
+      },
+      {
+        "id": "c10",
+        "text": "The number of parameters in a 2D kernel is determined by its dimensions (height and width)."
+      },
+      {
+        "id": "c11",
+        "text": "3D convolutional kernels provide parameter sharing in 3D convolutions, analogous to 2D kernels."
+      },
+      {
+        "id": "c12",
+        "text": "Recent developments use hypercolumns for fine-grained feature extraction."
+      },
+      {
+        "id": "c13",
+        "text": "Recent developments use frustum-based convolutions for fine-grained feature extraction."
+      },
+      {
+        "id": "c14",
+        "text": "In CNNs, parameter sharing ensures the same weights are used across different input regions."
+      },
+      {
+        "id": "c15",
+        "text": "In some CNN architectures, weight tying uses the same weights across layers."
+      },
+      {
+        "id": "c16",
+        "text": "Variants of weight tying include input-to-state, state-to-state, and output-to-output tying."
+      },
+      {
+        "id": "c17",
+        "text": "In recurrent neural networks (RNNs), the same weights are employed at each timestep."
+      },
+      {
+        "id": "c18",
+        "text": "Using the same weights at each timestep ensures past information is leveraged consistently across the sequence."
+      },
+      {
+        "id": "c19",
+        "text": "In Long Short-Term Memory networks (LSTMs), parameter sharing is extended to memory cells."
+      },
+      {
+        "id": "c20",
+        "text": "LSTMs regulate the flow of cell state information across time using shared weights."
+      },
+      {
+        "id": "c21",
+        "text": "LSTMs also share weights for input and forget gates."
+      },
+      {
+        "id": "c22",
+        "text": "In Gated Recurrent Units (GRUs), combined memory and forget gate units are regulated by the same weights."
+      },
+      {
+        "id": "c23",
+        "text": "Auto-regressive models share weights across time steps to produce sequences."
+      },
+      {
+        "id": "c24",
+        "text": "Weight sharing in auto-regressive models allows exploitation of a unifying set of parameters for sequence tasks."
+      },
+      {
+        "id": "c25",
+        "text": "In a convolution, the input data matrix is linearly transformed using pointwise products with kernel weights to generate a feature map."
+      },
+      {
+        "id": "c26",
+        "text": "The convolution operation can be expressed as F[i,j] = Σ_m Σ_n I[i+m, j+n] * K[m,n]."
+      },
+      {
+        "id": "c27",
+        "text": "Receptive field normalization segments input data within the receptive field and normalizes it before pointwise multiplication with the kernel."
+      },
+      {
+        "id": "c28",
+        "text": "L1 and L2 norms are variants of receptive field normalization."
+      },
+      {
+        "id": "c29",
+        "text": "The convolutional output can be passed through a non-linear activation function to introduce non-linear representations."
+      },
+      {
+        "id": "c30",
+        "text": "Common pooling functions in CNNs include max-pooling and average pooling."
+      },
+      {
+        "id": "c31",
+        "text": "Pooling and stride functions reduce spatial dimensions of the feature map."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "interview_questions_processed.json",
+      "source_index": 22,
+      "completed_at": "2026-08-19T19:15:13.632300+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/cnn-interview-questions/",
+    "source_title": "CNN Interview Questions",
+    "source_focus": "CNN",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "convolutional_neural_network",
+    "topics": [
+      "convolutional_neural_network"
+    ],
+    "topic_labels": [
+      "Convolutional Neural Network"
+    ],
+    "topic_scores": {
+      "convolutional_neural_network": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_semantic",
+    "categories": {
+      "concept": [
+        "convolutional_neural_network"
+      ]
+    }
+  },
+  {
+    "id": "devinterview_0c3df41ce2758a6d",
+    "question": "How does edge detection work in image analysis?",
+    "answer": "Edge detection methods aim to find the boundaries in images. This step is vital in various computer vision tasks, such as object recognition, where edge pixels help define shape and texture.\nTypes of Edges in Images\nModern edge detection methods are sensitive to various types of image edges:\nStep Edges: Rapid intensity changes in the image.\nRamp Edges: Gradual intensity transitions.\nRoof Edges: Unidirectional edges associated with a uniform image region.\nSobel Edge Detection Algorithm\nThe Sobel operator is one of the most popular edge detection methods. It calculates the gradient of the image intensity by convolving the image with small[ square 3x3 convolution kernels][4]. One for detecting the x-gradient and the other for the y-gradient.\nThese kernels are:\nG\nx\nG\nx\n=\n[\n+\n1\n0\n−\n1\n+\n2\n0\n−\n2\n+\n1\n0\n−\n1\n]\nG\ny\nG\ny\n=\n[\n+\n1\n+\n2\n+\n1\n0\n0\n0\n−\n1\n−\n2\n−\n1\n]\nThe magnitude\nG\nand direction\nθ\nof the gradient are then calculated as:\nG\n=\nG\nx\n2\n+\nG\ny\n2\nθ\n=\narctan\n⁡\n(\nG\ny\nG\nx\n)\nThe calculated\nG\nand\nθ\nare used to detect edges.\nCanny Edge Detection\nThe Canny edge detector is a multi-step algorithm which can be outlined as follows:\nNoise Reduction: Apply a Gaussian filter to smooth out the image.\nGradient Calculation: Use the Sobel operator to find the intensity gradients.\nNon-Maximum Suppression: Thins down the edges to one-pixel width to ensure the detection of only the most distinct edges.\nDouble Thresholding: To identify “weak” and “strong” edges, pixels are categorized based on their gradient values.\nEdge Tracking by Hysteresis: This step defines the final set of edges by analyzing pixel gradient strengths and connectivity.\nImplementations in Python\nHere is the Python code:\nUsing Canny Edge Detection from OpenCV\nimport cv2\n\n# Load the image in grayscale\nimg = cv2.imread('image.jpg', 0)\n\n# Apply Canny edge detector\nedges = cv2.Canny(img, 100, 200)\n\n# Display the original and edge-detected images\ncv2.imshow('Original Image', img)\ncv2.imshow('Edges', edges)\ncv2.waitKey(0)\ncv2.destroyAllWindows()\nUsing Sobel Operator from OpenCV\nimport cv2\nimport numpy as np\nfrom matplotlib import pyplot as plt\n\n# Load the image in grayscale\nimg = cv2.imread('image.jpg', 0)\n\n# Compute both G_x and G_y using the Sobel operator\nG_x = cv2.Sobel(img, cv2.CV_64F, 1, 0, ksize=3)\nG_y = cv2.Sobel(img, cv2.CV_64F, 0, 1, ksize=3)\n\n# Compute the gradient magnitude and direction\nmagnitude, direction = cv2.cartToPolar(G_x, G_y)\n\n\nplt.subplot(), plt.imshow(magnitude, cmap=)\nplt.title(), plt.xticks([]), plt.yticks([])\nplt.subplot(), plt.imshow(direction, cmap=)\nplt.title(), plt.xticks([]), plt.yticks([])\nplt.show()",
+    "ancestors": [
+      "computer_vision",
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 2606,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Edge detection methods aim to find the boundaries in images."
+      },
+      {
+        "id": "c2",
+        "text": "Edge detection is vital in computer vision tasks such as object recognition, where edge pixels help define shape and texture."
+      },
+      {
+        "id": "c3",
+        "text": "Modern edge detection methods are sensitive to various types of image edges."
+      },
+      {
+        "id": "c4",
+        "text": "Step edges are rapid intensity changes in the image."
+      },
+      {
+        "id": "c5",
+        "text": "Ramp edges are gradual intensity transitions."
+      },
+      {
+        "id": "c6",
+        "text": "Roof edges are unidirectional edges associated with a uniform image region."
+      },
+      {
+        "id": "c7",
+        "text": "The Sobel operator is one of the most popular edge detection methods."
+      },
+      {
+        "id": "c8",
+        "text": "The Sobel operator calculates the gradient of the image intensity by convolving the image with small square 3x3 convolution kernels."
+      },
+      {
+        "id": "c9",
+        "text": "The Sobel operator uses one kernel to detect the x-gradient and another kernel to detect the y-gradient."
+      },
+      {
+        "id": "c10",
+        "text": "The Sobel x-gradient kernel matrix is [[1,0,-1],[2,0,-2],[1,0,-1]]."
+      },
+      {
+        "id": "c11",
+        "text": "The Sobel y-gradient kernel matrix is [[1,2,1],[0,0,0],[-1,-2,-1]]."
+      },
+      {
+        "id": "c12",
+        "text": "The gradient magnitude G is calculated as Gx^2 + Gy^2."
+      },
+      {
+        "id": "c13",
+        "text": "The gradient direction θ is calculated as arctan(Gy/Gx)."
+      },
+      {
+        "id": "c14",
+        "text": "The calculated gradient magnitude G and direction θ are used to detect edges."
+      },
+      {
+        "id": "c15",
+        "text": "The Canny edge detector is a multi-step algorithm."
+      },
+      {
+        "id": "c16",
+        "text": "The first step of the Canny algorithm is noise reduction by applying a Gaussian filter to smooth the image."
+      },
+      {
+        "id": "c17",
+        "text": "The second step of the Canny algorithm is gradient calculation using the Sobel operator."
+      },
+      {
+        "id": "c18",
+        "text": "The third step of the Canny algorithm is non-maximum suppression, which thins edges to one-pixel width."
+      },
+      {
+        "id": "c19",
+        "text": "The fourth step of the Canny algorithm is double thresholding, which categorizes pixels as weak or strong edges based on gradient values."
+      },
+      {
+        "id": "c20",
+        "text": "The fifth step of the Canny algorithm is edge tracking by hysteresis, which defines the final set of edges by analyzing pixel gradient strengths and connectivity."
+      },
+      {
+        "id": "c21",
+        "text": "In Python, OpenCV can load an image in grayscale using cv2.imread with flag 0."
+      },
+      {
+        "id": "c22",
+        "text": "In Python, OpenCV's cv2.Canny function can be called with low and high thresholds (e.g., 100 and 200) to detect edges."
+      },
+      {
+        "id": "c23",
+        "text": "In Python, OpenCV's cv2.Sobel function can compute the x-gradient with parameters (dx=1, dy=0, ksize=3)."
+      },
+      {
+        "id": "c24",
+        "text": "In Python, OpenCV's cv2.Sobel function can compute the y-gradient with parameters (dx=0, dy=1, ksize=3)."
+      },
+      {
+        "id": "c25",
+        "text": "In Python, OpenCV's cv2.cartToPolar function can compute gradient magnitude and direction from Gx and Gy."
+      },
+      {
+        "id": "c26",
+        "text": "Matplotlib can display the gradient magnitude image using plt.imshow with a colormap."
+      },
+      {
+        "id": "c27",
+        "text": "Matplotlib can display the gradient direction image using plt.imshow with a colormap."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "interview_questions_processed.json",
+      "source_index": 26,
+      "completed_at": "2026-08-19T19:15:18.462116+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/computer-vision-interview-questions/",
+    "source_title": "Computer Vision Interview Questions",
+    "source_focus": "Computer Vision",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "edge_detection",
+    "topics": [
+      "edge_detection"
+    ],
+    "topic_labels": [
+      "Edge Detection"
+    ],
+    "topic_scores": {
+      "edge_detection": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_semantic",
+    "categories": {
+      "concept": [
+        "edge_detection"
+      ]
+    }
+  },
+  {
+    "id": "devinterview_9aadc9ca411a6afb",
+    "question": "Can you mention any domain-specific adaptations of LLMs?",
+    "answer": "Healthcare and Biomedical\nClinical Reasoning: Models like Med-Gemini and Med-PaLM 2 are fine-tuned on clinical datasets to achieve expert-level performance on medical licensing exams (USMLE). They utilize Chain-of-Thought (CoT) prompting to improve diagnostic accuracy.\nMolecular Engineering: AlphaFold 3 and MolFormer utilize transformer architectures to predict 3D structures of proteins and ligands. These models represent molecular strings (SMILES) to accelerate drug discovery with a computational complexity of approximately $O(L^2)$ for standard self-attention, where $L$ is sequence length.\nBiomedical RAG: Implementation of Retrieval-Augmented Generation (RAG) allows LLMs to query real-time databases like PubMed, mitigating hallucinations in critical medical summaries.\nLegal\nContract Intelligence: Specialized agents use Long-Context Windows (up to $2 \\times 10^6$ tokens) to analyze entire contract repositories, identifying “most favored nation” clauses or indemnification risks.\nCase Law Synthesis: Models like Harvey AI (built on GPT-4/5 architectures) provide legal research by cross-referencing statutory law with judicial precedents, ensuring citations are verified against current legal corpuses.\nFinance\nMarket Sentiment Analysis: While FinBERT (Bidirectional Encoder) pioneered sentiment extraction, modern FinGPT (Causal Decoder) models analyze high-frequency trading data and earnings call transcripts to predict volatility.\nAlgorithmic Fraud Detection: LLMs integrate with Graph Neural Networks (GNNs) to identify anomalous transaction paths in $O(V+E)$ time, where $V$ is vertices (accounts) and $E$ is edges (transactions).\nEducation\nCognitive Tutoring: Systems like Khanmigo use LLMs to act as Socratic tutors. Instead of providing direct answers, the model uses a feedback loop to guide students through the latent space of a problem.\nMulti-Modal Grading: Integration of Vision-Language Models (VLMs) allows for the automated grading of handwritten STEM assignments, providing LaTeX-formatted feedback on mathematical proofs.\nEnvironmental Science\nClimate Modeling: ClimateBERT and Earth-specific foundation models analyze longitudinal atmospheric data to improve the precision of $1.5^\\circ\\text{C}$ warming projections.\nRemote Sensing: LLMs coupled with computer vision (e.g., Segment Anything Model) analyze satellite imagery to quantify deforestation rates and carbon sequestration levels.\nManufacturing and Engineering\nGenerative Design: LLMs interface with Computer-Aided Design (CAD) software via Python 3.14 APIs to generate optimized geometric structures based on stress-test parameters.\nIndustrial IoT (IIoT) Diagnostics: Models process telemetry streams from sensors using State-Space Models (SSMs) like Mamba, which offer $O(L)$ scaling for long-sequence time-series data, predicting mechanical failure before it occurs.\nLinguistics and Translation\nMassively Multilingual Scaling: Models like NLLB-200 (No Language Left Behind) and SeamlessM4T utilize encoder-decoder architectures to translate between 200+ languages, focusing on zero-shot capabilities for low-resource dialects.\nPolyglot Code Synthesis: CodeLlama and StarCoder2 provide bi-directional translation between legacy COBOL/Fortran and modern Rust/Python 3.14, maintaining logic parity through formal verification.\nCybersecurity\nAutomated Pentesting: Specialized LLMs simulate sophisticated phishing and multi-stage injection attacks to identify “Zero-Day” vulnerabilities in CI/CD pipelines.\nNeural Code Auditing: Models analyze source code for memory safety issues (e.g., buffer overflows) by mapping code to Abstract Syntax Trees (ASTs) and performing high-dimensional vector analysis to find non-compliant patterns.",
+    "ancestors": [
+      "nlp",
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 3723,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Models like Med-Gemini and Med-PaLM 2 are fine-tuned on clinical datasets to achieve expert-level performance on medical licensing exams (USMLE)."
+      },
+      {
+        "id": "c2",
+        "text": "They utilize Chain-of-Thought (CoT) prompting to improve diagnostic accuracy."
+      },
+      {
+        "id": "c3",
+        "text": "AlphaFold 3 and MolFormer utilize transformer architectures to predict 3D structures of proteins and ligands."
+      },
+      {
+        "id": "c4",
+        "text": "These models represent molecular strings (SMILES) to accelerate drug discovery with a computational complexity of approximately O(L^2) for standard self-attention, where L is sequence length."
+      },
+      {
+        "id": "c5",
+        "text": "Implementation of Retrieval-Augmented Generation (RAG) allows LLMs to query real-time databases like PubMed, mitigating hallucinations in critical medical summaries."
+      },
+      {
+        "id": "c6",
+        "text": "Specialized agents use Long-Context Windows (up to 2 × 10^6 tokens) to analyze entire contract repositories, identifying “most favored nation” clauses or indemnification risks."
+      },
+      {
+        "id": "c7",
+        "text": "Models like Harvey AI (built on GPT-4/5 architectures) provide legal research by cross-referencing statutory law with judicial precedents, ensuring citations are verified against current legal corpuses."
+      },
+      {
+        "id": "c8",
+        "text": "FinBERT (Bidirectional Encoder) pioneered sentiment extraction for market sentiment analysis."
+      },
+      {
+        "id": "c9",
+        "text": "Modern FinGPT (Causal Decoder) models analyze high-frequency trading data and earnings call transcripts to predict volatility."
+      },
+      {
+        "id": "c10",
+        "text": "LLMs integrate with Graph Neural Networks (GNNs) to identify anomalous transaction paths in O(V+E) time, where V is vertices (accounts) and E is edges (transactions)."
+      },
+      {
+        "id": "c11",
+        "text": "Systems like Khanmigo use LLMs to act as Socratic tutors, providing feedback loops rather than direct answers."
+      },
+      {
+        "id": "c12",
+        "text": "Integration of Vision-Language Models (VLMs) allows automated grading of handwritten STEM assignments, providing LaTeX-formatted feedback on mathematical proofs."
+      },
+      {
+        "id": "c13",
+        "text": "ClimateBERT and Earth-specific foundation models analyze longitudinal atmospheric data to improve precision of 1.5°C warming projections."
+      },
+      {
+        "id": "c14",
+        "text": "LLMs coupled with computer vision (e.g., Segment Anything Model) analyze satellite imagery to quantify deforestation rates and carbon sequestration levels."
+      },
+      {
+        "id": "c15",
+        "text": "LLMs interface with CAD software via Python 3.14 APIs to generate optimized geometric structures based on stress-test parameters."
+      },
+      {
+        "id": "c16",
+        "text": "Models process telemetry streams from sensors using State-Space Models (SSMs) like Mamba, which offer O(L) scaling for long-sequence time-series data, predicting mechanical failure before it occurs."
+      },
+      {
+        "id": "c17",
+        "text": "NLLB-200 (No Language Left Behind) and SeamlessM4T utilize encoder-decoder architectures to translate between 200+ languages, focusing on zero-shot capabilities for low-resource dialects."
+      },
+      {
+        "id": "c18",
+        "text": "CodeLlama and StarCoder2 provide bi-directional translation between legacy COBOL/Fortran and modern Rust/Python 3.14, maintaining logic parity through formal verification."
+      },
+      {
+        "id": "c19",
+        "text": "Specialized LLMs simulate sophisticated phishing and multi-stage injection attacks to identify “Zero-Day” vulnerabilities in CI/CD pipelines."
+      },
+      {
+        "id": "c20",
+        "text": "Models analyze source code for memory safety issues (e.g., buffer overflows) by mapping code to Abstract Syntax Trees (ASTs) and performing high-dimensional vector analysis to find non-compliant patterns."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "interview_questions_processed.json",
+      "source_index": 101,
+      "completed_at": "2026-08-19T19:16:37.510045+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/llms-interview-questions/",
+    "source_title": "LLMs Interview Questions",
+    "source_focus": "LLMs",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "large_language_model",
+    "topics": [
+      "large_language_model"
+    ],
+    "topic_labels": [
+      "Large Language Model"
+    ],
+    "topic_scores": {
+      "large_language_model": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_semantic",
+    "categories": {
+      "concept": [
+        "large_language_model"
+      ]
+    }
+  },
+  {
+    "id": "6ee24fd3af3f4837",
+    "question": "Briefly describe the working principle of Logistic Regression.",
+    "answer": "Logistic Regression may be somewhat of a misnomer, as it’s actually a classification algorithm. It determines the likelihood of an instance belonging to a certain category.\nThe Core Concept\nLogistic Regression models the probability of an event occurring (binary classification, 0 or 1) or a particular class being present (multi-class classification), based on one or more features.\nFor a two-class scenario, a probability\np\nis estimated using the logistic function or Sigmoid:\nσ\n(\nz\n)\n=\n1\n1\n+\ne\n−\nz\nwhere\nz\n=\nβ\n0\n+\nβ\n1\nx\n1\n+\nβ\n2\nx\n2\n+\n.\n.\n.\n+\nβ\nn\nx\nn\n.\nDecision Boundary & Prediction\nThe predicted class\ny\n^\nis determined by the probability\np\n:\nIf\np\n≥\n0.5\n, it’s predicted as Class 1.\nIf\np\n<\n0.5\n, it’s predicted as Class 0.\nThe separating line or rule that distinguishes between the classes in the feature space is known as the decision boundary.\nProbabilistic Nature\nOne of the key distinctions of Logistic Regression is its ability to output probabilistic measures. This feature, combined with the choice of a cutoff value (typically 0.5), allows for a more nuanced understanding of model confidence and performance.\nKey Assumptions\nLinearity: The log odds of the target variable being equivalent to a linear combination of the predictor variables.\nIndependence: The observations should be independent of each other.\nAbsence of Multicollinearity: The features shouldn’t be highly correlated with each other.\nLarge Dataset: It’s ideal to have a large dataset for logistic regression.\nBinary Dependent Variable: The dependent variable should be binary.\nLoss Function: Sigmoid Cross Entropy\nLogistic Regression is optimized using the Sigmoid Cross Entropy loss function. The aim is to minimize the difference between predicted probabilities and actual classes during training.\nThe Sigmoid Cross Entropy loss function is given by:\nL\n(\ny\n,\np\n)\n=\n−\n[\ny\nlog\n⁡\n(\np\n)\n+\n(\n1\n−\ny\n)\nlog\n⁡\n(\n1\n−\np\n)\n]\nwhere:\ny\nrepresents the actual class label (0 or 1).\np\nrepresents the predicted probability from the Sigmoid function.\nCode Example: Sigmoid Function\nHere is the Python code:\nimport numpy as np\n\ndef sigmoid(z):\n    return 1 / (1 + np.exp(-z))\n\n# Example\nz = np.array([1, 2, 3])\nprint(sigmoid(z))",
+    "ancestors": [
+      "supervised_learning",
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 2189,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Logistic Regression may be somewhat of a misnomer, as it is actually a classification algorithm."
+      },
+      {
+        "id": "c2",
+        "text": "Logistic Regression determines the likelihood of an instance belonging to a certain category."
+      },
+      {
+        "id": "c3",
+        "text": "Logistic Regression models the probability of an event occurring (binary classification, 0 or 1) or a particular class being present (multi‑class classification), based on one or more features."
+      },
+      {
+        "id": "c4",
+        "text": "For a two‑class scenario, the probability p is estimated using the logistic (sigmoid) function."
+      },
+      {
+        "id": "c5",
+        "text": "The sigmoid function is defined as σ(z) = 1 / (1 + e^(−z))."
+      },
+      {
+        "id": "c6",
+        "text": "In the sigmoid function, the linear predictor z equals β₀ + β₁x₁ + β₂x₂ + … + βₙxₙ."
+      },
+      {
+        "id": "c7",
+        "text": "If the predicted probability p ≥ 0.5, the predicted class ŷ is Class 1."
+      },
+      {
+        "id": "c8",
+        "text": "If the predicted probability p < 0.5, the predicted class ŷ is Class 0."
+      },
+      {
+        "id": "c9",
+        "text": "The separating line or rule that distinguishes between the classes in the feature space is called the decision boundary."
+      },
+      {
+        "id": "c10",
+        "text": "A key distinction of Logistic Regression is its ability to output probabilistic measures."
+      },
+      {
+        "id": "c11",
+        "text": "Using a cutoff value (typically 0.5) together with probabilistic outputs allows a more nuanced understanding of model confidence and performance."
+      },
+      {
+        "id": "c12",
+        "text": "Assumption of linearity: the log odds of the target variable are a linear combination of the predictor variables."
+      },
+      {
+        "id": "c13",
+        "text": "Assumption of independence: observations should be independent of each other."
+      },
+      {
+        "id": "c14",
+        "text": "Assumption of absence of multicollinearity: features should not be highly correlated with each other."
+      },
+      {
+        "id": "c15",
+        "text": "Assumption of a large dataset: logistic regression performs best with a large amount of data."
+      },
+      {
+        "id": "c16",
+        "text": "Assumption of a binary dependent variable: the target variable should take only two values."
+      },
+      {
+        "id": "c17",
+        "text": "Logistic Regression is optimized using the sigmoid cross‑entropy loss function."
+      },
+      {
+        "id": "c18",
+        "text": "The training objective is to minimize the difference between predicted probabilities and actual class labels."
+      },
+      {
+        "id": "c19",
+        "text": "The sigmoid cross‑entropy loss is defined as L(y, p) = –[ y log(p) + (1 – y) log(1 – p) ]."
+      },
+      {
+        "id": "c20",
+        "text": "In the loss function, y represents the actual class label (0 or 1)."
+      },
+      {
+        "id": "c21",
+        "text": "In the loss function, p represents the predicted probability produced by the sigmoid function."
+      },
+      {
+        "id": "c22",
+        "text": "The provided Python code defines a function sigmoid(z) that returns 1 / (1 + np.exp(-z))."
+      },
+      {
+        "id": "c23",
+        "text": "Applying the sigmoid function to the NumPy array [1, 2, 3] prints their sigmoid values."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "ai_interview_questions_production.json",
+      "source_index": 69,
+      "completed_at": "2026-08-19T11:11:15.960843+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/classification-algorithms-interview-questions/",
+    "source_title": "Classification Algorithms Interview Questions",
+    "source_focus": "classification algorithms",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "logistic_regression",
+    "topics": [
+      "logistic_regression"
+    ],
+    "topic_labels": [
+      "Logistic Regression"
+    ],
+    "topic_scores": {
+      "logistic_regression": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_lexical_subcategory",
+    "categories": {
+      "concept": [
+        "logistic_regression"
+      ]
+    }
+  },
+  {
+    "id": "devinterview_b8eab16f76c29b3b",
+    "question": "How do you evaluate a regression model’s performance?",
+    "answer": "Regression models are trained to predict continuous numerical values. There are several metrics for evaluating their performance.\nKey Metrics for Regression Models\nMean Absolute Error (MAE):\nMean Squared Error (MSE):\nRoot Mean Squared Error (RMSE):\nR\n2\nScore:\nCode Example: Regression Model Evaluation\nHere is the Python code:\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\nimport numpy as np\n\n# Generate example data\ntrue_values = np.array([3, -0.5, 2, 7])\npredicted_values = np.array([2.5, 0.0, 2, 8])\n\n# Calculate evaluation metrics\nmae = mean_absolute_error(true_values, predicted_values)\nmse = mean_squared_error(true_values, predicted_values)\nrmse = np.sqrt(mse)\nr_squared = r2_score(true_values, predicted_values)\n\n# Print results\n()\n()\n()\n()",
+    "ancestors": [
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 780,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Regression models are trained to predict continuous numerical values."
+      },
+      {
+        "id": "c2",
+        "text": "There are several metrics for evaluating regression model performance."
+      },
+      {
+        "id": "c3",
+        "text": "Mean Absolute Error (MAE) is a metric used for regression evaluation."
+      },
+      {
+        "id": "c4",
+        "text": "Mean Squared Error (MSE) is a metric used for regression evaluation."
+      },
+      {
+        "id": "c5",
+        "text": "Root Mean Squared Error (RMSE) is a metric used for regression evaluation."
+      },
+      {
+        "id": "c6",
+        "text": "R² (R-squared) score is a metric used for regression evaluation."
+      },
+      {
+        "id": "c7",
+        "text": "The Python code imports mean_absolute_error, mean_squared_error, and r2_score from sklearn.metrics."
+      },
+      {
+        "id": "c8",
+        "text": "The code imports numpy as np."
+      },
+      {
+        "id": "c9",
+        "text": "The code defines true_values as a numpy array [3, -0.5, 2, 7]."
+      },
+      {
+        "id": "c10",
+        "text": "The code defines predicted_values as a numpy array [2.5, 0.0, 2, 8]."
+      },
+      {
+        "id": "c11",
+        "text": "mae is calculated using mean_absolute_error with true_values and predicted_values."
+      },
+      {
+        "id": "c12",
+        "text": "mse is calculated using mean_squared_error with true_values and predicted_values."
+      },
+      {
+        "id": "c13",
+        "text": "rmse is calculated as the square root of mse using np.sqrt."
+      },
+      {
+        "id": "c14",
+        "text": "r_squared is calculated using r2_score with true_values and predicted_values."
+      },
+      {
+        "id": "c15",
+        "text": "The code includes three empty print statements."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "interview_questions_processed.json",
+      "source_index": 125,
+      "completed_at": "2026-08-19T19:16:58.454715+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/model-evaluation-interview-questions/",
+    "source_title": "Model Evaluation Interview Questions",
+    "source_focus": "Model Evaluation",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "model_evaluation",
+    "topics": [
+      "model_evaluation"
+    ],
+    "topic_labels": [
+      "Model Evaluation"
+    ],
+    "topic_scores": {
+      "model_evaluation": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_semantic",
+    "categories": {
+      "concept": [
+        "model_evaluation"
+      ]
+    }
+  },
+  {
+    "id": "devinterview_c2f40b92583d8dd4",
+    "question": "How do you perform matrix multiplication using NumPy?",
+    "answer": "Problem Statement\nThe task is to explain how to perform matrix multiplication using NumPy.\nSolution\nNumPy’s np.dot() function or the @ operator is used for both matrix multiplication and dot product.\nMatrix Multiplication\nTwo matrices are multiplied using the np.dot() function.\nC\n=\nA\n×\nB\nwhere\nA\nis a\n2\n×\n3\nmatrix and\nB\nis a\n3\n×\n2\nmatrix.\nC\n=\n[\nA\n11\nA\n12\nA\n13\nA\n21\nA\n22\nA\n23\n]\n×\n[\nB\n11\nB\n12\nB\n21\nB\n22\nB\n31\nB\n32\n]\nC\n=\n[\nA\n11\n×\nB\n11\n+\nA\n12\n×\nB\n21\n+\nA\n13\n×\nB\n31\nA\n11\n×\nB\n12\n+\nA\n12\n×\nB\n22\n+\nA\n13\n×\nB\n32\nA\n21\n×\nB\n11\n+\nA\n22\n×\nB\n21\n+\nA\n23\n×\nB\n31\nA\n21\n×\nB\n12\n+\nA\n22\n×\nB\n22\n+\nA\n23\n×\nB\n32\n]\nBroadcasting in NumPy\nNumPy has a built-in capability, known as broadcasting, for performing operations on arrays of different shapes. If the shapes of two arrays are not compatible for an element-wise operation, NumPy uses broadcasting to make the shapes compatible.\nImplementation\nHere is the Python code using NumPy:\nimport numpy as np\n\nA = np.array([[1, 2, 3], [4, 5, 6]])\nB = np.array([[7, 8], [9, 10], [11, 12]])\n\n# Matrix Multiplication\nC = np.dot(A, B)\n# The result is: [[ 58  64] [139 154]]",
+    "ancestors": [
+      "mathematics"
+    ],
+    "packs": [
+      "mldl",
+      "core"
+    ],
+    "answer_chars": 1081,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "NumPy’s np.dot() function or the @ operator can be used for matrix multiplication."
+      },
+      {
+        "id": "c2",
+        "text": "np.dot() also performs the dot product operation."
+      },
+      {
+        "id": "c3",
+        "text": "Two matrices can be multiplied using the np.dot() function."
+      },
+      {
+        "id": "c4",
+        "text": "In the example, matrix A is a 2 × 3 matrix."
+      },
+      {
+        "id": "c5",
+        "text": "In the example, matrix B is a 3 × 2 matrix."
+      },
+      {
+        "id": "c6",
+        "text": "The product C = A × B is a 2 × 2 matrix."
+      },
+      {
+        "id": "c7",
+        "text": "C₁₁ = A₁₁·B₁₁ + A₁₂·B₂₁ + A₁₃·B₃₁."
+      },
+      {
+        "id": "c8",
+        "text": "C₁₂ = A₁₁·B₁₂ + A₁₂·B₂₂ + A₁₃·B₃₂."
+      },
+      {
+        "id": "c9",
+        "text": "C₂₁ = A₂₁·B₁₁ + A₂₂·B₂₁ + A₂₃·B₃₁."
+      },
+      {
+        "id": "c10",
+        "text": "C₂₂ = A₂₁·B₁₂ + A₂₂·B₂₂ + A₂₃·B₃₂."
+      },
+      {
+        "id": "c11",
+        "text": "NumPy has a built‑in capability called broadcasting for operations on arrays of different shapes."
+      },
+      {
+        "id": "c12",
+        "text": "When array shapes are not compatible for an element‑wise operation, NumPy uses broadcasting to make them compatible."
+      },
+      {
+        "id": "c13",
+        "text": "Example code: import numpy as np; A = np.array([[1,2,3],[4,5,6]]); B = np.array([[7,8],[9,10],[11,12]]); C = np.dot(A,B)."
+      },
+      {
+        "id": "c14",
+        "text": "For the given A and B, np.dot(A,B) returns [[58, 64], [139, 154]]."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "interview_questions_processed.json",
+      "source_index": 145,
+      "completed_at": "2026-08-19T19:17:13.945008+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/numpy-interview-questions/",
+    "source_title": "NumPy Interview Questions",
+    "source_focus": "NumPy",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "numpy",
+    "topics": [
+      "numpy",
+      "linear_algebra"
+    ],
+    "topic_labels": [
+      "NumPy",
+      "Linear Algebra"
+    ],
+    "topic_scores": {
+      "numpy": 1.0,
+      "linear_algebra": 0.95
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_semantic",
+    "categories": {
+      "framework": [
+        "numpy"
+      ],
+      "concept": [
+        "linear_algebra"
+      ]
+    }
+  },
+  {
+    "id": "devinterview_cfc9647f44781690",
+    "question": "What methods can be used to prevent overfitting?",
+    "answer": "Overfitting arises when a model learns to fit the training data too closely, leading to poor performance on unseen data. Several techniques can help mitigate this issue:\nTechniques for Preventing Overfitting\nData-Based Methods\nCross-Validation: Divides the data into subsets for model training and testing, which helps in evaluating model performance on unseen data.\nData Augmentation: Increases diversity in the dataset by adding variations of existing data points, which aids in robust learning.\nAlgorithmic Methods\nSimpler Models: Use less complex algorithms or models with fewer parameters to reduce the risk of overfitting.\nRegularization: Penalizes models for higher complexity or large parameter values, promoting more generalizable solutions.\nHyperparameter Optimization\nParameter Tuning: Adjusts model hyperparameters to find an optimal balance between bias and variance.\nEnsemble Methods: Combine predictions from multiple models, which can help improve generalization.\nTechniques for Handling Homogeneous Data\nFeature Selection: Identifies and uses only the most relevant features, which can help reduce noise.\nFeature Engineering: Transforms raw data into more meaningful representations, which aids in learning discriminative patterns.\nTechniques for Handling Limited Data\nData Cleaning: Identifies and mitigates data quality issues to ensure better model performance.\nSemi-Supervised Learning: Utilizes a small amount of labeled data along with a large amount of unlabeled data to improve model performance.\nTechniques for Handling Skewed Data\nStratified Cross-Validation: Maintains the distribution of classes in both the training and testing sets, which helps the model perform well on underrepresented classes.\nResampling Techniques: Over-samples underrepresented classes or under-samples overrepresented classes to create a more balanced training set.\nTechniques for Handling Temporal Data\nCross-Validation in Time-Series: Uses rolling-window methods or specific time-based validation sets for evaluating model performance, ensuring the model remains accurate over time.\nLag Features and Rolling Statistics: Incorporates temporal features such as lagged values and rolling averages, which aids in capturing time-related patterns.",
+    "ancestors": [
+      "model_evaluation",
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 2247,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Overfitting arises when a model learns to fit the training data too closely, leading to poor performance on unseen data."
+      },
+      {
+        "id": "c2",
+        "text": "Cross-validation divides the data into subsets for model training and testing, which helps in evaluating model performance on unseen data."
+      },
+      {
+        "id": "c3",
+        "text": "Data augmentation increases diversity in the dataset by adding variations of existing data points, which aids in robust learning."
+      },
+      {
+        "id": "c4",
+        "text": "Simpler models use less complex algorithms or models with fewer parameters to reduce the risk of overfitting."
+      },
+      {
+        "id": "c5",
+        "text": "Regularization penalizes models for higher complexity or large parameter values, promoting more generalizable solutions."
+      },
+      {
+        "id": "c6",
+        "text": "Parameter tuning adjusts model hyperparameters to find an optimal balance between bias and variance."
+      },
+      {
+        "id": "c7",
+        "text": "Ensemble methods combine predictions from multiple models, which can help improve generalization."
+      },
+      {
+        "id": "c8",
+        "text": "Feature selection identifies and uses only the most relevant features, which can help reduce noise."
+      },
+      {
+        "id": "c9",
+        "text": "Feature engineering transforms raw data into more meaningful representations, which aids in learning discriminative patterns."
+      },
+      {
+        "id": "c10",
+        "text": "Data cleaning identifies and mitigates data quality issues to ensure better model performance."
+      },
+      {
+        "id": "c11",
+        "text": "Semi-supervised learning utilizes a small amount of labeled data along with a large amount of unlabeled data to improve model performance."
+      },
+      {
+        "id": "c12",
+        "text": "Stratified cross-validation maintains the distribution of classes in both the training and testing sets, which helps the model perform well on underrepresented classes."
+      },
+      {
+        "id": "c13",
+        "text": "Resampling techniques over-sample underrepresented classes or under-sample overrepresented classes to create a more balanced training set."
+      },
+      {
+        "id": "c14",
+        "text": "Cross-validation in time-series uses rolling-window methods or specific time-based validation sets for evaluating model performance, ensuring the model remains accurate over time."
+      },
+      {
+        "id": "c15",
+        "text": "Lag features and rolling statistics incorporate temporal features such as lagged values and rolling averages, which aids in capturing time-related patterns."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "interview_questions_processed.json",
+      "source_index": 225,
+      "completed_at": "2026-08-19T19:18:30.930011+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/supervised-learning-interview-questions/",
+    "source_title": "Supervised Learning Interview Questions",
+    "source_focus": "Supervised Learning",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "overfitting",
+    "topics": [
+      "overfitting"
+    ],
+    "topic_labels": [
+      "Overfitting"
+    ],
+    "topic_scores": {
+      "overfitting": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_semantic",
+    "categories": {
+      "concept": [
+        "overfitting"
+      ]
+    }
+  },
+  {
+    "id": "devinterview_5b53ee6968b7c0f9",
+    "question": "In which scenarios is transfer learning most effective?",
+    "answer": "Transfer learning is particularly powerful in settings that involve:\nLimited Data: When the target task possesses modest training samples, reusing knowledge from a related source domain is invaluable.\nCostly Data Collection: In real-world applications, acquiring labeled data can be time-consuming and expensive. Transfer learning reduces this burden by bootstrapping the model with pre-existing knowledge.\nModel Generalization: Traditional models might overfit to small datasets, making them unreliable in new, unseen environments. Pre-trained models, by contrast, have been exposed to a diverse range of data, promoting generalization.\nModel Training Efficiency: Training from scratch is computationally intensive. Using pre-trained models as a starting point accelerates the learning process.\nTask Similarities: Transferring knowledge from a source domain that aligns with the target task can yield more substantial benefits.\nHierarchical Knowledge: Knowledge transfer is most potent when operating across levels of a knowledge hierarchy. For instance, understanding basic visual features can accelerate learning in tasks like object recognition.\nDomain Adaptation: When the data distribution of the source and target domains diverge, transfer learning strategies can help bridge this gap for improved performance.\nIn alignment with these scenarios, techniques like feature extractor freezing, partial model fine-tuning, and domain adaptation tend to be especially effective.",
+    "ancestors": [
+      "deep_learning",
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 1478,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Transfer learning is particularly powerful in settings that involve limited data."
+      },
+      {
+        "id": "c2",
+        "text": "When the target task has modest training samples, reusing knowledge from a related source domain is valuable."
+      },
+      {
+        "id": "c3",
+        "text": "In real-world applications, acquiring labeled data can be time-consuming and expensive."
+      },
+      {
+        "id": "c4",
+        "text": "Transfer learning reduces the burden of costly data collection by bootstrapping the model with pre-existing knowledge."
+      },
+      {
+        "id": "c5",
+        "text": "Traditional models might overfit to small datasets, making them unreliable in new, unseen environments."
+      },
+      {
+        "id": "c6",
+        "text": "Pre-trained models have been exposed to a diverse range of data, promoting generalization."
+      },
+      {
+        "id": "c7",
+        "text": "Training from scratch is computationally intensive."
+      },
+      {
+        "id": "c8",
+        "text": "Using pre-trained models as a starting point accelerates the learning process."
+      },
+      {
+        "id": "c9",
+        "text": "Transferring knowledge from a source domain that aligns with the target task can yield more substantial benefits."
+      },
+      {
+        "id": "c10",
+        "text": "Knowledge transfer is most potent when operating across levels of a knowledge hierarchy."
+      },
+      {
+        "id": "c11",
+        "text": "Understanding basic visual features can accelerate learning in tasks like object recognition."
+      },
+      {
+        "id": "c12",
+        "text": "When the data distribution of the source and target domains diverges, transfer learning strategies can help bridge this gap for improved performance."
+      },
+      {
+        "id": "c13",
+        "text": "Techniques such as feature extractor freezing, partial model fine-tuning, and domain adaptation tend to be especially effective in the aforementioned scenarios."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "interview_questions_processed.json",
+      "source_index": 242,
+      "completed_at": "2026-08-19T19:18:47.203630+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/transfer-learning-interview-questions/",
+    "source_title": "Transfer Learning Interview Questions",
+    "source_focus": "Transfer Learning",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "transfer_learning",
+    "topics": [
+      "transfer_learning"
+    ],
+    "topic_labels": [
+      "Transfer Learning"
+    ],
+    "topic_scores": {
+      "transfer_learning": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_semantic",
+    "categories": {
+      "concept": [
+        "transfer_learning"
+      ]
+    }
+  },
+  {
+    "id": "65e0a5f9a170f250",
+    "question": "How do you implement custom layers in PyTorch?",
+    "answer": "Custom layers in PyTorch are any module or sequence of operations tailored to unique learning requirements. This may include combining traditional operations in novel ways, introducing custom operations, or implementing specialized constraints for certain layers.\nProcess for Implementing Custom Layers\nSubclass nn.Module: This forms the foundation for any PyTorch layer. The nn.Module captures the state, or parameters, of the layer and its forward operation.\nDefine the Constructor (__init__): This initializes the layer’s parameters and any other state it might require.\nOverride the forward Method: This is where the actual computation or transformation happens. It takes input(s) through one or more operations or layers and generates an output.\nHere is the Python code:\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nclass CustomLayer(nn.Module):\n    def __init__(self, in_features, out_features, custom_param):\n        super(CustomLayer, self).__init__()\n        self.weight = nn.Parameter(torch.Tensor(out_features, in_features))\n        self.bias = None  # Optionally, describe custom parameters\n        self.custom_param = custom_param\n        self.reset_parameters()  # Example: Initialize weights and optional parameters\n        \n    def reset_parameters(self):\n        # Init codes for weights and optional parameters\n        nn.init.kaiming_uniform_(.weight, a=math.sqrt())\n    \n     ():\n        \n        x = F.linear(x, .weight, .bias)\n         x",
+    "ancestors": [
+      "deep_learning",
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 1482,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "In PyTorch, custom layers are any module or sequence of operations tailored to unique learning requirements."
+      },
+      {
+        "id": "c2",
+        "text": "Custom layers may combine traditional operations in novel ways, introduce custom operations, or implement specialized constraints for certain layers."
+      },
+      {
+        "id": "c3",
+        "text": "Implementing a custom layer typically involves subclassing nn.Module."
+      },
+      {
+        "id": "c4",
+        "text": "Subclassing nn.Module forms the foundation for any PyTorch layer."
+      },
+      {
+        "id": "c5",
+        "text": "The nn.Module captures the state and parameters of the layer and its forward operation."
+      },
+      {
+        "id": "c6",
+        "text": "The constructor (__init__) initializes the layer’s parameters and any other required state."
+      },
+      {
+        "id": "c7",
+        "text": "Overriding the forward method defines the actual computation or transformation."
+      },
+      {
+        "id": "c8",
+        "text": "The forward method takes input(s) through one or more operations or layers and generates an output."
+      },
+      {
+        "id": "c9",
+        "text": "In the example code, CustomLayer inherits from nn.Module."
+      },
+      {
+        "id": "c10",
+        "text": "The __init__ method of CustomLayer takes in_features, out_features, and custom_param as arguments."
+      },
+      {
+        "id": "c11",
+        "text": "The __init__ method calls super(CustomLayer, self).__init__()."
+      },
+      {
+        "id": "c12",
+        "text": "The __init__ method creates a weight parameter using nn.Parameter(torch.Tensor(out_features, in_features))."
+      },
+      {
+        "id": "c13",
+        "text": "The __init__ method sets bias to None."
+      },
+      {
+        "id": "c14",
+        "text": "The __init__ method stores custom_param in an instance variable."
+      },
+      {
+        "id": "c15",
+        "text": "The __init__ method calls reset_parameters()."
+      },
+      {
+        "id": "c16",
+        "text": "The reset_parameters method initializes weights using nn.init.kaiming_uniform_."
+      },
+      {
+        "id": "c17",
+        "text": "The forward method uses F.linear to compute the output from the input, weight, and bias."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "ai_interview_questions_production.json",
+      "source_index": 570,
+      "completed_at": "2026-08-19T11:19:26.659109+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/pytorch-interview-questions/",
+    "source_title": "PyTorch Interview Questions",
+    "source_focus": "pytorch",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "pytorch",
+    "topics": [
+      "pytorch"
+    ],
+    "topic_labels": [
+      "PyTorch"
+    ],
+    "topic_scores": {
+      "pytorch": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_lexical_subcategory",
+    "categories": {
+      "framework": [
+        "pytorch"
+      ]
+    }
+  },
+  {
+    "id": "devinterview_16fb506fa100687e",
+    "question": "How does model complexity relate to bias and variance?",
+    "answer": "Bias and variance are two types of errors that can influence a model’s performance. Model complexity plays a pivotal role in managing these errors.\nBias-Variance Tradeoff\nBias: Represents a model’s oversimplification, leading to generalized, yet inaccurate predictions.\nVariance: Reflects the model’s sensitivity to small fluctuations in the training data, causing overfitting and reduced performance on new, unseen data.\nThe challenge is to strike a delicate balance between complexity and generalization.\nModel Complexity Spectrum\nHigh Bias, Low Variance:\nSymptom: Consistent underperformance on both training and test data.\nReason: Oversimplified, inflexible model can’t capture data nuances.\nExample: A linear regression applied to highly nonlinear data.\nLow Bias, High Variance:\nSymptom: Excelling on the training set but faltering with new data.\nReason: The model is too intricate with high sensitivity to training data.\nExample: A high-degree polynomial regression on limited data.\nBalanced Model: An ideal blend, offering satisfactory predictions on both training and test data.\nCode Example: Visualizing the Bias-Variance Tradeoff\nHere is the Python code:\nimport matplotlib.pyplot as plt\nimport numpy as np\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import PolynomialFeatures\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import learning_curve\n\nnp.random.seed(0)\n\n# Generate some data for the sake of demonstration\ndef true_fun(X):\n    return np.cos(1.5 * np.pi * X)\n\nn_samples = 30\ndegrees = [, , ]\n\nX = np.sort(np.random.rand(n_samples))\ny = true_fun(X) + np.random.randn(n_samples) * \n\n\nplt.figure(figsize=(, ))\n i  ((degrees)):\n    ax = plt.subplot(, (degrees), i + )\n    plt.setp(ax, xticks=(), yticks=())\n    \n    \n    polynomial_features = PolynomialFeatures(degree=degrees[i], include_bias=)\n    linear_regression = LinearRegression()\n    pipeline = Pipeline([(, polynomial_features), (, linear_regression)])\n    pipeline.fit(X[:, np.newaxis], y)\n    \n    \n    X_test = np.linspace(, , )\n    plt.plot(X_test, pipeline.predict(X_test[:, np.newaxis]), label=)\n    plt.plot(X_test, true_fun(X_test), label=)\n    plt.scatter(X, y, edgecolor=, s=, label=)\n    plt.xlabel()\n    plt.ylabel()\n    plt.xlim((, ))\n    plt.ylim((-, ))\n    plt.legend(loc=)\nplt.show()",
+    "ancestors": [
+      "model_evaluation",
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 2327,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Bias and variance are two types of errors that can influence a model’s performance."
+      },
+      {
+        "id": "c2",
+        "text": "Model complexity plays a pivotal role in managing bias and variance errors."
+      },
+      {
+        "id": "c3",
+        "text": "Bias represents a model’s oversimplification, leading to generalized yet inaccurate predictions."
+      },
+      {
+        "id": "c4",
+        "text": "Variance reflects a model’s sensitivity to small fluctuations in the training data, causing overfitting and reduced performance on new unseen data."
+      },
+      {
+        "id": "c5",
+        "text": "The challenge is to strike a balance between complexity and generalization."
+      },
+      {
+        "id": "c6",
+        "text": "A model with high bias and low variance shows consistent underperformance on both training and test data."
+      },
+      {
+        "id": "c7",
+        "text": "High bias and low variance occurs because the model is oversimplified and inflexible, unable to capture data nuances."
+      },
+      {
+        "id": "c8",
+        "text": "An example of high bias, low variance is applying linear regression to highly nonlinear data."
+      },
+      {
+        "id": "c9",
+        "text": "A model with low bias and high variance excels on the training set but performs poorly on new data."
+      },
+      {
+        "id": "c10",
+        "text": "Low bias and high variance occurs because the model is too intricate and highly sensitive to training data."
+      },
+      {
+        "id": "c11",
+        "text": "An example of low bias, high variance is a high-degree polynomial regression on limited data."
+      },
+      {
+        "id": "c12",
+        "text": "A balanced model offers satisfactory predictions on both training and test data."
+      },
+      {
+        "id": "c13",
+        "text": "The provided Python code imports matplotlib.pyplot as plt."
+      },
+      {
+        "id": "c14",
+        "text": "The provided Python code imports numpy as np."
+      },
+      {
+        "id": "c15",
+        "text": "The provided Python code imports Pipeline from sklearn.pipeline."
+      },
+      {
+        "id": "c16",
+        "text": "The provided Python code imports PolynomialFeatures from sklearn.preprocessing."
+      },
+      {
+        "id": "c17",
+        "text": "The provided Python code imports LinearRegression from sklearn.linear_model."
+      },
+      {
+        "id": "c18",
+        "text": "The provided Python code imports learning_curve from sklearn.model_selection."
+      },
+      {
+        "id": "c19",
+        "text": "The code sets the random seed to 0 using np.random.seed."
+      },
+      {
+        "id": "c20",
+        "text": "The code defines a function true_fun that returns np.cos(1.5 * np.pi * X)."
+      },
+      {
+        "id": "c21",
+        "text": "The code sets n_samples to 30."
+      },
+      {
+        "id": "c22",
+        "text": "The code generates X as a sorted array of random numbers of size n_samples."
+      },
+      {
+        "id": "c23",
+        "text": "The code computes y as true_fun(X) plus random noise."
+      },
+      {
+        "id": "c24",
+        "text": "The code creates a figure with a specified size using plt.figure."
+      },
+      {
+        "id": "c25",
+        "text": "The code iterates over a list of degrees to create subplots."
+      },
+      {
+        "id": "c26",
+        "text": "For each degree, the code creates a PolynomialFeatures transformer with that degree and include_bias set to False."
+      },
+      {
+        "id": "c27",
+        "text": "For each degree, the code creates a LinearRegression estimator."
+      },
+      {
+        "id": "c28",
+        "text": "For each degree, the code builds a Pipeline consisting of the polynomial features transformer and the linear regression estimator."
+      },
+      {
+        "id": "c29",
+        "text": "The pipeline is fitted on X and y."
+      },
+      {
+        "id": "c30",
+        "text": "The code generates X_test as a linspace over a range."
+      },
+      {
+        "id": "c31",
+        "text": "The code plots the pipeline predictions on X_test."
+      },
+      {
+        "id": "c32",
+        "text": "The code plots the true function on X_test."
+      },
+      {
+        "id": "c33",
+        "text": "The code scatters the original data points X, y."
+      },
+      {
+        "id": "c34",
+        "text": "The code sets labels, limits, and legend for each subplot."
+      },
+      {
+        "id": "c35",
+        "text": "The code displays the plot with plt.show()."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "interview_questions_processed.json",
+      "source_index": 13,
+      "completed_at": "2026-08-19T19:15:07.998959+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/bias-and-variance-interview-questions/",
+    "source_title": "Bias & Variance Interview Questions",
+    "source_focus": "Bias & Variance",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "bias_variance_tradeoff",
+    "topics": [
+      "bias_variance_tradeoff"
+    ],
+    "topic_labels": [
+      "Bias-Variance Tradeoff"
+    ],
+    "topic_scores": {
+      "bias_variance_tradeoff": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_semantic",
+    "categories": {
+      "concept": [
+        "bias_variance_tradeoff"
+      ]
+    }
+  },
+  {
+    "id": "devinterview_1eef53f57b0c4fef",
+    "question": "Explain the concept of image segmentation in computer vision.",
+    "answer": "Image Segmentation involves dividing a digital image into multiple segments (sets of pixels) to simplify image analysis.\nTechniques\nIntensity-based Segmentation: Segments based on pixel intensity.\nHistogram Thresholding: Segments via pixel intensity histograms.\nColor-based Segmentation: Segments based on color.\nEdge Detection: Segments by identifying edges.\nRegion Growing: Segments by adjacent pixel similarity.\nChallenges\nOver-segmentation: Too many segments making analysis complex.\nUnder-segmentation: Loss of detail.\nNoise Sensitivity: Sensitive to image noise.\nShadow and Highlight Sensitivity: Segments shaded and highlighted areas inconsistently.\nMetrics for Evaluation\nJaccard Index: Measures similarity between sets.\nDice Coefficient: Measures the spatial overlap between two segments.\nRelative Segmentation Accuracy: Quantifies success based on correctly segmented pixels.\nProbabilistic Rand Index: A statistical measure of the similarity between two data clusters.\nCode Example: K-means Segmentation\nHere is the Python code:\nimport numpy as np\nimport cv2\n\n# Load image\nimage = cv2.imread('example.png')\n\n# Convert to RGB (if necessary)\nimage = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)\n\n# Flatten to 2D array\npixels = image.reshape(-1, 3).astype(np.float32)\n\n# Define K-means parameters\ncriteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 100, 0.2)\nk = \n\n\n_, labels, centers = cv2.kmeans(pixels, k, , criteria, , cv2.KMEANS_RANDOM_CENTERS)\n\n\nlabels = labels.reshape(image.shape[], image.shape[])\n\n\nsegmented_image = np.zeros_like(image)\n i  (k):\n    segmented_image[labels == i] = centers[i]\n\n\nplt.figure()\nplt.imshow(image)\nplt.title()\nplt.show()\n\nplt.figure()\nplt.imshow(segmented_image)\nplt.title()\nplt.show()",
+    "ancestors": [
+      "computer_vision",
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 1735,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Image segmentation involves dividing a digital image into multiple segments, which are sets of pixels, to simplify image analysis."
+      },
+      {
+        "id": "c2",
+        "text": "Intensity-based segmentation segments images based on pixel intensity."
+      },
+      {
+        "id": "c3",
+        "text": "Histogram thresholding segments images via pixel intensity histograms."
+      },
+      {
+        "id": "c4",
+        "text": "Color-based segmentation segments images based on color."
+      },
+      {
+        "id": "c5",
+        "text": "Edge detection segments images by identifying edges."
+      },
+      {
+        "id": "c6",
+        "text": "Region growing segments images by adjacent pixel similarity."
+      },
+      {
+        "id": "c7",
+        "text": "Over-segmentation refers to producing too many segments, making analysis complex."
+      },
+      {
+        "id": "c8",
+        "text": "Under-segmentation refers to loss of detail."
+      },
+      {
+        "id": "c9",
+        "text": "Noise sensitivity means segmentation is sensitive to image noise."
+      },
+      {
+        "id": "c10",
+        "text": "Shadow and highlight sensitivity means segments shaded and highlighted areas inconsistently."
+      },
+      {
+        "id": "c11",
+        "text": "The Jaccard index measures similarity between sets."
+      },
+      {
+        "id": "c12",
+        "text": "The Dice coefficient measures spatial overlap between two segments."
+      },
+      {
+        "id": "c13",
+        "text": "Relative segmentation accuracy quantifies success based on correctly segmented pixels."
+      },
+      {
+        "id": "c14",
+        "text": "The probabilistic Rand index is a statistical measure of similarity between two data clusters."
+      },
+      {
+        "id": "c15",
+        "text": "The provided Python code loads an image using cv2.imread."
+      },
+      {
+        "id": "c16",
+        "text": "The code converts the image to RGB using cv2.cvtColor with cv2.COLOR_BGR2RGB."
+      },
+      {
+        "id": "c17",
+        "text": "The code reshapes the image to a 2‑D array of pixels with shape (-1, 3) and casts it to np.float32."
+      },
+      {
+        "id": "c18",
+        "text": "The code defines K‑means criteria using cv2.TERM_CRITERIA_EPS and cv2.TERM_CRITERIA_MAX_ITER with a maximum of 100 iterations and epsilon 0.2."
+      },
+      {
+        "id": "c19",
+        "text": "The code calls cv2.kmeans to cluster pixel colors."
+      },
+      {
+        "id": "c20",
+        "text": "The code reshapes the resulting labels to the original image shape."
+      },
+      {
+        "id": "c21",
+        "text": "The code creates a segmented image by assigning each pixel the color of its cluster center."
+      },
+      {
+        "id": "c22",
+        "text": "The code uses matplotlib.pyplot to display the original and segmented images."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "interview_questions_processed.json",
+      "source_index": 25,
+      "completed_at": "2026-08-19T19:15:15.266043+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/computer-vision-interview-questions/",
+    "source_title": "Computer Vision Interview Questions",
+    "source_focus": "Computer Vision",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "semantic_segmentation",
+    "topics": [
+      "semantic_segmentation"
+    ],
+    "topic_labels": [
+      "Semantic Segmentation"
+    ],
+    "topic_scores": {
+      "semantic_segmentation": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_semantic",
+    "categories": {
+      "concept": [
+        "semantic_segmentation"
+      ]
+    }
+  },
+  {
+    "id": "6d23b8f711ef5460",
+    "question": "Elaborate on the structure of a basic artificial neuron.",
+    "answer": "The Artificial Neuron serves as the fundamental building block of artificial neural networks, and from it, several artificial intelligence paradigms have emerged.\nStructure of an Artificial Neuron\nAt its core, the artificial neuron is a simplified model of a biological neuron. The input signals,\nx\n1\n,\nx\n2\n,\n…\n,\nx\nn\n, are received through dendrites, weighted in the synaptic terminals of the neuron, and passed through an activation function to produce the output,\ny\n.\nMathematically, this is represented as:\ny\n=\nf\n(\n∑\ni\n=\n1\nn\nw\ni\n⋅\nx\ni\n+\nb\n)\nWhere:\nx\ni\n: Input signals\nw\ni\n: Corresponding synaptic weights\nb\n: Bias term\nf\n(\n)\n: Activation function\nComponents of an Artificial Neuron\nInputs: Numeric values that the neuron processes. Each input is weighted by a synaptic weight.\nSynaptic Weights: Multipliers that control the impact of inputs. They can enhance or diminish the input’s influence.\nAggregator: Neurons in the previous layer are computationally aggregated. In a basic neuron, this requires summing the products of inputs and their respective weights.\nLet\nz\nrepresent the weighted sum of inputs:\nz\n=\n∑\ni\n=\n1\nn\nw\ni\n⋅\nx\ni\n+\nb\nWhere:\nw\ni\n: Synaptic weight for the\ni\nth input.\nx\ni\n:\ni\nth input.\nb\n: Bias term, which helps the neuron to “fire” by shifting the activation value.\nActivation Function: The aggregated value\nz\nis typically passed through a non-linear activation function,\nσ\n(\nz\n)\n, which introduces non-linearities in the neuron’s output.\nOutput: The final, processed value from the neuron. This could be the output of the neuron itself, or it could be passed on to other neurons in subsequent layers.\nActivation Functions\nCommon activation functions include the Sigmoid, Hyperbolic Tangent (Tanh), Rectified Linear Unit (ReLU), and Softmax.\nCode Example: Basic Artificial Neuron\nHere is the Python code:\nimport numpy as np\n\nclass ArtificialNeuron:\n    def __init__(self, num_inputs):\n        # Initialize weights and bias\n        self.weights = np.random.rand(num_inputs)\n        self.bias = np.random.rand()\n    \n    def sigmoid(self, z):\n        return 1 / (1 + np.exp(-z))\n    \n    def activate(self, inputs):\n        # Weighted sum\n        z = np.dot(inputs, self.weights) + self.bias\n        \n         .sigmoid(z)\n\n\nneuron = ArtificialNeuron()  \n(neuron.activate(np.array([, , ])))",
+    "ancestors": [
+      "deep_learning",
+      "machine_learning"
+    ],
+    "packs": [
+      "mldl"
+    ],
+    "answer_chars": 2307,
+    "has_table": false,
+    "code_removed": false,
+    "claims": [
+      {
+        "id": "c1",
+        "text": "The artificial neuron is the fundamental building block of artificial neural networks."
+      },
+      {
+        "id": "c2",
+        "text": "Several artificial intelligence paradigms have emerged from the artificial neuron."
+      },
+      {
+        "id": "c3",
+        "text": "The artificial neuron is a simplified model of a biological neuron."
+      },
+      {
+        "id": "c4",
+        "text": "Input signals x1, x2, …, xn are received through dendrites."
+      },
+      {
+        "id": "c5",
+        "text": "The inputs are weighted in the synaptic terminals of the neuron."
+      },
+      {
+        "id": "c6",
+        "text": "The weighted inputs are passed through an activation function to produce the output y."
+      },
+      {
+        "id": "c7",
+        "text": "Mathematically, the output y equals f( Σ_i=1^n w_i·x_i + b )."
+      },
+      {
+        "id": "c8",
+        "text": "xi denotes input signals."
+      },
+      {
+        "id": "c9",
+        "text": "wi denotes corresponding synaptic weights."
+      },
+      {
+        "id": "c10",
+        "text": "b denotes the bias term."
+      },
+      {
+        "id": "c11",
+        "text": "f() denotes the activation function."
+      },
+      {
+        "id": "c12",
+        "text": "Inputs are numeric values that the neuron processes."
+      },
+      {
+        "id": "c13",
+        "text": "Each input is weighted by a synaptic weight."
+      },
+      {
+        "id": "c14",
+        "text": "Synaptic weights are multipliers that control the impact of inputs."
+      },
+      {
+        "id": "c15",
+        "text": "Synaptic weights can enhance or diminish an input’s influence."
+      },
+      {
+        "id": "c16",
+        "text": "The aggregator in a basic neuron sums the products of inputs and their respective weights."
+      },
+      {
+        "id": "c17",
+        "text": "Let z represent the weighted sum of inputs: z = Σ_i=1^n w_i·x_i + b."
+      },
+      {
+        "id": "c18",
+        "text": "The bias term helps the neuron to “fire” by shifting the activation value."
+      },
+      {
+        "id": "c19",
+        "text": "The aggregated value z is typically passed through a non-linear activation function σ(z)."
+      },
+      {
+        "id": "c20",
+        "text": "The activation function introduces non-linearities in the neuron’s output."
+      },
+      {
+        "id": "c21",
+        "text": "The output is the final processed value from the neuron."
+      },
+      {
+        "id": "c22",
+        "text": "The output can be the neuron’s own output or be passed to other neurons in subsequent layers."
+      },
+      {
+        "id": "c23",
+        "text": "Common activation functions include sigmoid, hyperbolic tangent (tanh), rectified linear unit (ReLU), and softmax."
+      },
+      {
+        "id": "c24",
+        "text": "The provided Python code defines a class ArtificialNeuron with an __init__ method that initializes weights and bias using np.random.rand."
+      },
+      {
+        "id": "c25",
+        "text": "The class defines a sigmoid method that returns 1/(1+exp(-z))."
+      },
+      {
+        "id": "c26",
+        "text": "The activate method computes the weighted sum z as np.dot(inputs, self.weights) + self.bias and then applies sigmoid."
+      },
+      {
+        "id": "c27",
+        "text": "The example creates an instance neuron = ArtificialNeuron() and calls neuron.activate with a numpy array."
+      }
+    ],
+    "decomposition": {
+      "status": "completed",
+      "model": "mercury-2",
+      "prompt_version": "atomic-facts-with-question-v1",
+      "source_file": "ai_interview_questions_production.json",
+      "source_index": 484,
+      "completed_at": "2026-08-19T11:17:48.481248+00:00"
+    },
+    "section": null,
+    "source_url": "https://devinterview.io/questions/machine-learning-and-data-science/neural-networks-interview-questions/",
+    "source_title": "Neural Networks Interview Questions",
+    "source_focus": "neural networks",
+    "seniority": [
+      "junior",
+      "mid"
+    ],
+    "primary_topic": "neural_network",
+    "topics": [
+      "neural_network"
+    ],
+    "topic_labels": [
+      "Neural Network"
+    ],
+    "topic_scores": {
+      "neural_network": 1.0
+    },
+    "rejected_topics": {},
+    "topic_method": "ontology_lexical_subcategory",
+    "categories": {
+      "concept": [
+        "neural_network"
+      ]
+    }
+  }
+]
