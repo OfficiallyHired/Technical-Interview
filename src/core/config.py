@@ -4,7 +4,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, SecretStr, field_validator, model_validator
+from pydantic import AliasChoices, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from core.schemas import MatchStatus
@@ -112,6 +112,12 @@ class Settings(BaseSettings):
         le=2.0,
         description="Sampling temperature. 0.0 -- these are extraction calls, not "
         "creative ones, and they must be reproducible.",
+    )
+    root_path: str = Field(
+        default="",
+        validation_alias=AliasChoices("TECHNICAL_ROOT_PATH", "ROOT_PATH"),
+        description="FastAPI root path. Set to the subpath the API is mounted at when "
+        "behind a reverse proxy. Empty string for direct access.",
     )
     target_topics: list[str] = Field(
         default_factory=lambda: [
